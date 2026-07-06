@@ -1,44 +1,37 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# Cartelle di dipendenze (da non versionare)
+/node_modules/
+/dist/
+/.angular/
+/tmp/
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# File di build e log
+*.log
+*.sqlite
+.build/
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
-
-# IDEs and editors
+# File di configurazione dell'IDE
+.vscode/
 .idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
+*.swp
+*.swo
 
-# Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/mcp.json
-.history/*
-
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-__screenshots__/
-
-# System files
+# File specifici del sistema operativo
 .DS_Store
 Thumbs.db
+
+# Configurazione locale (non versionare segreti o variabili locali)
+.env
+.env.local
+.env.*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Copertura test
+/coverage/
+
+# Varie
+#package-lock.json
+# Nota: se vuoi garantire che tutti usino le stesse versioni,
+# tieni package-lock.json. Se preferisci ignorarlo, decommenta la riga sotto:
+# package-lock.json

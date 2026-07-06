@@ -1,0 +1,36 @@
+<form class="login-form" (submit)="$event.preventDefault()">
+
+    <div class="login-form__field-group">
+        <label class="login-form__label" for="identity">Email or Username</label>
+        <div class="login-form__input-wrapper">
+            <span class="material-symbols-outlined login-form__icon">person</span>
+            <input class="login-form__input" id="identity" name="identity" placeholder="j.doe@example.com"
+                type="text" />
+        </div>
+    </div>
+
+    <div class="login-form__field-group">
+        <label class="login-form__label" for="password">Password</label>
+        <div class="login-form__input-wrapper">
+            <span class="material-symbols-outlined login-form__icon">lock</span>
+            <input class="login-form__input" id="password" name="password" placeholder="••••••••" type="password" />
+            <button class="login-form__toggle-visibility" type="button">
+                <span class="material-symbols-outlined">visibility</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="login-form__utilities">
+        <label class="login-form__checkbox-label">
+            <input class="login-form__checkbox" type="checkbox" />
+            <span class="login-form__checkbox-text">Remember me</span>
+        </label>
+        <a class="login-form__forgot-password" href="#">Forgot password?</a>
+    </div>
+
+    <button class="login-form__submit btn-primary" type="submit">
+        Authorize Entry
+        <span class="material-symbols-outlined">login</span>
+    </button>
+
+</form>

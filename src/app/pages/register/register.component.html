@@ -1,0 +1,27 @@
+<header class="reg-header">
+    <div class="reg-header__back" (click)="onNavigateBack()">
+        <span class="material-symbols-outlined reg-header__back-icon">arrow_back</span>
+    </div>
+    <h1 class="reg-header__title">Nexus Bank</h1>
+    <div class="reg-header__spacer"></div>
+</header>
+
+<main class="reg-main">
+    <div class="reg-hero ios-shadow">
+        <div class="reg-hero__image"></div>
+        <div class="reg-hero__overlay"></div>
+    </div>
+
+    <app-registration-form></app-registration-form>
+
+    <footer class="reg-footer">
+        <div class="reg-footer__security">
+            <span class="material-symbols-outlined">security</span>
+            256-bit Secure Encryption
+        </div>
+        <p class="reg-footer__text">
+            Nexus Financial Group Inc. © 2024<br />
+            Member FDIC. Equal Housing Lender.
+        </p>
+    </footer>
+</main>

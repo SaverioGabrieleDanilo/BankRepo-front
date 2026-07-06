@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+// src/styles.scss
+@import 'reset';
+@import 'material-symbols/outlined.css';
+
+// Se hai bisogno di classi globali per l'intera pagina puoi scriverle qui:
+.main-content {
+  overflow-x: hidden;
+  padding-bottom: 96px; // pb-24 di tailwind (24 * 4px = 96px)
+}

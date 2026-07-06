@@ -1,0 +1,153 @@
+<div class="reg-progress">
+        <div class="reg-progress__dot" [class.reg-progress__dot--active]="currentStep() === 1"
+            [class.reg-progress__dot--completed]="currentStep() > 1"></div>
+        <div class="reg-progress__dot" [class.reg-progress__dot--active]="currentStep() === 2"
+            [class.reg-progress__dot--completed]="currentStep() > 2"></div>
+        <div class="reg-progress__dot" [class.reg-progress__dot--active]="currentStep() === 3"></div>
+    </div>
+
+    <form class="reg-form" id="registrationForm" (submit)="onSubmit($event)">
+
+        <section class="reg-step" [class.reg-step--active]="currentStep() === 1"
+            [class.reg-step--hidden]="currentStep() !== 1">
+            <div class="reg-step__header">
+                <h2 class="reg-step__title">Personal Details</h2>
+                <p class="reg-step__subtitle">Let's start with your identity. This information must match your official
+                    ID.</p>
+            </div>
+
+            <div class="reg-step__fields">
+                <div class="reg-form__group">
+                    <label class="reg-form__label">Name</label>
+                    <input class="reg-form__input" placeholder="e.g. John" required type="text" />
+                </div>
+
+                <div class="reg-form__group">
+                    <label class="reg-form__label">Surname</label>
+                    <input class="reg-form__input" placeholder="e.g. Doe" required type="text" />
+                </div>
+
+                <div class="reg-form__group">
+                    <label class="reg-form__label">Fiscal Code (SSN)</label>
+                    <input class="reg-form__input reg-form__input--uppercase" maxlength="16"
+                        placeholder="16-character code" required type="text" />
+                    <span class="reg-form__helper">Enter your unique tax identification number.</span>
+                </div>
+            </div>
+
+            <div class="reg-step__actions">
+                <button class="btn-primary" type="button" (click)="goToStep(2)">
+                    Continue
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="reg-step" [class.reg-step--active]="currentStep() === 2"
+            [class.reg-step--hidden]="currentStep() !== 2">
+            <div class="reg-step__header">
+                <h2 class="reg-step__title">Secure Access</h2>
+                <p class="reg-step__subtitle">Create your unique credentials to access Nexus Bank services.</p>
+            </div>
+
+            <div class="reg-step__fields">
+                <div class="reg-form__group">
+                    <label class="reg-form__label">Username</label>
+                    <div class="reg-form__icon-wrapper">
+                        <input class="reg-form__input reg-form__input--icon-left" placeholder="Unique handle" required
+                            type="text" />
+                        <span class="material-symbols-outlined reg-form__icon-left">person</span>
+                    </div>
+                </div>
+
+                <div class="reg-form__group">
+                    <label class="reg-form__label">Email Address</label>
+                    <div class="reg-form__icon-wrapper">
+                        <input class="reg-form__input reg-form__input--icon-left" placeholder="email@example.com"
+                            required type="email" />
+                        <span class="material-symbols-outlined reg-form__icon-left">mail</span>
+                    </div>
+                    <span class="reg-form__helper">We'll send a verification code here.</span>
+                </div>
+            </div>
+
+            <div class="reg-step__actions reg-step__actions--double">
+                <button class="btn-primary" type="button" (click)="goToStep(3)">
+                    Set Password
+                    <span class="material-symbols-outlined">lock</span>
+                </button>
+                <button class="btn-outline" type="button" (click)="goToStep(1)">Back</button>
+            </div>
+        </section>
+
+        <section class="reg-step" [class.reg-step--active]="currentStep() === 3"
+            [class.reg-step--hidden]="currentStep() !== 3">
+            <div class="reg-step__header">
+                <h2 class="reg-step__title">Final Security</h2>
+                <p class="reg-step__subtitle">Protect your account with a strong, complex password.</p>
+            </div>
+
+            <div class="reg-step__fields">
+                <div class="reg-form__group">
+                    <label class="reg-form__label">Password</label>
+                    <div class="reg-form__icon-wrapper">
+                        <input class="reg-form__input reg-form__input--icon-left reg-form__input--icon-right"
+                            [type]="isPasswordVisible() ? 'text' : 'password'" (input)="onPasswordInput($event)"
+                            placeholder="••••••••" required />
+                        <span class="material-symbols-outlined reg-form__icon-left">key</span>
+                        <button class="reg-form__icon-right-btn" type="button" (click)="togglePassword()">
+                            <span class="material-symbols-outlined">
+                                {{ isPasswordVisible() ? 'visibility_off' : 'visibility' }}
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="reg-strength">
+                        <div class="reg-strength__bar" [class.reg-strength__bar--weak]="passwordStrength() === 1"
+                            [class.reg-strength__bar--medium]="passwordStrength() === 2"
+                            [class.reg-strength__bar--good]="passwordStrength() === 3"
+                            [class.reg-strength__bar--strong]="passwordStrength() === 4"></div>
+                        <div class="reg-strength__bar" [class.reg-strength__bar--medium]="passwordStrength() === 2"
+                            [class.reg-strength__bar--good]="passwordStrength() === 3"
+                            [class.reg-strength__bar--strong]="passwordStrength() === 4"></div>
+                        <div class="reg-strength__bar" [class.reg-strength__bar--good]="passwordStrength() === 3"
+                            [class.reg-strength__bar--strong]="passwordStrength() === 4"></div>
+                        <div class="reg-strength__bar" [class.reg-strength__bar--strong]="passwordStrength() === 4">
+                        </div>
+                    </div>
+
+                    <div class="reg-requirements">
+                        <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasMinLength()">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            8+ characters
+                        </div>
+                        <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasNumberOrSymbol()">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            One number or symbol
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reg-form__legal-divider">
+                    <label class="reg-form__checkbox-container">
+                        <div class="reg-form__checkbox-wrapper">
+                            <input class="reg-form__checkbox-native peer" required type="checkbox" />
+                            <span class="material-symbols-outlined reg-form__checkbox-custom">check</span>
+                        </div>
+                        <span class="reg-form__legal-text">
+                            I agree to the <a class="reg-form__legal-link" href="#">Terms & Conditions</a> and the
+                            Privacy Policy for Nexus Bank operations.
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="reg-step__actions reg-step__actions--double">
+                <button class="btn-primary" type="submit">
+                    Complete Registration
+                    <span class="material-symbols-outlined">verified_user</span>
+                </button>
+                <button class="btn-outline" type="button" (click)="goToStep(2)">Back</button>
+            </div>
+        </section>
+    </form>

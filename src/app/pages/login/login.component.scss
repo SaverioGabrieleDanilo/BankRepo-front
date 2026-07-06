@@ -1,0 +1,193 @@
+@import 'tokens';
+@import 'breakpoints';
+
+// --- STILE HEADER (BRANDING BANNER) ---
+.login-header {
+  width: 100%;
+  background-color: $primary-container;
+  color: $on-primary;
+  height: 288px; // h-72
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 $margin-mobile;
+  text-align: center;
+  position: relative;
+
+  &__content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px; // gap-3
+    margin-bottom: 16px;
+  }
+
+  &__logo {
+    font-size: 36px; // text-4xl
+    color: $primary-fixed-dim;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  &__title {
+    font-size: $font-headline-md;
+    font-weight: 700;
+    letter-spacing: -0.025em; // tracking-tight
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-size: $font-body-md;
+    color: $on-primary-container;
+    max-width: 280px;
+    margin: 0;
+  }
+
+  &__back {
+    position: absolute;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+
+    // 1. Stile di Default per Mobile (Smartphone)
+    top: 16px;
+    left: 16px;
+
+    &-icon {
+      color: $on-primary;
+    }
+
+    &:active {
+      transform: scale(0.92);
+    }
+
+    &:hover {
+      background-color: rgba($surface-container-lowest, 0.1);
+    }
+
+    // 2. Modifica per schermi grandi (da Tablet / md in su)
+    @include respond-to('md') {
+      top: 24px;
+      left: 24px;
+    }
+  }
+}
+
+// --- CONTENITORE CENTRALE PRINCIPALE ---
+.login-main {
+  width: 100%;
+  max-width: 448px; // max-w-md
+  margin-top: -64px; // -mt-16 offset per bento sovrapposto
+  padding-left: $margin-mobile;
+  padding-right: $margin-mobile;
+  padding-bottom: $margin-mobile;
+  position: relative;
+  z-index: 20;
+}
+
+// --- SCHEDA DI LOGIN (GLASS PANEL) ---
+.login-card {
+  border-radius: 12px; // rounded-xl
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); // shadow-lg
+  border: 1px solid $outline-variant;
+  padding: 32px; // p-8
+  margin-bottom: 24px; // mb-6
+
+  &__title {
+    font-size: $font-title-lg;
+    color: $primary;
+    margin-top: 0;
+    margin-bottom: 24px; // mb-6
+    font-weight: 500;
+  }
+}
+
+
+
+// --- TRUST COMPONENT INDICATORS ---
+.trust-indicator {
+  margin-top: 32px; // mt-8
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px; // gap-3
+
+  &__secure {
+    display: flex;
+    align-items: center;
+    gap: 6px; // gap-1.5
+    opacity: 0.6;
+    color: $on-surface;
+
+    span {
+      font-size: 14px;
+    }
+
+    // text-sm
+  }
+
+  &__secure-text {
+    font-size: $font-label-md;
+    text-transform: uppercase;
+    letter-spacing: 0.1em; // tracking-widest
+  }
+
+  &__divider {
+    height: 1px;
+    width: 48px; // w-12
+    background-color: $outline-variant;
+  }
+
+  &__board {
+    font-size: $font-label-md;
+    color: rgba($on-surface-variant, 0.7);
+    text-align: center;
+    font-style: italic;
+    margin: 0;
+  }
+}
+
+// --- PROMO FOOTER IMAGE BANNER ---
+.promo-banner {
+  width: 100%;
+  margin-top: 32px; // mt-8
+  overflow: hidden;
+
+  &__wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; // aspect-video
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__fade-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, $surface, transparent, transparent);
+  }
+}
+
+// Spazio di navigazione inferiore di sicurezza per telefoni con gesture notch
+.safe-area-spacer {
+  height: 96px; // h-24
+  width: 100%;
+}

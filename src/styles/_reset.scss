@@ -1,0 +1,71 @@
+@import 'tokens';
+@import 'breakpoints';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: $background;
+  color: $on-surface;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+// Reset standard per i bottoni dell'applicazione
+button {
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// Reset per i link
+a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Classi di utilità globali ereditate dal tuo file originale
+.ios-shadow {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-panel {
+  // Configurazione per Mobile (Risolve il problema del testo nero su blu)
+  background-color: $surface-container-lowest; // Bianco pieno (#ffffff) opaco
+  border: 1px solid $outline-variant;
+
+  // Configurazione per Tablet e Desktop (Attiva l'effetto vetro dove non si sovrappone al blu)
+  @include respond-to('md') {
+    background-color: rgba($surface-container-lowest, 0.95); // Bianco semi-trasparente
+    backdrop-filter: blur(8px); // Effetto sfocatura dello sfondo
+  }
+}
