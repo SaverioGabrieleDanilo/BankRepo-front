@@ -1,0 +1,34 @@
+<nav class="bottom-nav">
+  <!-- Dashboard -->
+  <a class="nav-item" 
+     routerLink="/dashboard" 
+     routerLinkActive="nav-item--active" 
+     [routerLinkActiveOptions]="{exact: true}">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="nav-item__label">Dashboard</span>
+  </a>
+
+  <!-- Transfer -->
+  <a class="nav-item" 
+     routerLink="/transfer" 
+     routerLinkActive="nav-item--active">
+    <span class="material-symbols-outlined">payments</span>
+    <span class="nav-item__label">Transfer</span>
+  </a>
+
+  <!-- Accounts -->
+  <a class="nav-item" 
+     routerLink="/accounts" 
+     routerLinkActive="nav-item--active">
+    <span class="material-symbols-outlined">account_balance_wallet</span>
+    <span class="nav-item__label">Accounts</span>
+  </a>
+
+  <!-- Profile -->
+  <a class="nav-item" 
+     routerLink="/profile" 
+     routerLinkActive="nav-item--active">
+    <span class="material-symbols-outlined">person</span>
+    <span class="nav-item__label">Profile</span>
+  </a>
+</nav>

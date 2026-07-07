@@ -1,0 +1,124 @@
+@use 'tokens' as t;
+// @use 'breakpoints';
+
+.mockup {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 9 / 18.5;
+  background-color: t.$on-background;
+  border-radius: 40px;
+  border: 8px solid t.$on-background;
+  overflow: hidden;
+
+  &__screen {
+    width: 100%;
+    height: 100%;
+    background-color: t.$surface-container-lowest;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-top: 8px;
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: t.$secondary-fixed;
+  }
+
+  &__notif-icon {
+    color: t.$outline;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__balance-card {
+    padding: 16px;
+    border-radius: 12px;
+    background-color: t.$primary;
+    color: t.$on-primary;
+    text-align: left;
+
+    .mockup__balance-label {
+      font-size: 10px;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .mockup__balance-amount {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+
+  &__grid-skeleton {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__skeleton-bar {
+    flex: 1;
+    height: 48px;
+    border-radius: 12px;
+    background-color: t.$surface-container-high;
+
+    &--pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  }
+
+  &__transactions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+  }
+
+  &__transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__item-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &--error { background-color: t.$error-container; }
+    &--secondary { background-color: t.$secondary-container; }
+  }
+
+  &__item-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__line {
+    height: 8px;
+    border-radius: 4px;
+    
+    &--long { width: 75%; background-color: t.$surface-container-highest; }
+    &--medium { width: 66%; background-color: t.$surface-container-highest; }
+    &--short { width: 50%; background-color: t.$surface-container-high; }
+  }
+}

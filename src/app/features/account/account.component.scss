@@ -1,0 +1,37 @@
+@use 'tokens';
+@use 'breakpoints' as bp;
+
+.account-header {
+  position: fixed; top: 0; width: 100%; height: 64px; z-index: 50;
+  background: tokens.$surface; border-bottom: 1px solid tokens.$outline-variant;
+  display: flex; justify-content: space-between; align-items: center; padding: 0 tokens.$margin-mobile;
+  &__left { display: flex; align-items: center; gap: 16px; }
+  &__brand { display: none; @include bp.respond-to('md') { display: block; font-weight: 700; color: tokens.$primary; } }
+}
+
+.account-main { padding: 80px tokens.$margin-mobile 48px; max-width: tokens.$container-max-width; margin: 0 auto; }
+.account-grid { display: grid; gap: tokens.$gutter; @include bp.respond-to('md') { grid-template-columns: repeat(12, 1fr); } }
+.account-grid__main { @include bp.respond-to('md') { grid-column: span 8; } }
+.account-grid__sidebar { @include bp.respond-to('md') { grid-column: span 4; } }
+
+// Balance Card
+.balance-card { background: tokens.$primary-container; color: tokens.$on-primary; border-radius: 16px; padding: 24px;
+  &__top { display: flex; justify-content: space-between; }
+  &__mid { margin: 24px 0; h2 { font-size: 32px; font-weight: 700; } }
+  &__footer { display: flex; gap: 32px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; font-size: tokens.$font-label-md; }
+}
+
+// Transaction List
+.tx-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid tokens.$outline-variant;
+  &__icon { width: 48px; height: 48px; background: tokens.$surface-container-low; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  &__info { display: flex; align-items: center; gap: 16px; }
+}
+
+// Limits
+.limits-card { background: tokens.$surface-container-low; padding: 24px; border-radius: 16px;
+  .progress { height: 8px; background: tokens.$surface-container-highest; border-radius: 99px; overflow: hidden;
+    div { height: 100%; background: tokens.$primary; }
+  }
+}
+
+.action-card { background: white; padding: 16px; border-radius: 12px; border: 1px solid tokens.$outline-variant; display: flex; flex-direction: column; align-items: center; }

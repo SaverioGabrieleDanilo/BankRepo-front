@@ -1,0 +1,84 @@
+<!-- Top App Bar -->
+<header class="profile-header">
+  <div class="profile-header__brand" (click)="onHome()">
+    <span class="material-symbols-outlined">menu</span>
+    <h1 class="profile-header__title">Nexus Bank</h1>
+  </div>
+  <div class="profile-header__actions">
+    <nav class="profile-header__nav">
+      <span class="nav-link">Dashboard</span>
+      <span class="nav-link">Transfer</span>
+      <span class="nav-link nav-link--active">Profile</span>
+    </nav>
+    <button class="profile-header__notif">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+  </div>
+</header>
+
+<main class="profile-main">
+  <div class="profile-grid">
+    
+    <!-- Colonna Sinistra: Identità -->
+    <div class="profile-grid__col-left">
+      <div class="glass-card identity-card">
+        <div class="identity-card__avatar-wrapper">
+          <div class="identity-card__avatar"></div>
+          <div class="identity-card__status"></div>
+        </div>
+        <h2 class="identity-card__name">{{ user().name }} {{ user().surname }}</h2>
+        <p class="identity-card__handle">{{ user().username }}</p>
+        <span class="identity-card__badge">{{ user().status }}</span>
+        
+        <div class="identity-card__meta">
+          <p class="meta-label">Creato il</p>
+          <p class="meta-value">{{ user().joinedDate }}</p>
+        </div>
+      </div>
+
+      <div class="glass-card actions-card">
+        <button class="action-btn" (click)="editProfile()">
+          <span class="material-symbols-outlined">edit</span> Modifica Profilo
+        </button>
+        <button class="action-btn" (click)="viewDocuments()">
+          <span class="material-symbols-outlined">description</span> Documenti Identità
+        </button>
+      </div>
+    </div>
+
+    <!-- Colonna Destra: Dettagli -->
+    <div class="profile-grid__col-right">
+      <section class="glass-card info-section">
+        <h3 class="section-title"><span class="material-symbols-outlined">person_pin</span> Informazioni Anagrafiche</h3>
+        <div class="info-grid">
+          <div class="info-field"><label>Nome</label><p>{{ user().name }}</p></div>
+          <div class="info-field"><label>Cognome</label><p>{{ user().surname }}</p></div>
+          <div class="info-field"><label>Email</label><p>{{ user().email }}</p></div>
+          <div class="info-field"><label>Username</label><p>{{ user().username }}</p></div>
+        </div>
+      </section>
+
+      <section class="glass-card security-section">
+        <h3 class="section-title"><span class="material-symbols-outlined">shield</span> Sicurezza e Privacy</h3>
+        <div class="security-list">
+          <div class="security-item" (click)="navigateToSecurity('password')">
+            <div class="icon-box icon-box--primary"><span class="material-symbols-outlined">lock_reset</span></div>
+            <div class="text"><h4>Cambio Password</h4><p>Aggiorna credenziali</p></div>
+            <span class="material-symbols-outlined arrow">chevron_right</span>
+          </div>
+          <div class="security-item" (click)="navigateToSecurity('privacy')">
+            <div class="icon-box icon-box--secondary"><span class="material-symbols-outlined">visibility_off</span></div>
+            <div class="text"><h4>Impostazioni Privacy</h4><p>Gestisci consensi dati</p></div>
+            <span class="material-symbols-outlined arrow">chevron_right</span>
+          </div>
+        </div>
+        
+        <div class="logout-wrapper">
+          <button class="logout-btn" (click)="handleLogout()">
+            <span class="material-symbols-outlined">logout</span> Logout Sessione
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

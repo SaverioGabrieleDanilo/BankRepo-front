@@ -1,0 +1,300 @@
+@use 'tokens' as t;
+// @use 'breakpoints' as bp;
+
+// --- INDICATORI DI AVANZAMENTO (DOTS) ---
+.reg-progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 32px;
+
+    &__dot {
+        height: 8px;
+        width: 8px;
+        border-radius: 50%;
+        background-color: t.$outline-variant;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &--active {
+            width: 24px;
+            border-radius: 9999px;
+            background-color: t.$primary;
+        }
+
+        &--completed {
+            background-color: t.$secondary;
+        }
+    }
+}
+
+// --- SCHEDE DEI PASSI (STEPS) ---
+.reg-form {
+    flex-grow: 1;
+}
+
+.reg-step {
+    &--active {
+        display: block;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    &--hidden {
+        display: none;
+    }
+
+    &__header {
+        margin-bottom: 24px;
+    }
+
+    &__title {
+        font-size: t.$font-headline-lg-mobile;
+        font-weight: 600;
+        color: t.$primary;
+        margin-bottom: 8px;
+        margin-top: 0;
+    }
+
+    &__subtitle {
+        font-size: t.$font-body-md;
+        color: t.$on-surface-variant;
+        margin: 0;
+    }
+
+    &__fields {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__actions {
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+// --- GRUPPI INPUT E ETICHETTE ---
+.reg-form__group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reg-form__label {
+    font-size: t.$font-label-lg;
+    color: t.$on-surface;
+    margin-left: 4px;
+    font-weight: 500;
+}
+
+.reg-form__icon-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.reg-form__input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 4px;
+    border: 1px solid t.$outline-variant;
+    background-color: t.$surface-container-lowest;
+    font-size: t.$font-body-lg;
+    color: t.$on-surface;
+    transition: all 0.2s ease;
+
+    &--uppercase {
+        text-transform: uppercase;
+    }
+
+    &--icon-left {
+        padding-left: 40px;
+    }
+
+    &--icon-right {
+        padding-right: 48px;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: #00B8D4 !important; // Ciano personalizzato originale
+        border-width: 2px !important;
+        box-shadow: 0 0 0 1px #00B8D4;
+    }
+}
+
+.reg-form__icon-left {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: t.$on-surface-variant;
+    pointer-events: none;
+}
+
+.reg-form__icon-right-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: t.$on-surface-variant;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reg-form__helper {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+    margin-left: 4px;
+}
+
+// --- INDICATORI BARRA COMPLESSITÀ PASSWORD ---
+.reg-strength {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-top: 8px;
+    padding: 0 4px;
+
+    &__bar {
+        height: 4px;
+        border-radius: 9999px;
+        background-color: t.$outline-variant;
+        transition: background-color 0.3s ease;
+
+        &--weak {
+            background-color: t.$error;
+        }
+
+        &--medium {
+            background-color: #f97316;
+        }
+
+        // Arancione
+        &--good {
+            background-color: t.$secondary-container;
+        }
+
+        &--strong {
+            background-color: #10b981;
+        }
+
+        // Smeraldo
+    }
+}
+
+.reg-requirements {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: t.$font-label-md;
+        color: t.$on-surface-variant;
+        transition: color 0.2s ease;
+
+        span {
+            font-size: 16px;
+        }
+
+        &--valid {
+            color: #059669; // Verde successo per i requisiti soddisfatti
+        }
+    }
+}
+
+// --- CHECKBOX STRUTTURATO PRIVACY ---
+.reg-form__legal-divider {
+    padding-top: 16px;
+    border-top: 1px solid t.$outline-variant;
+}
+
+.reg-form__checkbox-container {
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.reg-form__checkbox-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.reg-form__checkbox-native {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid t.$outline-variant;
+    border-radius: 6px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:checked {
+        background-color: t.$secondary;
+        border-color: t.$secondary;
+    }
+}
+
+.reg-form__checkbox-custom {
+    position: absolute;
+    color: t.$on-primary;
+    font-size: 18px;
+    pointer-events: none;
+    transform: scale(0);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    // Quando la checkbox nativa adiacente ha la pseudo-classe peer configurata
+    .peer:checked~& {
+        transform: scale(1);
+    }
+}
+
+.reg-form__legal-text {
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+    line-height: 1.25;
+}
+
+.reg-form__legal-link {
+    color: t.$primary;
+    font-weight: 700;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+// --- BOTTONI CONDIVISI ---
+.btn-primary {
+    width: 100%;
+    height: 56px;
+    background-color: t.$primary;
+    color: t.$on-primary;
+    font-size: t.$font-title-md;
+    font-weight: 500;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+
+    &:hover {
+        opacity: 0.9;
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}

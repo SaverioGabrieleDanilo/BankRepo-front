@@ -11,26 +11,50 @@ export const routes: Routes = [
 
   { 
     path: 'landing', 
-    loadComponent: () => import('./pages/landing/landing').then(m => m.Landing),
+    loadComponent: () => import('./features/landing/landing').then(m => m.Landing),
     title: 'Benvenuto - Mia Applicazione'
   },
 
   // 2. Rotta per la pagina di Login (Lazy Loaded)
   { 
     path: 'login', 
-    loadComponent: () => import('./pages/login/login.component').then(m => m.Login),
+    loadComponent: () => import('./features/auth/login/login.component').then(m => m.Login),
     title: 'Login - Mia Applicazione' // Imposta automaticamente il tag <title> del browser
   },
 
   { 
     path: 'register', 
-    loadComponent: () => import('./pages/register/register.component').then(m => m.RegistrationComponent),
+    loadComponent: () => import('./features/auth/register/register.component').then(m => m.RegistrationComponent),
     title: 'Register - Mia Applicazione' // Imposta automaticamente il tag <title> del browser
   },
   { 
     path: 'dashboard', 
-    loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent),
-    title: 'Register - Mia Applicazione' // Imposta automaticamente il tag <title> del browser
+    loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent),
+    title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
+    data: { showNav: true }
+  },
+  { 
+    path: 'account-details', 
+    loadComponent: () => import('./features/account-details/account-details.component').then(m => m.AccountDetails),
+    title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
+    data: { showNav: true }
+  },
+  { 
+    path: 'transfer', 
+    loadComponent: () => import('./features/transfer/transfer.component').then(m => m.TransferPage),
+    title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
+  },
+  { 
+    path: 'profile', 
+    loadComponent: () => import('./features/profile/profile.component').then(m => m.ProfilePage),
+    title: 'Register - Mia Applicazione',
+    data: { showNav: true } // Imposta automaticamente il tag <title> del browser
+  },
+  { 
+    path: 'accounts', 
+    loadComponent: () => import('./features/account/account.component').then(m => m.AccountPage),
+    title: 'Register - Mia Applicazione',
+    data: { showNav: true } // Imposta automaticamente il tag <title> del browser
   },
   
 //   // 3. Esempio di rotta protetta da mostrare dopo il login
@@ -46,3 +70,5 @@ export const routes: Routes = [
 //     loadComponent: () => import('./shared/not-found/not-found.component').then(m => m.NotFoundComponent) 
 //   }
 ];
+
+

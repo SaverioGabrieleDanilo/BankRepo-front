@@ -1,0 +1,95 @@
+<header class="app-header">
+    <div class="app-header__brand">
+        <button class="app-header__menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <h1 class="app-header__title">Nexus Bank</h1>
+    </div>
+    <button class="app-header__notif-btn">
+        <span class="material-symbols-outlined">notifications</span>
+    </button>
+</header>
+
+<main class="dashboard-main">
+
+    <section class="welcome-section">
+        <h2 class="welcome-section__title">Hello, Alexander</h2>
+        <p class="welcome-section__subtitle">Your financial overview is ready.</p>
+    </section>
+
+    <section class="balance-card">
+        <p class="balance-card__label">Total Net Worth</p>
+        <div class="balance-card__display">
+            <span class="balance-card__amount">$124,560.82</span>
+            <span class="balance-card__trend">
+                <span class="material-symbols-outlined">arrow_upward</span> 2.4%
+            </span>
+        </div>
+        <div class="balance-card__stats">
+            <div class="balance-card__stat-item">
+                <p class="balance-card__stat-label">Income this month</p>
+                <p class="balance-card__stat-value">$12,400.00</p>
+            </div>
+            <div class="balance-card__stat-item">
+                <p class="balance-card__stat-label">Expenses this month</p>
+                <p class="balance-card__stat-value balance-card__stat-value--expense">-$4,210.50</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="accounts-section">
+        <div class="accounts-section__header">
+            <h3 class="accounts-section__title">Your Accounts</h3>
+            <button class="accounts-section__manage-btn">
+                Manage <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+        </div>
+
+        <div class="accounts-list">
+            <div class="account-card">
+                <div class="account-card__header">
+                    <div class="account-card__info">
+                        <div class="account-card__icon account-card__icon--checking">
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                        <div>
+                            <p class="account-card__name">Main Checking</p>
+                            <p class="account-card__iban">US 45 1023 **** 4920</p>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined">more_vert</span>
+                </div>
+                <div class="account-card__footer">
+                    <div class="account-card__balance">
+                        <p class="account-card__bal-label">Contable Balance</p>
+                        <p class="account-card__bal-val">$85,210.33</p>
+                    </div>
+                    <div class="account-card__balance account-card__balance--right">
+                        <p class="account-card__bal-label">Available Balance</p>
+                        <p class="account-card__bal-val account-card__bal-val--main">$84,900.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="activity-section">
+        <h3 class="activity-section__title">Recent Transactions</h3>
+        <div class="activity-list">
+            <div class="activity-item">
+                <div class="activity-item__info">
+                    <div class="activity-item__icon"><span class="material-symbols-outlined">shopping_bag</span></div>
+                    <div>
+                        <p class="activity-item__name">Apple Store</p>
+                        <p class="activity-item__date">Today, 2:45 PM</p>
+                    </div>
+                </div>
+                <p class="activity-item__amount">-$1,299.00</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<button class="fab-button"><span class="material-symbols-outlined">add</span></button>
+
+<!-- <app-bottom-navbar></app-bottom-navbar> -->

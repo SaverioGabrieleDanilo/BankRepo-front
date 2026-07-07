@@ -1,0 +1,109 @@
+<!-- Top AppBar -->
+<header class="app-header">
+  <div class="app-header__left">
+    <button class="app-header__back" (click)="onBack()">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <h1 class="app-header__title">Dettaglio Conto</h1>
+  </div>
+  <div class="app-header__right">
+    <span class="app-header__brand-name">Nexus Bank</span>
+    <button class="app-header__notif">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+  </div>
+</header>
+
+<main class="account-main">
+  <div class="account-grid">
+    
+    <!-- Sezione Centrale: Riepilogo e Transazioni -->
+    <section class="account-grid__content">
+      
+      <!-- Balance Card -->
+      <div class="balance-card">
+        <div class="balance-card__info">
+          <p class="balance-card__label">Conto Corrente Premium</p>
+          <p class="balance-card__iban">IT 89 Z 01234 12345 000000123456</p>
+        </div>
+        <span class="material-symbols-outlined balance-card__icon">account_balance</span>
+        
+        <div class="balance-card__amount-box">
+          <p class="balance-card__amount-label">Saldo Disponibile</p>
+          <h2 class="balance-card__amount">€ 12.450,80</h2>
+        </div>
+        
+        <div class="balance-card__details">
+          <div class="balance-card__stat">
+            <p class="balance-card__stat-label">Saldo Contabile</p>
+            <p class="balance-card__stat-val">€ 12.510,00</p>
+          </div>
+          <div class="balance-card__stat">
+            <p class="balance-card__stat-label">Interessi Maturati</p>
+            <p class="balance-card__stat-val">€ 42,15</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtri -->
+      <div class="transaction-filters">
+        <button class="filter-btn filter-btn--active">Tutti</button>
+        <button class="filter-btn">Entrate</button>
+        <button class="filter-btn">Uscite</button>
+        <button class="filter-btn">Investimenti</button>
+      </div>
+
+      <!-- Transaction List -->
+      <div class="transaction-list">
+        <div class="list-header">
+          <h3 class="list-header__title">Transazioni Recenti</h3>
+          <button class="list-header__link">Vedi tutto <span class="material-symbols-outlined">chevron_right</span></button>
+        </div>
+        
+        <div class="transaction-item">
+          <div class="transaction-item__info">
+            <div class="transaction-item__icon"><span class="material-symbols-outlined">shopping_bag</span></div>
+            <div>
+              <p class="transaction-item__name">Amazon Retail IT</p>
+              <p class="transaction-item__date">Oggi, 14:20 • Shopping</p>
+            </div>
+          </div>
+          <p class="transaction-item__amount">- € 89,90</p>
+        </div>
+        <!-- ... altri transaction-item ... -->
+      </div>
+    </section>
+
+    <!-- Sidebar: Limiti e Azioni -->
+    <aside class="account-grid__sidebar">
+      <div class="limits-card">
+        <div class="limits-card__header">
+          <span class="material-symbols-outlined">speed</span>
+          <h3>Limiti del Conto</h3>
+        </div>
+        
+        <div class="limit-row">
+          <div class="limit-row__text">
+            <span>Singola Transazione</span>
+            <span>€ 1.000 / € 5.000</span>
+          </div>
+          <div class="progress-bar"><div class="progress-bar__fill" style="width: 20%"></div></div>
+        </div>
+        <!-- ... altri limit-row ... -->
+        
+        <button class="btn-outline">Modifica Massimali</button>
+      </div>
+
+      <div class="quick-actions">
+        <button class="action-btn">
+          <span class="material-symbols-outlined">file_download</span>
+          <span>Estratto Conto</span>
+        </button>
+        <button class="action-btn">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Gestisci</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</main>

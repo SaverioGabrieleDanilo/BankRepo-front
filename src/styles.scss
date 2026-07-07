@@ -1,6 +1,6 @@
 // src/styles.scss
-@import 'reset';
-@import 'material-symbols/outlined.css';
+@use 'reset';
+@use 'material-symbols/outlined.css';
 
 // Se hai bisogno di classi globali per l'intera pagina puoi scriverle qui:
 .main-content {

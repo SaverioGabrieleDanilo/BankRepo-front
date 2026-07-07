@@ -1,0 +1,79 @@
+<app-header></app-header>
+
+<main class="main-content">
+  
+  <section class="hero">
+    <div class="hero__background"></div>
+    <h1 class="hero__title">La tua banca in un'app.</h1>
+    <p class="hero__subtitle">Sicurezza e semplicità per le tue finanze quotidiane.</p>
+    
+    <div class="hero__actions">
+      <a class="btn-cta" routerLink="/register">Apri un Conto</a>
+      <div class="hero__login">
+        <a class="hero__login-link" routerLink="/login">
+          Hai già un conto? <span class="hero__login-highlight">Accedi</span>
+        </a>
+      </div>
+    </div>
+    <app-mockup></app-mockup>
+  </section>
+
+  <section class="features-layout">
+    <h2 class="features-layout__title">Perché scegliere Nexus</h2>
+    
+    <div class="features-layout__grid">
+      <app-feature-card 
+        iconName="security" 
+        title="Massima Sicurezza" 
+        description="Crittografia bancaria di livello militare."
+        iconContainerClass="bg-primary">
+      </app-feature-card>
+
+      <app-feature-card 
+        iconName="bolt" 
+        title="Velocità Nexus" 
+        description="Bonifici istantanei e pagamenti in un tap."
+        iconContainerClass="bg-secondary">
+      </app-feature-card>
+
+      <app-feature-card 
+        iconName="support_agent" 
+        title="Supporto 24/7" 
+        description="Sempre al tuo fianco, ovunque tu sia."
+        iconContainerClass="bg-tertiary">
+      </app-feature-card>
+    </div>
+  </section>
+
+  <section class="badges">
+    <div class="badges__wrapper">
+      <div class="badges__item">
+        <span class="material-symbols-outlined badges__icon">verified_user</span>
+        <span class="badges__text">Crittografia End-to-End</span>
+      </div>
+      <div class="badges__item">
+        <span class="material-symbols-outlined badges__icon">account_balance</span>
+        <span class="badges__text">Membro del Global Financial Stability Board</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner-showcase">
+    <div class="banner-showcase__card ios-shadow">
+      <div class="banner-showcase__overlay">
+        <h4 class="banner-showcase__title">Il futuro è qui</h4>
+        <p class="banner-showcase__subtitle">Sperimenta il banking di nuova generazione.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-navigation">
+  <div class="bottom-navigation__cta">
+   <a href="/dashboard"> <span class="bottom-navigation__cta-text">Inizia Ora</span></a>
+  </div>
+  <div class="bottom-navigation__item">
+    <span class="material-symbols-outlined bottom-navigation__icon">help</span>
+    <span class="bottom-navigation__text">Aiuto</span>
+  </div>
+</nav>

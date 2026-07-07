@@ -1,0 +1,94 @@
+<!-- Top App Bar -->
+<header class="account-header">
+  <div class="account-header__left">
+    <button class="account-header__back" (click)="onBack()">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <h1 class="account-header__title">Dettaglio Conto</h1>
+  </div>
+  <div class="account-header__right">
+    <span class="account-header__brand">Nexus Bank</span>
+    <button class="account-header__notif">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+  </div>
+</header>
+
+<main class="account-main">
+  <div class="account-grid">
+
+    <!-- Colonna Principale -->
+    <section class="account-grid__main">
+      <!-- Balance Card -->
+      <div class="balance-card">
+        <div class="balance-card__top">
+          <div>
+            <p class="balance-card__label">{{ account().name }}</p>
+            <p class="balance-card__iban">{{ account().iban }}</p>
+          </div>
+          <span class="material-symbols-outlined">account_balance</span>
+        </div>
+        <div class="balance-card__mid">
+          <p>Saldo Disponibile</p>
+          <h2>€ 12.450,80</h2>
+        </div>
+        <div class="balance-card__footer">
+          <div>
+            <p>Saldo Contabile</p>
+            <p>€ 12.510,00</p>
+          </div>
+          <div>
+            <p>Interessi Maturati</p>
+            <p>€ 42,15</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtri -->
+      <div class="filter-bar">
+        <button class="filter-btn filter-btn--active">Tutti</button>
+        <button class="filter-btn">Entrate</button>
+        <button class="filter-btn">Uscite</button>
+      </div>
+
+      <!-- Transazioni -->
+      <div class="transaction-section">
+        <div class="section-head">
+          <h3>Transazioni Recenti</h3>
+          <button>Vedi tutto <span class="material-symbols-outlined">chevron_right</span></button>
+        </div>
+        <div class="transaction-list">
+          <div class="tx-item">
+            <div class="tx-item__info">
+              <div class="tx-item__icon"><span class="material-symbols-outlined">shopping_bag</span></div>
+              <div>
+                <p>Amazon Retail IT</p>
+                <p>Oggi, 14:20</p>
+              </div>
+            </div>
+            <p class="tx-item__amount">- € 89,90</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="account-grid__sidebar">
+      <div class="limits-card">
+        <h3><span class="material-symbols-outlined">speed</span> Limiti del Conto</h3>
+        <div class="limit-bar">
+          <div class="limit-bar__text"><span>Singola Transazione</span><span>€ 1.000 / € 5.000</span></div>
+          <div class="progress">
+            <div [style.width.%]="transactionUsage()"></div>
+          </div>
+        </div>
+        <button class="btn-outline">Modifica Massimali</button>
+      </div>
+
+      <div class="quick-actions">
+        <button class="action-card"><span class="material-symbols-outlined">file_download</span> Estratto Conto</button>
+        <button class="action-card"><span class="material-symbols-outlined">settings</span> Gestisci</button>
+      </div>
+    </aside>
+  </div>
+</main>
