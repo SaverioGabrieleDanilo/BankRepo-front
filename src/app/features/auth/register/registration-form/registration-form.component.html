@@ -19,12 +19,20 @@
             <div class="reg-step__fields">
                 <div class="reg-form__group">
                     <label class="reg-form__label">Name</label>
-                    <input class="reg-form__input" placeholder="e.g. John" required type="text" />
+                    <input class="reg-form__input" placeholder="e.g. John" required type="text"
+                        [value]="firstName()" (input)="onFirstNameInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
                     <label class="reg-form__label">Surname</label>
-                    <input class="reg-form__input" placeholder="e.g. Doe" required type="text" />
+                    <input class="reg-form__input" placeholder="e.g. Doe" required type="text"
+                        [value]="lastName()" (input)="onLastNameInput($event)" />
+                </div>
+
+                <div class="reg-form__group">
+                    <label class="reg-form__label">Date of Birth</label>
+                    <input class="reg-form__input" required type="date"
+                        [value]="dateOfBirth()" (input)="onDateOfBirthInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
@@ -55,7 +63,7 @@
                     <label class="reg-form__label">Username</label>
                     <div class="reg-form__icon-wrapper">
                         <input class="reg-form__input reg-form__input--icon-left" placeholder="Unique handle" required
-                            type="text" />
+                            type="text" [value]="username()" (input)="onUsernameInput($event)" />
                         <span class="material-symbols-outlined reg-form__icon-left">person</span>
                     </div>
                 </div>
@@ -64,7 +72,7 @@
                     <label class="reg-form__label">Email Address</label>
                     <div class="reg-form__icon-wrapper">
                         <input class="reg-form__input reg-form__input--icon-left" placeholder="email@example.com"
-                            required type="email" />
+                            required type="email" [value]="email()" (input)="onEmailInput($event)" />
                         <span class="material-symbols-outlined reg-form__icon-left">mail</span>
                     </div>
                     <span class="reg-form__helper">We'll send a verification code here.</span>
@@ -142,9 +150,13 @@
                 </div>
             </div>
 
+            @if (errorMessage()) {
+                <p class="reg-form__error">{{ errorMessage() }}</p>
+            }
+
             <div class="reg-step__actions reg-step__actions--double">
-                <button class="btn-primary" type="submit">
-                    Complete Registration
+                <button class="btn-primary" type="submit" [disabled]="isLoading()">
+                    {{ isLoading() ? 'Submitting...' : 'Complete Registration' }}
                     <span class="material-symbols-outlined">verified_user</span>
                 </button>
                 <button class="btn-outline" type="button" (click)="goToStep(2)">Back</button>

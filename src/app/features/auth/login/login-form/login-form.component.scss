@@ -115,6 +115,12 @@
     &:hover { text-decoration: underline; }
   }
 
+  &__error {
+    font-size: t.$font-label-md;
+    color: t.$error;
+    margin: -8px 0 0 0;
+  }
+
   &__submit {
     width: 100%;
     background-color: t.$primary;

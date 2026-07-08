@@ -150,6 +150,12 @@
     margin-left: 4px;
 }
 
+.reg-form__error {
+    font-size: t.$font-label-md;
+    color: t.$error;
+    margin: 0 0 12px 0;
+}
+
 // --- INDICATORI BARRA COMPLESSITÀ PASSWORD ---
 .reg-strength {
     display: grid;
