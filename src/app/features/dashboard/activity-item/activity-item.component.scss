@@ -1,0 +1,60 @@
+@use 'tokens' as t; // Assicurati che l'import sia configurato correttamente
+
+.activity-item {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid t.$outline-variant;
+    transition: background-color 0.2s ease;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background-color: t.$surface-container-lowest;
+    }
+
+    &__info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background-color: t.$surface-container-high;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        // Colore icona standard
+        span { color: t.$primary; }
+    }
+
+    &__name {
+        font-size: t.$font-title-md;
+        margin: 0;
+        color: t.$on-surface;
+    }
+
+    &__date {
+        font-size: t.$font-label-md;
+        color: t.$outline;
+        margin: 0;
+    }
+
+    &__amount {
+        font-size: t.$font-title-md;
+        font-weight: 600;
+        color: t.$on-surface;
+
+        // Modificatore per le entrate
+        &--incoming {
+            color: #10b981; // Verde per transazioni positive
+        }
+    }
+}

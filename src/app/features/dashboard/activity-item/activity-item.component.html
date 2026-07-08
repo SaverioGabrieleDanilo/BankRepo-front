@@ -1,0 +1,16 @@
+<div class="activity-item">
+    <div class="activity-item__info">
+        <div class="activity-item__icon">
+            <span class="material-symbols-outlined">{{ activity().icon }}</span>
+        </div>
+        <div>
+            <p class="activity-item__name">{{ activity().name }}</p>
+            <p class="activity-item__date">{{ activity().date }}</p>
+        </div>
+    </div>
+    
+    <!-- Applichiamo una classe condizionale per il colore -->
+    <p class="activity-item__amount" [class.activity-item__amount--incoming]="activity().isIncoming">
+        {{ activity().isIncoming ? '+' : '-' }} {{ activity().amount | currency:'USD':'symbol' }}
+    </p>
+</div>

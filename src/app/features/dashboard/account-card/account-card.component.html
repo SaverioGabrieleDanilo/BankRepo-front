@@ -1,0 +1,30 @@
+<div class="account-card">
+    <div class="account-card__header">
+        <div class="account-card__info">
+            <!-- La classe cambia dinamicamente in base al tipo di conto -->
+            <div class="account-card__icon" [class]="'account-card__icon--' + account().type">
+                <span class="material-symbols-outlined">
+                    {{ account().type === 'savings' ? 'savings' : 'payments' }}
+                </span>
+            </div>
+            <div>
+                <p class="account-card__name">{{ account().name }}</p>
+                <p class="account-card__iban">{{ account().iban }}</p>
+            </div>
+        </div>
+        <span class="material-symbols-outlined">more_vert</span>
+    </div>
+
+    <div class="account-card__footer">
+        <div class="account-card__balance">
+            <p class="account-card__bal-label">Contable Balance</p>
+            <p class="account-card__bal-val">{{ account().balanceContable | currency:'USD':'symbol' }}</p>
+        </div>
+        <div class="account-card__balance account-card__balance--right">
+            <p class="account-card__bal-label">Available Balance</p>
+            <p class="account-card__bal-val account-card__bal-val--main">
+                {{ account().balanceAvailable | currency:'USD':'symbol' }}
+            </p>
+        </div>
+    </div>
+</div>

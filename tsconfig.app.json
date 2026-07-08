@@ -3,10 +3,12 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "outDir": "./out-tsc/app",
-    "types": []
+    "outDir": "./dist/out-tsc",
+    "rootDir": "src",
+    // ... other options
   },
   "include": [
+    "src/**/*.d.ts",
     "src/**/*.ts"
   ],
   "exclude": [

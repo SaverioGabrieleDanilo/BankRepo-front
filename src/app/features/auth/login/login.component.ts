@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { BentoGrid } from '../../../shared/components/bento-grid/bento-grid.component';
-import { LoginForm } from '../login-form/login-form.component';
+import { LoginForm } from './login-form/login-form.component';
 @Component({
   selector: 'app-login',
   imports: [BentoGrid, LoginForm],

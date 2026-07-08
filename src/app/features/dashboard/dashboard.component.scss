@@ -25,17 +25,45 @@
   padding: 0 t.$margin-mobile;
   height: 64px;
 
-  &__brand { display: flex; align-items: center; gap: 16px; }
-  &__title { font-size: t.$font-headline-md; color: t.$primary; margin: 0; }
-  &__menu-btn { color: t.$primary; cursor: pointer; }
-  &__notif-btn { color: t.$primary; cursor: pointer; padding: 8px; border-radius: 50%; }
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__title {
+    font-size: t.$font-headline-md;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  &__menu-btn {
+    color: t.$primary;
+    cursor: pointer;
+  }
+
+  &__notif-btn {
+    color: t.$primary;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+  }
 }
 
 // --- WELCOME SECTION ---
 .welcome-section {
   margin-bottom: t.$gutter;
-  &__title { font-size: t.$font-headline-lg-mobile; color: t.$primary; margin-bottom: 4px; }
-  &__subtitle { font-size: t.$font-body-md; color: t.$on-surface-variant; }
+
+  &__title {
+    font-size: t.$font-headline-lg-mobile;
+    color: t.$primary;
+    margin-bottom: 4px;
+  }
+
+  &__subtitle {
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+  }
 }
 
 // --- CARD BILANCIO ---
@@ -44,61 +72,96 @@
   color: t.$on-primary;
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   margin-bottom: t.$gutter;
 
-  &__label { font-size: t.$font-label-md; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
-  &__display { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 16px; }
-  &__amount { font-size: 32px; font-weight: 700; }
-  &__trend { color: #34d399; font-size: t.$font-label-md; display: flex; align-items: center; margin-bottom: 4px; }
-  
+  &__label {
+    font-size: t.$font-label-md;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  &__display {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  &__amount {
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  &__trend {
+    color: #34d399;
+    font-size: t.$font-label-md;
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
   &__stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 16px;
   }
-  &__stat-label { font-size: t.$font-label-md; color: t.$on-primary-container; margin-bottom: 4px; }
-  &__stat-value { font-size: t.$font-title-md; font-weight: 600; &--expense { color: #6ee7b7; } }
+
+  &__stat-label {
+    font-size: t.$font-label-md;
+    color: t.$on-primary-container;
+    margin-bottom: 4px;
+  }
+
+  &__stat-value {
+    font-size: t.$font-title-md;
+    font-weight: 600;
+
+    &--expense {
+      color: #6ee7b7;
+    }
+  }
 }
 
 // --- SEZIONE ACCOUNT ---
 .accounts-section {
   margin-bottom: 32px;
-  &__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  &__title { font-size: t.$font-title-lg; color: t.$primary; margin: 0; }
-  &__manage-btn { color: t.$secondary; font-size: t.$font-label-lg; display: flex; align-items: center; }
-}
 
-.account-card {
-  background-color: t.$surface-container-lowest;
-  border: 1px solid t.$outline-variant;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 16px;
-  transition: all 0.2s ease;
-
-  &:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-  &__header { display: flex; justify-content: space-between; align-items: flex-start; }
-  &__info { display: flex; align-items: center; gap: 12px; }
-  &__icon {
-    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    &--checking { background-color: t.$secondary-container; color: t.$on-secondary-container; }
-    &--savings { background-color: t.$tertiary-fixed; color: t.$on-tertiary-fixed; }
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
   }
-  &__name { font-size: t.$font-title-md; color: t.$primary; margin: 0; }
-  &__iban { font-size: t.$font-label-md; color: t.$on-surface-variant; margin: 0; }
-  
-  &__footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 16px; }
-  &__bal-label { font-size: t.$font-label-md; color: t.$outline; margin: 0; }
-  &__bal-val { font-size: t.$font-body-md; font-weight: 600; margin: 0; &--main { font-size: t.$font-title-lg; color: t.$primary; } }
+
+  &__title {
+    font-size: t.$font-title-lg;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  &__manage-btn {
+    color: t.$secondary;
+    font-size: t.$font-label-lg;
+    display: flex;
+    align-items: center;
+  }
 }
+
 
 // --- SEZIONE TRANSAZIONI ---
 .activity-section {
   margin-bottom: 32px;
-  &__title { font-size: t.$font-title-lg; color: t.$primary; margin-bottom: 16px; }
+
+  &__title {
+    font-size: t.$font-title-lg;
+    color: t.$primary;
+    margin-bottom: 16px;
+  }
 }
 
 .activity-list {
@@ -106,24 +169,6 @@
   border: 1px solid t.$outline-variant;
   border-radius: 12px;
   overflow: hidden;
-}
-
-.activity-item {
-  padding: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid t.$outline-variant;
-  &:last-child { border-bottom: none; }
-
-  &__info { display: flex; align-items: center; gap: 12px; }
-  &__icon { 
-    width: 40px; height: 40px; border-radius: 8px; background-color: t.$surface-container-high; 
-    display: flex; align-items: center; justify-content: center;
-  }
-  &__name { font-size: t.$font-title-md; margin: 0; }
-  &__date { font-size: t.$font-label-md; color: t.$outline; margin: 0; }
-  &__amount { font-size: t.$font-title-md; font-weight: 600; }
 }
 
 // --- FAB E NAVIGATION ---
@@ -139,10 +184,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
   z-index: 50;
   transition: transform 0.2s;
-  &:active { transform: scale(0.9); }
+
+  &:active {
+    transform: scale(0.9);
+  }
 }
 
 .bottom-nav {
@@ -153,7 +201,7 @@
   display: flex;
   justify-content: space-around;
   padding: 12px 16px;
-  box-shadow: 0 -2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
   border-radius: 24px 24px 0 0;
 
   &__item {
@@ -161,11 +209,17 @@
     flex-direction: column;
     align-items: center;
     color: t.$on-surface-variant;
-    &--active { 
-      background: t.$secondary-container; 
-      color: t.$on-secondary-container; 
-      border-radius: 999px; 
-      padding: 4px 16px; 
+
+    &--active {
+      background: t.$secondary-container;
+      color: t.$on-secondary-container;
+      border-radius: 999px;
+      padding: 4px 16px;
     }
   }
+}
+
+.balance-card__trend {
+    color: #10b981; // Verde di default
+    &--negative { color: #ba1a1a; } // Rosso se scende
 }
