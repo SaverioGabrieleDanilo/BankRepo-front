@@ -157,10 +157,17 @@
 .activity-section {
   margin-bottom: 32px;
 
+   &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
   &__title {
     font-size: t.$font-title-lg;
     color: t.$primary;
-    margin-bottom: 16px;
+    margin-bottom: 0px;
   }
 }
 

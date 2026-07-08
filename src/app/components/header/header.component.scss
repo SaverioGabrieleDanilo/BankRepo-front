@@ -1,65 +1,111 @@
 @use 'tokens' as t;
-@use 'breakpoints' as bp;
+@use 'breakpoints' as b;
 
-.header {
-  position: sticky;
+.app-header {
+  position: fixed;
   top: 0;
-  z-index: 50;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
-  padding: 0 16px; // Margine base per mobile
-  background-color: rgba(t.$surface, 0.8); // Trasparenza nativa usando il token
-  backdrop-filter: blur(12px);
+  padding: 0 t.$margin-mobile;
+  background-color: t.$surface;
   border-bottom: 1px solid t.$outline-variant;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease;
 
-  // Modifiche per Tablet e Desktop
-  @include bp.respond-to('md') {
-    height: 80px;      // Più alto su schermi grandi
-    padding: 0 24px;   // Margine più ampio (margin-desktop)
+  @include b.respond-to('md') {
+    padding: 0 t.$margin-desktop;
   }
 
-  &__brand {
+  // --- Layout Allineamento ---
+  &__left, &__right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
+    height: 100%;
   }
 
-  &__icon {
-    color: t.$primary;
-    font-size: 32px;
-  }
-
+  // --- Titolo ---
   &__title {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 600;
     color: t.$primary;
+    margin: 0;
+    white-space: nowrap;
   }
 
-  &__menu-btn {
+  // --- Pulsanti (Back & Notif) ---
+  &__back, &__notif-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    border: none;
-    background: transparent;
     cursor: pointer;
-    color: t.$on-surface;
-    transition: background-color 0.2s ease;
+    background: transparent;
+    border: none;
+    color: t.$primary;
+    transition: background-color 0.2s;
 
-    &:hover {
-      background-color: t.$surface-variant;
+    &:hover { background-color: t.$surface-container-high; }
+    span { font-size: 24px; }
+  }
+
+  // --- Tendina Notifiche ---
+  .notif-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: t.$margin-mobile;
+    width: 300px;
+    background: t.$surface-container-lowest;
+    border: 1px solid t.$outline-variant;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    animation: slideDown 0.2s ease-out;
+    z-index: 1001;
+
+    &__header {
+      font-size: 14px;
+      font-weight: 600;
+      color: t.$on-surface-variant;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid t.$surface-container-high;
+    }
+
+    &__empty {
+      font-size: 14px;
+      color: t.$outline;
+      text-align: center;
+      padding: 16px 0;
     }
   }
 }
 
-// .header__icon {
-//   color: t.$primary;
-//   font-size: 32px; // Cambia la dimensione dell'icona al volo
-  
-//   // Se vuoi renderla "piena" (FILL) dinamicamente tramite SCSS:
-//   font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-// }
+// --- Elementi Notifica ---
+.notif-item {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+  cursor: pointer;
+  &:hover { background: t.$surface-container-high; }
+
+  &--unread {
+    background: t.$primary-fixed;
+    border-left: 3px solid t.$primary;
+  }
+
+  &__text { font-size: 14px; color: t.$on-surface; margin: 0 0 4px 0; line-height: 1.4; }
+  &__time { font-size: 12px; color: t.$outline; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

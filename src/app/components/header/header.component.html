@@ -1,10 +1,35 @@
-<header class="header">
-    <div class="header__brand">
-        <span class="material-symbols-outlined header__icon">account_balance</span>
-        <span class="header__title">Nexus</span>
-    </div>
+<header class="app-header">
+  <!-- Lato Sinistro: Back Button + Titolo -->
+  <div class="app-header__left">
+    @if (showBackBtn()) {
+      <button class="app-header__back" (click)="onBack()">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+    }
+    <h1 class="app-header__title">{{ title() }}</h1>
+  </div>
 
-    <button class="header__menu-btn material-symbols-outlined" aria-label="Menu">
-        menu
-    </button>
+  <!-- Lato Destro: Notifiche -->
+  <div class="app-header__right">
+    @if (showNotifications()) {
+      <button class="app-header__notif-btn" (click)="isNotificationOpen.set(!isNotificationOpen())">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+
+      <!-- Tendina Notifiche -->
+      @if (isNotificationOpen()) {
+        <div class="notif-dropdown">
+          <div class="notif-dropdown__header">Notifiche</div>
+          @for (notif of notifications(); track notif.id) {
+            <div class="notif-item" [class.notif-item--unread]="!notif.isRead">
+              <p class="notif-item__text">{{ notif.message }}</p>
+              <span class="notif-item__time">{{ notif.time }}</span>
+            </div>
+          } @empty {
+            <div class="notif-dropdown__empty">Nessuna notifica</div>
+          }
+        </div>
+      }
+    }
+  </div>
 </header>

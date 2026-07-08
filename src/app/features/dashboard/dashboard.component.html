@@ -1,15 +1,3 @@
-<header class="app-header">
-    <div class="app-header__brand">
-        <button class="app-header__menu-btn">
-            <span class="material-symbols-outlined">menu</span>
-        </button>
-        <h1 class="app-header__title">Nexus Bank</h1>
-    </div>
-    <button class="app-header__notif-btn">
-        <span class="material-symbols-outlined">notifications</span>
-    </button>
-</header>
-
 <main class="dashboard-main">
 
     <section class="welcome-section">
@@ -61,7 +49,12 @@
     </section>
 
     <section class="activity-section">
-        <h3 class="activity-section__title">Recent Transactions</h3>
+        <div class="activity-section__header">
+            <h3 class="activity-section__title">Recent Transactions</h3>
+            <a class="accounts-section__manage-btn" href="/account-details">
+                View <span class="material-symbols-outlined">chevron_right</span>
+            </a>
+        </div>
         <div class="activity-list">
             @for (act of myActivity(); track act.name) {
             <app-activity-card [activity]="act" />

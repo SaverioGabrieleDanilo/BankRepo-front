@@ -2,73 +2,62 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  // 1. Reindirizzamento automatico alla pagina di login se il path è vuoto
-  { 
-    path: '', 
-    redirectTo: 'landing', 
-    pathMatch: 'full' 
-  },
+  // 1. Reindirizzamento automatico alla pagina di landing se il path è vuoto
+  { path: '', redirectTo: 'landing', pathMatch: 'full' },
 
-  { 
-    path: 'landing', 
-    loadComponent: () => import('./features/landing/landing').then(m => m.Landing),
-    title: 'Benvenuto - Mia Applicazione'
+  {
+    path: 'landing',
+    loadComponent: () => import('./features/landing/landing').then((m) => m.Landing),
+    data: { showHeader: false, showNav: false },
   },
-
-  // 2. Rotta per la pagina di Login (Lazy Loaded)
-  { 
-    path: 'login', 
-    loadComponent: () => import('./features/auth/login/login.component').then(m => m.Login),
-    title: 'Login - Mia Applicazione' // Imposta automaticamente il tag <title> del browser
+  {
+    path: 'login',
+    loadComponent: () => import('./features/auth/login/login.component').then((m) => m.Login),
+    data: { showHeader: false, showNav: false },
   },
-
-  { 
-    path: 'register', 
-    loadComponent: () => import('./features/auth/register/register.component').then(m => m.RegistrationComponent),
-    title: 'Register - Mia Applicazione' // Imposta automaticamente il tag <title> del browser
+  {
+    path: 'register',
+    loadComponent: () => import('./features/auth/register/register.component').then((m) => m.RegistrationComponent),
+    data: { showHeader: false, showNav: false },
   },
-  { 
-    path: 'dashboard', 
-    loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent),
-    title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
-    data: { showNav: true }
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
+    title: 'Dashboard - Mia Applicazione', // Corretto
   },
-  { 
-    path: 'account-details', 
-    loadComponent: () => import('./features/account-details/account-details.component').then(m => m.AccountDetails),
-    title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
-    data: { showNav: true }
+  {
+    path: 'account-details',
+    loadComponent: () => import('./features/account-details/account-details.component').then((m) => m.AccountDetails),
+    title: 'Dettagli Conto - Mia Applicazione', // Corretto
   },
-  { 
-    path: 'transfer', 
-    loadComponent: () => import('./features/transfer/transfer.component').then(m => m.TransferPage),
-    title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
+  {
+    path: 'transfer',
+    loadComponent: () => import('./features/transfer/transfer.component').then((m) => m.TransferPage),
+    data: { showNav: false },
+    title: 'Trasferimenti - Mia Applicazione', // Corretto
   },
-  { 
-    path: 'profile', 
-    loadComponent: () => import('./features/profile/profile.component').then(m => m.ProfilePage),
-    title: 'Register - Mia Applicazione',
-    data: { showNav: true } // Imposta automaticamente il tag <title> del browser
+  {
+    path: 'profile',
+    loadComponent: () => import('./features/profile/profile.component').then((m) => m.ProfilePage),
+    title: 'Profilo - Mia Applicazione', // Corretto
   },
-  { 
-    path: 'accounts', 
-    loadComponent: () => import('./features/account/account.component').then(m => m.AccountPage),
-    title: 'Register - Mia Applicazione',
-    data: { showNav: true } // Imposta automaticamente il tag <title> del browser
+  {
+    path: 'accounts',
+    loadComponent: () => import('./features/account/account.component').then((m) => m.AccountPage),
+    title: 'Conti - Mia Applicazione', // Corretto
   },
-  
-//   // 3. Esempio di rotta protetta da mostrare dopo il login
-//   { 
-//     path: 'dashboard', 
-//     loadComponent: () => import('./dashboard/dashboard.component').then(m => m.DashboardComponent),
-//     title: 'Dashboard'
-//   },
-
-//   // 4. Wildcard route: Gestione dell'errore 404 (Pagina non trovata)
-//   { 
-//     path: '**', 
-//     loadComponent: () => import('./shared/not-found/not-found.component').then(m => m.NotFoundComponent) 
-//   }
 ];
 
+  //   // 3. Esempio di rotta protetta da mostrare dopo il login
+  //   {
+  //     path: 'dashboard',
+  //     loadComponent: () => import('./dashboard/dashboard.component').then(m => m.DashboardComponent),
+  //     title: 'Dashboard'
+  //   },
+
+  //   // 4. Wildcard route: Gestione dell'errore 404 (Pagina non trovata)
+  //   {
+  //     path: '**',
+  //     loadComponent: () => import('./shared/not-found/not-found.component').then(m => m.NotFoundComponent)
+  //   }
 

@@ -1,46 +1,50 @@
-import { Component, signal } from '@angular/core';
-import { Router, NavigationEnd, RouterOutlet, ActivatedRoute } from '@angular/router';
-import { filter, map, mergeMap } from 'rxjs/operators';
-// import { SidebarComponent } from './components/navigation/sidebar/sidebar.component';
+import { Component, computed, inject } from '@angular/core';
+import { Router, NavigationEnd, RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs/operators';
 import { BottomNavbar } from './components/navigation/bottom-navbar/bottom-navbar.component';
+import { Header } from './components/header/header.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, BottomNavbar],
+  imports: [RouterOutlet, BottomNavbar, Header],
   template: `
-    <!-- Navigazione Desktop
-    <app-sidebar class="hidden md:block" /> -->
-    
-    <!-- Contenuto -->
+    @if (showHead()) {
+      <app-header></app-header>
+    }
+
     <main>
       <router-outlet></router-outlet>
     </main>
 
-    <!-- Navigazione Mobile -->
     @if (showNav()) {
       <app-bottom-navbar></app-bottom-navbar>
     }
-  `
+  `,
 })
 export class App {
-  protected readonly title = signal('front-bank-app');
+  private router = inject(Router);
 
-  showNav = signal<boolean>(false);
-
-  constructor(private router: Router, private activatedRoute: ActivatedRoute) {
+  // 1. Creiamo un segnale reattivo che contiene sempre i 'data' della rotta attiva
+  private routeData = toSignal(
     this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd),
-      map(() => this.activatedRoute),
-      map(route => {
-        // Naviga attraverso la gerarchia delle rotte per trovare l'ultima attiva
-        while (route.firstChild) route = route.firstChild;
-        return route;
-      }),
-      mergeMap(route => route.data)
-    ).subscribe(data => {
-      // Imposta il signal basandosi sul flag definito nelle rotte
-      this.showNav.set(!!data['showNav']);
-    });
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map(() => this.getActiveRouteData())
+    ),
+    { initialValue: this.getActiveRouteData() } // Copre il primissimo render
+  );
+
+  // 2. Computiamo la visibilità. Se 'routeData' cambia, questi si aggiornano gratis.
+  showHead = computed(() => this.routeData()['showHeader'] !== false);
+  showNav = computed(() => this.routeData()['showNav'] !== false);
+
+  // Metodo helper per estrarre i dati navigando l'albero delle rotte
+  private getActiveRouteData() {
+    let route = this.router.routerState.snapshot.root;
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    return route.data;
   }
 }
