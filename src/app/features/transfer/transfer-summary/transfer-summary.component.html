@@ -1,0 +1,119 @@
+<div class="summary-page">
+  <main class="main-content">
+    
+    <!-- Intestazione Pagina -->
+    <header class="page-header">
+      <h2>Riepilogo Bonifico</h2>
+      <p>Verifica i dettagli dell'operazione prima di procedere.</p>
+    </header>
+
+    <!-- Bento Grid Summary -->
+    <div class="bento-grid">
+      
+      <!-- Amount Card (Larga) -->
+      <div class="bento-card amount-card">
+        <span class="card-label">Importo Totale</span>
+        <div class="amount-display">
+          <!-- Sostituirai questo valore statico con es: {{ data.amount | number:'1.2-2' }} -->
+          <span class="amount-value">€ 1.250,00</span>
+          <span class="amount-currency">EUR</span>
+        </div>
+        <div class="status-badge">
+          <span class="material-symbols-outlined icon-filled">check_circle</span>
+          <span>Fondi Disponibili</span>
+        </div>
+      </div>
+
+      <!-- Transfer Type Side Card -->
+      <div class="bento-card type-card">
+        <div class="type-info">
+          <span class="card-label">Tipo di Bonifico</span>
+          <h3>Istantaneo</h3>
+        </div>
+        <div class="fee-divider">
+          <span class="fee-label">Commissioni</span>
+          <span class="fee-value">€ 1,50</span>
+        </div>
+      </div>
+
+      <!-- Recipient Information -->
+      <div class="bento-card details-card">
+        <div class="card-header">
+          <div class="icon-wrapper secondary">
+            <span class="material-symbols-outlined">person</span>
+          </div>
+          <div class="header-text">
+            <span class="card-label">Destinatario</span>
+            <h4>Mario Rossi Engineering S.r.l.</h4>
+          </div>
+        </div>
+        <div class="details-list">
+          <div class="detail-item">
+            <span class="detail-label">IBAN</span>
+            <p class="iban-text">IT60 X 0306 9123 4567 8901 2345 6</p>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Banca Tesoriere</span>
+            <p>Banca Nazionale del Lavoro - Roma 1</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Source & Details -->
+      <div class="bento-card details-card">
+        <div class="card-header">
+          <div class="icon-wrapper primary">
+            <span class="material-symbols-outlined">account_balance</span>
+          </div>
+          <div class="header-text">
+            <span class="card-label">Conto di Addebito</span>
+            <h4>Nexus Current Account</h4>
+          </div>
+        </div>
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Data di Esecuzione</span>
+            <p>Oggi, 24 Mag 2024</p>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Causale</span>
+            <p>Fattura n. 45/2024 - Servizi Cloud</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Notice -->
+      <div class="security-notice-card">
+        <div class="icon-wrapper">
+          <span class="material-symbols-outlined">verified_user</span>
+        </div>
+        <div class="notice-text">
+          <h5>Sicurezza Nexus Shield</h5>
+          <p>Controlla attentamente l'IBAN del destinatario. Una volta confermato, il bonifico istantaneo non può essere revocato. Stai autorizzando una transazione sicura verso un beneficiario verificato.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pulsanti di Azione -->
+    <div class="actions-stack">
+      <!-- Bottone Principale -->
+      <button class="btn btn-primary" type="button" (click)="confirmTransfer()">
+        <span class="material-symbols-outlined icon-filled">lock</span>
+        Conferma e Invia
+      </button>
+      
+      <!-- Bottone Secondario -->
+      <button class="btn btn-outline" type="button" (click)="goBack()">
+        <span class="material-symbols-outlined">edit</span>
+        Modifica Dati
+      </button>
+    </div>
+
+    <!-- Footer di Aiuto -->
+    <div class="help-section">
+      <p>Hai bisogno di aiuto? <a href="#">Contatta l'assistenza</a></p>
+    </div>
+
+  </main>
+</div>

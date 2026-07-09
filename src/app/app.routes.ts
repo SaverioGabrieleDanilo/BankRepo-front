@@ -32,9 +32,31 @@ export const routes: Routes = [
   },
   {
     path: 'transfer',
-    loadComponent: () => import('./features/transfer/transfer.component').then((m) => m.TransferPage),
+    loadComponent: () => import('./features/transfer/transfer-layout.component').then((m) => m.TransferPage),
     data: { showNav: false },
     title: 'Trasferimenti - Mia Applicazione', // Corretto
+    children: [
+      { 
+        path: '', 
+        redirectTo: 'data', 
+        pathMatch: 'full' 
+      },
+      {
+        path: 'data', // l'URL finale sarà /transfer/data
+        loadComponent: () => import('./features/transfer/transfer-data/transfer-data.component').then((m) => m.TransferDataPage),
+        title: 'Inserimento Dati - Mia Applicazione',
+      },
+      {
+        path: 'summary', // l'URL finale sarà /transfer/summary
+        loadComponent: () => import('./features/transfer/transfer-summary/transfer-summary.component').then((m) => m.TransferSummaryPage),
+        title: 'Riepilogo - Mia Applicazione',
+      },
+      {
+        path: 'success', // l'URL finale sarà /transfer/succeeded
+        loadComponent: () => import('./features/transfer/transfer-success/transfer-success.component').then((m) => m.TransferSuccessPage),
+        title: 'Operazione Eseguita - Mia Applicazione',
+      }
+    ]
   },
   {
     path: 'profile',

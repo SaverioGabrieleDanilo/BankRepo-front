@@ -1,0 +1,105 @@
+<div class="success-page">
+  <!-- Sfondo decorativo -->
+  <div class="bg-glow"></div>
+
+  <main class="main-content">
+    
+    <!-- Success Header -->
+    <div class="success-header">
+      <div class="checkmark-container">
+        <span class="material-symbols-outlined icon-bold">check_circle</span>
+      </div>
+      <h2>Trasferimento Eseguito</h2>
+      <p>Il tuo bonifico è stato preso in carico con successo.</p>
+    </div>
+
+    <!-- Prominent Amount Card -->
+    <div class="amount-card">
+      <span class="card-label">Importo Totale</span>
+      <div class="amount-value">€ {{ transactionData().amount | number:'1.2-2' }}</div>
+      <div class="execution-date">
+        <span class="material-symbols-outlined icon-small">calendar_today</span>
+        <span>Eseguito: {{ transactionData().date | date:'dd MMM yyyy • HH:mm' }}</span>
+      </div>
+    </div>
+
+    <!-- Detailed Transaction List -->
+    <section class="details-section">
+      <div class="details-header">
+        <h3>Dettagli Operazione</h3>
+      </div>
+      <div class="details-body">
+        
+        <!-- Row: Reference -->
+        <div class="details-row flex-between">
+          <div class="detail-group">
+            <span class="detail-label">Codice Riferimento</span>
+            <span class="detail-value">{{ transactionData().reference }}</span>
+          </div>
+          <button class="copy-btn" (click)="copyReference()" aria-label="Copia codice">
+            <span class="material-symbols-outlined" [class.text-success]="isCopied()">
+              {{ isCopied() ? 'check' : 'content_copy' }}
+            </span>
+          </button>
+        </div>
+
+        <!-- Row: Recipient -->
+        <div class="details-row">
+          <div class="detail-group">
+            <span class="detail-label">Beneficiario</span>
+            <span class="detail-value">{{ transactionData().recipientName }}</span>
+          </div>
+        </div>
+
+        <!-- Row: IBAN -->
+        <div class="details-row">
+          <div class="detail-group">
+            <span class="detail-label">IBAN Beneficiario</span>
+            <span class="detail-value iban-text">{{ transactionData().recipientIban }}</span>
+          </div>
+        </div>
+
+        <!-- Row: Source Account -->
+        <div class="details-row">
+          <div class="detail-group">
+            <span class="detail-label">Conto di Addebito</span>
+            <span class="detail-value">{{ transactionData().sourceAccount }}</span>
+          </div>
+        </div>
+
+        <!-- Row: Type -->
+        <div class="details-row">
+          <div class="detail-group">
+            <span class="detail-label">Tipologia</span>
+            <span class="detail-value">{{ transactionData().type }}</span>
+          </div>
+        </div>
+
+        <!-- Row: Causale -->
+        <div class="details-row">
+          <div class="detail-group">
+            <span class="detail-label">Causale</span>
+            <span class="detail-value body-text">{{ transactionData().reason }}</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer Actions -->
+    <div class="actions-stack">
+      <button class="btn btn-outline" (click)="downloadReceipt()">
+        <span class="material-symbols-outlined">download</span>
+        Scarica Ricevuta PDF
+      </button>
+      
+      <button class="btn btn-primary" (click)="goToDashboard()">
+        <span class="material-symbols-outlined">dashboard</span>
+        Torna alla Dashboard
+      </button>
+    </div>
+  </main>
+
+  <!-- Canvas per l'animazione dei coriandoli -->
+  <canvas class="confetti-canvas" id="confetti" #confettiCanvas></canvas>
+</div>
