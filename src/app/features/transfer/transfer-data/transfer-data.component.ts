@@ -1,4 +1,4 @@
-import { Component, signal, inject, OnInit } from '@angular/core';
+import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -47,6 +47,21 @@ export class TransferDataPage implements OnInit {
     { name: 'Luigi Verdi', iban: 'IT98 B 9876 54321 111111111111' },
     { name: 'Acme Corp', iban: 'DE89 3704 0044 0532 0130 00' },
   ];
+
+  // --- DERIVAZIONI VALIDAZIONE ---
+  isFormValid = computed(() => {
+    const name = this.recipientName().trim();
+    const iban = this.recipientIban().replace(/\s/g, '').toUpperCase(); // Rimuove gli spazi per validarlo
+    const amount = this.amount();
+
+    // Regole di validazione:
+    const isNameValid = name.length >= 2;
+    // Regex per IBAN: 2 lettere (es. IT), 2 numeri, e poi dai 11 ai 30 caratteri alfanumerici
+    const isIbanValid = /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban);
+    const isAmountValid = amount !== null && amount > 0 && amount <= 5000;
+
+    return isNameValid && isIbanValid && isAmountValid;
+  });
 
   // --- RECUPERO DATI PRECEDENTI ---
   ngOnInit() {
