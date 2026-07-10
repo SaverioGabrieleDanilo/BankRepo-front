@@ -1,0 +1,76 @@
+<!-- Giroconto Toggle -->
+<section class="giroconto-card">
+  <div class="card-text">
+    <h2>Giroconto</h2>
+    <p>Internal account transfer</p>
+  </div>
+  <label class="toggle-switch">
+    <input type="checkbox" 
+           [ngModel]="isInternal()" 
+           (ngModelChange)="onInternalTransferChange($event)"
+           name="internalTransfer">
+    <span class="slider"></span>
+  </label>
+</section>
+
+<!-- Recipient Information -->
+<div class="recipient-section">
+  <div class="form-field">
+    <label for="recipient_name">Recipient Name</label>
+    <!-- binding tramite ngModel collegato al nostro model() -->
+    <input type="text" id="recipient_name" class="form-control" 
+           [(ngModel)]="recipientName" name="recipientName"
+           placeholder="Legal name or business">
+  </div>
+
+  <div class="form-field">
+    <label for="recipient_iban">
+      {{ isInternal() ? 'Destination Account / IBAN' : 'Recipient IBAN / Account Number' }}
+    </label>
+    <div class="input-container">
+      <input type="text" id="recipient_iban" class="form-control uppercase" 
+             [(ngModel)]="recipientIban" name="recipientIban" 
+             placeholder="IT00 X 0000 00000 000000000000">
+
+      <button type="button" class="action-button" (click)="openAccountModal()">
+        <span class="material-symbols-outlined">
+          {{ isInternal() ? 'account_balance_wallet' : 'contacts' }}
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE SELEZIONE CONTO/RUBRICA (Ora è confinata nel componente figlio) -->
+@if (isModalOpen()) {
+<div class="modal-overlay" (click)="closeAccountModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h3>{{ isInternal() ? 'Select Internal Account' : 'Select Contact' }}</h3>
+      <button class="close-btn" (click)="closeAccountModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="account-list">
+      @for (item of modalList(); track item.iban) {
+      <div class="account-item" (click)="selectAccount(item.name, item.iban)">
+        <div class="item-icon">
+          <span class="material-symbols-outlined">
+            {{ isInternal() ? 'account_balance' : 'person' }}
+          </span>
+        </div>
+        <div class="item-details">
+          <h4>{{ item.name }}</h4>
+          <p>{{ item.iban }}</p>
+        </div>
+      </div>
+      } @empty {
+      <p class="empty-state">Nessun dato trovato.</p>
+      }
+    </div>
+    
+  </div>
+</div>
+}

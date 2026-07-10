@@ -1,0 +1,61 @@
+<div class="advanced-options-wrapper">
+  
+  <!-- Pulsante di Toggle -->
+  <button 
+    type="button" 
+    class="toggle-advanced-btn" 
+    (click)="toggleAdvanced()" 
+    [class.active]="showAdvanced()">
+    <span class="material-symbols-outlined icon-spin">
+      {{ showAdvanced() ? 'settings_suggest' : 'settings' }}
+    </span>
+    Opzioni Avanzate
+  </button>
+
+  <!-- Corpo delle opzioni avanzate -->
+  @if (showAdvanced()) {
+  <div class="advanced-card">
+    
+    <div class="form-field">
+      <label>Transfer Type</label>
+      <div class="input-container">
+        <select class="form-control">
+          <option>Bonifico Ordinario (Standard)</option>
+          <option>Bonifico Istantaneo (+€0.50)</option>
+        </select>
+        <span class="material-symbols-outlined select-icon">expand_more</span>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label>Execution Date</label>
+      <!-- In un'app reale potresti usare ngModel o un formControl qui -->
+      <input type="date" class="form-control" value="2024-05-24">
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label>BIC/SWIFT</label>
+        <input type="text" class="form-control uppercase" placeholder="Optional">
+      </div>
+      <div class="form-field">
+        <label>Country</label>
+        <div class="input-container">
+          <select class="form-control">
+            <option>Italy</option>
+            <option>Germany</option>
+            <option>France</option>
+          </select>
+          <span class="material-symbols-outlined select-icon">expand_more</span>
+        </div>
+      </div>
+    </div>
+
+    <label class="checkbox-label mt-2">
+      <input type="checkbox" class="custom-checkbox">
+      <span>Save to Address Book</span>
+    </label>
+
+  </div>
+  }
+</div>

@@ -17,115 +17,31 @@
       </div>
     </div>
 
-    <!-- Giroconto Toggle -->
-    <section class="giroconto-card">
-      <div class="card-text">
-        <h2>Giroconto</h2>
-        <p>Internal account transfer</p>
-      </div>
-      <label class="toggle-switch">
-        <input type="checkbox" [ngModel]="isInternalTransfer()" (ngModelChange)="onInternalTransferChange($event)"
-          name="internalTransfer">
-        <span class="slider"></span>
-      </label>
-    </section>
+    <!-- 1. Componente Destinatario (Gestisce Modale e Giroconto) -->
+    <app-recipient-selector
+      [(isInternal)]="isInternalTransfer"
+      [(recipientName)]="recipientName"
+      [(recipientIban)]="recipientIban"
+      [(reason)]="reason"
+      [internalAccounts]="internalAccounts"
+      [externalContacts]="externalContacts">
+    </app-recipient-selector>
 
-    <!-- Recipient Information -->
-    <div class="recipient-section">
-      <div class="form-field">
-        <label for="recipient_name">Recipient Name</label>
-        <input type="text" id="recipient_name" class="form-control" [(ngModel)]="recipientName" name="recipientName"
-          placeholder="Legal name or business">
-      </div>
+    <!-- 2. Componente Importo (Gestisce live formatting e limiti) -->
+    <app-amount-input 
+      [(amount)]="amount">
+    </app-amount-input>
 
-      <div class="form-field">
-        <label for="recipient_iban">
-          {{ isInternalTransfer() ? 'Destination Account / IBAN' : 'Recipient IBAN / Account Number' }}
-        </label>
-        <div class="input-container">
-          <input type="text" id="recipient_iban" class="form-control uppercase" [(ngModel)]="recipientIban"
-            name="recipientIban" placeholder="IT00 X 0000 00000 000000000000">
-
-          <button type="button" class="action-button" (click)="openAccountModal()">
-            <span class="material-symbols-outlined">
-              {{ isInternalTransfer() ? 'account_balance_wallet' : 'contacts' }}
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Amount -->
-    <div class="form-field amount-field">
-      <label for="amount">Amount</label>
-      <div class="input-container amount-container">
-        <span class="currency-symbol">€</span>
-        <input type="text" inputmode="decimal" class="form-control" placeholder="0,00" [value]="amountDisplay()"
-          (input)="onAmountInput($event)" (blur)="formatAmountOnBlur()">
-      </div>
-
-      @if (limitExceeded()) {
-      <div class="alert-box error">
-        <span class="material-symbols-outlined">warning</span>
-        <p>Limit Exceeded: Your single transaction limit is € 5,000.00.</p>
-      </div>
-      }
-    </div>
-
-    <!-- Reason -->
+    <!-- Reason (Causale) - Mantenuta nel padre, ma legata alla logica del figlio -->
     <div class="form-field">
       <label for="reason">Reason (Causal)</label>
-      <textarea id="reason" class="form-control textarea-control" [(ngModel)]="reason" name="reason"
-        placeholder="e.g. Invoice #2024-05 Rent" rows="2"></textarea>
+      <textarea id="reason" class="form-control textarea-control" 
+                [(ngModel)]="reason" name="reason"
+                placeholder="e.g. Invoice #2024-05 Rent" rows="2"></textarea>
     </div>
 
-    <!-- Advanced Options -->
-    <div class="advanced-options-wrapper">
-      <button type="button" class="toggle-advanced-btn" (click)="toggleAdvanced()" [class.active]="showAdvanced()">
-        <span class="material-symbols-outlined icon-spin">{{ showAdvanced() ? 'settings_suggest' : 'settings' }}</span>
-        Opzioni Avanzate
-      </button>
-
-      @if (showAdvanced()) {
-      <div class="advanced-card">
-        <div class="form-field">
-          <label>Transfer Type</label>
-          <div class="input-container">
-            <select class="form-control">
-              <option>Bonifico Ordinario (Standard)</option>
-              <option>Bonifico Istantaneo (+€0.50)</option>
-            </select>
-            <span class="material-symbols-outlined select-icon">expand_more</span>
-          </div>
-        </div>
-        <div class="form-field">
-          <label>Execution Date</label>
-          <input type="date" class="form-control" value="2024-05-24">
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label>BIC/SWIFT</label>
-            <input type="text" class="form-control uppercase" placeholder="Optional">
-          </div>
-          <div class="form-field">
-            <label>Country</label>
-            <div class="input-container">
-              <select class="form-control">
-                <option>Italy</option>
-                <option>Germany</option>
-                <option>France</option>
-              </select>
-              <span class="material-symbols-outlined select-icon">expand_more</span>
-            </div>
-          </div>
-        </div>
-        <label class="checkbox-label mt-2">
-          <input type="checkbox" class="custom-checkbox">
-          <span>Save to Address Book</span>
-        </label>
-      </div>
-      }
-    </div>
+    <!-- 3. Componente Opzioni Avanzate -->
+    <app-advanced-options></app-advanced-options>
 
     <!-- Action -->
     <div class="actions-stack">
@@ -133,11 +49,12 @@
         Continua al Riepilogo
       </button>
     </div>
+    
   </form>
 
+  <!-- Disclaimer Footer -->
   <div class="transfer-disclaimer">
-    <p>Transactions are processed according to SEPA regulations. Processing times may vary between 1-3 business days
-      depending on the recipient bank.</p>
+    <p>Transactions are processed according to SEPA regulations. Processing times may vary between 1-3 business days depending on the recipient bank.</p>
     <div class="security-icons">
       <span class="material-symbols-outlined">lock_person</span>
       <span class="material-symbols-outlined">verified</span>
@@ -145,36 +62,3 @@
     </div>
   </div>
 </main>
-
-<!-- MODALE SELEZIONE CONTO/RUBRICA -->
-@if (isModalOpen()) {
-<div class="modal-overlay" (click)="closeAccountModal()">
-  <!-- stopPropagation impedisce che il clic dentro la modale la faccia chiudere -->
-  <div class="modal-content" (click)="$event.stopPropagation()">
-    <div class="modal-header">
-      <h3>{{ isInternalTransfer() ? 'Select Internal Account' : 'Select Contact' }}</h3>
-      <button class="close-btn" (click)="closeAccountModal()">
-        <span class="material-symbols-outlined">close</span>
-      </button>
-    </div>
-
-    <div class="account-list">
-      @for (item of modalList(); track item.iban) {
-      <div class="account-item" (click)="selectAccount(item.name, item.iban)">
-        <div class="item-icon">
-          <span class="material-symbols-outlined">
-            {{ isInternalTransfer() ? 'account_balance' : 'person' }}
-          </span>
-        </div>
-        <div class="item-details">
-          <h4>{{ item.name }}</h4>
-          <p>{{ item.iban }}</p>
-        </div>
-      </div>
-      } @empty {
-      <p class="empty-state">Nessun dato trovato.</p>
-      }
-    </div>
-  </div>
-</div>
-}
