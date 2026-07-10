@@ -1,78 +1,44 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
-import { CommonModule, Location } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
-
-export interface TransferPayload {
-  source: string;
-  isGiroconto: boolean;
-  recipientName: string;
-  recipientIban: string;
-  amount: number | null;
-  reason: string;
-}
+import { TransferStateService } from '../services/transfer-state.service';
 
 @Component({
-    selector: 'app-transfer-summary',
-    standalone: true,
-    imports: [CommonModule],
-    templateUrl: './transfer-summary.component.html',
-    styleUrl: './transfer-summary.component.scss'
+  selector: 'app-transfer-summary',
+  standalone: true,
+  // Importiamo DatePipe e CurrencyPipe per formattare dati e valuta nell'HTML
+  imports: [CommonModule, CurrencyPipe, DatePipe], 
+  templateUrl: './transfer-summary.component.html',
+  styleUrls: ['./transfer-summary.component.scss']
 })
-
-
-export class TransferSummaryPage implements OnInit {
-  // Dipendenze iniettate con il nuovo pattern di Angular
+export class TransferSummaryPage {
+  // --- INJECTIONS ---
+  private transferState = inject(TransferStateService);
   private router = inject(Router);
-  private location = inject(Location);
 
-  // Stato gestito con Signal.
-  // Inserisco dei dati "mock" di default (gli stessi del tuo HTML statico) 
-  // in modo che la pagina non si rompa se ricarichi la pagina direttamente.
-  transferData = signal<TransferPayload>({
-    source: 'Nexus Current Account',
-    isGiroconto: false,
-    recipientName: 'Mario Rossi Engineering S.r.l.',
-    recipientIban: 'IT60 X 0306 9123 4567 8901 2345 6',
-    amount: 1250.00,
-    reason: 'Fattura n. 45/2024 - Servizi Cloud'
-  });
+  // --- STATE ---
+  transferData = this.transferState.transferData;
+  isProcessing = signal<boolean>(false);
+  
+  // Impostiamo la data di oggi per il riepilogo
+  executionDate = new Date(); 
 
-  // Altre info che di solito calcola il backend o si scelgono nelle opzioni avanzate
-  fee = signal<number>(1.50);
-  transferType = signal<string>('Istantaneo');
-  executionDate = signal<Date>(new Date());
-
-  ngOnInit() {
-    // Quando il componente viene inizializzato, recuperiamo i dati 
-    // passati dal router nel componente precedente (se presenti)
-    const state = history.state as { data?: TransferPayload };
-    
-    if (state && state.data) {
-      this.transferData.set(state.data);
-    }
-  }
-
-  // Azione: Conferma e Invia
-  confirmTransfer() {
-    console.log('Bonifico in invio...', this.transferData());
-    
-    // 1. Qui implementerai la chiamata API al tuo servizio
-    // this.transferService.execute(this.transferData()).subscribe(...)
-    
-    // 2. Navigazione alla pagina di successo
-    alert('Bonifico eseguito con successo!');
-    // this.router.navigate(['/transfer-success']);
-  }
-
-  // Azione: Modifica Dati
+  // --- ACTIONS ---
   goBack() {
-    console.log('Ritorno al form di inserimento');
-    
-    // Usa Location.back() per tornare semplicemente indietro,
-    // in modo che il form mantenga i dati inseriti (il browser li salva nello state)
-    this.location.back();
-    
-    // In alternativa puoi usare il router:
-    // this.router.navigate(['/transfer']);
+    this.router.navigate(['/transfer/data']);
+  }
+
+  confirmTransfer() {
+    // Se non ci sono dati, interrompiamo l'esecuzione
+    if (!this.transferData()) return;
+
+    // Attiviamo lo stato di caricamento (disabilita i bottoni e cambia l'icona)
+    this.isProcessing.set(true);
+
+    // Simulazione della chiamata API (es. 1.5 secondi)
+    setTimeout(() => {
+      this.isProcessing.set(false);
+      this.router.navigate(['/transfer/success']);
+    }, 1500);
   }
 }

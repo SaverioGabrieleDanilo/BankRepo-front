@@ -5,7 +5,7 @@
     <div class="form-field">
       <label for="source_account">Source Account</label>
       <div class="input-container">
-        <select id="source_account" class="form-control" [(ngModel)]="source" name="source">
+        <select id="source_account" class="form-control" [(ngModel)]="sourceAccount" name="source">
           <option value="Nexus Current Account">Nexus Current Account (**** 4432)</option>
           <option value="Nexus High-Yield Savings">Nexus High-Yield Savings (**** 8812)</option>
           <option value="Nexus Business Pro">Nexus Business Pro (**** 0091)</option>
@@ -24,7 +24,7 @@
         <p>Internal account transfer</p>
       </div>
       <label class="toggle-switch">
-        <input type="checkbox" [ngModel]="isGiroconto()" (ngModelChange)="onGirocontoChange($event)" name="giroconto">
+        <input type="checkbox" [ngModel]="isInternalTransfer()" (ngModelChange)="onInternalTransferChange($event)" name="internalTransfer">
         <span class="slider"></span>
       </label>
     </section>
@@ -44,7 +44,7 @@
 
       <div class="form-field">
         <label for="recipient_iban">
-          {{ isGiroconto() ? 'Destination Account / IBAN' : 'Recipient IBAN / Account Number' }}
+          {{ isInternalTransfer() ? 'Destination Account / IBAN' : 'Recipient IBAN / Account Number' }}
         </label>
         <div class="input-container">
           <input 
@@ -57,7 +57,7 @@
           
           <button type="button" class="action-button" (click)="openAccountModal()">
             <span class="material-symbols-outlined">
-              {{ isGiroconto() ? 'account_balance_wallet' : 'contacts' }}
+              {{ isInternalTransfer() ? 'account_balance_wallet' : 'contacts' }}
             </span>
           </button>
         </div>
@@ -171,7 +171,7 @@
     <!-- stopPropagation impedisce che il clic dentro la modale la faccia chiudere -->
     <div class="modal-content" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h3>{{ isGiroconto() ? 'Select Internal Account' : 'Select Contact' }}</h3>
+        <h3>{{ isInternalTransfer() ? 'Select Internal Account' : 'Select Contact' }}</h3>
         <button class="close-btn" (click)="closeAccountModal()">
           <span class="material-symbols-outlined">close</span>
         </button>
@@ -182,7 +182,7 @@
           <div class="account-item" (click)="selectAccount(item.name, item.iban)">
             <div class="item-icon">
               <span class="material-symbols-outlined">
-                {{ isGiroconto() ? 'account_balance' : 'person' }}
+                {{ isInternalTransfer() ? 'account_balance' : 'person' }}
               </span>
             </div>
             <div class="item-details">

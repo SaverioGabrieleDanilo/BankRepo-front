@@ -1,6 +1,7 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, HostListener, signal, inject } from '@angular/core';
-import { CommonModule, Location } from '@angular/common';
+import { Component, ElementRef, ViewChild, AfterViewInit, HostListener, signal, computed, inject } from '@angular/core';
+import { CommonModule } from '@angular/common'; // Include DatePipe e DecimalPipe
 import { Router } from '@angular/router';
+import { TransferStateService } from '../services/transfer-state.service';
 
 @Component({
   selector: 'app-transfer-success',
@@ -10,29 +11,42 @@ import { Router } from '@angular/router';
   styleUrls: ['./transfer-success.component.scss']
 })
 export class TransferSuccessPage implements AfterViewInit {
+  // --- INJECTIONS ---
   private router = inject(Router);
+  private transferState = inject(TransferStateService); // Iniettiamo il service condiviso
 
   @ViewChild('confettiCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
   
-  // Stato visivo
+  // Visual state
   isCopied = signal<boolean>(false);
 
-  // Dati della transazione (simulati per la schermata di successo)
-  transactionData = signal({
-    amount: 1251.50,
-    date: new Date(),
-    reference: 'TRX-98234710',
-    recipientName: 'Mario Rossi Engineering S.r.l.',
-    recipientIban: 'IT60 X 0306 9123 4567 8901 2345 6',
-    sourceAccount: 'Nexus Current Account (**** 4432)',
-    type: 'Bonifico Istantaneo',
-    reason: 'Fattura n. 45/2024 - Servizi Cloud'
+  // --- DATI DINAMICI DELLA TRANSAZIONE ---
+  // Sostituiamo i dati statici con un computed basato sullo stato del servizio
+  transactionData = computed(() => {
+    const data = this.transferState.transferData();
+    
+    // Fallback nel caso in cui i dati non ci siano
+    if (!data) return null; 
+
+    return {
+      amount: data.amount,
+      date: new Date(), // Data di esecuzione attuale
+      reference: 'TRX-' + Math.random().toString(36).substring(2, 10).toUpperCase(),
+      recipientName: data.recipientName,
+      recipientIban: data.recipientIban || 'Internal Account',
+      sourceAccount: data.source,
+      type: data.isInternalTransfer ? 'Internal Transfer' : 'Instant Transfer',
+      reason: data.reason
+    };
   });
 
-  // --- LOGICA UTENTE ---
+  // --- USER LOGIC ---
 
   copyReference() {
-    const textToCopy = this.transactionData().reference;
+    const data = this.transactionData();
+    if (!data) return;
+
+    const textToCopy = data.reference;
     navigator.clipboard.writeText(textToCopy).then(() => {
       this.isCopied.set(true);
       setTimeout(() => this.isCopied.set(false), 2000);
@@ -40,17 +54,21 @@ export class TransferSuccessPage implements AfterViewInit {
   }
 
   downloadReceipt() {
-    console.log('Avvio download PDF...');
+    console.log('Avvio download PDF per:', this.transactionData()?.reference);
     // Logica scaricamento ricevuta
   }
 
   goToDashboard() {
-    // Naviga alla home
-    // this.router.navigate(['/dashboard']);
-    console.log('Navigo alla Dashboard');
+    // 1. Puliamo i dati del bonifico per sicurezza e per i bonifici futuri
+    this.transferState.clearData();
+    
+    // 2. Navighiamo effettivamente alla dashboard
+    this.router.navigate(['/dashboard']);
+    console.log('Navigo alla Dashboard e cancello i dati del bonifico');
   }
 
-  // --- LOGICA CONFETTI (Micro-Interazione) ---
+  // --- CONFETTI LOGIC (Micro-Interaction) ---
+  // Mantenuta esattamente identica: è scritta molto bene.
 
   private ctx: CanvasRenderingContext2D | null = null;
   private particles: any[] = [];
