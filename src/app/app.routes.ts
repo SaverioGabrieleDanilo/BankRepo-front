@@ -1,5 +1,6 @@
 // app.routes.ts
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   // 1. Reindirizzamento automatico alla pagina di landing se il path è vuoto
@@ -22,24 +23,27 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
     title: 'Dashboard - Mia Applicazione', // Corretto
   },
   {
     path: 'account-details',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/account-details/account-details.component').then((m) => m.AccountDetailsPage),
     title: 'Dettagli Conto - Mia Applicazione', // Corretto
   },
   {
     path: 'transfer',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/transfer/transfer-layout.component').then((m) => m.TransferPage),
     data: { showNav: false },
     title: 'Trasferimenti - Mia Applicazione', // Corretto
     children: [
-      { 
-        path: '', 
-        redirectTo: 'data', 
-        pathMatch: 'full' 
+      {
+        path: '',
+        redirectTo: 'data',
+        pathMatch: 'full'
       },
       {
         path: 'data', // l'URL finale sarà /transfer/data
@@ -60,11 +64,13 @@ export const routes: Routes = [
   },
   {
     path: 'profile',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/profile/profile.component').then((m) => m.ProfilePage),
     title: 'Profilo - Mia Applicazione', // Corretto
   },
   {
     path: 'accounts',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/account/account.component').then((m) => m.AccountPage),
     title: 'Conti - Mia Applicazione', // Corretto
   },

@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { KeycloakService } from '../../core/auth/keycloak.service';
 
 // Interfaccia per i dati utente
 interface UserProfile {
@@ -19,7 +20,8 @@ interface UserProfile {
   styleUrls: ['./profile.component.scss']
 })
 export class ProfilePage {
-  
+  private readonly keycloakService = inject(KeycloakService);
+
   // --- SIGNALS DI STATO ---
   // Carichiamo i dati utente (in un'app reale arriverebbero da un Service tramite API)
   user = signal<UserProfile>({
@@ -50,8 +52,7 @@ export class ProfilePage {
   handleLogout(): void {
     const confirmLogout = confirm('Sei sicuro di voler effettuare il logout?');
     if (confirmLogout) {
-      console.log('Esecuzione logout...');
-      // Esempio: authService.logout();
+      this.keycloakService.logout();
     }
   }
 

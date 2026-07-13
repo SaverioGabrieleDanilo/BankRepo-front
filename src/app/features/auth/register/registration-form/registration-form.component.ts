@@ -1,6 +1,8 @@
 import { Component, signal, computed, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { AuthService } from '../../auth.service';
 
 
 @Component({
@@ -15,15 +17,53 @@ export class RegistrationFormComponent {
   // Notifica il padre quando l'utente clicca "Back" dal primo step per uscire dalla pagina
   exitRegistration = output<void>();
 
+  constructor(private authService: AuthService, private router: Router) {}
+
   // --- SIGNALS DI STATO INTERNO ---
   currentStep = signal<number>(1);
   isPasswordVisible = signal<boolean>(false);
   passwordValue = signal<string>('');
 
+  // --- SIGNALS DEI CAMPI ANAGRAFICI (necessari per collegare la registrazione al backend) ---
+  firstName = signal('');
+  lastName = signal('');
+  username = signal('');
+  email = signal('');
+  dateOfBirth = signal('');
+
+  errorMessage = signal('');
+  isLoading = signal(false);
+
+  onFirstNameInput(event: Event): void {
+    this.firstName.set((event.target as HTMLInputElement).value);
+  }
+
+  onLastNameInput(event: Event): void {
+    this.lastName.set((event.target as HTMLInputElement).value);
+  }
+
+  onUsernameInput(event: Event): void {
+    this.username.set((event.target as HTMLInputElement).value);
+  }
+
+  onEmailInput(event: Event): void {
+    this.email.set((event.target as HTMLInputElement).value);
+  }
+
+  onDateOfBirthInput(event: Event): void {
+    this.dateOfBirth.set((event.target as HTMLInputElement).value);
+  }
+
   // --- SIGNALS COMPUTATI (VALIDAZIONE PASSWORD) ---
+  // Controlli separati (non piu' un solo "cifra O simbolo") per rispecchiare esattamente
+  // la password policy del realm Keycloak: length(8) + digits(1) + upperCase(1) +
+  // lowerCase(1) + specialChars(1) — altrimenti l'UI dice "valida" su password che
+  // il backend rifiuta comunque.
   hasMinLength = computed(() => this.passwordValue().length >= 8);
-  hasNumberOrSymbol = computed(() => /[0-9!@#$%^&*()_+\-=\[\]{};':",.<>\/?]/.test(this.passwordValue()));
+  hasDigit = computed(() => /[0-9]/.test(this.passwordValue()));
+  hasLowercase = computed(() => /[a-z]/.test(this.passwordValue()));
   hasUppercase = computed(() => /[A-Z]/.test(this.passwordValue()));
+  hasSpecialChar = computed(() => /[^a-zA-Z0-9]/.test(this.passwordValue()));
 
   passwordStrength = computed(() => {
     const val = this.passwordValue();
@@ -31,8 +71,8 @@ export class RegistrationFormComponent {
 
     let score = 0;
     if (this.hasMinLength()) score++;
-    if (this.hasNumberOrSymbol()) score++;
-    if (this.hasUppercase()) score++;
+    if (this.hasDigit() && this.hasSpecialChar()) score++;
+    if (this.hasUppercase() && this.hasLowercase()) score++;
     if (val.length > 12) score++;
 
     return score;
@@ -66,6 +106,25 @@ export class RegistrationFormComponent {
 
   onSubmit(event: Event): void {
     event.preventDefault();
-    alert('Security check in progress... Directing you to identity verification.');
+    this.errorMessage.set('');
+    this.isLoading.set(true);
+
+    this.authService.register({
+      username: this.username(),
+      password: this.passwordValue(),
+      firstName: this.firstName(),
+      lastName: this.lastName(),
+      email: this.email(),
+      dateOfBirth: this.dateOfBirth()
+    }).subscribe({
+      next: () => {
+        this.isLoading.set(false);
+        this.router.navigate(['/login']);
+      },
+      error: () => {
+        this.isLoading.set(false);
+        this.errorMessage.set('Registrazione fallita. Controlla i dati inseriti e riprova.');
+      }
+    });
   }
 }
