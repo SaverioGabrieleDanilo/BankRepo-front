@@ -27,7 +27,7 @@ export const routes: Routes = [
   },
   {
     path: 'account-details',
-    loadComponent: () => import('./features/account-details/account-details.component').then((m) => m.AccountDetails),
+    loadComponent: () => import('./features/account-details/account-details.component').then((m) => m.AccountDetailsPage),
     title: 'Dettagli Conto - Mia Applicazione', // Corretto
   },
   {

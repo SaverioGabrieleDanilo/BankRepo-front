@@ -1,109 +1,171 @@
 <!-- Top AppBar -->
 <header class="app-header">
-  <div class="app-header__left">
-    <button class="app-header__back" (click)="onBack()">
-      <span class="material-symbols-outlined">arrow_back</span>
-    </button>
-    <h1 class="app-header__title">Dettaglio Conto</h1>
+  <div class="header-left">
+    <button class="material-symbols-outlined btn-icon">arrow_back</button>
+    <h1 class="header-title">Dettaglio Conto</h1>
   </div>
-  <div class="app-header__right">
-    <span class="app-header__brand-name">Nexus Bank</span>
-    <button class="app-header__notif">
-      <span class="material-symbols-outlined">notifications</span>
-    </button>
+  <div class="header-right">
+    <span class="brand-logo">Nexus Bank</span>
+    <button class="material-symbols-outlined btn-icon">notifications</button>
   </div>
 </header>
 
-<main class="account-main">
-  <div class="account-grid">
+<!-- Main Container -->
+<main class="main-container">
+  <div class="bento-grid">
     
-    <!-- Sezione Centrale: Riepilogo e Transazioni -->
-    <section class="account-grid__content">
+    <!-- Sezione Principale: Saldo e Transazioni -->
+    <section class="main-content">
       
-      <!-- Balance Card -->
+      <!-- Card Saldo -->
       <div class="balance-card">
-        <div class="balance-card__info">
-          <p class="balance-card__label">Conto Corrente Premium</p>
-          <p class="balance-card__iban">IT 89 Z 01234 12345 000000123456</p>
-        </div>
-        <span class="material-symbols-outlined balance-card__icon">account_balance</span>
-        
-        <div class="balance-card__amount-box">
-          <p class="balance-card__amount-label">Saldo Disponibile</p>
-          <h2 class="balance-card__amount">€ 12.450,80</h2>
-        </div>
-        
-        <div class="balance-card__details">
-          <div class="balance-card__stat">
-            <p class="balance-card__stat-label">Saldo Contabile</p>
-            <p class="balance-card__stat-val">€ 12.510,00</p>
-          </div>
-          <div class="balance-card__stat">
-            <p class="balance-card__stat-label">Interessi Maturati</p>
-            <p class="balance-card__stat-val">€ 42,15</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Filtri -->
-      <div class="transaction-filters">
-        <button class="filter-btn filter-btn--active">Tutti</button>
-        <button class="filter-btn">Entrate</button>
-        <button class="filter-btn">Uscite</button>
-        <button class="filter-btn">Investimenti</button>
-      </div>
-
-      <!-- Transaction List -->
-      <div class="transaction-list">
-        <div class="list-header">
-          <h3 class="list-header__title">Transazioni Recenti</h3>
-          <button class="list-header__link">Vedi tutto <span class="material-symbols-outlined">chevron_right</span></button>
-        </div>
-        
-        <div class="transaction-item">
-          <div class="transaction-item__info">
-            <div class="transaction-item__icon"><span class="material-symbols-outlined">shopping_bag</span></div>
+        <div class="card-bg-pattern"></div>
+        <div class="card-body">
+          <div class="card-row">
             <div>
-              <p class="transaction-item__name">Amazon Retail IT</p>
-              <p class="transaction-item__date">Oggi, 14:20 • Shopping</p>
+              <p class="card-label-secondary">Conto Corrente Premium</p>
+              <p class="card-iban">IT 89 Z 01234 12345 000000123456</p>
+            </div>
+            <span class="material-symbols-outlined card-icon">account_balance</span>
+          </div>
+          <div class="card-balance-section">
+            <p class="card-label-secondary">Saldo Disponibile</p>
+            <h2 class="card-amount">€ 12.450,80</h2>
+          </div>
+          <div class="card-footer-stats">
+            <div>
+              <p class="card-label-secondary">Saldo Contabile</p>
+              <p class="card-stat-value">€ 12.510,00</p>
+            </div>
+            <div>
+              <p class="card-label-secondary">Interessi Maturati</p>
+              <p class="card-stat-value">€ 42,15</p>
             </div>
           </div>
-          <p class="transaction-item__amount">- € 89,90</p>
         </div>
-        <!-- ... altri transaction-item ... -->
+      </div>
+
+      <!-- Pannello Transazioni -->
+      <div class="transactions-panel">
+        <div class="panel-header">
+          <div class="panel-title-container">
+            <h3 class="panel-title">Transazioni Recenti</h3>
+            <button class="btn-text">
+              Vedi tutto <span class="material-symbols-outlined text-sm">chevron_right</span>
+            </button>
+          </div>
+          
+          <!-- Filtri di Categoria -->
+          <div class="filter-scroll-wrapper">
+            @for (filter of filters; track filter) {
+              <button 
+                (click)="setFilter(filter)"
+                [class.active]="selectedFilter() === filter"
+                class="filter-chip">
+                {{ filter }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Lista Movimenti -->
+        <div class="transaction-list">
+          @for (tx of filteredTransactions(); track tx.id) {
+            <div class="transaction-item">
+              <div class="tx-info-block">
+                <div class="tx-icon-frame" [class.incoming]="tx.category === 'Entrate'">
+                  <span class="material-symbols-outlined">{{ tx.icon }}</span>
+                </div>
+                <div>
+                  <p class="tx-title">{{ tx.title }}</p>
+                  <p class="tx-meta">{{ tx.date }} • {{ tx.tags }}</p>
+                </div>
+              </div>
+              <p class="tx-amount" [class.positive]="tx.amount > 0">
+                {{ tx.amount > 0 ? '+' : '' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
+              </p>
+            </div>
+          } @empty {
+            <div class="empty-state">
+              <span class="material-symbols-outlined empty-icon">info</span>
+              <p class="empty-text">Nessuna transazione registrata in questa categoria.</p>
+            </div>
+          }
+        </div>
       </div>
     </section>
 
     <!-- Sidebar: Limiti e Azioni -->
-    <aside class="account-grid__sidebar">
+    <aside class="sidebar-content">
+      <!-- Card Limiti -->
       <div class="limits-card">
-        <div class="limits-card__header">
-          <span class="material-symbols-outlined">speed</span>
-          <h3>Limiti del Conto</h3>
+        <div class="limits-header">
+          <span class="material-symbols-outlined limit-icon-title">speed</span>
+          <h3 class="panel-title">Limiti del Conto</h3>
         </div>
-        
-        <div class="limit-row">
-          <div class="limit-row__text">
-            <span>Singola Transazione</span>
-            <span>€ 1.000 / € 5.000</span>
+        <div class="limits-body">
+          <div class="limit-progress-group">
+            <div class="limit-info-row">
+              <span class="limit-label">Singola Transazione</span>
+              <span class="limit-values">€ 1.000 / € 5.000</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill primary-fill" style="width: 20%"></div>
+            </div>
           </div>
-          <div class="progress-bar"><div class="progress-bar__fill" style="width: 20%"></div></div>
+          <div class="limit-progress-group">
+            <div class="limit-info-row">
+              <span class="limit-label">Limite Giornaliero</span>
+              <span class="limit-values">€ 2.450 / € 10.000</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill secondary-fill" style="width: 24.5%"></div>
+            </div>
+          </div>
+          <button class="btn-outline">Modifica Massimali</button>
         </div>
-        <!-- ... altri limit-row ... -->
-        
-        <button class="btn-outline">Modifica Massimali</button>
       </div>
 
-      <div class="quick-actions">
-        <button class="action-btn">
-          <span class="material-symbols-outlined">file_download</span>
-          <span>Estratto Conto</span>
+      <!-- Azioni Rapide -->
+      <div class="quick-actions-grid">
+        <button class="action-tile">
+          <span class="material-symbols-outlined tile-icon">file_download</span>
+          <span class="tile-text">Estratto Conto</span>
         </button>
-        <button class="action-btn">
-          <span class="material-symbols-outlined">settings</span>
-          <span>Gestisci</span>
+        <button class="action-tile">
+          <span class="material-symbols-outlined tile-icon">settings</span>
+          <span class="tile-text">Gestisci</span>
         </button>
       </div>
+
+      <!-- Banner Sicurezza -->
+      <div class="security-banner">
+        <div class="banner-image"></div>
+        <div class="banner-overlay">
+          <p class="banner-text">Protezione Nexus Secure attiva 24/7</p>
+        </div>
+      </div>
     </aside>
+
   </div>
 </main>
+
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="bottom-nav">
+  <a class="nav-item" href="#">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="nav-label">Dashboard</span>
+  </a>
+  <a class="nav-item" href="#">
+    <span class="material-symbols-outlined">payments</span>
+    <span class="nav-label">Transfer</span>
+  </a>
+  <a class="nav-item active-nav-box" href="#">
+    <span class="material-symbols-outlined filled-icon">account_balance_wallet</span>
+    <span class="nav-label">Accounts</span>
+  </a>
+  <a class="nav-item" href="#">
+    <span class="material-symbols-outlined">person</span>
+    <span class="nav-label">Profile</span>
+  </a>
+</nav>

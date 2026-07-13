@@ -64,7 +64,7 @@ export class Header {
     this.showNotifications.set(url === '/dashboard');
 
     if (url.includes('/transfer')) this.title.set('Transfer');
-    else if (url.includes('/accounts')) this.title.set('Accounts');
+    else if (url.includes('/account-details')) this.title.set('Dettagli conto');
     else this.title.set('Ginseng Bank');
   }
 }
