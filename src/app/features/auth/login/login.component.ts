@@ -1,14 +1,22 @@
-import { Component } from '@angular/core';
-import { BentoGrid } from '../../../shared/components/bento-grid/bento-grid.component';
-import { LoginForm } from './login-form/login-form.component';
+import { Component, inject } from '@angular/core';
+import { KeycloakService } from '../../../core/auth/keycloak.service';
+
+/**
+ * Non renderizza piu' un form locale: il login vero avviene sulla pagina di
+ * Keycloak (tema banca-theme, stesso aspetto di questa app). Qui si fa solo
+ * il redirect - vedi keycloak/themes/banca-theme nel repo backend per la UI
+ * effettiva che l'utente vede.
+ */
 @Component({
   selector: 'app-login',
-  imports: [BentoGrid, LoginForm],
+  imports: [],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
 export class Login {
-  onBack(): void {
-    window.history.back(); // Sfrutta la cronologia del browser per tornare alla pagina precedente
+  private readonly keycloakService = inject(KeycloakService);
+
+  constructor() {
+    this.keycloakService.login();
   }
 }

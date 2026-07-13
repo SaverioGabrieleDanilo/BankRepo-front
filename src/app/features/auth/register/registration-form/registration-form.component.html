@@ -129,9 +129,21 @@
                             <span class="material-symbols-outlined">check_circle</span>
                             8+ characters
                         </div>
-                        <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasNumberOrSymbol()">
+                        <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasDigit()">
                             <span class="material-symbols-outlined">check_circle</span>
-                            One number or symbol
+                            One number
+                        </div>
+                        <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasLowercase()">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            One lowercase letter
+                        </div>
+                        <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasUppercase()">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            One uppercase letter
+                        </div>
+                        <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasSpecialChar()">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            One special character
                         </div>
                     </div>
                 </div>

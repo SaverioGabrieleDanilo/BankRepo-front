@@ -1,5 +1,6 @@
 // app.routes.ts
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   // 1. Reindirizzamento automatico alla pagina di login se il path è vuoto
@@ -27,31 +28,36 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/register/register.component').then(m => m.RegistrationComponent),
     title: 'Register - Mia Applicazione' // Imposta automaticamente il tag <title> del browser
   },
-  { 
-    path: 'dashboard', 
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent),
     title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
     data: { showNav: true }
   },
-  { 
-    path: 'account-details', 
+  {
+    path: 'account-details',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/account-details/account-details.component').then(m => m.AccountDetails),
     title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
     data: { showNav: true }
   },
-  { 
-    path: 'transfer', 
+  {
+    path: 'transfer',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/transfer/transfer.component').then(m => m.TransferPage),
     title: 'Register - Mia Applicazione', // Imposta automaticamente il tag <title> del browser
   },
-  { 
-    path: 'profile', 
+  {
+    path: 'profile',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/profile/profile.component').then(m => m.ProfilePage),
     title: 'Register - Mia Applicazione',
     data: { showNav: true } // Imposta automaticamente il tag <title> del browser
   },
-  { 
-    path: 'accounts', 
+  {
+    path: 'accounts',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/account/account.component').then(m => m.AccountPage),
     title: 'Register - Mia Applicazione',
     data: { showNav: true } // Imposta automaticamente il tag <title> del browser

@@ -55,9 +55,15 @@ export class RegistrationFormComponent {
   }
 
   // --- SIGNALS COMPUTATI (VALIDAZIONE PASSWORD) ---
+  // Controlli separati (non piu' un solo "cifra O simbolo") per rispecchiare esattamente
+  // la password policy del realm Keycloak: length(8) + digits(1) + upperCase(1) +
+  // lowerCase(1) + specialChars(1) — altrimenti l'UI dice "valida" su password che
+  // il backend rifiuta comunque.
   hasMinLength = computed(() => this.passwordValue().length >= 8);
-  hasNumberOrSymbol = computed(() => /[0-9!@#$%^&*()_+\-=\[\]{};':",.<>\/?]/.test(this.passwordValue()));
+  hasDigit = computed(() => /[0-9]/.test(this.passwordValue()));
+  hasLowercase = computed(() => /[a-z]/.test(this.passwordValue()));
   hasUppercase = computed(() => /[A-Z]/.test(this.passwordValue()));
+  hasSpecialChar = computed(() => /[^a-zA-Z0-9]/.test(this.passwordValue()));
 
   passwordStrength = computed(() => {
     const val = this.passwordValue();
@@ -65,8 +71,8 @@ export class RegistrationFormComponent {
 
     let score = 0;
     if (this.hasMinLength()) score++;
-    if (this.hasNumberOrSymbol()) score++;
-    if (this.hasUppercase()) score++;
+    if (this.hasDigit() && this.hasSpecialChar()) score++;
+    if (this.hasUppercase() && this.hasLowercase()) score++;
     if (val.length > 12) score++;
 
     return score;

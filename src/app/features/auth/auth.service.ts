@@ -3,18 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-export interface LoginRequest {
-  username: string;
-  password: string;
-}
-
-export interface LoginResponse {
-  access_token: string;
-  refresh_token: string;
-  expires_in: number;
-  token_type: string;
-}
-
 export interface RegisterRequest {
   username: string;
   password: string;
@@ -24,15 +12,17 @@ export interface RegisterRequest {
   dateOfBirth: string; // formato ISO yyyy-MM-dd
 }
 
+/**
+ * Il login non passa piu' di qui: e' un redirect a Keycloak (vedi
+ * core/auth/keycloak.service.ts), non una chiamata HTTP al backend.
+ * register() resta: la creazione dell'utente e' comunque una POST al
+ * backend, che a sua volta parla con Keycloak lato server.
+ */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly baseUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
-
-  login(request: LoginRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.baseUrl}/auth/login`, request);
-  }
 
   register(request: RegisterRequest): Observable<unknown> {
     return this.http.post(`${this.baseUrl}/utenti/registra`, request);
