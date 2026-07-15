@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import Keycloak from 'keycloak-js';
+import { Injectable, signal, WritableSignal } from '@angular/core';
+import Keycloak, { KeycloakProfile } from 'keycloak-js';
 import { environment } from '../../../environments/environment';
 
 /**
@@ -18,12 +18,26 @@ export class KeycloakService {
 
   private initPromise?: Promise<boolean>;
 
+  // 1. Definiamo un Signal per memorizzare il profilo utente (nullo all'inizio)
+  readonly userProfile: WritableSignal<KeycloakProfile | null> = signal<KeycloakProfile | null>(null);
+
   init(): Promise<boolean> {
     if (!this.initPromise) {
       this.initPromise = this.keycloak.init({
         onLoad: 'check-sso',
         pkceMethod: 'S256',
         silentCheckSsoRedirectUri: `${window.location.origin}/silent-check-sso.html`,
+      }).then(async (authenticated) => {
+        // 2. Se l'utente è autenticato, carichiamo i suoi dati di profilo
+        if (authenticated) {
+          try {
+            const profile = await this.keycloak.loadUserProfile();
+            this.userProfile.set(profile); // Salviamo i dati nel Signal
+          } catch (error) {
+            console.error('Errore durante il caricamento del profilo utente:', error);
+          }
+        }
+        return authenticated;
       });
     }
     return this.initPromise;
@@ -35,6 +49,8 @@ export class KeycloakService {
   }
 
   logout(redirectUri: string = `${window.location.origin}/login`): Promise<void> {
+    // Prima di sloggare, puliamo lo stato del Signal
+    this.userProfile.set(null);
     return this.keycloak.logout({ redirectUri });
   }
 
