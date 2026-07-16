@@ -1,52 +1,414 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
 
+// Reset bottoni e link globali per consistenza
+button {
+  border: none;
+  background: none;
+  font-family: inherit;
+  outline: none;
+}
+
 // Header
 .profile-header {
-  position: fixed; top: 0; width: 100%; height: 64px; z-index: 40;
-  background: t.$surface; border-bottom: 1px solid t.$outline-variant;
-  display: flex; justify-content: space-between; align-items: center; padding: 0 t.$margin-desktop;
-  &__brand { display: flex; align-items: center; gap: 16px; cursor: pointer; color: t.$primary; }
-  &__nav { display: none; @include bp.respond-to('md') { display: flex; gap: 32px; } }
-}
+  position: fixed; 
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 64px; 
+  z-index: 40;
+  background: t.$surface; 
+  border-bottom: 1px solid t.$outline-variant;
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 0 t.$margin-desktop;
+  box-sizing: border-box;
 
-.nav-link { 
-  cursor: pointer; padding: 4px 12px; border-radius: 99px; font-weight: 500;
-  &--active { color: t.$primary; font-weight: 700; }
-}
+  &__brand { 
+    display: flex; 
+    align-items: center; 
+    gap: 16px; 
+    cursor: pointer; 
+    color: t.$primary; 
+  }
 
-// Layout
-.profile-main { padding-top: 100px; padding-bottom: 120px; max-width: t.$container-max-width; margin: 0 auto; padding-left: t.$margin-mobile; padding-right: t.$margin-mobile; }
-.profile-grid { display: grid; grid-template-columns: 1fr; gap: 16px; @include bp.respond-to('lg') { grid-template-columns: repeat(12, 1fr); } }
-.profile-grid__col-left { @include bp.respond-to('lg') { grid-column: span 4; } }
-.profile-grid__col-right { @include bp.respond-to('lg') { grid-column: span 8; } }
+  &__title {
+    font-size: t.$font-title-lg;
+    margin: 0;
+    font-weight: 600;
+  }
 
-// Cards
-.glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); border: 1px solid rgba(224, 224, 224, 0.5); border-radius: 12px; padding: 32px; margin-bottom: 16px; }
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
 
-// Identity Card
-.identity-card { 
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  &__avatar { width: 128px; height: 128px; border-radius: 50%; background-color: t.$surface-container-high; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3QkuCE72RDm5rW1APKcHk4RzMzCAoqYhDDXIUJYfThjrqw9JMLNgTOFIPv9pOm8ghBOO4vHzUqv30nbgKA4XoV1ydV6wUx82vpj4tGoCxmLYyWDZgloetjEYJl3whE4q_VdZfo7bmaFJlRP9vXM2vw13101bbVo6-J5aV5g99fRGtS7t6mToJzbn9Q_8Fd0hHM5QpBeTd37GfMsfc346yBbmOmDeDCTLnbKuaa77KDXEDVqaxuL5VBKXVLDBh6Ix40bcJw037tek'); background-size: cover; border: 4px solid t.$primary-container; }
-  &__badge { background: t.$secondary-container; color: t.$on-secondary-container; padding: 4px 16px; border-radius: 99px; font-size: t.$font-label-md; margin-top: 16px; }
-  &__meta { margin-top: 24px; width: 100%; border-top: 1px solid t.$outline-variant; padding-top: 16px; }
-}
+  &__nav { 
+    display: none; 
+    @include bp.respond-to('md') { 
+      display: flex; 
+      gap: 16px; 
+    } 
+  }
 
-// Info & Security
-.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px; }
-.info-field { border-bottom: 1px solid t.$surface-container-high; padding: 8px 0; label { display: block; font-size: t.$font-label-md; color: t.$outline; } }
+  &__notif {
+    color: t.$on-surface-variant;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
 
-.security-item { 
-  display: flex; align-items: center; gap: 16px; padding: 16px; 
-  border: 1px solid t.$outline-variant; border-radius: 12px; cursor: pointer; margin-bottom: 12px;
-  .icon-box { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; 
-    &--primary { background: t.$primary-fixed; color: t.$primary; }
-    &--secondary { background: t.$secondary-fixed; color: t.$secondary; }
+    &:hover {
+      background-color: t.$surface-container-high;
+    }
   }
 }
 
-.logout-wrapper { margin-top: 32px; display: flex; justify-content: flex-end; }
+.nav-link { 
+  cursor: pointer; 
+  padding: 6px 16px; 
+  border-radius: 99px; 
+  font-weight: 500;
+  text-decoration: none;
+  color: t.$on-surface-variant;
+  font-size: t.$font-label-lg;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: t.$surface-container-low;
+    color: t.$primary;
+  }
+
+  &--active { 
+    color: t.$primary; 
+    font-weight: 700; 
+    background-color: t.$primary-container;
+  }
+}
+
+// Layout Strutturale
+.profile-main { 
+  padding-top: 96px; 
+  padding-bottom: 64px; 
+  max-width: t.$container-max-width; 
+  margin: 0 auto; 
+  padding-left: t.$margin-mobile; 
+  padding-right: t.$margin-mobile; 
+
+  @include bp.respond-to('md') {
+    padding-left: t.$margin-desktop;
+    padding-right: t.$margin-desktop;
+  }
+}
+
+.profile-grid { 
+  display: grid; 
+  grid-template-columns: 1fr; 
+  gap: 24px; 
+
+  @include bp.respond-to('lg') { 
+    grid-template-columns: repeat(12, 1fr); 
+  } 
+
+  &__col-left { 
+    @include bp.respond-to('lg') { 
+      grid-column: span 4; 
+    } 
+  }
+
+  &__col-right { 
+    @include bp.respond-to('lg') { 
+      grid-column: span 8; 
+    } 
+  }
+}
+
+// Card Struttura Base Glassmorphism
+.glass-card { 
+  background: rgba(t.$surface, 0.75); 
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid t.$outline-variant; 
+  border-radius: 16px; 
+  padding: 24px; 
+  margin-bottom: 24px; 
+
+  @include bp.respond-to('md') {
+    padding: 32px;
+  }
+}
+
+// Sezioni Titolo Interni
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: t.$font-title-lg;
+  color: t.$on-surface;
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-weight: 600;
+
+  span {
+    color: t.$primary;
+  }
+}
+
+// Identity Card Component
+.identity-card { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  text-align: center;
+
+  &__avatar-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  &__avatar { 
+    width: 120px; 
+    height: 120px; 
+    border-radius: 50%; 
+    background-color: t.$surface-container-high; 
+    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3QkuCE72RDm5rW1APKcHk4RzMzCAoqYhDDXIUJYfThjrqw9JMLNgTOFIPv9pOm8ghBOO4vHzUqv30nbgKA4XoV1ydV6wUx82vpj4tGoCxmLYyWDZgloetjEYJl3whE4q_VdZfo7bmaFJlRP9vXM2vw13101bbVo6-J5aV5g99fRGtS7t6mToJzbn9Q_8Fd0hHM5QpBeTd37GfMsfc346yBbmOmDeDCTLnbKuaa77KDXEDVqaxuL5VBKXVLDBh6Ix40bcJw037tek'); 
+    background-size: cover; 
+    background-position: center;
+    border: 4px solid t.$primary-container; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  &__status {
+    position: absolute;
+    bottom: 4px;
+    right: 8px;
+    width: 16px;
+    height: 16px;
+    background-color: #10b981; // Verde attivo
+    border: 3px solid t.$surface;
+    border-radius: 50%;
+  }
+
+  &__name {
+    font-size: t.$font-headline-sm;
+    color: t.$on-surface;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__handle {
+    font-size: t.$font-body-md;
+    color: t.$outline;
+    margin: 4px 0 0 0;
+  }
+
+  &__badge { 
+    background: t.$secondary-container; 
+    color: t.$on-secondary-container; 
+    padding: 6px 16px; 
+    border-radius: 99px; 
+    font-size: t.$font-label-md; 
+    font-weight: 600;
+    margin-top: 16px; 
+  }
+
+  &__meta { 
+    margin-top: 24px; 
+    width: 100%; 
+    border-top: 1px solid t.$outline-variant; 
+    padding-top: 16px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__meta-label {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 0;
+  }
+
+  &__meta-value {
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+// Pulsanti d'azione (Sotto l'identità)
+.actions-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background-color: t.$primary;
+  color: t.$on-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: t.$font-label-lg;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+
+  &:hover {
+    background-color: darken(#000, 5%); // Fallback se non hai token hover, o usa t.$primary-hover
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &--secondary {
+    background-color: t.$surface-container-high;
+    color: t.$on-surface;
+    border: 1px solid t.$outline-variant;
+
+    &:hover {
+      background-color: t.$surface-container-highest;
+    }
+  }
+}
+
+// Info Anagrafiche Grid
+.info-grid { 
+  display: grid; 
+  grid-template-columns: 1fr; 
+  gap: 20px;
+
+  @include bp.respond-to('md') {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+.info-field { 
+  border-bottom: 1px solid t.$surface-container-high; 
+  padding-bottom: 10px; 
+
+  &--fullwidth {
+    @include bp.respond-to('md') {
+      grid-column: span 2;
+    }
+  }
+
+  &__label { 
+    display: block; 
+    font-size: t.$font-label-md; 
+    color: t.$outline;
+    margin-bottom: 4px;
+    font-weight: 500;
+  } 
+
+  &__value {
+    font-size: t.$font-body-lg;
+    color: t.$on-surface;
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+// Lista Sicurezza
+.security-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.security-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 16px; 
+  padding: 16px; 
+  border: 1px solid t.$outline-variant; 
+  border-radius: 16px; 
+  cursor: pointer; 
+  transition: all 0.2s ease;
+  background-color: rgba(t.$surface, 0.3);
+
+  &:hover {
+    background-color: t.$surface-container-low;
+    border-color: t.$primary-container;
+    
+    .security-item__arrow {
+      transform: translateX(4px);
+      color: t.$primary;
+    }
+  }
+
+  &__icon-box { 
+    width: 44px; 
+    height: 44px; 
+    border-radius: 12px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    flex-shrink: 0;
+
+    &--primary { background: t.$primary-fixed; color: t.$primary; }
+    &--secondary { background: t.$secondary-fixed; color: t.$secondary; }
+  }
+
+  &__text {
+    flex-grow: 1;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: t.$font-title-md;
+    color: t.$on-surface;
+    font-weight: 600;
+  }
+
+  &__description {
+    margin: 2px 0 0 0;
+    font-size: t.$font-body-sm;
+    color: t.$outline;
+  }
+
+  &__arrow {
+    color: t.$outline;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+}
+
+// Sezione Logout
+.logout-wrapper { 
+  margin-top: 32px; 
+  display: flex; 
+  justify-content: flex-end; 
+}
+
 .logout-btn { 
-  background: t.$surface-container-highest; color: t.$error; padding: 16px 32px; border-radius: 99px;
-  display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer;
+  background: t.$surface-container-highest; 
+  color: t.$error; 
+  padding: 12px 28px; 
+  border-radius: 99px;
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  font-weight: 600; 
+  font-size: t.$font-label-lg;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+
+  &:hover {
+    background-color: t.$error-container;
+    color: t.$on-error-container;
+    box-shadow: 0 2px 8px rgba(t.$error, 0.15);
+  }
 }

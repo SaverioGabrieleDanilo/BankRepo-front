@@ -1,6 +1,10 @@
-
-// app.config.ts
-import { ApplicationConfig, provideZonelessChangeDetection, provideAppInitializer, inject } from '@angular/core';
+import { 
+  ApplicationConfig, 
+  provideZonelessChangeDetection, 
+  provideAppInitializer, 
+  inject,
+  LOCALE_ID // 1. Importa LOCALE_ID
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app.routes';
@@ -9,18 +13,24 @@ import { authInterceptor } from './core/auth/auth.interceptor';
 
 import { registerLocaleData } from '@angular/common';
 import localeIt from '@angular/common/locales/it';
+
+// Registra i dati del locale italiano
 registerLocaleData(localeIt);
+
 export const appConfig: ApplicationConfig = {
   providers: [
     // 🚀 Attiva il Change Detection senza Zone.js
     provideZonelessChangeDetection(),
     provideRouter(routes),
     provideHttpClient(withInterceptors([authInterceptor])),
-    // Inizializza Keycloak PRIMA che l'app finisca il bootstrap: gestisce sia il
-    // check-sso silenzioso sia lo scambio del code PKCE al rientro dal redirect.
+    
+    // Inizializza Keycloak
     provideAppInitializer(() => {
       const keycloakService = inject(KeycloakService);
       return keycloakService.init();
     }),
+
+    // 2. Aggiungi il provider globale per la lingua italiana
+    { provide: LOCALE_ID, useValue: 'it-IT' }
   ]
 };

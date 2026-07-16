@@ -35,12 +35,20 @@
         <div class="balance-card__stats">
             <div class="balance-card__stat-item">
                 <p class="balance-card__stat-label">Income this month</p>
-                <p class="balance-card__stat-value">{{ data().monthlyIncome | currency:'EUR':'symbol' }}</p>
+                <!-- Aggiunto il safe navigation o fallback a 0 per evitare letture su undefined -->
+                <p class="balance-card__stat-value">
+                    {{ (data()?.monthlyIncome ?? 0) | currency:'EUR':'symbol' }}
+                </p>
             </div>
             <div class="balance-card__stat-item">
                 <p class="balance-card__stat-label">Expenses this month</p>
                 <p class="balance-card__stat-value balance-card__stat-value--expense">
+                    <!-- Mostra le spese solo se superiori a zero -->
+                    @if ((data()?.monthlyExpenses ?? 0) > 0) {
                     -{{ data().monthlyExpenses | currency:'EUR':'symbol' }}
+                    } @else {
+                    {{ 0 | currency:'EUR':'symbol' }}
+                    }
                 </p>
             </div>
         </div>
@@ -76,17 +84,16 @@
 
         <div class="activity-list">
             @if (transactionsResource.isLoading()) {
-            <p class="loading-text">Aggiornamento transazioni...</p>
+                <p class="loading-text">Aggiornamento transazioni...</p>
             } @else if (transactionsResource.error()) {
-            <p class="error-text">Impossibile caricare le transazioni recenti.</p>
+                <p class="error-text">Impossibile caricare le transazioni recenti.</p>
             } @else {
-            <!-- Ciclo diretto sulle transazioni del backend -->
-            @for (tx of transactionsResource.value() ?? []; track tx.id) {
-            <!-- Usa il selettore "app-activity-card" ed assegna l'input [transaction] -->
-            <app-activity-card [transaction]="tx" />
-            } @empty {
-            <p class="empty-text">Non ci sono transazioni recenti.</p>
-            }
+                <!-- Modificato: Cicliamo solo sulle prime 5 transazioni calcolate -->
+                @for (tx of recentTransactions(); track tx.transactionId) {
+                    <app-activity-card [transaction]="tx" />
+                } @empty {
+                    <p class="empty-text">Non ci sono transazioni recenti.</p>
+                }
             }
         </div>
     </section>

@@ -4,7 +4,7 @@ import { ActivityItem } from './activity-item/activity-item.component';
 import { AbsPipe } from '../../shared/pipes/abs.pipe';
 import { CurrencyPipe } from '@angular/common';
 import { KeycloakService } from '../../core/auth/keycloak.service';
-import { DashboardService, BankAccountBackend } from './services/dashboard.service'; // Importiamo servizio e interfaccia
+import { DashboardService, BankAccountBackend } from './services/dashboard.service';
 import { rxResource } from '@angular/core/rxjs-interop';
 
 interface OverviewData {
@@ -30,21 +30,51 @@ export interface Account {
 })
 export class DashboardComponent {
   protected keycloakService = inject(KeycloakService);
-  private dashboardService = inject(DashboardService); // Unico servizio iniettato per i dati
+  private dashboardService = inject(DashboardService);
 
-  data = signal<OverviewData>({
-    trendPercentage: 2.4,
-    monthlyIncome: 12400.0,
-    monthlyExpenses: 4210.5,
-  });
-
-  // Risorse reattive agganciate al nuovo servizio unico
+  // Risorse reattive per conti e transazioni
   accountsResource = rxResource({
-    stream: () => this.dashboardService.getAccounts()
+    stream: () => this.dashboardService.getAccounts(),
   });
 
   transactionsResource = rxResource({
-    stream: () => this.dashboardService.getTransactions()
+    stream: () => this.dashboardService.getTransactions(),
+  });
+
+  recentTransactions = computed(() => {
+    const allTransactions = this.transactionsResource.value() ?? [];
+
+    // Creiamo una copia per non mutare l'array originale e ordiniamo per data decrescente
+    return [...allTransactions]
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, 5);
+  });
+
+  // Calcola dinamicamente Income, Expenses e Trend in base alle transazioni reali
+  data = computed<OverviewData>(() => {
+    const transactions = this.transactionsResource.value() ?? [];
+
+    let monthlyIncome = 0;
+    let monthlyExpenses = 0;
+
+    // Ipotizzando che le transazioni abbiano un campo 'amount' (positivo per entrate, negativo per uscite)
+    transactions.forEach((tx) => {
+      if (tx.amount > 0) {
+        monthlyIncome += tx.amount;
+      } else {
+        monthlyExpenses += Math.abs(tx.amount); // Sommiamo come valore assoluto
+      }
+    });
+
+    // Calcolo di un trend fittizio o reale (es. rapporto entrate/uscite o un valore di default se non ci sono dati)
+    const totalDiff = monthlyIncome - monthlyExpenses;
+    const trendPercentage = monthlyIncome > 0 ? (totalDiff / monthlyIncome) * 100 : 0;
+
+    return {
+      trendPercentage: Number(trendPercentage.toFixed(1)),
+      monthlyIncome,
+      monthlyExpenses,
+    };
   });
 
   mappedAccounts = computed<Account[]>(() => {
@@ -54,7 +84,7 @@ export class DashboardComponent {
       iban: acc.iban,
       balanceContable: acc.contableBalance,
       balanceAvailable: acc.balance,
-      type: acc.balance > 50000 ? 'savings' : 'checking'
+      type: acc.balance > 50000 ? 'savings' : 'checking',
     }));
   });
 

@@ -1,21 +1,25 @@
-<div class="advanced-options-wrapper">
+<div class="advanced-options-wrapper" [class.disabled]="disabled()">
   
   <!-- Pulsante di Toggle -->
   <button 
     type="button" 
     class="toggle-advanced-btn" 
     (click)="toggleAdvanced()" 
-    [class.active]="showAdvanced()">
+    [class.active]="showAdvanced()"
+    [disabled]="disabled()">
     <span class="material-symbols-outlined icon-spin">
       {{ showAdvanced() ? 'settings_suggest' : 'settings' }}
     </span>
-    Opzioni Avanzate
+    <span>Opzioni Avanzate</span>
+    
+    @if (disabled()) {
+      <span class="giroconto-badge">Non disponibili per giroconto</span>
+    }
   </button>
 
   <!-- Corpo delle opzioni avanzate -->
   @if (showAdvanced()) {
   <div class="advanced-card">
-    
     <div class="form-field">
       <label>Transfer Type</label>
       <div class="input-container">
@@ -29,8 +33,7 @@
 
     <div class="form-field">
       <label>Execution Date</label>
-      <!-- In un'app reale potresti usare ngModel o un formControl qui -->
-      <input type="date" class="form-control" value="2024-05-24">
+      <input type="date" class="form-control" value="2026-07-16">
     </div>
 
     <div class="form-row">
@@ -55,7 +58,6 @@
       <input type="checkbox" class="custom-checkbox">
       <span>Save to Address Book</span>
     </label>
-
   </div>
   }
 </div>

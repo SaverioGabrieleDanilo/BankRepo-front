@@ -19,12 +19,12 @@
     <div class="account-card__footer">
         <div class="account-card__balance">
             <p class="account-card__bal-label">Contable Balance</p>
-            <p class="account-card__bal-val">{{ account().balanceContable | currency:'USD':'symbol' }}</p>
+            <p class="account-card__bal-val">{{ account().balanceContable | currency:'EUR':'symbol':'1.2-2' }}</p>
         </div>
         <div class="account-card__balance account-card__balance--right">
             <p class="account-card__bal-label">Available Balance</p>
             <p class="account-card__bal-val account-card__bal-val--main">
-                {{ account().balanceAvailable | currency:'USD':'symbol' }}
+                {{ account().balanceAvailable | currency:'EUR':'symbol':'1.2-2' }}
             </p>
         </div>
     </div>

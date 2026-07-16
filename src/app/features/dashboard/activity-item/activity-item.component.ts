@@ -2,7 +2,7 @@ import { Component, input, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 
 export interface TransactionResponse {
-  id: number;
+  transactionId: number;
   amount: number;
   type: string;          // Es: 'BONIFICO', 'RICARICA', 'PRELIEVO'
   description: string;   // La causale della transazione

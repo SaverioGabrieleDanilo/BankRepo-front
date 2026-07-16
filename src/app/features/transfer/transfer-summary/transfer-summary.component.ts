@@ -1,12 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { TransferStateService } from '../services/transfer-state.service';
 
 @Component({
   selector: 'app-transfer-summary',
   standalone: true,
-  // Importiamo DatePipe e CurrencyPipe per formattare dati e valuta nell'HTML
   imports: [CommonModule, CurrencyPipe, DatePipe], 
   templateUrl: './transfer-summary.component.html',
   styleUrls: ['./transfer-summary.component.scss']
@@ -15,12 +15,13 @@ export class TransferSummaryPage {
   // --- INJECTIONS ---
   private transferState = inject(TransferStateService);
   private router = inject(Router);
+  private http = inject(HttpClient);
 
   // --- STATE ---
   transferData = this.transferState.transferData;
   isProcessing = signal<boolean>(false);
+  errorMessage = signal<string | null>(null); // Gestione degli errori a schermo
   
-  // Impostiamo la data di oggi per il riepilogo
   executionDate = new Date(); 
 
   // --- ACTIONS ---
@@ -29,16 +30,37 @@ export class TransferSummaryPage {
   }
 
   confirmTransfer() {
-    // Se non ci sono dati, interrompiamo l'esecuzione
-    if (!this.transferData()) return;
+    const data = this.transferData();
+    if (!data) return;
 
-    // Attiviamo lo stato di caricamento (disabilita i bottoni e cambia l'icona)
     this.isProcessing.set(true);
+    this.errorMessage.set(null); 
 
-    // Simulazione della chiamata API (es. 1.5 secondi)
-    setTimeout(() => {
-      this.isProcessing.set(false);
-      this.router.navigate(['/transfer/success']);
-    }, 1500);
+    // Prendiamo l'IBAN sorgente direttamente dallo stato esistente!
+    const payload = {
+      sourceIban: data.sourceIban, // <-- Disponibile subito senza chiamate extra!
+      targetIban: data.recipientIban,
+      amount: data.amount,
+      description: data.reason
+    };
+
+    // Bivio endpoint
+    const url = data.isInternalTransfer 
+      ? 'http://localhost:8080/api/transactions/giroconto'
+      : 'http://localhost:8080/api/transactions/transfer';
+
+    this.http.post(url, payload).subscribe({
+      next: (response) => {
+        console.log('Transazione eseguita con successo:', response);
+        this.isProcessing.set(false);
+        this.router.navigate(['/transfer/success']);
+      },
+      error: (err) => {
+        console.error('Errore durante l\'invio:', err);
+        this.isProcessing.set(false);
+        const msg = err.error?.message || 'Si è verificato un errore durante l\'elaborazione del bonifico.';
+        this.errorMessage.set(msg);
+      }
+    });
   }
 }

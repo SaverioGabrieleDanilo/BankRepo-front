@@ -1,63 +1,74 @@
 <main class="main-content">
+  @if (isLoading()) {
+  <div class="loader-container">
+    <p>Caricamento dati in corso...</p>
+  </div>
+  } @else {
   <form class="transfer-form" (submit)="$event.preventDefault()">
 
-    <!-- Source Account -->
+    <!-- Source Account: Selettore coerente con lo stile dei Bento Box -->
     <div class="form-field">
-      <label for="source_account">Source Account</label>
-      <div class="input-container">
-        <select id="source_account" class="form-control" [(ngModel)]="sourceAccount" name="source">
-          <option value="Nexus Current Account">Nexus Current Account (**** 4432)</option>
-          <option value="Nexus High-Yield Savings">Nexus High-Yield Savings (**** 8812)</option>
-          <option value="Nexus Business Pro">Nexus Business Pro (**** 0091)</option>
-        </select>
-        <span class="material-symbols-outlined select-icon">expand_more</span>
+      <label>Source Account</label>
+
+      <div class="custom-select-trigger" (click)="isSelectorOpen.set(true)">
+        <div class="trigger-left">
+          <span class="material-symbols-outlined select-icon-left">account_balance_wallet</span>
+          <div class="account-details-brief">
+            @if (account()) {
+            <span class="account-name">{{ account()?.tipoConto }}</span>
+            <span class="account-iban">{{ account()?.iban }}</span>
+            } @else {
+            <span class="placeholder-text">Select a source account...</span>
+            }
+          </div>
+        </div>
+        <div class="trigger-right">
+          <span class="material-symbols-outlined select-arrow">expand_more</span>
+        </div>
       </div>
-      <div class="field-hint text-right">
-        Available: <span class="highlight-text">€ 14,250.00</span>
+
+      <!-- Saldo spostato allineato a destra sotto la card -->
+      @if (account()) {
+      <div class="account-balance-helper">
+        Available: <span class="highlight-text">€ {{ account()?.saldoDisponibile | number:'1.2-2' }}</span>
       </div>
+      }
     </div>
 
-    <!-- 1. Componente Destinatario (Gestisce Modale e Giroconto) -->
-    <app-recipient-selector
-      [(isInternal)]="isInternalTransfer"
-      [(recipientName)]="recipientName"
-      [(recipientIban)]="recipientIban"
-      [(reason)]="reason"
-      [internalAccounts]="internalAccounts"
-      [externalContacts]="externalContacts">
+    <!-- 1. Componente Destinatario -->
+    <app-recipient-selector [(isInternal)]="isInternalTransfer" [(recipientName)]="recipientName"
+      [(recipientIban)]="recipientIban" [(reason)]="reason" [internalAccounts]="internalAccounts()"
+      [externalContacts]="externalContacts()" [sourceAccountIban]="account()?.iban">
     </app-recipient-selector>
-
-    <!-- 2. Componente Importo (Gestisce live formatting e limiti) -->
-    <app-amount-input 
-      [(amount)]="amount">
+    <!-- 2. Componente Importo -->
+    <app-amount-input [(amount)]="amount">
     </app-amount-input>
 
-    <!-- Reason (Causale) - Mantenuta nel padre, ma legata alla logica del figlio -->
+    <!-- Reason (Causale) -->
     <div class="form-field">
       <label for="reason">Reason (Causal)</label>
-      <textarea id="reason" class="form-control textarea-control" 
-                [(ngModel)]="reason" name="reason"
-                placeholder="e.g. Invoice #2024-05 Rent" rows="2"></textarea>
+      <textarea id="reason" class="form-control textarea-control" [(ngModel)]="reason" name="reason"
+        placeholder="e.g. Invoice #2024-05 Rent" rows="2"></textarea>
     </div>
 
     <!-- 3. Componente Opzioni Avanzate -->
-    <app-advanced-options></app-advanced-options>
+    <app-advanced-options [disabled]="isInternalTransfer()">
+    </app-advanced-options>
 
     <!-- Action -->
-    <!-- Action -->
     <div class="actions-stack">
-      <button type="button" class="btn btn-primary" 
-              (click)="proceedToSummary()" 
-              [disabled]="!isFormValid()">
+      <button type="button" class="btn btn-primary" (click)="proceedToSummary()" [disabled]="!isFormValid()">
         Continua al Riepilogo
       </button>
     </div>
-    
+
   </form>
+  }
 
   <!-- Disclaimer Footer -->
   <div class="transfer-disclaimer">
-    <p>Transactions are processed according to SEPA regulations. Processing times may vary between 1-3 business days depending on the recipient bank.</p>
+    <p>Transactions are processed according to SEPA regulations. Processing times may vary between 1-3 business days
+      depending on the recipient bank.</p>
     <div class="security-icons">
       <span class="material-symbols-outlined">lock_person</span>
       <span class="material-symbols-outlined">verified</span>
@@ -65,3 +76,40 @@
     </div>
   </div>
 </main>
+
+<!-- BOTTOM SHEET: Copiata e fusa dall'approccio del tuo account-details -->
+<!-- BOTTOM SHEET: Aggiornato per disabilitare conti in conflitto -->
+@if (isSelectorOpen()) {
+<div class="bottom-sheet-backdrop" (click)="isSelectorOpen.set(false)">
+  <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title">Seleziona Conto</h3>
+
+    <div class="sheet-list">
+      @for (acc of accounts(); track acc.id) {
+      <div class="sheet-item" [class.selected]="account()?.id === acc.id"
+        [class.disabled]="isAccountSelectedAsDestination(acc)"
+        (click)="isAccountSelectedAsDestination(acc) ? null : selectAccount(acc)">
+
+        <div>
+          <span class="sheet-item-name">{{ acc.tipoConto }}</span>
+          <span class="sheet-item-iban">{{ acc.iban }}</span>
+
+          <!-- Badge informativo se il conto è bloccato perché già scelto come destinatario -->
+          @if (isAccountSelectedAsDestination(acc)) {
+          <span class="sheet-item-badge">Destinatario selezionato</span>
+          }
+        </div>
+
+        <div class="sheet-item-right-block">
+          <span class="sheet-item-amount">€ {{ acc.saldoDisponibile | number:'1.2-2' }}</span>
+          @if (account()?.id === acc.id) {
+          <span class="material-symbols-outlined filled-icon" style="color: var(--primary);">check_circle</span>
+          }
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
+}
