@@ -107,6 +107,16 @@ $success: #10b981;
   padding: (t.$base-space * 4);
   color: t.$on-primary;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  cursor: pointer; // Aggiunto
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active {
+    transform: scale(0.98); // Feedback visivo al click
+  }
 
   .card-bg-pattern {
     position: absolute;
@@ -566,6 +576,57 @@ $success: #10b981;
     padding: 4px t.$margin-mobile;
   }
 }
+
+// Overlay oscuro
+.bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.3s ease;
+}
+
+// Il pannello che sale
+.bottom-sheet-content {
+  background: t.$surface-container-lowest;
+  width: 100%;
+  border-radius: 20px 20px 0 0;
+  padding: (t.$base-space * 4);
+  animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: t.$outline-variant;
+  border-radius: 2px;
+  margin: 0 auto (t.$base-space * 3);
+}
+
+.sheet-title {
+  margin: 0 0 (t.$base-space * 3) 0;
+  color: t.$on-surface;
+}
+
+.sheet-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: (t.$base-space * 2) 0;
+  border-bottom: 1px solid t.$outline-variant;
+  cursor: pointer;
+
+  .sheet-item-name { font-weight: 600; color: t.$on-surface; }
+  .sheet-item-iban { font-size: 0.85em; color: t.$on-surface-variant; display: block; }
+}
+
+// Animazioni
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
 // Media Query Desktop gestito tramite Mixin custom
 @include bp.respond-to('md') {

@@ -1,45 +1,32 @@
-<!-- Top AppBar -->
-<header class="app-header">
-  <div class="header-left">
-    <button class="material-symbols-outlined btn-icon">arrow_back</button>
-    <h1 class="header-title">Dettaglio Conto</h1>
-  </div>
-  <div class="header-right">
-    <span class="brand-logo">Nexus Bank</span>
-    <button class="material-symbols-outlined btn-icon">notifications</button>
-  </div>
-</header>
-
-<!-- Main Container -->
 <main class="main-container">
   <div class="bento-grid">
-    
+
     <!-- Sezione Principale: Saldo e Transazioni -->
     <section class="main-content">
-      
-      <!-- Card Saldo -->
-      <div class="balance-card">
+
+      <!-- Card Saldo Dinamica (Cliccabile per aprire la modale) -->
+      <div class="balance-card" (click)="isModalOpen.set(true)">
         <div class="card-bg-pattern"></div>
         <div class="card-body">
           <div class="card-row">
-            <div>
-              <p class="card-label-secondary">Conto Corrente Premium</p>
-              <p class="card-iban">IT 89 Z 01234 12345 000000123456</p>
+            <div class="card-balance-section">
+              <p class="card-label-secondary">Saldo Disponibile</p>
+              <h2 class="card-amount">
+                {{ (account()?.saldoDisponibile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
+              </h2>
             </div>
-            <span class="material-symbols-outlined card-icon">account_balance</span>
-          </div>
-          <div class="card-balance-section">
-            <p class="card-label-secondary">Saldo Disponibile</p>
-            <h2 class="card-amount">€ 12.450,80</h2>
+            <span class="material-symbols-outlined card-icon">account_balance_wallet</span>
           </div>
           <div class="card-footer-stats">
             <div>
-              <p class="card-label-secondary">Saldo Contabile</p>
-              <p class="card-stat-value">€ 12.510,00</p>
+              <p class="card-label-secondary">IBAN</p>
+              <p class="card-stat-value">{{ account()?.iban | slice:0:10 }}...</p>
             </div>
             <div>
-              <p class="card-label-secondary">Interessi Maturati</p>
-              <p class="card-stat-value">€ 42,15</p>
+              <p class="card-label-secondary">Contabile</p>
+              <p class="card-stat-value">
+                {{ (account()?.saldoContabile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
+              </p>
             </div>
           </div>
         </div>
@@ -54,42 +41,43 @@
               Vedi tutto <span class="material-symbols-outlined text-sm">chevron_right</span>
             </button>
           </div>
-          
-          <!-- Filtri di Categoria -->
+
           <div class="filter-scroll-wrapper">
             @for (filter of filters; track filter) {
-              <button 
-                (click)="setFilter(filter)"
-                [class.active]="selectedFilter() === filter"
-                class="filter-chip">
+              <button (click)="setFilter(filter)" [class.active]="selectedFilter() === filter" class="filter-chip">
                 {{ filter }}
               </button>
             }
           </div>
         </div>
 
-        <!-- Lista Movimenti -->
         <div class="transaction-list">
-          @for (tx of filteredTransactions(); track tx.id) {
-            <div class="transaction-item">
-              <div class="tx-info-block">
-                <div class="tx-icon-frame" [class.incoming]="tx.category === 'Entrate'">
-                  <span class="material-symbols-outlined">{{ tx.icon }}</span>
-                </div>
-                <div>
-                  <p class="tx-title">{{ tx.title }}</p>
-                  <p class="tx-meta">{{ tx.date }} • {{ tx.tags }}</p>
-                </div>
-              </div>
-              <p class="tx-amount" [class.positive]="tx.amount > 0">
-                {{ tx.amount > 0 ? '+' : '' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
-              </p>
-            </div>
-          } @empty {
+          @if (isLoading()) {
             <div class="empty-state">
-              <span class="material-symbols-outlined empty-icon">info</span>
-              <p class="empty-text">Nessuna transazione registrata in questa categoria.</p>
+              <p class="empty-text">Caricamento movimenti in corso...</p>
             </div>
+          } @else {
+            @for (tx of filteredTransactions(); track tx.id) {
+              <div class="transaction-item">
+                <div class="tx-info-block">
+                  <div class="tx-icon-frame" [class.incoming]="tx.amount > 0">
+                    <span class="material-symbols-outlined">{{ tx.icon }}</span>
+                  </div>
+                  <div>
+                    <p class="tx-title">{{ tx.title }}</p>
+                    <p class="tx-meta">{{ tx.date }} • {{ tx.tags }}</p>
+                  </div>
+                </div>
+                <p class="tx-amount" [class.positive]="tx.amount > 0">
+                  {{ tx.amount > 0 ? '+' : '' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
+                </p>
+              </div>
+            } @empty {
+              <div class="empty-state">
+                <span class="material-symbols-outlined empty-icon">info</span>
+                <p class="empty-text">Nessuna transazione registrata.</p>
+              </div>
+            }
           }
         </div>
       </div>
@@ -97,75 +85,32 @@
 
     <!-- Sidebar: Limiti e Azioni -->
     <aside class="sidebar-content">
-      <!-- Card Limiti -->
-      <div class="limits-card">
-        <div class="limits-header">
-          <span class="material-symbols-outlined limit-icon-title">speed</span>
-          <h3 class="panel-title">Limiti del Conto</h3>
-        </div>
-        <div class="limits-body">
-          <div class="limit-progress-group">
-            <div class="limit-info-row">
-              <span class="limit-label">Singola Transazione</span>
-              <span class="limit-values">€ 1.000 / € 5.000</span>
-            </div>
-            <div class="progress-bar-container">
-              <div class="progress-bar-fill primary-fill" style="width: 20%"></div>
-            </div>
-          </div>
-          <div class="limit-progress-group">
-            <div class="limit-info-row">
-              <span class="limit-label">Limite Giornaliero</span>
-              <span class="limit-values">€ 2.450 / € 10.000</span>
-            </div>
-            <div class="progress-bar-container">
-              <div class="progress-bar-fill secondary-fill" style="width: 24.5%"></div>
-            </div>
-          </div>
-          <button class="btn-outline">Modifica Massimali</button>
-        </div>
-      </div>
-
-      <!-- Azioni Rapide -->
-      <div class="quick-actions-grid">
-        <button class="action-tile">
-          <span class="material-symbols-outlined tile-icon">file_download</span>
-          <span class="tile-text">Estratto Conto</span>
-        </button>
-        <button class="action-tile">
-          <span class="material-symbols-outlined tile-icon">settings</span>
-          <span class="tile-text">Gestisci</span>
-        </button>
-      </div>
-
-      <!-- Banner Sicurezza -->
-      <div class="security-banner">
-        <div class="banner-image"></div>
-        <div class="banner-overlay">
-          <p class="banner-text">Protezione Nexus Secure attiva 24/7</p>
-        </div>
-      </div>
+      <!-- (Il resto del contenuto della tua sidebar) -->
     </aside>
 
   </div>
 </main>
 
-<!-- Bottom Navigation Bar (Mobile Only) -->
-<nav class="bottom-nav">
-  <a class="nav-item" href="#">
-    <span class="material-symbols-outlined">dashboard</span>
-    <span class="nav-label">Dashboard</span>
-  </a>
-  <a class="nav-item" href="#">
-    <span class="material-symbols-outlined">payments</span>
-    <span class="nav-label">Transfer</span>
-  </a>
-  <a class="nav-item active-nav-box" href="#">
-    <span class="material-symbols-outlined filled-icon">account_balance_wallet</span>
-    <span class="nav-label">Accounts</span>
-  </a>
-  <a class="nav-item" href="#">
-    <span class="material-symbols-outlined">person</span>
-    <span class="nav-label">Profile</span>
-  </a>
-</nav>
+<!-- BOTTOM SHEET: Modale per cambiare conto -->
+@if (isModalOpen()) {
+  <div class="bottom-sheet-backdrop" (click)="closeModal()">
+    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title">Seleziona Conto</h3>
+      
+      <div class="sheet-list">
+        @for (acc of accounts(); track acc.id) {
+          <div class="sheet-item" (click)="selectAccount(acc)">
+            <div>
+              <div style="font-weight: 600;">{{ acc.tipoConto }}</div>
+              <div style="font-size: 0.85em; opacity: 0.7;">{{ acc.iban }}</div>
+            </div>
+            @if (account()?.id === acc.id) {
+              <span class="material-symbols-outlined filled-icon" style="color: var(--primary);">check_circle</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

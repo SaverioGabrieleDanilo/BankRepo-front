@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { KeycloakService } from '../../core/auth/keycloak.service';
 
@@ -19,26 +19,43 @@ interface UserProfile {
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
-export class ProfilePage {
+export class ProfilePage implements OnInit {
   private readonly keycloakService = inject(KeycloakService);
 
-  // --- SIGNALS DI STATO ---
-  // Carichiamo i dati utente (in un'app reale arriverebbero da un Service tramite API)
+  // Inizializziamo con valori vuoti
   user = signal<UserProfile>({
-    name: 'Marco',
-    surname: 'Rossi',
-    email: 'marco.rossi@nexus-bank.com',
-    username: '@marcorossi88',
-    joinedDate: '12 Maggio 2021',
+    name: '',
+    surname: '',
+    email: '',
+    username: '',
+    joinedDate: 'N.D.', 
     status: 'ATTIVO'
   });
+
+  ngOnInit(): void {
+    // 1. Leggiamo il valore corrente dal Signal del servizio (con le parentesi!)
+    const profile = this.keycloakService.userProfile();
+
+    // 2. Se esiste un profilo, aggiorniamo il nostro signal locale
+    if (profile) {
+      this.user.update(current => ({
+        ...current,
+        name: profile.firstName ?? '',
+        surname: profile.lastName ?? '',
+        email: profile.email ?? '',
+        username: profile.username ?? ''
+      }));
+    } else {
+      console.warn('Il profilo utente non è ancora disponibile nel KeycloakService.');
+    }
+  }
 
   // Gestione stato UI
   isHovering = signal<boolean>(false);
 
   // --- LOGICA DI NAVIGAZIONE E AZIONI ---
   onHome(): void {
-    window.location.href = '/dashboard'; // Oppure router.navigate(['/dashboard'])
+    window.location.href = '/dashboard';
   }
 
   editProfile(): void {
@@ -56,8 +73,13 @@ export class ProfilePage {
     }
   }
 
-  // Esempio di gestione interazione sicurezza
   navigateToSecurity(section: string): void {
     console.log(`Navigazione verso la sezione: ${section}`);
   }
+
+
+  // // Creiamo un getter che il template può leggere
+  // get userProfile() {
+  //   return this.keycloakService.userProfile();
+  // }
 }

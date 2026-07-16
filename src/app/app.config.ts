@@ -7,6 +7,9 @@ import { routes } from './app.routes';
 import { KeycloakService } from './core/auth/keycloak.service';
 import { authInterceptor } from './core/auth/auth.interceptor';
 
+import { registerLocaleData } from '@angular/common';
+import localeIt from '@angular/common/locales/it';
+registerLocaleData(localeIt);
 export const appConfig: ApplicationConfig = {
   providers: [
     // 🚀 Attiva il Change Detection senza Zone.js
