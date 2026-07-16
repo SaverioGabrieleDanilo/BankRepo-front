@@ -6,14 +6,14 @@
       <label for="source_account">Source Account</label>
       <div class="input-container">
         <select id="source_account" class="form-control" [(ngModel)]="sourceAccount" name="source">
-          <option value="Nexus Current Account">Nexus Current Account (**** 4432)</option>
-          <option value="Nexus High-Yield Savings">Nexus High-Yield Savings (**** 8812)</option>
-          <option value="Nexus Business Pro">Nexus Business Pro (**** 0091)</option>
+          @for (acc of myAccounts(); track acc.id) {
+            <option [ngValue]="acc">{{ acc.tipoConto }} ({{ acc.iban | slice:-4 }})</option>
+          }
         </select>
         <span class="material-symbols-outlined select-icon">expand_more</span>
       </div>
       <div class="field-hint text-right">
-        Available: <span class="highlight-text">€ 14,250.00</span>
+        Available: <span class="highlight-text">{{ sourceAccount()?.saldoDisponibile | currency:'EUR' }}</span>
       </div>
     </div>
 
@@ -23,7 +23,7 @@
       [(recipientName)]="recipientName"
       [(recipientIban)]="recipientIban"
       [(reason)]="reason"
-      [internalAccounts]="internalAccounts"
+      [internalAccounts]="internalAccounts()"
       [externalContacts]="externalContacts">
     </app-recipient-selector>
 

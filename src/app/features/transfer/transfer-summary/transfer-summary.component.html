@@ -74,7 +74,7 @@
           </div>
           <div class="header-text">
             <span class="card-label">Conto di Addebito</span>
-            <h4>{{ data.source }}</h4>
+            <h4>{{ data.sourceLabel }}</h4>
           </div>
         </div>
         <div class="details-grid">
@@ -102,6 +102,14 @@
       </div>
 
     </div>
+
+    <!-- Errore Operazione -->
+    @if (errorMessage(); as error) {
+      <div class="error-banner" role="alert">
+        <span class="material-symbols-outlined">error</span>
+        <p>{{ error }}</p>
+      </div>
+    }
 
     <!-- Pulsanti di Azione -->
     <div class="actions-stack">

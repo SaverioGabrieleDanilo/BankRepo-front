@@ -1,0 +1,401 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+// Colori badge di rischio: non presenti nella palette M3 dei token, aggiunti localmente
+$risk-low-bg: #d1fae5;
+$risk-low-text: #065f46;
+$risk-medium-bg: #fef9c3;
+$risk-medium-text: #854d0e;
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+}
+
+// Struttura Header Statica Superiore
+.app-header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  background-color: t.$surface-container-lowest;
+  border-bottom: 1px solid t.$outline-variant;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 t.$margin-mobile;
+  box-sizing: border-box;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: t.$gutter;
+  }
+
+  .header-title {
+    font-size: t.$font-title-lg;
+    font-weight: 600;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  .btn-icon {
+    background: transparent;
+    border: none;
+    color: t.$primary;
+    cursor: pointer;
+    padding: t.$base-space;
+    display: flex;
+    transition: transform 0.15s ease;
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: t.$secondary-container;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .avatar--initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: t.$on-secondary-container;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+}
+
+// Layout Principale Corpo Pagina
+.main-container {
+  max-width: t.$container-max-width;
+  margin: 0 auto;
+  padding: (t.$base-space * 3) t.$margin-mobile 112px t.$margin-mobile;
+  box-sizing: border-box;
+}
+
+// Card Riepilogo KPI
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: t.$gutter;
+  margin-bottom: (t.$base-space * 4);
+}
+
+.summary-card {
+  background-color: t.$surface-container-low;
+  border: 1px solid rgba(t.$outline-variant, 0.3);
+  border-radius: 12px;
+  padding: t.$gutter;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .summary-label {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+
+  .summary-value-block {
+    margin-top: t.$base-space;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .summary-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: t.$primary;
+    line-height: 40px;
+  }
+
+  .summary-delta {
+    font-size: t.$font-label-md;
+    color: #059669;
+  }
+
+  .summary-target {
+    font-size: t.$font-label-md;
+    color: t.$on-tertiary-container;
+  }
+}
+
+// Header Sezione Coda
+.queue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: t.$gutter;
+
+  .queue-title {
+    font-size: t.$font-title-lg;
+    font-weight: 500;
+    color: t.$on-surface;
+    margin: 0;
+  }
+
+  .btn-text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    color: t.$primary;
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+    cursor: pointer;
+
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+  }
+}
+
+// Lista Card Approvazioni
+.approval-list {
+  display: flex;
+  flex-direction: column;
+  gap: t.$gutter;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.approval-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid rgba(t.$outline-variant, 0.5);
+  border-radius: 12px;
+  padding: t.$gutter;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.4s ease-out forwards;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.high-risk {
+    border-color: rgba(t.$error, 0.3);
+  }
+
+  &.removing {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.approval-main {
+  display: flex;
+  align-items: flex-start;
+  gap: t.$gutter;
+}
+
+.approval-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: t.$surface-container;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.approval-avatar--initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: t.$on-surface-variant;
+  font-weight: 600;
+}
+
+.approval-info {
+  flex: 1;
+}
+
+.approval-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.approval-name {
+  font-size: t.$font-title-md;
+  font-weight: 600;
+  color: t.$on-surface;
+  margin: 0;
+}
+
+.approval-type {
+  font-size: t.$font-body-md;
+  color: t.$on-surface-variant;
+  margin: 4px 0 0 0;
+}
+
+.risk-badge {
+  padding: 4px t.$base-space;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+
+  &.risk-low {
+    background-color: $risk-low-bg;
+    color: $risk-low-text;
+  }
+
+  &.risk-medium {
+    background-color: $risk-medium-bg;
+    color: $risk-medium-text;
+  }
+
+  &.risk-high {
+    background-color: t.$error-container;
+    color: t.$on-error-container;
+  }
+}
+
+.approval-actions {
+  display: flex;
+  gap: (t.$base-space * 1.5);
+  margin-top: t.$gutter;
+  padding-top: t.$gutter;
+  border-top: 1px solid rgba(t.$outline-variant, 0.2);
+
+  button {
+    flex: 1;
+    padding: (t.$base-space * 1.25) 0;
+    border-radius: 8px;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .btn-approve {
+    background-color: t.$primary;
+    color: t.$on-primary;
+    border: none;
+  }
+
+  .btn-reject {
+    background: transparent;
+    color: t.$error;
+    border: 1px solid t.$error;
+
+    &:hover {
+      background-color: rgba(t.$error-container, 0.2);
+    }
+  }
+}
+
+.empty-state {
+  padding: (t.$base-space * 4);
+  text-align: center;
+  color: t.$on-surface-variant;
+
+  .empty-icon {
+    font-size: 40px;
+    margin-bottom: t.$base-space;
+  }
+
+  .empty-text {
+    font-size: t.$font-body-lg;
+    margin: 0;
+  }
+}
+
+// Barra Navigazione Inferiore
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: t.$base-space t.$margin-mobile;
+  padding-bottom: max(t.$base-space, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background-color: t.$surface-container-low;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    color: t.$on-surface-variant;
+    padding: t.$base-space t.$gutter;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:active {
+      transform: scale(0.9);
+    }
+  }
+
+  .nav-label {
+    font-size: t.$font-label-md;
+    margin-top: 2px;
+  }
+
+  .active-nav-box {
+    background-color: t.$primary-container;
+    color: t.$on-primary-container;
+    border-radius: 9999px;
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .nav-label {
+      font-weight: 700;
+    }
+  }
+}
+
+@include bp.respond-to('md') {
+  .main-container {
+    padding: (t.$base-space * 4) t.$margin-desktop 112px t.$margin-desktop;
+  }
+}

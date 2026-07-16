@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 
 // --- INTERFACCE ---
 export interface Conto {
@@ -10,17 +11,6 @@ export interface Conto {
   saldoDisponibile: number;
   saldoContabile: number;
   interessiMaturati: number;
-}
-
-// L'interfaccia di ciò che arriva dal Server (API)
-export interface ApiTransaction {
-  transactionId: number;
-  iban: string;
-  type: string;
-  amount: number;
-  fee: number;
-  status: string;
-  timestamp: string;
 }
 
 // L'interfaccia di ciò che usa il tuo componente
@@ -42,6 +32,37 @@ interface ApiConto {
   statusName: string;
 }
 
+// GET /api/conti/{id}/transazioni ritorna una Page<TransactionAdminResponse>
+interface ApiPage<T> {
+  content: T[];
+}
+
+interface ApiAccountTransaction {
+  id: number;
+  type: string;
+  amount: number;
+  status: string;
+  description: string | null;
+  transactionDate: string;
+  payerIban: string | null;
+  payeeIban: string | null;
+}
+
+const TYPE_ICON: Record<string, string> = {
+  BONIFICO: 'sync_alt',
+  GIROCONTO: 'sync_alt',
+  VERSAMENTO: 'savings',
+  PRELIEVO: 'atm',
+};
+
+export interface AccountLimits {
+  accountId: number;
+  dailyWithdrawalLimit: number;
+  singleTransactionLimit: number;
+  monthlyTransferLimit: number;
+  dailyWithdrawalUsed: number;
+  monthlyTransferUsed: number;
+}
 
 // --- SERVICE ---
 @Injectable({
@@ -49,11 +70,10 @@ interface ApiConto {
 })
 export class AccountDetailsService {
   private http = inject(HttpClient);
-  // Sostituisci con il tuo environment o la url corretta
-  private baseUrl = 'http://localhost:8080'; 
+  private baseUrl = environment.apiUrl;
 
-  getUserAccounts(): Observable<any[]> {
-    return this.http.get<ApiConto[]>(`${this.baseUrl}/api/conti/user-accounts`).pipe(
+  getUserAccounts(): Observable<Conto[]> {
+    return this.http.get<ApiConto[]>(`${this.baseUrl}/conti/user-accounts`).pipe(
       map(data => data.map(item => ({
         id: item.id,
         iban: item.iban,
@@ -65,23 +85,30 @@ export class AccountDetailsService {
     );
   }
 
- getUserTransfers(iban: string): Observable<Transaction[]> {
-  return this.http.post<ApiTransaction[]>(
-    `${this.baseUrl}/api/transactions/bank-account-transfers`, 
-    { iban }
-  ).pipe(
-    map((apiData: ApiTransaction[]) => {
-      // Trasformiamo i dati del server in dati per la UI
-      return apiData.map(item => ({
-        id: item.transactionId,
-        title: item.type, // "BONIFICO"
-        category: 'Uscite', // Logica di default, puoi personalizzarla
-        date: new Date(item.timestamp).toLocaleDateString('it-IT'),
-        tags: 'Trasferimento',
-        amount: -Math.abs(item.amount), // Mettiamo il meno perché sono bonifici
-        icon: 'payments'
-      } as Transaction));
-    })
-  );
-}
+  // Il backend non identifica le transazioni per IBAN ma per id del conto:
+  // GET /api/conti/{id}/transazioni. ownIban serve solo lato client per
+  // capire se una transazione e' entrata o uscita rispetto a QUESTO conto.
+  getUserTransfers(accountId: number, ownIban: string): Observable<Transaction[]> {
+    return this.http.get<ApiPage<ApiAccountTransaction>>(
+      `${this.baseUrl}/conti/${accountId}/transazioni`,
+      { params: { page: 0, size: 50 } }
+    ).pipe(
+      map(pageResult => pageResult.content.map(item => {
+        const incoming = item.payeeIban === ownIban;
+        return {
+          id: item.id,
+          title: item.description?.trim() || item.type,
+          category: incoming ? 'Entrate' : 'Uscite',
+          date: new Date(item.transactionDate).toLocaleDateString('it-IT'),
+          tags: item.type,
+          amount: incoming ? Math.abs(item.amount) : -Math.abs(item.amount),
+          icon: TYPE_ICON[item.type] ?? 'payments',
+        } satisfies Transaction;
+      }))
+    );
+  }
+
+  getLimits(accountId: number): Observable<AccountLimits> {
+    return this.http.get<AccountLimits>(`${this.baseUrl}/conti/${accountId}/limits`);
+  }
 }

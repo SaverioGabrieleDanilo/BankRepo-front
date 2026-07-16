@@ -1,0 +1,78 @@
+<!-- Top AppBar -->
+<header class="app-header">
+  <div class="header-left">
+    <button class="material-symbols-outlined btn-icon">menu</button>
+    <h1 class="header-title">Nexus Admin</h1>
+  </div>
+  <div class="header-right">
+    <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
+  </div>
+</header>
+
+<!-- Main Container -->
+<main class="main-container">
+  <!-- Card Riepilogo -->
+  <section class="summary-grid">
+    <div class="summary-card">
+      <span class="summary-label">Total Pending</span>
+      <div class="summary-value-block">
+        <span class="summary-value">{{ totalPending() }}</span>
+        <span class="summary-delta">+{{ pendingToday() }} today</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Header Coda -->
+  <div class="queue-header">
+    <h2 class="queue-title">Queue</h2>
+    <button class="btn-text">
+      <span class="material-symbols-outlined">filter_list</span>
+      Filter
+    </button>
+  </div>
+
+  <!-- Lista Approvazioni -->
+  <div class="approval-list">
+    @for (approval of approvals(); track approval.id; let i = $index) {
+      <div
+        class="approval-card"
+        [class.removing]="isRemoving(approval.id)"
+        [style.animation-delay.ms]="i * 100">
+        <div class="approval-main">
+          <div class="approval-avatar approval-avatar--initials">{{ approval.initials }}</div>
+          <div class="approval-info">
+            <div class="approval-header-row">
+              <div>
+                <h3 class="approval-name">{{ approval.name }}</h3>
+                <p class="approval-type">{{ approval.accountType }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="approval-actions">
+          <button class="btn-approve" [disabled]="isRemoving(approval.id)" (click)="approve(approval.id)">Approve</button>
+          <button class="btn-reject" [disabled]="isRemoving(approval.id)" (click)="reject(approval.id)">Reject</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <span class="material-symbols-outlined empty-icon">task_alt</span>
+        <p class="empty-text">{{ isLoading() ? 'Caricamento...' : 'Nessuna richiesta in attesa di approvazione.' }}</p>
+      </div>
+    }
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  @for (tab of navTabs; track tab.path) {
+    <a
+      class="nav-item"
+      [routerLink]="tab.path"
+      routerLinkActive="active-nav-box"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <span class="material-symbols-outlined">{{ tab.icon }}</span>
+      <span class="nav-label">{{ tab.label }}</span>
+    </a>
+  }
+</nav>

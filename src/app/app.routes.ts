@@ -74,18 +74,38 @@ export const routes: Routes = [
     loadComponent: () => import('./features/account/account.component').then((m) => m.AccountPage),
     title: 'Conti - Mia Applicazione', // Corretto
   },
+  {
+    path: 'employee',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/employee/employee.component').then((m) => m.EmployeePage),
+    data: { showHeader: false, showNav: false },
+    title: 'Gestione Approvazioni - Mia Applicazione',
+  },
+  {
+    path: 'employee/dashboard',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/employee/employee-dashboard/employee-dashboard.component').then((m) => m.EmployeeDashboardPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Dashboard Amministrazione - Mia Applicazione',
+  },
+  {
+    path: 'employee/users',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/employee/employee-users/employee-users.component').then((m) => m.EmployeeUsersPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Gestione Utenti - Mia Applicazione',
+  },
+  {
+    path: 'employee/account-limits',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/employee/employee-account-limits/employee-account-limits.component').then(
+        (m) => m.EmployeeAccountLimitsPage
+      ),
+    data: { showHeader: false, showNav: false },
+    title: 'Limiti Conto - Mia Applicazione',
+  },
 ];
-
-  //   // 3. Esempio di rotta protetta da mostrare dopo il login
-  //   {
-  //     path: 'dashboard',
-  //     loadComponent: () => import('./dashboard/dashboard.component').then(m => m.DashboardComponent),
-  //     title: 'Dashboard'
-  //   },
-
-  //   // 4. Wildcard route: Gestione dell'errore 404 (Pagina non trovata)
-  //   {
-  //     path: '**',
-  //     loadComponent: () => import('./shared/not-found/not-found.component').then(m => m.NotFoundComponent)
-  //   }
 

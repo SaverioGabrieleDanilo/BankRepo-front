@@ -1,7 +1,9 @@
 import { Injectable, signal } from '@angular/core';
 
 export interface TransferData {
-  source: string;
+  sourceAccountId: number;
+  sourceIban: string;
+  sourceLabel: string;
   isInternalTransfer: boolean;
   recipientName: string;
   recipientIban: string;

@@ -1,0 +1,117 @@
+<!-- Top AppBar -->
+<header class="app-header">
+  <div class="header-left">
+    <span class="material-symbols-outlined menu-icon">menu</span>
+    <h1 class="header-title">Nexus Admin</h1>
+  </div>
+  <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
+</header>
+
+<!-- Main Container -->
+<main class="main-container">
+  <!-- Identita' Conto -->
+  <section class="identity-card">
+    <span class="identity-label">Configure Account Limits</span>
+
+    <div class="form-field">
+      <label class="form-label" for="account-select">Account</label>
+      <select
+        id="account-select"
+        class="form-input"
+        [ngModel]="selectedAccountId()"
+        (ngModelChange)="onSelectAccount($event)">
+        @for (acc of accounts(); track acc.id) {
+          <option [ngValue]="acc.id">{{ acc.ownerFullName }} - {{ acc.iban }}</option>
+        }
+      </select>
+    </div>
+
+    @if (selectedAccount(); as acc) {
+      <h2 class="identity-name">{{ acc.ownerFullName }}</h2>
+      <div class="identity-iban">
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+        <span>{{ acc.iban }}</span>
+      </div>
+    }
+  </section>
+
+  @if (errorMessage(); as error) {
+    <div class="warning-card">
+      <span class="material-symbols-outlined warning-icon">error</span>
+      <p class="warning-text">{{ error }}</p>
+    </div>
+  }
+
+  <!-- Form Limiti -->
+  <section class="limits-form">
+    <div class="form-field">
+      <label class="form-label" for="single-limit">Single Transaction Limit</label>
+      <div class="input-wrapper">
+        <span class="currency-symbol">&euro;</span>
+        <input
+          id="single-limit"
+          class="form-input"
+          type="number"
+          [value]="singleTransactionLimit()"
+          (input)="onSingleLimitInput($event)" />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="form-label" for="daily-limit">Daily Withdrawal Limit</label>
+      <div class="input-wrapper">
+        <span class="currency-symbol">&euro;</span>
+        <input
+          id="daily-limit"
+          class="form-input"
+          type="number"
+          [value]="dailyWithdrawalLimit()"
+          (input)="onDailyLimitInput($event)" />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="form-label" for="monthly-limit">Monthly Transfer Limit</label>
+      <div class="input-wrapper">
+        <span class="currency-symbol">&euro;</span>
+        <input
+          id="monthly-limit"
+          class="form-input"
+          type="number"
+          [value]="monthlyTransferLimit()"
+          (input)="onMonthlyLimitInput($event)" />
+      </div>
+    </div>
+
+    <!-- Avviso Protocollo di Sicurezza -->
+    <div class="warning-card">
+      <span class="material-symbols-outlined warning-icon">warning</span>
+      <div>
+        <p class="warning-title">Security Protocol Required</p>
+        <p class="warning-text">
+          Limit increases above &euro;10,000 require Secondary Supervisor Authorization and a recorded verbal
+          confirmation from the customer via secure line.
+        </p>
+      </div>
+    </div>
+
+    <button class="btn-save" [disabled]="isSaving()" (click)="saveChanges()">
+      <span class="material-symbols-outlined">{{ isSaved() ? 'check_circle' : 'save' }}</span>
+      {{ isSaving() ? 'Updating...' : isSaved() ? 'Changes Saved' : 'Save Changes' }}
+    </button>
+  </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  @for (tab of navTabs; track tab.path) {
+    <a
+      class="nav-item"
+      [routerLink]="tab.path"
+      routerLinkActive="active-nav-box"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <span class="material-symbols-outlined">{{ tab.icon }}</span>
+      <span class="nav-label">{{ tab.label }}</span>
+    </a>
+  }
+</nav>

@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 import { TransactionResponse } from '../activity-item/activity-item.component';
 
 // Spostata qui per pulizia architetturale
@@ -21,9 +22,8 @@ export interface BankAccountBackend {
 export class DashboardService {
   private http = inject(HttpClient);
 
-  // NOTA: Adatta questi URL se differiscono da quelli reali del tuo backend
-  private readonly accountsUrl = 'http://localhost:8080/api/conti/user-accounts';
-  private readonly transactionsUrl = 'http://localhost:8080/api/transactions/user-transfers';
+  private readonly accountsUrl = `${environment.apiUrl}/conti/user-accounts`;
+  private readonly transactionsUrl = `${environment.apiUrl}/transactions/user-transfers`;
 
   getAccounts(): Observable<BankAccountBackend[]> {
     return this.http.get<BankAccountBackend[]>(this.accountsUrl);

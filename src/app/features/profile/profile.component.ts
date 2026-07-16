@@ -1,6 +1,7 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { KeycloakService } from '../../core/auth/keycloak.service';
+import { UserService } from '../../core/services/user.service';
 
 // Interfaccia per i dati utente
 interface UserProfile {
@@ -9,7 +10,7 @@ interface UserProfile {
   email: string;
   username: string;
   joinedDate: string;
-  status: 'ATTIVO' | 'SOSPESO';
+  status: 'ATTIVO' | 'SOSPESO' | 'CHIUSO';
 }
 
 @Component({
@@ -21,6 +22,7 @@ interface UserProfile {
 })
 export class ProfilePage implements OnInit {
   private readonly keycloakService = inject(KeycloakService);
+  private readonly userService = inject(UserService);
 
   // Inizializziamo con valori vuoti
   user = signal<UserProfile>({
@@ -28,15 +30,16 @@ export class ProfilePage implements OnInit {
     surname: '',
     email: '',
     username: '',
-    joinedDate: 'N.D.', 
+    joinedDate: 'N.D.',
     status: 'ATTIVO'
   });
 
-  ngOnInit(): void {
-    // 1. Leggiamo il valore corrente dal Signal del servizio (con le parentesi!)
-    const profile = this.keycloakService.userProfile();
+  isLoading = signal<boolean>(true);
 
-    // 2. Se esiste un profilo, aggiorniamo il nostro signal locale
+  ngOnInit(): void {
+    // 1. Leggiamo subito il valore corrente dal Signal di Keycloak, cosi'
+    // il nome/email compaiono senza attendere la risposta del backend.
+    const profile = this.keycloakService.userProfile();
     if (profile) {
       this.user.update(current => ({
         ...current,
@@ -48,6 +51,27 @@ export class ProfilePage implements OnInit {
     } else {
       console.warn('Il profilo utente non è ancora disponibile nel KeycloakService.');
     }
+
+    // 2. Poi carichiamo dal nostro backend i campi che Keycloak non conosce
+    // (stato conto, data di iscrizione), sovrascrivendo nome/cognome/email
+    // con la fonte autoritativa del gestionale.
+    this.userService.getMe().subscribe({
+      next: (me) => {
+        this.user.set({
+          name: me.firstName,
+          surname: me.lastName,
+          email: me.email,
+          username: me.username,
+          joinedDate: new Date(me.createdAt).toLocaleDateString('it-IT'),
+          status: me.status,
+        });
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        console.error('Impossibile caricare il profilo dal backend:', err);
+        this.isLoading.set(false);
+      },
+    });
   }
 
   // Gestione stato UI
@@ -76,10 +100,4 @@ export class ProfilePage implements OnInit {
   navigateToSecurity(section: string): void {
     console.log(`Navigazione verso la sezione: ${section}`);
   }
-
-
-  // // Creiamo un getter che il template può leggere
-  // get userProfile() {
-  //   return this.keycloakService.userProfile();
-  // }
 }

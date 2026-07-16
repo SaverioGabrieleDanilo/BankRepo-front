@@ -34,7 +34,7 @@ export class TransferSuccessPage implements AfterViewInit {
       reference: 'TRX-' + Math.random().toString(36).substring(2, 10).toUpperCase(),
       recipientName: data.recipientName,
       recipientIban: data.recipientIban || 'Internal Account',
-      sourceAccount: data.source,
+      sourceAccount: data.sourceLabel,
       type: data.isInternalTransfer ? 'Internal Transfer' : 'Instant Transfer',
       reason: data.reason
     };

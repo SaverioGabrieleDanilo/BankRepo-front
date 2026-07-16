@@ -1,23 +1,25 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe, SlicePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TransferStateService, TransferData } from '../services/transfer-state.service';
+import { AccountDetailsService, Conto } from '../../account-details/services/account_details.service';
 
 // --- IMPORT DEI SOTTO-COMPONENTI ---
-import {RecipientSelector} from './recipient-selector/recipient-selector.component'
+import { RecipientSelector, Contact } from './recipient-selector/recipient-selector.component'
 import { AmountInputComponent } from './amount-input/amount-input.component';
 import { AdvancedOptionsComponent } from './advanced-options/advanced-options.component';
 
 @Component({
   selector: 'app-transfer-data',
   standalone: true,
-  // Aggiungiamo i componenti all'array degli imports
   imports: [
-    CommonModule, 
-    FormsModule, 
-    RecipientSelector, 
-    AmountInputComponent, 
+    CommonModule,
+    CurrencyPipe,
+    SlicePipe,
+    FormsModule,
+    RecipientSelector,
+    AmountInputComponent,
     AdvancedOptionsComponent
   ],
   templateUrl: './transfer-data.component.html',
@@ -26,71 +28,85 @@ import { AdvancedOptionsComponent } from './advanced-options/advanced-options.co
 export class TransferDataPage implements OnInit {
   // --- INIEZIONE DIPENDENZE ---
   private transferState = inject(TransferStateService);
+  private accountService = inject(AccountDetailsService);
   private router = inject(Router);
 
+  // --- CONTI REALI DELL'UTENTE ---
+  myAccounts = signal<Conto[]>([]);
+  isLoadingAccounts = signal<boolean>(true);
+
   // --- STATO DEL FORM (Sincronizzato con i figli tramite model()) ---
-  sourceAccount = signal<string>('Nexus Current Account');
+  sourceAccount = signal<Conto | null>(null);
   isInternalTransfer = signal<boolean>(false);
   recipientName = signal<string>('');
   recipientIban = signal<string>('');
   amount = signal<number | null>(null);
   reason = signal<string>('');
 
-  // --- DATI MOCK (Passati al figlio recipient-selector) ---
-  internalAccounts = [
-    { name: 'Nexus Savings', iban: 'IT00 X 0000 00000 8812' },
-    { name: 'Nexus Family Joint', iban: 'IT00 X 0000 00000 4599' },
-  ];
+  // Conti interni disponibili come destinazione di un giroconto: tutti i
+  // conti dell'utente tranne quello di addebito selezionato.
+  internalAccounts = computed<Contact[]>(() =>
+    this.myAccounts()
+      .filter((acc) => acc.id !== this.sourceAccount()?.id)
+      .map((acc) => ({ name: acc.tipoConto, iban: acc.iban }))
+  );
 
-  externalContacts = [
-    { name: 'Mario Rossi', iban: 'IT12 A 1234 56789 000000000000' },
-    { name: 'Luigi Verdi', iban: 'IT98 B 9876 54321 111111111111' },
-    { name: 'Acme Corp', iban: 'DE89 3704 0044 0532 0130 00' },
-  ];
+  // Nessuna rubrica contatti esterni esiste sul backend: l'IBAN esterno va
+  // inserito manualmente (il campo di input lo supporta gia').
+  externalContacts: Contact[] = [];
 
   // --- DERIVAZIONI VALIDAZIONE ---
   isFormValid = computed(() => {
     const name = this.recipientName().trim();
-    const iban = this.recipientIban().replace(/\s/g, '').toUpperCase(); // Rimuove gli spazi per validarlo
-    const amount = this.amount();
+    const iban = this.recipientIban().replace(/\s/g, '').toUpperCase();
+    const amountValue = this.amount();
+    const source = this.sourceAccount();
 
-    // Regole di validazione:
     const isNameValid = name.length >= 2;
-    // Regex per IBAN: 2 lettere (es. IT), 2 numeri, e poi dai 11 ai 30 caratteri alfanumerici
     const isIbanValid = /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban);
-    const isAmountValid = amount !== null && amount > 0 && amount <= 5000;
+    const isAmountValid = amountValue !== null && amountValue > 0 && amountValue <= 5000;
 
-    return isNameValid && isIbanValid && isAmountValid;
+    return !!source && isNameValid && isIbanValid && isAmountValid;
   });
 
-  // --- RECUPERO DATI PRECEDENTI ---
   ngOnInit() {
-    const datiSalvati = this.transferState.transferData();
+    this.accountService.getUserAccounts().subscribe({
+      next: (accounts) => {
+        this.myAccounts.set(accounts);
+        this.isLoadingAccounts.set(false);
 
-    // Se l'utente torna indietro dal riepilogo, rimettiamo i dati nei Signal
-    // (I figli si aggiorneranno automaticamente grazie al two-way binding)
-    if (datiSalvati) {
-      this.sourceAccount.set(datiSalvati.source);
-      this.isInternalTransfer.set(datiSalvati.isInternalTransfer);
-      this.recipientName.set(datiSalvati.recipientName);
-      this.recipientIban.set(datiSalvati.recipientIban);
-      this.amount.set(datiSalvati.amount);
-      this.reason.set(datiSalvati.reason);
-    }
+        const datiSalvati = this.transferState.transferData();
+        if (datiSalvati) {
+          const acc = accounts.find((a) => a.id === datiSalvati.sourceAccountId) ?? accounts[0] ?? null;
+          this.sourceAccount.set(acc);
+          this.isInternalTransfer.set(datiSalvati.isInternalTransfer);
+          this.recipientName.set(datiSalvati.recipientName);
+          this.recipientIban.set(datiSalvati.recipientIban);
+          this.amount.set(datiSalvati.amount);
+          this.reason.set(datiSalvati.reason);
+        } else if (accounts.length > 0) {
+          this.sourceAccount.set(accounts[0]);
+        }
+      },
+      error: () => this.isLoadingAccounts.set(false),
+    });
   }
 
   // --- AZIONE PRINCIPALE ---
   proceedToSummary() {
+    const source = this.sourceAccount();
+    if (!source) return;
+
     const payload: TransferData = {
-      source: this.sourceAccount(),
+      sourceAccountId: source.id,
+      sourceIban: source.iban,
+      sourceLabel: source.tipoConto,
       isInternalTransfer: this.isInternalTransfer(),
       recipientName: this.recipientName(),
       recipientIban: this.recipientIban(),
       amount: this.amount(),
       reason: this.reason(),
     };
-
-    console.log('Navigating to summary with:', payload);
 
     this.transferState.setTransferData(payload);
     this.router.navigate(['/transfer/summary']);

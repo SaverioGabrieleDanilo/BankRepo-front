@@ -35,6 +35,23 @@
   }
 }
 
+/* --- ERRORE OPERAZIONE --- */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: t.$error-container;
+  color: t.$error;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0 1rem 1.5rem;
+
+  p {
+    margin: 0;
+    font-size: t.$font-body-md;
+  }
+}
+
 /* --- BENTO GRID SYSTEM --- */
 .bento-grid {
   display: grid;

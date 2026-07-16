@@ -1,0 +1,126 @@
+<!-- Top AppBar -->
+<header class="app-header">
+  <div class="header-left">
+    <button class="material-symbols-outlined btn-icon">menu</button>
+    <h1 class="header-title">Nexus Admin</h1>
+  </div>
+  <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
+</header>
+
+<!-- Main Container -->
+<main class="main-container">
+  <!-- Ricerca -->
+  <section class="search-section">
+    <span class="material-symbols-outlined search-icon">search</span>
+    <input
+      class="search-input"
+      type="text"
+      placeholder="Search by name or ID..."
+      aria-label="Search Customers"
+      [value]="searchTerm()"
+      (input)="onSearchInput($any($event.target).value)" />
+  </section>
+
+  <!-- Statistiche -->
+  <section class="stats-section">
+    <div class="stat-card-total">
+      <span class="stat-label">Total Users</span>
+      <span class="stat-value">{{ totalUsers() }}</span>
+    </div>
+    <div class="stat-side">
+      <div class="stat-row">
+        <span class="stat-row-label">Pending</span>
+        <span class="stat-row-value">{{ pendingCount() }}</span>
+      </div>
+      <div class="stat-row stat-row-blocked">
+        <span class="stat-row-label">Blocked</span>
+        <span class="stat-row-value">{{ blockedCount() }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Header Lista -->
+  <div class="list-header">
+    <h2 class="list-title">Recent Users</h2>
+    <button class="btn-filter">
+      <span class="material-symbols-outlined">filter_list</span>
+      Filter
+    </button>
+  </div>
+
+  <!-- Lista Utenti -->
+  <div class="customer-list">
+    @for (customer of filteredCustomers(); track customer.id) {
+      <div class="customer-row" (click)="openActions(customer)">
+        <div class="customer-main">
+          <div class="customer-avatar customer-avatar--initials">{{ customer.initials }}</div>
+          <div>
+            <p class="customer-name">{{ customer.name }}</p>
+            <p class="customer-code">{{ customer.customerCode }}</p>
+          </div>
+        </div>
+        <div class="customer-side">
+          <span
+            class="status-badge"
+            [class.status-active]="customer.status === 'active'"
+            [class.status-blocked]="customer.status === 'blocked'"
+            [class.status-pending]="customer.status === 'pending'">
+            {{ customer.status }}
+          </span>
+          <span class="material-symbols-outlined chevron">chevron_right</span>
+        </div>
+      </div>
+    } @empty {
+      <p class="empty-text">{{ isLoading() ? 'Caricamento...' : 'Nessun utente trovato.' }}</p>
+    }
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  @for (tab of navTabs; track tab.path) {
+    <a
+      class="nav-item"
+      [routerLink]="tab.path"
+      routerLinkActive="active-nav-box"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <span class="material-symbols-outlined">{{ tab.icon }}</span>
+      <span class="nav-label">{{ tab.label }}</span>
+    </a>
+  }
+</nav>
+
+<!-- Foglio Azioni Rapide -->
+@if (selectedCustomer(); as customer) {
+  <div class="scrim" (click)="closeActions()"></div>
+  <div class="action-sheet">
+    <div class="action-sheet-handle"></div>
+    <div class="action-sheet-header">
+      <div class="action-sheet-avatar">
+        <span class="material-symbols-outlined">person</span>
+      </div>
+      <div>
+        <h3 class="action-sheet-name">{{ customer.name }}</h3>
+        <p class="action-sheet-code">{{ customer.customerCode }}</p>
+      </div>
+    </div>
+    <div class="action-sheet-actions">
+      <button class="action-btn">
+        <span class="material-symbols-outlined">visibility</span>
+        View Profile
+      </button>
+      @if (customer.status !== 'blocked') {
+        <button class="action-btn action-btn-danger" (click)="suspend(customer)">
+          <span class="material-symbols-outlined">block</span>
+          Suspend
+        </button>
+      } @else {
+        <button class="action-btn action-btn-success" (click)="unblock(customer)">
+          <span class="material-symbols-outlined">verified_user</span>
+          Unblock
+        </button>
+      }
+      <button class="action-btn action-btn-cancel" (click)="closeActions()">Cancel</button>
+    </div>
+  </div>
+}

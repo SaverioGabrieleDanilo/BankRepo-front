@@ -30,16 +30,16 @@
         </div>
         <div class="balance-card__mid">
           <p>Saldo Disponibile</p>
-          <h2>€ 12.450,80</h2>
+          <h2>{{ account().availableBalance | currency:'EUR' }}</h2>
         </div>
         <div class="balance-card__footer">
           <div>
             <p>Saldo Contabile</p>
-            <p>€ 12.510,00</p>
+            <p>{{ account().accountingBalance | currency:'EUR' }}</p>
           </div>
           <div>
             <p>Interessi Maturati</p>
-            <p>€ 42,15</p>
+            <p>{{ account().interestEarned | currency:'EUR' }}</p>
           </div>
         </div>
       </div>
@@ -58,16 +58,20 @@
           <button>Vedi tutto <span class="material-symbols-outlined">chevron_right</span></button>
         </div>
         <div class="transaction-list">
-          <div class="tx-item">
-            <div class="tx-item__info">
-              <div class="tx-item__icon"><span class="material-symbols-outlined">shopping_bag</span></div>
-              <div>
-                <p>Amazon Retail IT</p>
-                <p>Oggi, 14:20</p>
+          @for (tx of recentTransactions(); track tx.id) {
+            <div class="tx-item">
+              <div class="tx-item__info">
+                <div class="tx-item__icon"><span class="material-symbols-outlined">{{ tx.icon }}</span></div>
+                <div>
+                  <p>{{ tx.title }}</p>
+                  <p>{{ tx.date }}</p>
+                </div>
               </div>
+              <p class="tx-item__amount">{{ tx.amount | currency:'EUR' }}</p>
             </div>
-            <p class="tx-item__amount">- € 89,90</p>
-          </div>
+          } @empty {
+            <p class="tx-item__empty">Nessuna transazione recente.</p>
+          }
         </div>
       </div>
     </section>
@@ -76,13 +80,18 @@
     <aside class="account-grid__sidebar">
       <div class="limits-card">
         <h3><span class="material-symbols-outlined">speed</span> Limiti del Conto</h3>
-        <div class="limit-bar">
-          <div class="limit-bar__text"><span>Singola Transazione</span><span>€ 1.000 / € 5.000</span></div>
-          <div class="progress">
-            <div [style.width.%]="transactionUsage()"></div>
+        @if (limits(); as l) {
+          <div class="limit-bar">
+            <div class="limit-bar__text"><span>Prelievo Giornaliero</span><span>{{ l.dailyWithdrawalUsed | currency:'EUR' }} / {{ l.dailyWithdrawalLimit | currency:'EUR' }}</span></div>
+            <div class="progress">
+              <div [style.width.%]="dailyWithdrawalUsage()"></div>
+            </div>
           </div>
-        </div>
-        <button class="btn-outline">Modifica Massimali</button>
+          <div class="limit-bar">
+            <div class="limit-bar__text"><span>Singola Transazione</span><span>{{ l.singleTransactionLimit | currency:'EUR' }}</span></div>
+          </div>
+        }
+        <button class="btn-outline" (click)="editLimits()">Modifica Massimali</button>
       </div>
 
       <div class="quick-actions">

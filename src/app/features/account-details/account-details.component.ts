@@ -49,15 +49,15 @@ export class AccountDetailsPage implements OnInit {
     this.account.set(acc);
     this.isSelectorOpen.set(false);
     this.isLoading.set(true);
-    this.loadTransfers(acc.iban);
+    this.loadTransfers(acc.id, acc.iban);
   }
 
   toggleSelector(): void {
     this.isSelectorOpen.update(v => !v);
   }
 
-  private loadTransfers(iban: string): void {
-    this.bankingService.getUserTransfers(iban).subscribe({
+  private loadTransfers(accountId: number, iban: string): void {
+    this.bankingService.getUserTransfers(accountId, iban).subscribe({
       next: (transfers) => {
         this.transactions.set(transfers);
         this.isLoading.set(false);
