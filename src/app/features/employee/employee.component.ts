@@ -3,6 +3,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AccountAdminService, BankAccountAdmin } from '../../core/services/account-admin.service';
 import { KeycloakService } from '../../core/auth/keycloak.service';
 import { EMPLOYEE_NAV_TABS } from './employee-nav';
+import { initialsOf } from './employee.utils';
+import { EmployeeAccountMenu } from './employee-account-menu/employee-account-menu.component';
 
 export interface AccountApproval {
   id: number;
@@ -12,18 +14,10 @@ export interface AccountApproval {
   openedToday: boolean;
 }
 
-function initialsOf(fullName: string): string {
-  const parts = fullName.trim().split(/\s+/);
-  return parts
-    .slice(0, 2)
-    .map((p) => p.charAt(0).toUpperCase())
-    .join('');
-}
-
 @Component({
   selector: 'app-employee',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu],
   templateUrl: './employee.component.html',
   styleUrls: ['./employee.component.scss'],
 })
@@ -45,6 +39,17 @@ export class EmployeePage implements OnInit {
   approvals = signal<AccountApproval[]>([]);
   isLoading = signal<boolean>(true);
   removingIds = signal<Set<number>>(new Set());
+  loadError = signal<string | null>(null);
+  actionError = signal<string | null>(null);
+
+  showTodayOnly = signal(false);
+  filteredApprovals = computed(() =>
+    this.showTodayOnly() ? this.approvals().filter((a) => a.openedToday) : this.approvals()
+  );
+
+  toggleTodayFilter(): void {
+    this.showTodayOnly.update((v) => !v);
+  }
 
   ngOnInit(): void {
     this.loadPendingApprovals();
@@ -52,6 +57,7 @@ export class EmployeePage implements OnInit {
 
   private loadPendingApprovals(): void {
     this.isLoading.set(true);
+    this.loadError.set(null);
     this.accountAdminService.getAccounts(0, 100).subscribe({
       next: (page) => {
         const today = new Date().toDateString();
@@ -69,7 +75,10 @@ export class EmployeePage implements OnInit {
         this.pendingToday.set(pending.filter((a) => a.openedToday).length);
         this.isLoading.set(false);
       },
-      error: () => this.isLoading.set(false),
+      error: () => {
+        this.isLoading.set(false);
+        this.loadError.set('Impossibile caricare le richieste di approvazione. Riprova più tardi.');
+      },
     });
   }
 
@@ -87,9 +96,17 @@ export class EmployeePage implements OnInit {
 
   private resolveApproval(id: number, approved: boolean): void {
     this.removingIds.update((ids) => new Set(ids).add(id));
+    this.actionError.set(null);
     this.accountAdminService.approve(id, approved).subscribe({
       next: () => this.removeFromQueue(id),
-      error: () => this.stopRemoving(id),
+      error: () => {
+        this.stopRemoving(id);
+        this.actionError.set(
+          approved
+            ? 'Impossibile approvare la richiesta. Riprova.'
+            : 'Impossibile rifiutare la richiesta. Riprova.'
+        );
+      },
     });
   }
 

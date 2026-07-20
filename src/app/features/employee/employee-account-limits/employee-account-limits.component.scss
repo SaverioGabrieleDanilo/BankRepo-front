@@ -15,7 +15,8 @@
   height: 64px;
   background-color: t.$surface-container-lowest;
   border-bottom: 1px solid t.$outline-variant;
-  z-index: 50;
+  // Sopra la bottom-nav (z-index 50): vedi nota in employee.component.scss.
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;

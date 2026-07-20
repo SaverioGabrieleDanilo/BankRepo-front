@@ -1,0 +1,121 @@
+@use 'tokens' as t;
+
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+}
+
+.menu-trigger {
+  background: transparent;
+  border: none;
+  color: t.$primary;
+  cursor: pointer;
+  padding: t.$base-space;
+  display: flex;
+  transition: transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 95;
+}
+
+// Tendina laterale da sinistra. Rimane sempre nel DOM (mai @if-ata) cosi' la
+// transizione di transform ha qualcosa da animare sia in apertura che in chiusura.
+.menu-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  max-width: 80vw;
+  background-color: t.$surface;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  padding: (t.$base-space * 4) (t.$base-space * 3);
+  box-sizing: border-box;
+  z-index: 96;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+
+  &.menu-drawer-open {
+    transform: translateX(0);
+  }
+}
+
+.menu-drawer-header {
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+  margin-bottom: (t.$base-space * 4);
+  padding-bottom: (t.$base-space * 3);
+  border-bottom: 1px solid t.$outline-variant;
+}
+
+.menu-drawer-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: t.$secondary-container;
+  color: t.$on-secondary-container;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: t.$font-title-md;
+  flex-shrink: 0;
+}
+
+.menu-drawer-name {
+  font-size: t.$font-title-md;
+  font-weight: 600;
+  color: t.$on-surface;
+  margin: 0;
+}
+
+.menu-drawer-role {
+  font-size: t.$font-body-md;
+  color: t.$on-surface-variant;
+  margin: 2px 0 0 0;
+}
+
+.menu-drawer-logout {
+  width: 100%;
+  height: 56px;
+  background-color: t.$surface-container-high;
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: t.$gutter;
+  font-size: t.$font-title-md;
+  font-weight: 500;
+  color: t.$error;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  .material-symbols-outlined {
+    color: t.$error;
+  }
+
+  &:hover {
+    background-color: t.$surface-container-highest;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

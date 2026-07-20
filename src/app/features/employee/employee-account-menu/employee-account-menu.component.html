@@ -1,0 +1,25 @@
+<button
+  class="menu-trigger material-symbols-outlined"
+  type="button"
+  (click)="toggle()"
+  aria-label="Apri menu"
+  [attr.aria-expanded]="isOpen()">
+  menu
+</button>
+
+@if (isOpen()) {
+  <div class="menu-scrim" (click)="close()"></div>
+}
+<aside class="menu-drawer" [class.menu-drawer-open]="isOpen()">
+  <div class="menu-drawer-header">
+    <div class="menu-drawer-avatar">{{ operatorInitials() }}</div>
+    <div>
+      <p class="menu-drawer-name">{{ operatorName() || 'Nexus Admin' }}</p>
+      <p class="menu-drawer-role">Operatore</p>
+    </div>
+  </div>
+  <button class="menu-drawer-logout" type="button" (click)="logout()">
+    <span class="material-symbols-outlined">logout</span>
+    Logout
+  </button>
+</aside>

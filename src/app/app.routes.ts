@@ -1,6 +1,7 @@
 // app.routes.ts
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
+import { employeeGuard } from './core/auth/employee.guard';
 
 export const routes: Routes = [
   // 1. Reindirizzamento automatico alla pagina di landing se il path è vuoto
@@ -76,14 +77,14 @@ export const routes: Routes = [
   },
   {
     path: 'employee',
-    canActivate: [authGuard],
+    canActivate: [authGuard, employeeGuard],
     loadComponent: () => import('./features/employee/employee.component').then((m) => m.EmployeePage),
     data: { showHeader: false, showNav: false },
     title: 'Gestione Approvazioni - Mia Applicazione',
   },
   {
     path: 'employee/dashboard',
-    canActivate: [authGuard],
+    canActivate: [authGuard, employeeGuard],
     loadComponent: () =>
       import('./features/employee/employee-dashboard/employee-dashboard.component').then((m) => m.EmployeeDashboardPage),
     data: { showHeader: false, showNav: false },
@@ -91,7 +92,7 @@ export const routes: Routes = [
   },
   {
     path: 'employee/users',
-    canActivate: [authGuard],
+    canActivate: [authGuard, employeeGuard],
     loadComponent: () =>
       import('./features/employee/employee-users/employee-users.component').then((m) => m.EmployeeUsersPage),
     data: { showHeader: false, showNav: false },
@@ -99,7 +100,7 @@ export const routes: Routes = [
   },
   {
     path: 'employee/account-limits',
-    canActivate: [authGuard],
+    canActivate: [authGuard, employeeGuard],
     loadComponent: () =>
       import('./features/employee/employee-account-limits/employee-account-limits.component').then(
         (m) => m.EmployeeAccountLimitsPage

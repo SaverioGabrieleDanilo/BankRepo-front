@@ -1,7 +1,7 @@
 <!-- Top AppBar -->
 <header class="app-header">
   <div class="header-left">
-    <button class="material-symbols-outlined btn-icon">menu</button>
+    <app-employee-account-menu />
     <h1 class="header-title">Nexus Admin</h1>
   </div>
   <div class="header-right">
@@ -11,6 +11,19 @@
 
 <!-- Main Container -->
 <main class="main-container">
+  @if (loadError(); as error) {
+    <div class="error-banner">
+      <span class="material-symbols-outlined error-icon">error</span>
+      <p class="error-text">{{ error }}</p>
+    </div>
+  }
+  @if (actionError(); as error) {
+    <div class="error-banner">
+      <span class="material-symbols-outlined error-icon">error</span>
+      <p class="error-text">{{ error }}</p>
+    </div>
+  }
+
   <!-- Card Riepilogo -->
   <section class="summary-grid">
     <div class="summary-card">
@@ -25,15 +38,15 @@
   <!-- Header Coda -->
   <div class="queue-header">
     <h2 class="queue-title">Queue</h2>
-    <button class="btn-text">
+    <button class="btn-text" [class.btn-text-active]="showTodayOnly()" (click)="toggleTodayFilter()">
       <span class="material-symbols-outlined">filter_list</span>
-      Filter
+      {{ showTodayOnly() ? 'Aperte oggi' : 'Filter' }}
     </button>
   </div>
 
   <!-- Lista Approvazioni -->
   <div class="approval-list">
-    @for (approval of approvals(); track approval.id; let i = $index) {
+    @for (approval of filteredApprovals(); track approval.id; let i = $index) {
       <div
         class="approval-card"
         [class.removing]="isRemoving(approval.id)"
@@ -57,7 +70,15 @@
     } @empty {
       <div class="empty-state">
         <span class="material-symbols-outlined empty-icon">task_alt</span>
-        <p class="empty-text">{{ isLoading() ? 'Caricamento...' : 'Nessuna richiesta in attesa di approvazione.' }}</p>
+        <p class="empty-text">
+          @if (isLoading()) {
+            Caricamento...
+          } @else if (showTodayOnly() && approvals().length > 0) {
+            Nessuna richiesta aperta oggi.
+          } @else {
+            Nessuna richiesta in attesa di approvazione.
+          }
+        </p>
       </div>
     }
   </div>

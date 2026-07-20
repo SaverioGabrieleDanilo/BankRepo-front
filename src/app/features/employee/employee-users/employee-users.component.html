@@ -1,7 +1,7 @@
 <!-- Top AppBar -->
 <header class="app-header">
   <div class="header-left">
-    <button class="material-symbols-outlined btn-icon">menu</button>
+    <app-employee-account-menu />
     <h1 class="header-title">Nexus Admin</h1>
   </div>
   <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
@@ -9,6 +9,13 @@
 
 <!-- Main Container -->
 <main class="main-container">
+  @if (loadError(); as error) {
+    <div class="error-banner">
+      <span class="material-symbols-outlined error-icon">error</span>
+      <p class="error-text">{{ error }}</p>
+    </div>
+  }
+
   <!-- Ricerca -->
   <section class="search-section">
     <span class="material-symbols-outlined search-icon">search</span>
@@ -42,10 +49,25 @@
   <!-- Header Lista -->
   <div class="list-header">
     <h2 class="list-title">Recent Users</h2>
-    <button class="btn-filter">
-      <span class="material-symbols-outlined">filter_list</span>
-      Filter
-    </button>
+    <div class="filter-wrapper">
+      <button class="btn-filter" [class.btn-filter-active]="statusFilter() !== 'all'" (click)="toggleFilterMenu()">
+        <span class="material-symbols-outlined">filter_list</span>
+        {{ statusFilterLabels[statusFilter()] }}
+      </button>
+      @if (isFilterMenuOpen()) {
+        <div class="filter-scrim" (click)="closeFilterMenu()"></div>
+        <div class="filter-dropdown">
+          @for (option of statusFilterOptions; track option) {
+            <button
+              class="filter-option"
+              [class.filter-option-active]="statusFilter() === option"
+              (click)="setStatusFilter(option)">
+              {{ statusFilterLabels[option] }}
+            </button>
+          }
+        </div>
+      }
+    </div>
   </div>
 
   <!-- Lista Utenti -->
@@ -71,7 +93,15 @@
         </div>
       </div>
     } @empty {
-      <p class="empty-text">{{ isLoading() ? 'Caricamento...' : 'Nessun utente trovato.' }}</p>
+      <p class="empty-text">
+        @if (isLoading()) {
+          Caricamento...
+        } @else if (statusFilter() !== 'all' || searchTerm()) {
+          Nessun utente corrisponde ai filtri.
+        } @else {
+          Nessun utente trovato.
+        }
+      </p>
     }
   </div>
 </main>
@@ -104,23 +134,53 @@
         <p class="action-sheet-code">{{ customer.customerCode }}</p>
       </div>
     </div>
-    <div class="action-sheet-actions">
-      <button class="action-btn">
-        <span class="material-symbols-outlined">visibility</span>
-        View Profile
-      </button>
-      @if (customer.status !== 'blocked') {
-        <button class="action-btn action-btn-danger" (click)="suspend(customer)">
-          <span class="material-symbols-outlined">block</span>
-          Suspend
+    @if (actionError(); as error) {
+      <div class="error-banner">
+        <span class="material-symbols-outlined error-icon">error</span>
+        <p class="error-text">{{ error }}</p>
+      </div>
+    }
+    @if (viewingProfile()) {
+      <div class="profile-details">
+        <div class="profile-row">
+          <span class="profile-label">Username</span>
+          <span class="profile-value">{{ customer.username }}</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-label">Email</span>
+          <span class="profile-value">{{ customer.email }}</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-label">Data di nascita</span>
+          <span class="profile-value">{{ customer.dateOfBirth }}</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-label">Stato registrazione</span>
+          <span class="profile-value">{{ customer.registrationStatus }}</span>
+        </div>
+      </div>
+      <div class="action-sheet-actions">
+        <button class="action-btn action-btn-cancel" (click)="hideProfile()">Indietro</button>
+      </div>
+    } @else {
+      <div class="action-sheet-actions">
+        <button class="action-btn" (click)="showProfile()">
+          <span class="material-symbols-outlined">visibility</span>
+          View Profile
         </button>
-      } @else {
-        <button class="action-btn action-btn-success" (click)="unblock(customer)">
-          <span class="material-symbols-outlined">verified_user</span>
-          Unblock
-        </button>
-      }
-      <button class="action-btn action-btn-cancel" (click)="closeActions()">Cancel</button>
-    </div>
+        @if (customer.status !== 'blocked') {
+          <button class="action-btn action-btn-danger" (click)="suspend(customer)">
+            <span class="material-symbols-outlined">block</span>
+            Suspend
+          </button>
+        } @else {
+          <button class="action-btn action-btn-success" (click)="unblock(customer)">
+            <span class="material-symbols-outlined">verified_user</span>
+            Unblock
+          </button>
+        }
+        <button class="action-btn action-btn-cancel" (click)="closeActions()">Cancel</button>
+      </div>
+    }
   </div>
 }

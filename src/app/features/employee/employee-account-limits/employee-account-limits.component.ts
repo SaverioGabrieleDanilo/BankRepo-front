@@ -8,11 +8,13 @@ import {
 } from '../../../core/services/account-admin.service';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { EMPLOYEE_NAV_TABS } from '../employee-nav';
+import { initialsOf } from '../employee.utils';
+import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
 
 @Component({
   selector: 'app-employee-account-limits',
   standalone: true,
-  imports: [FormsModule, RouterLink, RouterLinkActive],
+  imports: [FormsModule, RouterLink, RouterLinkActive, EmployeeAccountMenu],
   templateUrl: './employee-account-limits.component.html',
   styleUrls: ['./employee-account-limits.component.scss'],
 })
@@ -23,12 +25,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
   operatorInitials = computed(() => {
     const profile = this.keycloakService.userProfile();
     if (!profile) return '';
-    const label = `${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim() || profile.username || '';
-    return label
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((p) => p.charAt(0).toUpperCase())
-      .join('');
+    return initialsOf(`${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim() || profile.username || '');
   });
 
   // Non esiste un endpoint di ricerca conti: si carica una pagina di conti
@@ -61,7 +58,10 @@ export class EmployeeAccountLimitsPage implements OnInit {
           this.onSelectAccount(page.content[0].id);
         }
       },
-      error: () => this.isLoadingAccounts.set(false),
+      error: () => {
+        this.isLoadingAccounts.set(false);
+        this.errorMessage.set('Impossibile caricare l\'elenco conti. Riprova più tardi.');
+      },
     });
   }
 

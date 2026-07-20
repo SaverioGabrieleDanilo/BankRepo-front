@@ -1,7 +1,7 @@
 <!-- Top AppBar -->
 <header class="app-header">
   <div class="header-left">
-    <button class="material-symbols-outlined btn-icon">menu</button>
+    <app-employee-account-menu />
     <h1 class="header-title">Nexus Admin</h1>
   </div>
   <div class="header-right">
@@ -11,6 +11,13 @@
 
 <!-- Main Container -->
 <main class="main-container">
+  @if (loadError(); as error) {
+    <div class="error-banner">
+      <span class="material-symbols-outlined error-icon">error</span>
+      <p class="error-text">{{ error }}</p>
+    </div>
+  }
+
   <!-- Saluto -->
   <section class="welcome-section">
     <h2 class="welcome-title">Good morning, {{ operatorFirstName() }}</h2>
