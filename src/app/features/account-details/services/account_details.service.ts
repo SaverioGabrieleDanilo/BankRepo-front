@@ -21,6 +21,7 @@ export interface ApiTransaction {
   fee: number;
   status: string;
   timestamp: string;
+  incoming: boolean; // <--- AGGIUNTO: Il nuovo flag dal back-end
 }
 
 // L'interfaccia di ciò che usa il tuo componente
@@ -32,6 +33,7 @@ export interface Transaction {
   tags: string;
   amount: number;
   icon: string;
+  incoming: boolean; // <--- AGGIUNTO: Necessario per il template HTML
 }
 
 interface ApiConto {
@@ -42,7 +44,6 @@ interface ApiConto {
   statusName: string;
 }
 
-
 // --- SERVICE ---
 @Injectable({
   providedIn: 'root'
@@ -52,7 +53,7 @@ export class AccountDetailsService {
   // Sostituisci con il tuo environment o la url corretta
   private baseUrl = 'http://localhost:8080'; 
 
-  getUserAccounts(): Observable<any[]> {
+  getUserAccounts(): Observable<Conto[]> {
     return this.http.get<ApiConto[]>(`${this.baseUrl}/api/conti/user-accounts`).pipe(
       map(data => data.map(item => ({
         id: item.id,
@@ -65,23 +66,30 @@ export class AccountDetailsService {
     );
   }
 
- getUserTransfers(iban: string): Observable<Transaction[]> {
-  return this.http.post<ApiTransaction[]>(
-    `${this.baseUrl}/api/transactions/bank-account-transfers`, 
-    { iban }
-  ).pipe(
-    map((apiData: ApiTransaction[]) => {
-      // Trasformiamo i dati del server in dati per la UI
-      return apiData.map(item => ({
-        id: item.transactionId,
-        title: item.type, // "BONIFICO"
-        category: 'Uscite', // Logica di default, puoi personalizzarla
-        date: new Date(item.timestamp).toLocaleDateString('it-IT'),
-        tags: 'Trasferimento',
-        amount: -Math.abs(item.amount), // Mettiamo il meno perché sono bonifici
-        icon: 'payments'
-      } as Transaction));
-    })
-  );
-}
+  getUserTransfers(iban: string): Observable<Transaction[]> {
+    return this.http.post<ApiTransaction[]>(
+      `${this.baseUrl}/api/transactions/bank-account-transfers`, 
+      { iban }
+    ).pipe(
+      map((apiData: ApiTransaction[]) => {
+        
+        // 1. Ordiniamo i dati dal più recente al più vecchio usando il timestamp
+        const sortedData = apiData.sort((a, b) => {
+          return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
+        });
+
+        // 2. Mappiamo i dati già ordinati per passarli alla UI
+        return sortedData.map(item => ({
+          id: item.transactionId,
+          title: item.type,
+          category: item.incoming ? 'Entrate' : 'Uscite',
+          date: new Date(item.timestamp).toLocaleDateString('it-IT'),
+          tags: 'Trasferimento',
+          amount: item.amount,
+          icon: item.incoming ? 'south_east' : 'north_east',
+          incoming: item.incoming
+        } as Transaction));
+      })
+    );
+  }
 }

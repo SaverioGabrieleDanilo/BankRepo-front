@@ -16,16 +16,32 @@ export class AccountDetailsPage implements OnInit {
   filters = ['Tutti', 'Entrate', 'Uscite', 'Investimenti'];
   selectedFilter = signal<string>('Tutti');
   
-  accounts = signal<Conto[]>([]); // <--- AGGIUNTO
-  account = signal<Conto | null>(null); // Il conto attualmente visualizzato
-  transactions = signal<Transaction[]>([]);
+  accounts = signal<Conto[]>([]);
+  account = signal<Conto | null>(null);
+  transactions = signal<Transaction[]>([]); // La transazione ora deve avere la prop "incoming"
   isLoading = signal<boolean>(true);
-  isSelectorOpen = signal<boolean>(false); // <--- AGGIUNTO per il dropdown
+  isSelectorOpen = signal<boolean>(false);
+  isModalOpen = signal(false);
 
+  // Computed per filtrare e limitare a 10 elementi
   filteredTransactions = computed(() => {
     const activeFilter = this.selectedFilter();
     const all = this.transactions();
-    return activeFilter === 'Tutti' ? all : all.filter(t => t.category === activeFilter);
+
+    let filtered = all;
+
+    // Logica di filtro basata sul nuovo flag "incoming" dal backend
+    if (activeFilter === 'Entrate') {
+      filtered = all.filter(t => t.incoming === true);
+    } else if (activeFilter === 'Uscite') {
+      filtered = all.filter(t => t.incoming === false);
+    } else if (activeFilter !== 'Tutti') {
+      // Per altri filtri come "Investimenti", basati su eventuali categorie o "type"
+      filtered = all.filter(t => t.category === activeFilter);
+    }
+
+    // Ritorna SOLO le ultime 10 transazioni
+    return filtered.slice(0, 10);
   });
 
   ngOnInit(): void {
@@ -36,7 +52,7 @@ export class AccountDetailsPage implements OnInit {
     this.isLoading.set(true);
     this.bankingService.getUserAccounts().subscribe({
       next: (conti) => {
-        this.accounts.set(conti); // <--- POPOLIAMO LA LISTA
+        this.accounts.set(conti);
         if (conti.length > 0) this.selectAccount(conti[0]);
         else this.isLoading.set(false);
       },
@@ -44,7 +60,6 @@ export class AccountDetailsPage implements OnInit {
     });
   }
 
-  // Metodo unificato per cambiare conto
   selectAccount(acc: Conto): void {
     this.account.set(acc);
     this.isSelectorOpen.set(false);
@@ -70,11 +85,7 @@ export class AccountDetailsPage implements OnInit {
     this.selectedFilter.set(filter);
   }
 
-  // Aggiungi questo segnale nello stato del componente
-isModalOpen = signal(false);
-
-// Metodo per chiudere la modale
-closeModal(): void {
-  this.isModalOpen.set(false);
-}
+  closeModal(): void {
+    this.isModalOpen.set(false);
+  }
 }

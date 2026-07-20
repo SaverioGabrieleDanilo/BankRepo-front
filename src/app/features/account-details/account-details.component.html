@@ -36,7 +36,7 @@
       <div class="transactions-panel">
         <div class="panel-header">
           <div class="panel-title-container">
-            <h3 class="panel-title">Transazioni Recenti</h3>
+            <h3 class="panel-title">Ultime 10 Transazioni</h3>
             <button class="btn-text">
               Vedi tutto <span class="material-symbols-outlined text-sm">chevron_right</span>
             </button>
@@ -60,7 +60,8 @@
             @for (tx of filteredTransactions(); track tx.id) {
               <div class="transaction-item">
                 <div class="tx-info-block">
-                  <div class="tx-icon-frame" [class.incoming]="tx.amount > 0">
+                  <!-- USA tx.incoming PER IL COLORE DELL'ICONA -->
+                  <div class="tx-icon-frame" [class.incoming]="tx.incoming">
                     <span class="material-symbols-outlined">{{ tx.icon }}</span>
                   </div>
                   <div>
@@ -68,14 +69,15 @@
                     <p class="tx-meta">{{ tx.date }} • {{ tx.tags }}</p>
                   </div>
                 </div>
-                <p class="tx-amount" [class.positive]="tx.amount > 0">
-                  {{ tx.amount > 0 ? '+' : '' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
+                <!-- USA tx.incoming PER STILE E SEGNO (+ o -) DELL'IMPORTO -->
+                <p class="tx-amount" [class.positive]="tx.incoming">
+                  {{ tx.incoming ? '+' : '-' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
                 </p>
               </div>
             } @empty {
               <div class="empty-state">
                 <span class="material-symbols-outlined empty-icon">info</span>
-                <p class="empty-text">Nessuna transazione registrata.</p>
+                <p class="empty-text">Nessuna transazione trovata.</p>
               </div>
             }
           }
