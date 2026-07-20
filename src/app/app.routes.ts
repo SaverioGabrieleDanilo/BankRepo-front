@@ -74,6 +74,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/account/account.component').then((m) => m.AccountPage),
     title: 'Conti - Mia Applicazione', // Corretto
   },
+    {
+    path: 'transactions/:id/details',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/transaction-details/transaction-details.component').then((m) => m.TransactionDetailComponent),
+    title: 'Conti - Mia Applicazione', // Corretto
+  },
 ];
 
   //   // 3. Esempio di rotta protetta da mostrare dopo il login

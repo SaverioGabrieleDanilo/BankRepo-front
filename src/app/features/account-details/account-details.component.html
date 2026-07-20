@@ -58,7 +58,7 @@
             </div>
           } @else {
             @for (tx of filteredTransactions(); track tx.id) {
-              <div class="transaction-item">
+              <div class="transaction-item" (click)="goToDetail((tx.id).toString())">
                 <div class="tx-info-block">
                   <!-- USA tx.incoming PER IL COLORE DELL'ICONA -->
                   <div class="tx-icon-frame" [class.incoming]="tx.incoming">

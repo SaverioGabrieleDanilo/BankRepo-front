@@ -1,6 +1,7 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { DecimalPipe, CurrencyPipe, SlicePipe } from '@angular/common';
 import { AccountDetailsService, Conto, Transaction } from './services/account_details.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-account-detail',
@@ -10,7 +11,9 @@ import { AccountDetailsService, Conto, Transaction } from './services/account_de
   styleUrls: ['./account-details.component.scss']
 })
 export class AccountDetailsPage implements OnInit {
+  constructor(private router: Router) {}
   private bankingService = inject(AccountDetailsService);
+
 
   // Stato
   filters = ['Tutti', 'Entrate', 'Uscite', 'Investimenti'];
@@ -87,5 +90,10 @@ export class AccountDetailsPage implements OnInit {
 
   closeModal(): void {
     this.isModalOpen.set(false);
+  }
+
+  goToDetail(transactionId: string) {
+    // Naviga verso /transactions/TXN-7721-0092-B882
+    this.router.navigate(['/transactions', transactionId, 'details']);
   }
 }
