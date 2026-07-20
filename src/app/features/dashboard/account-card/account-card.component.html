@@ -9,7 +9,8 @@
             </div>
             <div>
                 <p class="account-card__name">{{ account().name }}</p>
-                <p class="account-card__iban">{{ account().iban }}</p>
+                <!-- Utilizziamo l'IBAN protetto tramite il computed signal -->
+                <p class="account-card__iban">{{ maskedIban() }}</p>
             </div>
         </div>
         <span class="material-symbols-outlined">more_vert</span>
@@ -18,12 +19,12 @@
     <div class="account-card__footer">
         <div class="account-card__balance">
             <p class="account-card__bal-label">Contable Balance</p>
-            <p class="account-card__bal-val">{{ account().balanceContable | currency:'USD':'symbol' }}</p>
+            <p class="account-card__bal-val">{{ account().balanceContable | currency:'EUR':'symbol':'1.2-2' }}</p>
         </div>
         <div class="account-card__balance account-card__balance--right">
             <p class="account-card__bal-label">Available Balance</p>
             <p class="account-card__bal-val account-card__bal-val--main">
-                {{ account().balanceAvailable | currency:'USD':'symbol' }}
+                {{ account().balanceAvailable | currency:'EUR':'symbol':'1.2-2' }}
             </p>
         </div>
     </div>

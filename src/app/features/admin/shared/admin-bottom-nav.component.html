@@ -1,0 +1,18 @@
+<nav class="admin-bottom-nav">
+  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'kpis'" routerLink="/admin/kpis">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span>KPIs</span>
+  </a>
+  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'users'" routerLink="/admin/users">
+    <span class="material-symbols-outlined">group</span>
+    <span>Users</span>
+  </a>
+  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'approvals'" routerLink="/admin/approvals">
+    <span class="material-symbols-outlined">pending_actions</span>
+    <span>Approvals</span>
+  </a>
+  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'txns'" routerLink="/admin/txns">
+    <span class="material-symbols-outlined">monitoring</span>
+    <span>Txns</span>
+  </a>
+</nav>

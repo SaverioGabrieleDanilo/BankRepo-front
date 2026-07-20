@@ -1,0 +1,31 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 t.$margin-mobile;
+  background-color: t.$surface;
+  border-bottom: 1px solid t.$outline-variant;
+
+  @include bp.respond-to('md') {
+    padding: 0 t.$margin-desktop;
+  }
+
+  &__title {
+    font-size: t.$font-headline-lg-mobile;
+    font-weight: 600;
+    color: t.$primary;
+    letter-spacing: -0.25px;
+  }
+
+  &__logout {
+    flex-shrink: 0;
+    color: t.$on-surface-variant;
+  }
+}

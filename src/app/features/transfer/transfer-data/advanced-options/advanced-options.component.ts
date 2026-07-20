@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, input, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -9,10 +9,23 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./advanced-options.component.scss']
 })
 export class AdvancedOptionsComponent {
-  // Stato locale per gestire l'apertura/chiusura del pannello
+  // Input che riceve lo stato dal padre (isInternalTransfer)
+  disabled = input<boolean>(false);
+
   showAdvanced = signal<boolean>(false);
 
+  constructor() {
+    // Se il trasferimento diventa un giroconto, chiudiamo il pannello in automatico
+    effect(() => {
+      if (this.disabled()) {
+        this.showAdvanced.set(false);
+      }
+    });
+  }
+
   toggleAdvanced() {
+    // Se disabilitato, impediamo l'apertura
+    if (this.disabled()) return;
     this.showAdvanced.update((current) => !current);
   }
 }

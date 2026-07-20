@@ -1,0 +1,101 @@
+<app-admin-shell active="txns">
+<div class="admin-page">
+  <app-admin-topbar title="Monitoring" />
+
+  <main class="admin-content">
+    <section class="admin-overview">
+      <h2 class="admin-overview__title">Txn Monitoring</h2>
+      <p class="admin-overview__subtitle">Feed delle transazioni eseguite sulla piattaforma.</p>
+    </section>
+
+    <div class="admin-filters">
+      @for (filter of filters; track filter.value) {
+        <button
+          type="button"
+          class="admin-filters__pill"
+          [class.admin-filters__pill--active]="typeFilter() === filter.value"
+          (click)="setFilter(filter.value)"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    <div class="amount-range">
+      <label class="amount-range__label">Importo</label>
+      <div class="amount-range__fields">
+        <input type="number" placeholder="Min" min="0" (input)="onAmountMinInput($event)" />
+        <span class="amount-range__separator">–</span>
+        <input type="number" placeholder="Max" min="0" (input)="onAmountMaxInput($event)" />
+      </div>
+    </div>
+
+    @if (loading()) {
+      <p class="admin-hint">Caricamento transazioni...</p>
+    } @else if (loadError()) {
+      <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
+    } @else {
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-card__label">Volume (1h)</p>
+          <p class="kpi-card__value">{{ volumeLast1h() | currency: 'EUR' }}</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-card__label">Volume (24h)</p>
+          <p class="kpi-card__value">{{ volumeLast24h() | currency: 'EUR' }}</p>
+          @if (isSampleTruncated()) {
+            <p class="kpi-card__caveat">su campione di {{ sampledCount() }} transazioni</p>
+          }
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-card__label">Transazioni Totali</p>
+          <p class="kpi-card__value">{{ totalElements() | number }}</p>
+        </div>
+      </section>
+
+      <section class="txn-list">
+        <div class="txn-list__header">
+          <h3>Recent Feed</h3>
+        </div>
+
+        @if (filteredTransactions().length === 0) {
+          <p class="admin-hint">Nessuna transazione trovata.</p>
+        } @else {
+          @for (tx of filteredTransactions(); track tx.id) {
+            <div class="txn-card">
+              <div class="txn-card__row">
+                <div class="txn-card__title">
+                  <span class="material-symbols-outlined txn-card__icon">{{ typeIcon(tx.type) }}</span>
+                  <div>
+                    <p class="txn-card__type">{{ typeLabel(tx.type) }}</p>
+                    <p class="txn-card__meta">#TXN-{{ tx.id }} • {{ tx.transactionDate | date: 'HH:mm • dd/MM' }}</p>
+                  </div>
+                </div>
+                <div class="txn-card__amount-col">
+                  <span class="txn-card__amount">{{ tx.amount | currency: 'EUR' }}</span>
+                  <span class="status-pill">Completata</span>
+                </div>
+              </div>
+
+              <div class="txn-card__detail">
+                @if (isSameAccount(tx)) {
+                  <span class="material-symbols-outlined">account_balance_wallet</span>
+                  <span>{{ tx.payerFullName }} · {{ maskIban(tx.payerIban) }}</span>
+                } @else {
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                  <span>{{ tx.payerFullName }} ({{ maskIban(tx.payerIban) }}) → {{ tx.payeeFullName }} ({{ maskIban(tx.payeeIban) }})</span>
+                }
+              </div>
+
+              @if (tx.description) {
+                <p class="txn-card__description">{{ tx.description }}</p>
+              }
+            </div>
+          }
+        }
+      </section>
+    }
+  </main>
+
+</div>
+</app-admin-shell>

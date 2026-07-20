@@ -5,8 +5,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px; // Evita che l'importo si schiacci contro il testo su schermi molto piccoli
     border-bottom: 1px solid t.$outline-variant;
     transition: background-color 0.2s ease;
+    cursor: pointer; // Indica all'utente che l'elemento è cliccabile
 
     &:last-child {
         border-bottom: none;
@@ -20,9 +22,19 @@
         display: flex;
         align-items: center;
         gap: 12px;
+        min-width: 0; // Indispensabile per far funzionare il text-overflow sui figli
+    }
+
+    // Contenitore per i testi (Titolo, Data, IBAN)
+    &__texts {
+        display: flex;
+        flex-direction: column;
+        gap: 2px; 
+        min-width: 0; // Permette ai testi interni di essere troncati se superano lo spazio
     }
 
     &__icon {
+        flex-shrink: 0; // Impedisce all'icona di deformarsi o rimpicciolirsi
         width: 40px;
         height: 40px;
         border-radius: 8px;
@@ -39,6 +51,11 @@
         font-size: t.$font-title-md;
         margin: 0;
         color: t.$on-surface;
+        
+        // Gestione testo lungo: tronca con "..." se supera lo spazio disponibile
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     &__date {
@@ -47,14 +64,23 @@
         margin: 0;
     }
 
+    &__iban {
+        font-size: t.$font-label-sm;
+        color: t.$outline;
+        font-family: monospace; // Rende i caratteri dell'IBAN perfettamente allineati e leggibili
+        letter-spacing: 0.5px;
+    }
+
     &__amount {
+        flex-shrink: 0; // Impedisce all'importo di andare a capo
         font-size: t.$font-title-md;
         font-weight: 600;
         color: t.$on-surface;
 
         // Modificatore per le entrate
         &--incoming {
-            color: #10b981; // Verde per transazioni positive
+            // Se nel tuo file tokens hai una variabile per il verde (es: t.$success o t.$tertiary), usala qui!
+            color: #10b981; 
         }
     }
 }

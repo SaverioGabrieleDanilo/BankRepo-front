@@ -1,38 +1,60 @@
 <main class="dashboard-main">
-
+    <!-- Profilo Keycloak -->
+    @if (keycloakService.userProfile(); as user) {
     <section class="welcome-section">
-        <h2 class="welcome-section__title">Hello, {{ data().userName }}</h2>
+        <h2 class="welcome-section__title">Hello, {{ user.firstName }}</h2>
         <p class="welcome-section__subtitle">Your financial overview is ready.</p>
     </section>
+    }
 
+    <!-- 2. STATO CARICAMENTO RISORSA CONTI -->
+    @if (accountsResource.isLoading()) {
+    <div class="dashboard-loader-state">
+        <p>Caricamento dei tuoi dati finanziari...</p>
+    </div>
+    } @else if (accountsResource.error()) {
+    <div class="dashboard-error-state">
+        <p>Non è stato possibile caricare i dati del conto. Riprova più tardi.</p>
+    </div>
+    } @else {
+
+    <!-- 3. SEZIONE PATRIMONIO / SALDO TOTALE (Mostrata solo se i conti sono caricati) -->
     <section class="balance-card">
         <p class="balance-card__label">Total Net Worth</p>
         <div class="balance-card__display">
-            <span class="balance-card__amount">{{ data().totalNetWorth | currency:'USD':'symbol' }}</span>
+            <span class="balance-card__amount">{{ totalNetWorth() | currency:'EUR':'symbol' }}</span>
 
-            <!-- Trend dinamico -->
             <span class="balance-card__trend" [class.balance-card__trend--negative]="!isTrendPositive()">
                 <span class="material-symbols-outlined">
                     {{ isTrendPositive() ? 'arrow_upward' : 'arrow_downward' }}
                 </span>
-                {{ data().trendPercentage | abs }}%
+                {{ absoluteTrendPercentage() }}%
             </span>
         </div>
 
         <div class="balance-card__stats">
             <div class="balance-card__stat-item">
                 <p class="balance-card__stat-label">Income this month</p>
-                <p class="balance-card__stat-value">{{ data().monthlyIncome | currency:'USD':'symbol' }}</p>
+                <!-- Aggiunto il safe navigation o fallback a 0 per evitare letture su undefined -->
+                <p class="balance-card__stat-value">
+                    {{ (data()?.monthlyIncome ?? 0) | currency:'EUR':'symbol' }}
+                </p>
             </div>
             <div class="balance-card__stat-item">
                 <p class="balance-card__stat-label">Expenses this month</p>
                 <p class="balance-card__stat-value balance-card__stat-value--expense">
-                    -{{ data().monthlyExpenses | currency:'USD':'symbol' }}
+                    <!-- Mostra le spese solo se superiori a zero -->
+                    @if ((data()?.monthlyExpenses ?? 0) > 0) {
+                    -{{ data().monthlyExpenses | currency:'EUR':'symbol' }}
+                    } @else {
+                    {{ 0 | currency:'EUR':'symbol' }}
+                    }
                 </p>
             </div>
         </div>
     </section>
 
+    <!-- 4. SEZIONE CONTI CORRENTI -->
     <section class="accounts-section">
         <div class="accounts-section__header">
             <h3 class="accounts-section__title">Your Accounts</h3>
@@ -42,12 +64,16 @@
         </div>
 
         <div class="accounts-list">
-            @for (acc of myAccounts(); track acc.iban) {
+            @for (acc of mappedAccounts(); track acc.iban) {
             <app-account-card [account]="acc" />
+            } @empty {
+            <p class="empty-text">Nessun conto corrente associato a questo profilo.</p>
             }
         </div>
     </section>
 
+    <!-- 5. SEZIONE TRANSAZIONI RECENTI -->
+    <!-- Sezione Transazioni Recenti -->
     <section class="activity-section">
         <div class="activity-section__header">
             <h3 class="activity-section__title">Recent Transactions</h3>
@@ -55,12 +81,22 @@
                 View <span class="material-symbols-outlined">chevron_right</span>
             </a>
         </div>
+
         <div class="activity-list">
-            @for (act of myActivity(); track act.name) {
-            <app-activity-card [activity]="act" />
+            @if (transactionsResource.isLoading()) {
+                <p class="loading-text">Aggiornamento transazioni...</p>
+            } @else if (transactionsResource.error()) {
+                <p class="error-text">Impossibile caricare le transazioni recenti.</p>
+            } @else {
+                <!-- Modificato: Cicliamo solo sulle prime 5 transazioni calcolate -->
+                @for (tx of recentTransactions(); track tx.transactionId) {
+                    <app-activity-card [transaction]="tx" />
+                } @empty {
+                    <p class="empty-text">Non ci sono transazioni recenti.</p>
+                }
             }
         </div>
     </section>
-</main>
 
-<!-- <button class="fab-button"><span class="material-symbols-outlined">add</span></button> -->
+    }
+</main>

@@ -1,0 +1,356 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.admin-page {
+  min-height: 100dvh;
+  background-color: t.$background;
+  color: t.$on-surface;
+  padding-bottom: 96px;
+}
+
+.mobile-only {
+  @include bp.respond-to('md') {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: block;
+  }
+}
+
+
+.admin-content {
+  padding: t.$margin-mobile;
+}
+
+.admin-overview {
+  margin-bottom: t.$margin-mobile;
+
+  &__title {
+    font-size: 28px;
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__subtitle {
+    color: t.$on-surface-variant;
+    font-size: t.$font-body-md;
+    margin-top: 4px;
+  }
+}
+
+.admin-hint {
+  color: t.$on-surface-variant;
+  padding: t.$margin-mobile 4px;
+
+  &--error {
+    color: t.$error;
+  }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: t.$base-space * 1.5;
+  margin-bottom: t.$margin-mobile * 1.5;
+}
+
+.kpi-card {
+  background-color: t.$surface-container-low;
+  border: 1px solid t.$outline-variant;
+  border-radius: t.$base-space * 2;
+  padding: t.$margin-mobile;
+
+  &__label {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__value {
+    font-size: 22px;
+    font-weight: 700;
+    color: t.$primary;
+    margin-top: 4px;
+  }
+
+  &__caveat {
+    font-size: 10px;
+    color: t.$outline;
+    margin-top: 6px;
+  }
+}
+
+.approvals-list {
+  display: flex;
+  flex-direction: column;
+  gap: t.$base-space * 1.5;
+}
+
+.approval-card {
+  background-color: t.$surface-container-low;
+  border: 1px solid t.$outline-variant;
+  border-radius: t.$base-space * 2;
+  padding: t.$margin-mobile;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: t.$base-space * 1.5;
+  }
+
+  &__owner {
+    display: flex;
+    gap: t.$base-space * 1.5;
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: t.$surface-container-highest;
+    color: t.$on-surface-variant;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__name {
+    font-size: t.$font-title-md;
+    font-weight: 500;
+    color: t.$on-surface;
+  }
+
+  &__username {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+
+  &__detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: t.$base-space * 1.5;
+    background-color: t.$surface-container;
+    border-radius: t.$base-space;
+    padding: t.$base-space * 1.5;
+    margin-bottom: t.$margin-mobile;
+  }
+
+  &__detail-label {
+    display: block;
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+
+  &__detail-value {
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+  }
+
+  &__actions {
+    display: flex;
+    gap: t.$base-space;
+  }
+
+  &__approve {
+    flex: 1;
+    background-color: t.$primary;
+    color: t.$on-primary;
+    border: none;
+    padding: t.$base-space * 1.5;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__reject {
+    flex: 1;
+    background: none;
+    border: 1px solid t.$error;
+    color: t.$error;
+    padding: t.$base-space * 1.5;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}
+
+.status-pill {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: #fff3e0;
+  color: #ef6c00;
+}
+
+// --- Desktop data table ---
+.admin-table {
+  margin: 0 t.$margin-mobile;
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: t.$base-space * 2;
+  overflow: hidden;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background-color: t.$surface-container-low;
+    border-bottom: 1px solid t.$outline-variant;
+  }
+
+  th {
+    text-align: left;
+    padding: t.$base-space * 1.5 t.$margin-mobile;
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: t.$base-space * 1.5 t.$margin-mobile;
+    border-bottom: 1px solid t.$outline-variant;
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background-color: t.$surface-container-low;
+  }
+
+  &__actions-col {
+    text-align: right;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: t.$base-space * 1.5;
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: t.$surface-container-highest;
+    color: t.$on-surface-variant;
+  }
+
+  &__name {
+    font-weight: 500;
+    color: t.$on-surface;
+  }
+
+  &__role {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+
+  &__row-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: t.$base-space;
+  }
+
+  &__approve {
+    background-color: t.$primary;
+    color: t.$on-primary;
+    border: none;
+    padding: 6px 16px;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-md;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__reject {
+    background: none;
+    border: 1px solid t.$error;
+    color: t.$error;
+    padding: 6px 16px;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-md;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}
+
+// --- Toast ---
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: t.$base-space * 1.5;
+  background-color: t.$inverse-surface;
+  color: t.$inverse-on-surface;
+  padding: t.$base-space * 1.5 t.$margin-mobile;
+  border-radius: t.$base-space * 2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  max-width: 360px;
+
+  .material-symbols-outlined {
+    color: #34d399;
+    flex-shrink: 0;
+  }
+
+  p {
+    font-size: t.$font-body-md;
+  }
+}

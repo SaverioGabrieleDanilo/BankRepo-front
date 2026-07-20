@@ -1,23 +1,31 @@
-import { Component, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, input, computed } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 
-//interfaccia dummy da aggiornare
+// Definiamo l'interfaccia esatta che serve a questo componente visuale
 export interface Account {
   name: string;
   iban: string;
   balanceContable: number;
   balanceAvailable: number;
-  type: 'checking' | 'savings' | 'investment'; // Utile per cambiare l'icona/colore
+  type: 'checking' | 'savings' | 'investment';
 }
 
 @Component({
   selector: 'app-account-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CurrencyPipe], // Usiamo solo la CurrencyPipe
   templateUrl: './account-card.component.html',
   styleUrls: ['./account-card.component.scss'],
 })
+
 export class AccountCard {
-  // Input definito con la nuova sintassi Angular
+  // CORRETTO: Riceve l'oggetto graficamente mappato "Account"
   account = input.required<Account>();
+
+  // Calcola e formatta l'IBAN oscurato
+  maskedIban = computed(() => {
+    const rawIban = this.account().iban;
+    if (rawIban.length < 10) return rawIban;
+    return `${rawIban.substring(0, 4)} **** **** ${rawIban.substring(rawIban.length - 4)}`;
+  });
 }

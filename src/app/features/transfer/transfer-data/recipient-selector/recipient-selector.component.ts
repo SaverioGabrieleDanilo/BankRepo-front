@@ -2,7 +2,6 @@ import { Component, model, input, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-// Un'interfaccia di appoggio per tipizzare i contatti
 export interface Contact {
   name: string;
   iban: string;
@@ -13,12 +12,10 @@ export interface Contact {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './recipient-selector.component.html',
-  styleUrls: ['./recipient-selector.component.scss'] // Sposta qui gli stili relativi
+  styleUrls: ['./recipient-selector.component.scss']
 })
 export class RecipientSelector {
   // --- TWO-WAY BINDING CON IL PADRE ---
-  // Utilizzando model(), se modifichiamo questi valori qui dentro, 
-  // si aggiorneranno automaticamente anche nel componente padre.
   isInternal = model<boolean>(false);
   recipientName = model<string>('');
   recipientIban = model<string>('');
@@ -27,18 +24,25 @@ export class RecipientSelector {
   // --- DATI RICEVUTI DAL PADRE ---
   internalAccounts = input<Contact[]>([]);
   externalContacts = input<Contact[]>([]);
+  
+  // 1. Nuovo input per intercettare l'IBAN selezionato come sorgente
+  sourceAccountIban = input<string | undefined>('');
 
-  // --- STATO LOCALE (solo per la UI di questo componente) ---
+  // --- STATO LOCALE ---
   isModalOpen = signal<boolean>(false);
 
-  // Deriviamo la lista da mostrare in base al tipo di trasferimento
+  // 2. Filtriamo la lista se isInternal è attivo, escludendo il conto sorgente
   modalList = computed(() => {
-    return this.isInternal() ? this.internalAccounts() : this.externalContacts();
+    if (this.isInternal()) {
+      const activeSourceIban = this.sourceAccountIban();
+      return this.internalAccounts().filter(acc => acc.iban !== activeSourceIban);
+    }
+    return this.externalContacts();
   });
 
   // --- LOGICA LOCALE ---
   onInternalTransferChange(checked: boolean) {
-    this.isInternal.set(checked); // Aggiorna il padre
+    this.isInternal.set(checked);
 
     if (checked) {
       this.recipientName.set('Self-Transfer');
@@ -60,7 +64,6 @@ export class RecipientSelector {
   }
 
   selectAccount(name: string, iban: string) {
-    // Sincronizza i dati selezionati con i model()
     this.recipientName.set(name);
     this.recipientIban.set(iban);
     this.closeAccountModal();

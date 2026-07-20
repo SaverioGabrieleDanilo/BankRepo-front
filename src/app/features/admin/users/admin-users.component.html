@@ -1,0 +1,230 @@
+<app-admin-shell active="users">
+<div class="admin-page">
+  <app-admin-topbar title="User Management" />
+
+  <main class="admin-content">
+    <!-- Search & filters -->
+    <div class="admin-search">
+      <div class="admin-search__field">
+        <span class="material-symbols-outlined">person_search</span>
+        <input
+          type="text"
+          placeholder="Search bank users..."
+          [value]="searchTerm()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+      <div class="admin-filters">
+        @for (filter of filters; track filter.value) {
+          <button
+            type="button"
+            class="admin-filters__pill"
+            [class.admin-filters__pill--active]="statusFilter() === filter.value"
+            (click)="setFilter(filter.value)"
+          >
+            {{ filter.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-stats">
+      <div class="admin-stats__card">
+        <p class="admin-stats__label">Total Users</p>
+        <p class="admin-stats__value admin-stats__value--primary">{{ totalElements() | number }}</p>
+      </div>
+      <div class="admin-stats__card">
+        <p class="admin-stats__label">New Today</p>
+        <p class="admin-stats__value admin-stats__value--secondary">+{{ newToday() }}</p>
+      </div>
+      <div class="admin-stats__card">
+        <p class="admin-stats__label">Pending Verification</p>
+        <p class="admin-stats__value admin-stats__value--secondary">{{ pendingVerifications() }}</p>
+      </div>
+    </div>
+
+    @if (actionError()) {
+      <p class="admin-list__error">{{ actionError() }}</p>
+    }
+
+    @if (loading()) {
+      <p class="admin-list__hint">Caricamento utenti...</p>
+    } @else if (loadError()) {
+      <p class="admin-list__hint admin-list__hint--error">{{ loadError() }}</p>
+    } @else {
+      <!-- Mobile: card list -->
+      <section class="admin-list mobile-only">
+        <h2 class="admin-list__title">Recent Accounts</h2>
+
+        @if (filteredUsers().length === 0) {
+          <p class="admin-list__hint">Nessun utente trovato.</p>
+        } @else {
+          @for (user of filteredUsers(); track user.id) {
+            <div class="user-card">
+              <div class="user-card__icon" [class]="'user-card__icon--' + statusPillClass(user.status)">
+                <span class="material-symbols-outlined">account_circle</span>
+              </div>
+              <div class="user-card__body">
+                <div class="user-card__row">
+                  <h3 class="user-card__name">{{ user.firstName }} {{ user.lastName }}</h3>
+                  <span class="status-pill" [class]="statusPillClass(user.status)">{{ statusLabel(user.status) }}</span>
+                </div>
+                <p class="user-card__email">{{ user.email }}</p>
+                <div class="user-card__meta">
+                  <span class="material-symbols-outlined">badge</span>
+                  <span>{{ user.role }} · {{ registrationLabel(user.registrationStatus) }}</span>
+                </div>
+              </div>
+              <div class="user-card__actions">
+                @if (user.role === 'ADMIN') {
+                  <span class="user-card__protected" title="Gli utenti ADMIN non possono essere sospesi o bloccati da qui">Protetto</span>
+                } @else {
+                  <button
+                    type="button"
+                    class="user-card__menu-btn"
+                    [attr.aria-label]="'Cambia stato di ' + user.firstName + ' ' + user.lastName"
+                    aria-haspopup="menu"
+                    [attr.aria-expanded]="openMenuId() === user.id"
+                    (click)="toggleMenu(user.id)"
+                    (keydown.escape)="closeMenu()"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+                  </button>
+                  @if (openMenuId() === user.id) {
+                    <div class="user-card__menu" role="menu" (keydown.escape)="closeMenu()">
+                      @for (option of statusOptions; track option.value) {
+                        <button
+                          type="button"
+                          role="menuitem"
+                          [disabled]="option.value === user.status"
+                          (click)="changeStatus(user, option.value)"
+                        >
+                          {{ option.label }}
+                        </button>
+                      }
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+          }
+        }
+
+        <div class="pagination pagination--mobile">
+          <button type="button" aria-label="Pagina precedente" [disabled]="currentPage() === 0" (click)="prevPage()">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+          <span class="pagination__label">Pagina {{ currentPage() + 1 }} di {{ totalPages() || 1 }}</span>
+          <button type="button" aria-label="Pagina successiva" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Desktop: data table -->
+      <section class="admin-table desktop-only">
+        <table>
+          <thead>
+            <tr>
+              <th>User Name</th>
+              <th>ID</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th class="admin-table__actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of filteredUsers(); track user.id) {
+              <tr>
+                <td>
+                  <div class="admin-table__user">
+                    <div class="admin-table__avatar" [class]="'admin-table__avatar--' + statusPillClass(user.status)">
+                      {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+                    </div>
+                    <div>
+                      <p class="admin-table__name">{{ user.firstName }} {{ user.lastName }}</p>
+                      <p class="admin-table__role">{{ user.role }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td>#{{ user.id }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="status-pill" [class]="statusPillClass(user.status)">{{ statusLabel(user.status) }}</span>
+                </td>
+                <td class="admin-table__actions-col">
+                  <div class="admin-table__menu-wrap">
+                    @if (user.role === 'ADMIN') {
+                      <span class="user-card__protected" title="Gli utenti ADMIN non possono essere sospesi o bloccati da qui">Protetto</span>
+                    } @else {
+                      <button
+                        type="button"
+                        class="user-card__menu-btn"
+                        [attr.aria-label]="'Cambia stato di ' + user.firstName + ' ' + user.lastName"
+                        aria-haspopup="menu"
+                        [attr.aria-expanded]="openMenuId() === user.id"
+                        (click)="toggleMenu(user.id)"
+                        (keydown.escape)="closeMenu()"
+                      >
+                        <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+                      </button>
+                      @if (openMenuId() === user.id) {
+                        <div class="user-card__menu" role="menu" (keydown.escape)="closeMenu()">
+                          @for (option of statusOptions; track option.value) {
+                            <button
+                              type="button"
+                              role="menuitem"
+                              [disabled]="option.value === user.status"
+                              (click)="changeStatus(user, option.value)"
+                            >
+                              {{ option.label }}
+                            </button>
+                          }
+                        </div>
+                      }
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="admin-list__hint">Nessun utente trovato.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <div class="pagination pagination--desktop">
+          <p class="pagination__label">Showing {{ showingRange().start }}-{{ showingRange().end }} of {{ totalElements() | number }} users</p>
+          <div class="pagination__controls">
+            <button type="button" aria-label="Pagina precedente" [disabled]="currentPage() === 0" (click)="prevPage()">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            </button>
+            @for (page of visiblePages(); track page) {
+              <button
+                type="button"
+                class="pagination__page"
+                [attr.aria-label]="'Vai a pagina ' + (page + 1)"
+                [attr.aria-current]="page === currentPage() ? 'page' : null"
+                [class.pagination__page--active]="page === currentPage()"
+                (click)="goToPage(page)"
+              >
+                {{ page + 1 }}
+              </button>
+            }
+            <button type="button" aria-label="Pagina successiva" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+  </main>
+
+  <!-- FAB -->
+  <button type="button" class="admin-fab" aria-label="Aggiungi nuovo utente" (click)="onAddUser()">
+    <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+  </button>
+</div>
+</app-admin-shell>

@@ -1,0 +1,55 @@
+<app-admin-shell active="kpis">
+<div class="admin-page">
+  <app-admin-topbar title="Dashboard" />
+
+  <main class="admin-content">
+    <section class="admin-overview">
+      <h2 class="admin-overview__title">Overview</h2>
+      <p class="admin-overview__subtitle">Metriche in tempo reale su utenti e conti.</p>
+    </section>
+
+    @if (loading()) {
+      <p class="admin-hint">Caricamento metriche...</p>
+    } @else if (loadError()) {
+      <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
+    } @else {
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-card__row">
+            <span class="material-symbols-outlined kpi-card__icon kpi-card__icon--secondary">group</span>
+          </div>
+          <p class="kpi-card__label">Active Users</p>
+          <p class="kpi-card__value kpi-card__value--secondary">{{ activeUsers() | number }}</p>
+        </div>
+
+        <div class="kpi-card kpi-card--highlight">
+          <div class="kpi-card__row">
+            <span class="material-symbols-outlined kpi-card__icon">pending_actions</span>
+            @if (pendingApprovals() > 0) {
+              <span class="kpi-card__badge">DA RIVEDERE</span>
+            }
+          </div>
+          <p class="kpi-card__label kpi-card__label--on-highlight">Pending Approvals</p>
+          <p class="kpi-card__value kpi-card__value--on-highlight">{{ pendingApprovals() }}</p>
+        </div>
+
+        <div class="kpi-card kpi-card--wide">
+          <div class="kpi-card__row">
+            <span class="material-symbols-outlined kpi-card__icon kpi-card__icon--secondary">account_balance</span>
+          </div>
+          <p class="kpi-card__label">Total Managed Assets</p>
+          <p class="kpi-card__value kpi-card__value--secondary">{{ totalManagedAssets() | currency: 'EUR' }}</p>
+        </div>
+      </section>
+
+      <section class="coming-soon">
+        <span class="material-symbols-outlined">construction</span>
+        <p>
+          Volume transazioni, system health e activity feed richiedono nuovi endpoint lato backend
+          (lista/aggregazione transazioni, Actuator, audit log) — non ancora disponibili.
+        </p>
+      </section>
+    }
+  </main>
+</div>
+</app-admin-shell>

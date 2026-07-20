@@ -10,6 +10,15 @@ import { environment } from '../../../environments/environment';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const keycloakService = inject(KeycloakService);
 
+  // LOG DI DEBUG
+  console.log('--- DEBUG INTERCEPTOR ---');
+  console.log('1. Richiesta URL:', req.url);
+  console.log('2. Environment API URL:', environment.apiUrl);
+  console.log('3. La URL inizia con apiUrl?:', req.url.startsWith(environment.apiUrl));
+  console.log('4. Token presente?:', !!keycloakService.token);
+  console.log('5. Valore del Token:', keycloakService.token);
+  console.log('------------------------');
+
   if (!req.url.startsWith(environment.apiUrl) || !keycloakService.token) {
     return next(req);
   }

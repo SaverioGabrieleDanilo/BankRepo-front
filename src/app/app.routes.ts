@@ -1,6 +1,9 @@
 // app.routes.ts
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
+import { adminGuard } from './core/auth/admin.guard';
+import { employeeGuard } from './core/auth/employee.guard';
+import { postLoginGuard } from './core/auth/post-login.guard';
 
 export const routes: Routes = [
   // 1. Reindirizzamento automatico alla pagina di landing se il path è vuoto
@@ -19,6 +22,12 @@ export const routes: Routes = [
   {
     path: 'register',
     loadComponent: () => import('./features/auth/register/register.component').then((m) => m.RegistrationComponent),
+    data: { showHeader: false, showNav: false },
+  },
+  {
+    path: 'post-login',
+    canActivate: [authGuard, postLoginGuard],
+    loadComponent: () => import('./core/auth/post-login.component').then((m) => m.PostLoginComponent),
     data: { showHeader: false, showNav: false },
   },
   {
@@ -74,18 +83,66 @@ export const routes: Routes = [
     loadComponent: () => import('./features/account/account.component').then((m) => m.AccountPage),
     title: 'Conti - Mia Applicazione', // Corretto
   },
+  {
+    path: 'admin/kpis',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/admin/kpis/admin-kpis.component').then((m) => m.AdminKpisPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Overview - Nexus Admin',
+  },
+  {
+    path: 'admin/users',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/admin/users/admin-users.component').then((m) => m.AdminUsersPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Gestione utenti - Nexus Admin',
+  },
+  {
+    path: 'admin/txns',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/admin/txns/admin-txns.component').then((m) => m.AdminTxnsPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Transazioni - Nexus Admin',
+  },
+  {
+    path: 'admin/approvals',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/admin/approvals/admin-approvals.component').then((m) => m.AdminApprovalsPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Approvazioni - Nexus Admin',
+  },
+  {
+    path: 'employee',
+    canActivate: [employeeGuard],
+    loadComponent: () => import('./features/employee/employee.component').then((m) => m.EmployeePage),
+    data: { showHeader: false, showNav: false },
+    title: 'Gestione Approvazioni - Mia Applicazione',
+  },
+  {
+    path: 'employee/dashboard',
+    canActivate: [employeeGuard],
+    loadComponent: () =>
+      import('./features/employee/employee-dashboard/employee-dashboard.component').then((m) => m.EmployeeDashboardPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Dashboard Amministrazione - Mia Applicazione',
+  },
+  {
+    path: 'employee/users',
+    canActivate: [employeeGuard],
+    loadComponent: () =>
+      import('./features/employee/employee-users/employee-users.component').then((m) => m.EmployeeUsersPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Gestione Utenti - Mia Applicazione',
+  },
+  {
+    path: 'employee/account-limits',
+    canActivate: [employeeGuard],
+    loadComponent: () =>
+      import('./features/employee/employee-account-limits/employee-account-limits.component').then(
+        (m) => m.EmployeeAccountLimitsPage
+      ),
+    data: { showHeader: false, showNav: false },
+    title: 'Limiti Conto - Mia Applicazione',
+  },
 ];
-
-  //   // 3. Esempio di rotta protetta da mostrare dopo il login
-  //   {
-  //     path: 'dashboard',
-  //     loadComponent: () => import('./dashboard/dashboard.component').then(m => m.DashboardComponent),
-  //     title: 'Dashboard'
-  //   },
-
-  //   // 4. Wildcard route: Gestione dell'errore 404 (Pagina non trovata)
-  //   {
-  //     path: '**',
-  //     loadComponent: () => import('./shared/not-found/not-found.component').then(m => m.NotFoundComponent)
-  //   }
 

@@ -1,0 +1,95 @@
+<!-- Top AppBar -->
+<header class="app-header">
+  <div class="header-left">
+    <button class="material-symbols-outlined btn-icon">menu</button>
+    <h1 class="header-title">Nexus Admin</h1>
+  </div>
+  <div class="header-right">
+    <div class="avatar avatar--initials">{{ operatorFirstName().charAt(0) }}</div>
+  </div>
+</header>
+
+<!-- Main Container -->
+<main class="main-container">
+  <!-- Saluto -->
+  <section class="welcome-section">
+    <h2 class="welcome-title">Good morning, {{ operatorFirstName() }}</h2>
+  </section>
+
+  <!-- Attivita' del Giorno -->
+  <section class="tasks-section">
+    <div class="section-header">
+      <h3 class="section-title">Tasks for Today</h3>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-card bento-card-wide">
+        <div class="bento-card-top">
+          <div>
+            <span class="material-symbols-outlined bento-icon">pending_actions</span>
+            <p class="bento-label">Pending Approvals</p>
+            <h4 class="bento-value">{{ pendingApprovalsCount() }}</h4>
+          </div>
+          <button class="btn-review" routerLink="/employee">Review Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collegamenti Rapidi -->
+  <section class="quick-links-section">
+    <h3 class="section-title">Quick Links</h3>
+    <div class="quick-links-grid">
+      <button class="quick-link" routerLink="/employee/users">
+        <div class="quick-link-icon quick-link-icon-users">
+          <span class="material-symbols-outlined">group</span>
+        </div>
+        <span class="quick-link-label">User Directory</span>
+      </button>
+      <button class="quick-link" routerLink="/employee/account-limits">
+        <div class="quick-link-icon quick-link-icon-controls">
+          <span class="material-symbols-outlined">manage_accounts</span>
+        </div>
+        <span class="quick-link-label">Controls</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Elaborati di Recente -->
+  <section class="recent-section">
+    <div class="section-header">
+      <h3 class="section-title">Recent Transactions</h3>
+    </div>
+
+    <div class="recent-list">
+      @for (activity of recentActivity(); track activity.id) {
+        <div class="recent-row">
+          <div class="recent-avatar">{{ activity.customerInitials }}</div>
+          <div class="recent-info">
+            <p class="recent-name">{{ activity.customerName }}</p>
+            <p class="recent-description">{{ activity.description }}</p>
+          </div>
+          <div class="recent-status">
+            <p class="recent-time">{{ activity.timeAgo }}</p>
+          </div>
+        </div>
+      } @empty {
+        <p class="recent-empty">{{ isLoading() ? 'Caricamento...' : 'Nessuna transazione recente.' }}</p>
+      }
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  @for (tab of navTabs; track tab.path) {
+    <a
+      class="nav-item"
+      [routerLink]="tab.path"
+      routerLinkActive="active-nav-box"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <span class="material-symbols-outlined">{{ tab.icon }}</span>
+      <span class="nav-label">{{ tab.label }}</span>
+    </a>
+  }
+</nav>

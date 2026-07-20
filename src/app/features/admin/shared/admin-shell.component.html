@@ -1,0 +1,7 @@
+<div class="admin-shell">
+  <app-admin-sidebar [active]="active()" />
+  <div class="admin-shell__content">
+    <ng-content></ng-content>
+  </div>
+  <app-admin-bottom-nav [active]="active()" />
+</div>

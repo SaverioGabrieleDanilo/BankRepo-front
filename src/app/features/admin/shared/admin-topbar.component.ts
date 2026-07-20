@@ -1,0 +1,13 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { LogoutButtonComponent } from '../../../shared/components/logout-button/logout-button.component';
+
+@Component({
+  selector: 'app-admin-topbar',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LogoutButtonComponent],
+  templateUrl: './admin-topbar.component.html',
+  styleUrl: './admin-topbar.component.scss',
+})
+export class AdminTopbarComponent {
+  title = input.required<string>();
+}

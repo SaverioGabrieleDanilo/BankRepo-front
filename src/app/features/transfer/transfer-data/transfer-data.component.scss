@@ -1,4 +1,21 @@
 @use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+// Setup icone Material con variazione di riempimento come su account-details
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  
+  &.filled-icon {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
 
 .main-content {
   padding: 4.5rem t.$margin-mobile 2rem t.$margin-mobile;
@@ -13,6 +30,100 @@
   gap: 1.5rem;
 }
 
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+    color: t.$outline;
+  }
+}
+
+/* --- Selettore Personalizzato: Unione dello stile Input e Balance-Card --- */
+.custom-select-trigger {
+  position: relative;
+  overflow: hidden;
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: (t.$base-space * 3) (t.$base-space * 4);
+  color: t.$on-surface;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: t.$surface-container-low;
+    border-color: t.$outline;
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .trigger-left {
+    display: flex;
+    align-items: center;
+    gap: t.$gutter;
+
+    .select-icon-left {
+      font-size: 28px;
+      color: t.$primary;
+    }
+
+    .account-details-brief {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .account-name {
+        font-weight: 600;
+        font-size: t.$font-body-lg;
+      }
+      .account-iban {
+        font-size: t.$font-body-md;
+        color: t.$on-surface-variant;
+      }
+      .placeholder-text {
+        font-size: t.$font-body-lg;
+        color: t.$outline;
+      }
+    }
+  }
+
+  .trigger-right {
+    display: flex;
+    align-items: center;
+
+    .select-arrow {
+      font-size: 24px;
+      color: t.$on-surface-variant;
+    }
+  }
+}
+
+/* --- Saldo di supporto esterno (Nuovo) --- */
+.account-balance-helper {
+  display: flex;
+  justify-content: flex-end; /* Spinge il saldo a destra per un look asimmetrico e moderno */
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+  margin-top: 6px;
+  padding: 0 4px; // Piccolo padding per allinearlo ai margini interni della card sovrastante
+
+  .highlight-text {
+    font-weight: 600;
+    color: t.$primary;
+    margin-left: 4px;
+  }
+}
+
+/* --- Bottoni ed Elementi di Azione --- */
 .actions-stack {
   padding-top: 1rem;
   display: flex;
@@ -45,7 +156,6 @@
         background-color: t.$primary-container;
       }
 
-      /* Nuovo stile per il pulsante disabilitato */
       &:disabled {
         background-color: rgba(t.$on-surface, 0.12);
         color: rgba(t.$on-surface, 0.38);
@@ -57,6 +167,7 @@
   }
 }
 
+/* --- Disclaimer Footer --- */
 .transfer-disclaimer {
   padding: 2.5rem 1.5rem;
   text-align: center;
@@ -79,5 +190,107 @@
     span {
       font-size: 2.25rem;
     }
+  }
+}
+
+/* --- Bottom Sheet Speculare ad account-details --- */
+.bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.3s ease;
+}
+
+.bottom-sheet-content {
+  background: t.$surface-container-lowest;
+  width: 100%;
+  border-radius: 20px 20px 0 0;
+  padding: (t.$base-space * 4);
+  animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-height: 80vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: t.$outline-variant;
+  border-radius: 2px;
+  margin: 0 auto (t.$base-space * 3);
+}
+
+.sheet-title {
+  margin: 0 0 (t.$base-space * 3) 0;
+  color: t.$on-surface;
+  font-size: t.$font-title-md;
+  font-weight: 600;
+}
+
+.sheet-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: (t.$base-space * 3) 0;
+  border-bottom: 1px solid t.$outline-variant;
+  cursor: pointer;
+  transition: padding-left 0.15s ease;
+
+  &:hover {
+    padding-left: 6px; // Micro-interazione piacevole e coerente
+  }
+
+  .sheet-item-name { 
+    font-weight: 600; 
+    color: t.$on-surface; 
+    font-size: t.$font-body-lg;
+    display: block;
+  }
+  
+  .sheet-item-iban { 
+    font-size: 0.85em; 
+    color: t.$on-surface-variant; 
+    display: block; 
+    margin-top: 2px;
+  }
+
+  .sheet-item-right-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .sheet-item-amount {
+      font-weight: 600;
+      color: t.$on-surface;
+    }
+  }
+}
+
+/* Animazioni Copiate dall'originale */
+@keyframes fadeIn { 
+  from { opacity: 0; } 
+  to { opacity: 1; } 
+}
+
+@keyframes slideUp { 
+  from { transform: translateY(100%); } 
+  to { transform: translateY(0); } 
+}
+
+/* Adattamento Desktop usando lo stesso Breakpoint Mixin */
+@include bp.respond-to('md') {
+  .bottom-sheet-content {
+    max-width: 28rem;
+    margin: 0 auto;
+    border-radius: 20px 20px 20px 20px; /* Arrotondato su tutti i lati come un dialog raffinato su desktop */
+    margin-bottom: 2rem;
   }
 }

@@ -6,11 +6,11 @@
   </div>
   <div class="profile-header__actions">
     <nav class="profile-header__nav">
-      <span class="nav-link">Dashboard</span>
-      <span class="nav-link">Transfer</span>
-      <span class="nav-link nav-link--active">Profile</span>
+      <a class="nav-link" href="/dashboard">Dashboard</a>
+      <a class="nav-link" href="/transfer">Transfer</a>
+      <a class="nav-link nav-link--active" href="/profile">Profile</a>
     </nav>
-    <button class="profile-header__notif">
+    <button class="profile-header__notif" aria-label="Notifiche">
       <span class="material-symbols-outlined">notifications</span>
     </button>
   </div>
@@ -24,15 +24,16 @@
       <div class="glass-card identity-card">
         <div class="identity-card__avatar-wrapper">
           <div class="identity-card__avatar"></div>
-          <div class="identity-card__status"></div>
+          <div class="identity-card__status" title="Online"></div>
         </div>
+        <!-- CORRETTO: Inserito surname al posto di username duplicato -->
         <h2 class="identity-card__name">{{ user().name }} {{ user().surname }}</h2>
-        <p class="identity-card__handle">{{ user().username }}</p>
+        <p class="identity-card__handle">@{{ user().username }}</p>
         <span class="identity-card__badge">{{ user().status }}</span>
         
         <div class="identity-card__meta">
-          <p class="meta-label">Creato il</p>
-          <p class="meta-value">{{ user().joinedDate }}</p>
+          <p class="identity-card__meta-label">Creato il</p>
+          <p class="identity-card__meta-value">{{ user().joinedDate }}</p>
         </div>
       </div>
 
@@ -40,7 +41,7 @@
         <button class="action-btn" (click)="editProfile()">
           <span class="material-symbols-outlined">edit</span> Modifica Profilo
         </button>
-        <button class="action-btn" (click)="viewDocuments()">
+        <button class="action-btn action-btn--secondary" (click)="viewDocuments()">
           <span class="material-symbols-outlined">description</span> Documenti Identità
         </button>
       </div>
@@ -49,27 +50,42 @@
     <!-- Colonna Destra: Dettagli -->
     <div class="profile-grid__col-right">
       <section class="glass-card info-section">
-        <h3 class="section-title"><span class="material-symbols-outlined">person_pin</span> Informazioni Anagrafiche</h3>
+        <h3 class="section-title">
+          <span class="material-symbols-outlined">person_pin</span> Informazioni Anagrafiche
+        </h3>
         <div class="info-grid">
-          <div class="info-field"><label>Nome</label><p>{{ user().name }}</p></div>
-          <div class="info-field"><label>Cognome</label><p>{{ user().surname }}</p></div>
-          <div class="info-field"><label>Email</label><p>{{ user().email }}</p></div>
-          <div class="info-field"><label>Username</label><p>{{ user().username }}</p></div>
+          <div class="info-field"><label class="info-field__label">Nome</label><p class="info-field__value">{{ user().name }}</p></div>
+          <div class="info-field"><label class="info-field__label">Cognome</label><p class="info-field__value">{{ user().surname }}</p></div>
+          <div class="info-field info-field--fullwidth"><label class="info-field__label">Email</label><p class="info-field__value">{{ user().email }}</p></div>
+          <div class="info-field"><label class="info-field__label">Username</label><p class="info-field__value">{{ user().username }}</p></div>
         </div>
       </section>
 
       <section class="glass-card security-section">
-        <h3 class="section-title"><span class="material-symbols-outlined">shield</span> Sicurezza e Privacy</h3>
+        <h3 class="section-title">
+          <span class="material-symbols-outlined">shield</span> Sicurezza e Privacy
+        </h3>
         <div class="security-list">
           <div class="security-item" (click)="navigateToSecurity('password')">
-            <div class="icon-box icon-box--primary"><span class="material-symbols-outlined">lock_reset</span></div>
-            <div class="text"><h4>Cambio Password</h4><p>Aggiorna credenziali</p></div>
-            <span class="material-symbols-outlined arrow">chevron_right</span>
+            <div class="security-item__icon-box security-item__icon-box--primary">
+              <span class="material-symbols-outlined">lock_reset</span>
+            </div>
+            <div class="security-item__text">
+              <h4 class="security-item__title">Cambio Password</h4>
+              <p class="security-item__description">Aggiorna credenziali</p>
+            </div>
+            <span class="material-symbols-outlined security-item__arrow">chevron_right</span>
           </div>
+
           <div class="security-item" (click)="navigateToSecurity('privacy')">
-            <div class="icon-box icon-box--secondary"><span class="material-symbols-outlined">visibility_off</span></div>
-            <div class="text"><h4>Impostazioni Privacy</h4><p>Gestisci consensi dati</p></div>
-            <span class="material-symbols-outlined arrow">chevron_right</span>
+            <div class="security-item__icon-box security-item__icon-box--secondary">
+              <span class="material-symbols-outlined">visibility_off</span>
+            </div>
+            <div class="security-item__text">
+              <h4 class="security-item__title">Impostazioni Privacy</h4>
+              <p class="security-item__description">Gestisci consensi dati</p>
+            </div>
+            <span class="material-symbols-outlined security-item__arrow">chevron_right</span>
           </div>
         </div>
         
