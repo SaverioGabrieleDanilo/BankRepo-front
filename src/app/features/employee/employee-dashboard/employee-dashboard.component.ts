@@ -4,6 +4,8 @@ import { AccountAdminService } from '../../../core/services/account-admin.servic
 import { TransactionService } from '../../../core/services/transaction.service';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { EMPLOYEE_NAV_TABS } from '../employee-nav';
+import { initialsOf } from '../employee.utils';
+import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
 
 export interface RecentActivity {
   id: number;
@@ -11,11 +13,6 @@ export interface RecentActivity {
   customerInitials: string;
   description: string;
   timeAgo: string;
-}
-
-function initialsOf(fullName: string): string {
-  const parts = fullName.trim().split(/\s+/);
-  return parts.slice(0, 2).map((p) => p.charAt(0).toUpperCase()).join('');
 }
 
 function timeAgo(isoDate: string): string {
@@ -32,7 +29,7 @@ function timeAgo(isoDate: string): string {
 @Component({
   selector: 'app-employee-dashboard',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu],
   templateUrl: './employee-dashboard.component.html',
   styleUrls: ['./employee-dashboard.component.scss'],
 })
@@ -46,6 +43,7 @@ export class EmployeeDashboardPage implements OnInit {
   pendingApprovalsCount = signal(0);
   recentActivity = signal<RecentActivity[]>([]);
   isLoading = signal<boolean>(true);
+  loadError = signal<string | null>(null);
 
   navTabs = EMPLOYEE_NAV_TABS;
 
@@ -61,6 +59,7 @@ export class EmployeeDashboardPage implements OnInit {
           page.content.filter((acc) => acc.status === 'IN_ATTESA').length
         );
       },
+      error: () => this.loadError.set('Impossibile caricare i conti in attesa di approvazione.'),
     });
 
     this.transactionService.getAdminTransactions(0, 5).subscribe({
@@ -79,7 +78,10 @@ export class EmployeeDashboardPage implements OnInit {
         );
         this.isLoading.set(false);
       },
-      error: () => this.isLoading.set(false),
+      error: () => {
+        this.isLoading.set(false);
+        this.loadError.set('Impossibile caricare le transazioni recenti.');
+      },
     });
   }
 }

@@ -21,7 +21,10 @@ $risk-medium-text: #854d0e;
   height: 64px;
   background-color: t.$surface-container-lowest;
   border-bottom: 1px solid t.$outline-variant;
-  z-index: 50;
+  // Sopra la bottom-nav (z-index 50): un ancestor position:sticky+z-index crea un
+  // nuovo stacking context, quindi qualunque overlay fixed dentro l'header (es. il
+  // menu account) resterebbe intrappolato sotto la nav se l'header non vince qui.
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -93,6 +96,28 @@ $risk-medium-text: #854d0e;
   box-sizing: border-box;
 }
 
+// Banner di errore su fallimento chiamata API
+.error-banner {
+  background-color: t.$error-container;
+  border-radius: 12px;
+  padding: t.$gutter;
+  display: flex;
+  gap: (t.$base-space * 1.5);
+  align-items: flex-start;
+  margin-bottom: t.$gutter;
+
+  .error-icon {
+    color: t.$error;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .error-text {
+    font-size: t.$font-body-md;
+    color: t.$on-error-container;
+    margin: 0;
+  }
+}
+
 // Card Riepilogo KPI
 .summary-grid {
   display: grid;
@@ -160,6 +185,8 @@ $risk-medium-text: #854d0e;
     gap: 4px;
     background: transparent;
     border: none;
+    border-radius: 9999px;
+    padding: 4px t.$base-space;
     color: t.$primary;
     font-size: t.$font-label-lg;
     font-weight: 500;
@@ -167,6 +194,11 @@ $risk-medium-text: #854d0e;
 
     .material-symbols-outlined {
       font-size: 18px;
+    }
+
+    &.btn-text-active {
+      background-color: t.$primary-container;
+      color: t.$on-primary-container;
     }
   }
 }

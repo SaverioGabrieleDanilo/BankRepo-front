@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { AccountCard } from './account-card/account-card.component';
 import { ActivityItem } from './activity-item/activity-item.component';
 import { AbsPipe } from '../../shared/pipes/abs.pipe';

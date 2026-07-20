@@ -113,14 +113,14 @@ export const routes: Routes = [
   },
   {
     path: 'employee',
-    canActivate: [employeeGuard],
+    canActivate: [authGuard, employeeGuard],
     loadComponent: () => import('./features/employee/employee.component').then((m) => m.EmployeePage),
     data: { showHeader: false, showNav: false },
     title: 'Gestione Approvazioni - Mia Applicazione',
   },
   {
     path: 'employee/dashboard',
-    canActivate: [employeeGuard],
+    canActivate: [authGuard, employeeGuard],
     loadComponent: () =>
       import('./features/employee/employee-dashboard/employee-dashboard.component').then((m) => m.EmployeeDashboardPage),
     data: { showHeader: false, showNav: false },
@@ -128,7 +128,7 @@ export const routes: Routes = [
   },
   {
     path: 'employee/users',
-    canActivate: [employeeGuard],
+    canActivate: [authGuard, employeeGuard],
     loadComponent: () =>
       import('./features/employee/employee-users/employee-users.component').then((m) => m.EmployeeUsersPage),
     data: { showHeader: false, showNav: false },
@@ -136,7 +136,7 @@ export const routes: Routes = [
   },
   {
     path: 'employee/account-limits',
-    canActivate: [employeeGuard],
+    canActivate: [authGuard, employeeGuard],
     loadComponent: () =>
       import('./features/employee/employee-account-limits/employee-account-limits.component').then(
         (m) => m.EmployeeAccountLimitsPage
