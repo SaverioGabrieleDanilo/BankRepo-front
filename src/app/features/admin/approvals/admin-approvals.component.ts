@@ -60,7 +60,6 @@ export class AdminApprovalsPage implements OnInit {
 
     this.accountService.approveAccount(account.id, approved).subscribe({
       next: () => {
-        this.accounts.update((list) => list.filter((a) => a.id !== account.id));
         this.pendingIds.update((ids) => {
           const next = new Set(ids);
           next.delete(account.id);
@@ -71,6 +70,7 @@ export class AdminApprovalsPage implements OnInit {
             ? `Conto di ${account.ownerFullName} approvato.`
             : `Conto di ${account.ownerFullName} rifiutato.`
         );
+        this.load();
       },
       error: () => {
         this.actionError.set(`Impossibile aggiornare la richiesta di ${account.ownerFullName}.`);

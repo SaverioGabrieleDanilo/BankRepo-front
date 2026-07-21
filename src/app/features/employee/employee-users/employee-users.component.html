@@ -172,15 +172,6 @@
             </td>
             <td class="actions-col">
               <div class="table-actions">
-                @if (customer.status !== 'blocked') {
-                  <button class="icon-btn icon-btn-danger" title="Suspend" (click)="suspend(customer)">
-                    <span class="material-symbols-outlined">pause_circle</span>
-                  </button>
-                } @else {
-                  <button class="icon-btn icon-btn-success" title="Unblock" (click)="unblock(customer)">
-                    <span class="material-symbols-outlined">play_circle</span>
-                  </button>
-                }
                 <button class="icon-btn" title="View Profile" (click)="openActions(customer); showProfile()">
                   <span class="material-symbols-outlined">visibility</span>
                 </button>
@@ -267,17 +258,6 @@
           <span class="material-symbols-outlined">visibility</span>
           View Profile
         </button>
-        @if (customer.status !== 'blocked') {
-          <button class="action-btn action-btn-danger" (click)="suspend(customer)">
-            <span class="material-symbols-outlined">block</span>
-            Suspend
-          </button>
-        } @else {
-          <button class="action-btn action-btn-success" (click)="unblock(customer)">
-            <span class="material-symbols-outlined">verified_user</span>
-            Unblock
-          </button>
-        }
         <button class="action-btn action-btn-cancel" (click)="closeActions()">Cancel</button>
       </div>
     }

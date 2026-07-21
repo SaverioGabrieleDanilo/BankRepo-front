@@ -112,6 +112,13 @@ export const routes: Routes = [
     title: 'Approvazioni - Nexus Admin',
   },
   {
+    path: 'admin/accounts',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/admin/accounts/admin-accounts.component').then((m) => m.AdminAccountsPage),
+    data: { showHeader: false, showNav: false },
+    title: 'Gestione Conti - Nexus Admin',
+  },
+  {
     path: 'employee',
     canActivate: [authGuard, employeeGuard],
     loadComponent: () => import('./features/employee/employee.component').then((m) => m.EmployeePage),

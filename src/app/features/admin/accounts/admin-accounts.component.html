@@ -1,0 +1,156 @@
+<app-admin-shell active="accounts">
+<div class="admin-page">
+  <app-admin-topbar title="Account Management" />
+
+  <main class="admin-content">
+    <section class="admin-overview">
+      <h2 class="admin-overview__title">Gestione Conti</h2>
+      <p class="admin-overview__subtitle">Sospendi o riattiva i conti dei clienti</p>
+    </section>
+
+    @if (actionError()) {
+      <p class="admin-hint admin-hint--error">{{ actionError() }}</p>
+    }
+
+    @if (loading()) {
+      <p class="admin-hint">Caricamento conti...</p>
+    } @else if (loadError()) {
+      <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
+    } @else {
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-card__label">Conti Attivi</p>
+          <p class="kpi-card__value">{{ activeAccounts().length }}</p>
+          @if (isSampleTruncated()) {
+            <p class="kpi-card__caveat">su campione di {{ sampledCount() }} conti</p>
+          }
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-card__label">Patrimonio Gestito</p>
+          <p class="kpi-card__value">{{ totalManagedAssets() | currency: 'EUR' }}</p>
+        </div>
+      </section>
+
+      @if (manageableAccounts().length === 0) {
+        <p class="admin-hint">Nessun conto da gestire.</p>
+      } @else {
+        <!-- Mobile: card list -->
+        <section class="approvals-list mobile-only">
+          @for (account of manageableAccounts(); track account.id) {
+            <div class="approval-card">
+              <div class="approval-card__row">
+                <div class="approval-card__owner">
+                  <span class="material-symbols-outlined approval-card__icon">person</span>
+                  <div>
+                    <h3 class="approval-card__name">{{ account.ownerFullName }}</h3>
+                    <p class="approval-card__username">&#64;{{ account.ownerUsername }}</p>
+                  </div>
+                </div>
+                <span class="status-pill">{{ account.status }}</span>
+              </div>
+
+              <div class="approval-card__detail">
+                <div>
+                  <span class="approval-card__detail-label">IBAN</span>
+                  <span class="approval-card__detail-value">{{ maskIban(account.iban) }}</span>
+                </div>
+                <div>
+                  <span class="approval-card__detail-label">Saldo</span>
+                  <span class="approval-card__detail-value">{{ account.balance | currency: 'EUR' }}</span>
+                </div>
+              </div>
+
+              <div class="approval-card__actions">
+                @if (account.status === 'ATTIVO') {
+                  <button
+                    type="button"
+                    class="approval-card__reject"
+                    [disabled]="isBusy(account.id)"
+                    (click)="changeStatus(account, 'CHIUSO')"
+                  >
+                    Sospendi
+                  </button>
+                } @else if (account.status === 'CHIUSO' || account.status === 'RIFIUTATO') {
+                  <button
+                    type="button"
+                    class="approval-card__approve"
+                    [disabled]="isBusy(account.id)"
+                    (click)="changeStatus(account, 'ATTIVO')"
+                  >
+                    Riattiva
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </section>
+
+        <!-- Desktop: data table -->
+        <section class="admin-table desktop-only">
+          <table>
+            <thead>
+              <tr>
+                <th>Titolare</th>
+                <th>IBAN</th>
+                <th>Stato</th>
+                <th>Saldo</th>
+                <th class="admin-table__actions-col">Azioni</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (account of manageableAccounts(); track account.id) {
+                <tr>
+                  <td>
+                    <div class="admin-table__user">
+                      <div class="admin-table__avatar">
+                        <span class="material-symbols-outlined">person</span>
+                      </div>
+                      <div>
+                        <p class="admin-table__name">{{ account.ownerFullName }}</p>
+                        <p class="admin-table__role">&#64;{{ account.ownerUsername }}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ maskIban(account.iban) }}</td>
+                  <td>{{ account.status }}</td>
+                  <td>{{ account.balance | currency: 'EUR' }}</td>
+                  <td class="admin-table__actions-col">
+                    <div class="admin-table__row-actions">
+                      @if (account.status === 'ATTIVO') {
+                        <button
+                          type="button"
+                          class="admin-table__reject"
+                          [disabled]="isBusy(account.id)"
+                          (click)="changeStatus(account, 'CHIUSO')"
+                        >
+                          Sospendi
+                        </button>
+                      } @else if (account.status === 'CHIUSO' || account.status === 'RIFIUTATO') {
+                        <button
+                          type="button"
+                          class="admin-table__approve"
+                          [disabled]="isBusy(account.id)"
+                          (click)="changeStatus(account, 'ATTIVO')"
+                        >
+                          Riattiva
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+    }
+  </main>
+
+  @if (toastMessage()) {
+    <div class="toast">
+      <span class="material-symbols-outlined">check_circle</span>
+      <p>{{ toastMessage() }}</p>
+    </div>
+  }
+</div>
+</app-admin-shell>

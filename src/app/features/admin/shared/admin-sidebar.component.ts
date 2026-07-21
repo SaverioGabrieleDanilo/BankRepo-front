@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { LogoutButtonComponent } from '../../../shared/components/logout-button/logout-button.component';
 
-type AdminSection = 'kpis' | 'users' | 'approvals' | 'txns';
+type AdminSection = 'kpis' | 'users' | 'approvals' | 'accounts' | 'txns';
 
 // Esclude i ruoli tecnici che Keycloak aggiunge sempre al JWT (offline_access,
 // uma_authorization, default-roles-<realm>) — nella card profilo interessa solo
@@ -37,6 +37,7 @@ export class AdminSidebarComponent {
     { key: 'kpis', route: '/admin/kpis', icon: 'grid_view', label: 'Dashboard' },
     { key: 'users', route: '/admin/users', icon: 'group', label: 'User Management' },
     { key: 'approvals', route: '/admin/approvals', icon: 'verified_user', label: 'Account Approvals' },
+    { key: 'accounts', route: '/admin/accounts', icon: 'account_balance', label: 'Account Management' },
     { key: 'txns', route: '/admin/txns', icon: 'analytics', label: 'Monitoring' },
   ];
 }

@@ -34,6 +34,17 @@
         <span class="material-symbols-outlined">account_balance_wallet</span>
         <span>{{ acc.iban }}</span>
       </div>
+      <div class="account-status-actions">
+        @if (acc.status === 'ATTIVO') {
+          <button class="action-btn action-btn-danger" [disabled]="isChangingStatus()" (click)="changeAccountStatus('CHIUSO')">
+            Sospendi conto
+          </button>
+        } @else if (acc.status === 'CHIUSO' || acc.status === 'RIFIUTATO') {
+          <button class="action-btn action-btn-success" [disabled]="isChangingStatus()" (click)="changeAccountStatus('ATTIVO')">
+            Riattiva conto
+          </button>
+        }
+      </div>
     }
   </section>
 
@@ -130,6 +141,17 @@
           @if (limitsUpdatedAt()) {
             <p class="customer-header-updated">Last Updated: {{ limitsUpdatedAt() | date:'dd/MM/yyyy HH:mm' }}</p>
           }
+          <div class="account-status-actions">
+            @if (acc.status === 'ATTIVO') {
+              <button class="action-btn action-btn-danger" [disabled]="isChangingStatus()" (click)="changeAccountStatus('CHIUSO')">
+                Sospendi conto
+              </button>
+            } @else if (acc.status === 'CHIUSO' || acc.status === 'RIFIUTATO') {
+              <button class="action-btn action-btn-success" [disabled]="isChangingStatus()" (click)="changeAccountStatus('ATTIVO')">
+                Riattiva conto
+              </button>
+            }
+          </div>
         </div>
       </section>
     }

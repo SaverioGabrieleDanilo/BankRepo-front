@@ -10,5 +10,5 @@ import { AdminBottomNavComponent } from './admin-bottom-nav.component';
   styleUrl: './admin-shell.component.scss',
 })
 export class AdminShellComponent {
-  active = input<'kpis' | 'users' | 'approvals' | 'txns'>('kpis');
+  active = input<'kpis' | 'users' | 'approvals' | 'accounts' | 'txns'>('kpis');
 }

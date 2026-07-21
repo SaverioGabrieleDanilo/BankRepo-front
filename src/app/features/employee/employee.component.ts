@@ -104,7 +104,10 @@ export class EmployeePage implements OnInit {
     this.removingIds.update((ids) => new Set(ids).add(id));
     this.actionError.set(null);
     this.accountAdminService.approve(id, approved).subscribe({
-      next: () => this.removeFromQueue(id),
+      next: () => {
+        this.stopRemoving(id);
+        this.loadPendingApprovals();
+      },
       error: () => {
         this.stopRemoving(id);
         this.actionError.set(
@@ -114,12 +117,6 @@ export class EmployeePage implements OnInit {
         );
       },
     });
-  }
-
-  private removeFromQueue(id: number): void {
-    this.approvals.update((list) => list.filter((a) => a.id !== id));
-    this.totalPending.update((n) => Math.max(0, n - 1));
-    this.stopRemoving(id);
   }
 
   private stopRemoving(id: number): void {

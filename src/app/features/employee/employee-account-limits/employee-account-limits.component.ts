@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   AccountAdminService,
+  AccountStatus,
   BankAccountAdmin,
   AccountLimitsResponse,
 } from '../../../core/services/account-admin.service';
@@ -69,6 +70,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
 
   isSaving = signal(false);
   isSaved = signal(false);
+  isChangingStatus = signal(false);
   errorMessage = signal<string | null>(null);
 
   navTabs = EMPLOYEE_NAV_TABS;
@@ -117,6 +119,25 @@ export class EmployeeAccountLimitsPage implements OnInit {
     this.singleTransactionLimit.set(this.originalSingleTransactionLimit());
     this.dailyWithdrawalLimit.set(this.originalDailyWithdrawalLimit());
     this.monthlyTransferLimit.set(this.originalMonthlyTransferLimit());
+  }
+
+  changeAccountStatus(status: AccountStatus): void {
+    const accountId = this.selectedAccountId();
+    if (accountId === null) return;
+
+    this.isChangingStatus.set(true);
+    this.errorMessage.set(null);
+
+    this.accountAdminService.changeStatus(accountId, status).subscribe({
+      next: (updated) => {
+        this.accounts.update((list) => list.map((a) => (a.id === accountId ? updated : a)));
+        this.isChangingStatus.set(false);
+      },
+      error: (err) => {
+        this.isChangingStatus.set(false);
+        this.errorMessage.set(err?.error?.message ?? 'Impossibile aggiornare lo stato del conto. Riprova.');
+      },
+    });
   }
 
   private usagePercent(used: number, limit: number): number {

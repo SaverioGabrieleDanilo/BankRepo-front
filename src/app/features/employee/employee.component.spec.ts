@@ -69,13 +69,28 @@ describe('EmployeePage', () => {
     expect(component.approvals()).toEqual([]);
   });
 
-  it('approve() rimuove la richiesta dalla coda quando ha successo', async () => {
-    const fixture = await setup(of(pageOf([account({ id: 1 })])));
-    approve.mockReturnValue(of({}));
+  it('approve() ricarica la coda dal server quando ha successo', async () => {
+    getAccounts = vi.fn()
+      .mockReturnValueOnce(of(pageOf([account({ id: 1 })])))
+      .mockReturnValueOnce(of(pageOf([])));
+    approve = vi.fn().mockReturnValue(of({}));
+
+    await TestBed.configureTestingModule({
+      imports: [EmployeePage],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: {} },
+        { provide: AccountAdminService, useValue: { getAccounts, approve } },
+        { provide: KeycloakService, useValue: { userProfile: signal(null) } },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(EmployeePage);
+    fixture.detectChanges();
 
     fixture.componentInstance.approve(1);
 
     expect(approve).toHaveBeenCalledWith(1, true);
+    expect(getAccounts).toHaveBeenCalledTimes(2);
     expect(fixture.componentInstance.approvals()).toEqual([]);
     expect(fixture.componentInstance.totalPending()).toBe(0);
     expect(fixture.componentInstance.actionError()).toBeNull();

@@ -379,6 +379,35 @@
   }
 }
 
+.account-status-actions {
+  display: flex;
+  margin-top: t.$base-space;
+}
+
+.action-btn {
+  padding: t.$base-space (t.$base-space * 2);
+  border-radius: 8px;
+  border: none;
+  font-size: t.$font-label-md;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.action-btn-danger {
+    background-color: t.$error-container;
+    color: t.$on-error-container;
+  }
+
+  &.action-btn-success {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+}
+
 .account-switcher {
   display: flex;
   align-items: center;

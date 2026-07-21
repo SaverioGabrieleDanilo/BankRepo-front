@@ -46,6 +46,10 @@ export class AccountAdminService {
     return this.http.patch(`${this.baseUrl}/${accountId}/approve`, { approved });
   }
 
+  changeStatus(accountId: number, status: AccountStatus): Observable<BankAccountAdmin> {
+    return this.http.patch<BankAccountAdmin>(`${this.baseUrl}/${accountId}/status`, { status });
+  }
+
   getLimits(accountId: number): Observable<AccountLimitsResponse> {
     return this.http.get<AccountLimitsResponse>(`${this.baseUrl}/${accountId}/limits`);
   }

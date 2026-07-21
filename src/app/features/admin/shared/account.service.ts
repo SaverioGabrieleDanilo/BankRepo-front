@@ -22,4 +22,8 @@ export class AccountService {
   approveAccount(id: number, approved: boolean): Observable<unknown> {
     return this.http.patch(`${this.baseUrl}/conti/${id}/approve`, { approved });
   }
+
+  changeStatus(id: number, status: AdminAccount['status']): Observable<AdminAccount> {
+    return this.http.patch<AdminAccount>(`${this.baseUrl}/conti/${id}/status`, { status });
+  }
 }

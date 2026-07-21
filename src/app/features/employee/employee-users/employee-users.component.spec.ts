@@ -28,17 +28,13 @@ function pageOf(content: UserResponse[]): Page<UserResponse> {
 }
 
 describe('EmployeeUsersPage', () => {
-  let updateStatus: ReturnType<typeof vi.fn>;
-
   async function setup(usersResult: Observable<Page<UserResponse>>) {
-    updateStatus = vi.fn();
-
     await TestBed.configureTestingModule({
       imports: [EmployeeUsersPage],
       providers: [
         provideRouter([]),
         { provide: ActivatedRoute, useValue: {} },
-        { provide: UserService, useValue: { getPaginated: vi.fn().mockReturnValue(usersResult), updateStatus } },
+        { provide: UserService, useValue: { getPaginated: vi.fn().mockReturnValue(usersResult) } },
         { provide: KeycloakService, useValue: { userProfile: signal(null) } },
       ],
     }).compileComponents();
@@ -182,46 +178,4 @@ describe('EmployeeUsersPage', () => {
     });
   });
 
-  describe('sospendi / sblocca', () => {
-    it('suspend() aggiorna lo stato del cliente e chiude il foglio quando ha successo', async () => {
-      const fixture = await setup(of(pageOf([user({ id: 1, status: 'ATTIVO', registrationStatus: 'APPROVED' })])));
-      updateStatus.mockReturnValue(of({}));
-      const component = fixture.componentInstance;
-      const customer = component.customers()[0];
-      component.openActions(customer);
-
-      component.suspend(customer);
-
-      expect(updateStatus).toHaveBeenCalledWith(1, 'SOSPESO');
-      expect(component.customers()[0].status).toBe('blocked');
-      expect(component.blockedCount()).toBe(1);
-      expect(component.selectedCustomer()).toBeNull();
-    });
-
-    it('suspend() mostra un errore e NON chiude il foglio se fallisce', async () => {
-      const fixture = await setup(of(pageOf([user({ id: 1, status: 'ATTIVO', registrationStatus: 'APPROVED' })])));
-      updateStatus.mockReturnValue(throwError(() => new Error('boom')));
-      const component = fixture.componentInstance;
-      const customer = component.customers()[0];
-      component.openActions(customer);
-
-      component.suspend(customer);
-
-      expect(component.actionError()).toBeTruthy();
-      expect(component.selectedCustomer()).not.toBeNull();
-      expect(component.customers()[0].status).toBe('active');
-    });
-
-    it('unblock() chiama updateStatus con ATTIVO', async () => {
-      const fixture = await setup(of(pageOf([user({ id: 1, status: 'SOSPESO', registrationStatus: 'APPROVED' })])));
-      updateStatus.mockReturnValue(of({}));
-      const component = fixture.componentInstance;
-      const customer = component.customers()[0];
-
-      component.unblock(customer);
-
-      expect(updateStatus).toHaveBeenCalledWith(1, 'ATTIVO');
-      expect(component.customers()[0].status).toBe('active');
-    });
-  });
 });

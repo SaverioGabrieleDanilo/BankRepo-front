@@ -163,27 +163,4 @@ export class EmployeeUsersPage implements OnInit {
     this.viewingProfile.set(false);
   }
 
-  suspend(customer: Customer): void {
-    this.updateStatus(customer.id, 'SOSPESO', 'blocked');
-  }
-
-  unblock(customer: Customer): void {
-    this.updateStatus(customer.id, 'ATTIVO', 'active');
-  }
-
-  private updateStatus(userId: number, backendStatus: 'ATTIVO' | 'SOSPESO', uiStatus: CustomerStatus): void {
-    this.actionError.set(null);
-    this.userService.updateStatus(userId, backendStatus).subscribe({
-      next: () => {
-        this.customers.update((list) =>
-          list.map((c) => (c.id === userId ? { ...c, status: uiStatus } : c))
-        );
-        this.blockedCount.set(this.customers().filter((c) => c.status === 'blocked').length);
-        this.closeActions();
-      },
-      // Il foglio azioni resta aperto in modo che l'operatore veda l'errore e possa
-      // ritentare, invece di chiuderlo in silenzio come prima.
-      error: () => this.actionError.set('Operazione non riuscita. Riprova.'),
-    });
-  }
 }

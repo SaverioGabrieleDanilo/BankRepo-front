@@ -9,5 +9,5 @@ import { RouterLink } from '@angular/router';
   styleUrl: './admin-bottom-nav.component.scss',
 })
 export class AdminBottomNavComponent {
-  active = input<'kpis' | 'users' | 'approvals' | 'txns'>('kpis');
+  active = input<'kpis' | 'users' | 'approvals' | 'accounts' | 'txns'>('kpis');
 }
