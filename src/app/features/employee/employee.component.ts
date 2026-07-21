@@ -1,23 +1,27 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AccountAdminService, BankAccountAdmin } from '../../core/services/account-admin.service';
 import { KeycloakService } from '../../core/auth/keycloak.service';
 import { EMPLOYEE_NAV_TABS } from './employee-nav';
 import { initialsOf } from './employee.utils';
 import { EmployeeAccountMenu } from './employee-account-menu/employee-account-menu.component';
+import { EmployeeSidebarComponent } from './employee-sidebar/employee-sidebar.component';
 
 export interface AccountApproval {
   id: number;
   name: string;
   initials: string;
   accountType: string;
+  balance: number;
+  openingDate: string;
   openedToday: boolean;
 }
 
 @Component({
   selector: 'app-employee',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu],
+  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent, CurrencyPipe, DatePipe],
   templateUrl: './employee.component.html',
   styleUrls: ['./employee.component.scss'],
 })
@@ -68,6 +72,8 @@ export class EmployeePage implements OnInit {
             name: acc.ownerFullName,
             initials: initialsOf(acc.ownerFullName),
             accountType: acc.iban,
+            balance: acc.balance,
+            openingDate: acc.openingDate,
             openedToday: new Date(acc.openingDate).toDateString() === today,
           }));
         this.approvals.set(pending);

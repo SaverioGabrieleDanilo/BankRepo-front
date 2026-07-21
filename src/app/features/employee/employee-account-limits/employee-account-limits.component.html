@@ -2,15 +2,17 @@
 <header class="app-header">
   <div class="header-left">
     <app-employee-account-menu />
-    <h1 class="header-title">Nexus Admin</h1>
+    <h1 class="header-title">Nexus Employee</h1>
   </div>
   <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
 </header>
 
+<app-employee-sidebar />
+
 <!-- Main Container -->
 <main class="main-container">
-  <!-- Identita' Conto -->
-  <section class="identity-card">
+  <!-- Identita' Conto (mobile: select + iban) -->
+  <section class="identity-card mobile-only">
     <span class="identity-label">Configure Account Limits</span>
 
     <div class="form-field">
@@ -42,8 +44,8 @@
     </div>
   }
 
-  <!-- Form Limiti -->
-  <section class="limits-form">
+  <!-- Mobile: Form Limiti -->
+  <section class="limits-form mobile-only">
     <div class="form-field">
       <label class="form-label" for="single-limit">Single Transaction Limit</label>
       <div class="input-wrapper">
@@ -100,10 +102,163 @@
       {{ isSaving() ? 'Updating...' : isSaved() ? 'Changes Saved' : 'Save Changes' }}
     </button>
   </section>
+
+  <!-- Desktop -->
+  <div class="desktop-only">
+    @if (selectedAccount(); as acc) {
+      <!-- Customer Header Card -->
+      <section class="customer-header-card">
+        <div class="customer-header-main">
+          <div class="customer-header-avatar">{{ customerInitials() }}</div>
+          <div>
+            <h1 class="customer-header-name">{{ acc.ownerFullName }}</h1>
+            <p class="customer-header-iban">
+              <span class="material-symbols-outlined">account_balance_wallet</span>
+              {{ acc.iban }}
+            </p>
+          </div>
+        </div>
+        <div class="customer-header-side">
+          <span
+            class="status-badge"
+            [class.status-active]="acc.status === 'ATTIVO'"
+            [class.status-pending]="acc.status === 'IN_ATTESA'"
+            [class.status-blocked]="acc.status === 'CHIUSO' || acc.status === 'RIFIUTATO'">
+            {{ acc.status }}
+          </span>
+          <p class="customer-header-updated">Balance: {{ acc.balance | currency:'EUR' }}</p>
+          @if (limitsUpdatedAt()) {
+            <p class="customer-header-updated">Last Updated: {{ limitsUpdatedAt() | date:'dd/MM/yyyy HH:mm' }}</p>
+          }
+        </div>
+      </section>
+    }
+
+    <div class="account-switcher">
+      <label class="form-label" for="account-select-desktop">Switch account</label>
+      <select
+        id="account-select-desktop"
+        class="form-input"
+        [ngModel]="selectedAccountId()"
+        (ngModelChange)="onSelectAccount($event)">
+        @for (acc of accounts(); track acc.id) {
+          <option [ngValue]="acc.id">{{ acc.ownerFullName }} - {{ acc.iban }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="limits-grid">
+      <!-- Colonna sinistra: configurazione -->
+      <section class="config-card">
+        <div class="config-card-header">
+          <span class="material-symbols-outlined">tune</span>
+          <h2>Exposure Configuration</h2>
+        </div>
+
+        <div class="config-row">
+          <div class="config-row-label">
+            <h3>Single Transaction</h3>
+            <p>Maximum amount per purchase</p>
+          </div>
+          <div class="config-row-current">
+            <span class="config-current-label">Current Value</span>
+            <span class="config-current-value">{{ originalSingleTransactionLimit() | currency:'EUR' }}</span>
+          </div>
+          <div class="input-wrapper">
+            <span class="currency-symbol">&euro;</span>
+            <input class="form-input" type="number" [value]="singleTransactionLimit()" (input)="onSingleLimitInput($event)" />
+          </div>
+        </div>
+        <hr />
+        <div class="config-row">
+          <div class="config-row-label">
+            <h3>Daily Withdrawal</h3>
+            <p>24-hour cash/transfer limit</p>
+          </div>
+          <div class="config-row-current">
+            <span class="config-current-label">Current Value</span>
+            <span class="config-current-value">{{ originalDailyWithdrawalLimit() | currency:'EUR' }}</span>
+          </div>
+          <div class="input-wrapper">
+            <span class="currency-symbol">&euro;</span>
+            <input class="form-input" type="number" [value]="dailyWithdrawalLimit()" (input)="onDailyLimitInput($event)" />
+          </div>
+        </div>
+        <hr />
+        <div class="config-row">
+          <div class="config-row-label">
+            <h3>Monthly Transfer</h3>
+            <p>Rolling 30-day aggregate limit</p>
+          </div>
+          <div class="config-row-current">
+            <span class="config-current-label">Current Value</span>
+            <span class="config-current-value">{{ originalMonthlyTransferLimit() | currency:'EUR' }}</span>
+          </div>
+          <div class="input-wrapper">
+            <span class="currency-symbol">&euro;</span>
+            <input class="form-input" type="number" [value]="monthlyTransferLimit()" (input)="onMonthlyLimitInput($event)" />
+          </div>
+        </div>
+
+        <div class="config-card-actions">
+          <button class="btn-reset" [disabled]="!hasUnsavedChanges() || isSaving()" (click)="resetChanges()">
+            Reset Changes
+          </button>
+          <button class="btn-save-desktop" [disabled]="isSaving() || !hasUnsavedChanges()" (click)="saveChanges()">
+            <span class="material-symbols-outlined">{{ isSaved() ? 'check_circle' : 'verified_user' }}</span>
+            {{ isSaving() ? 'Updating...' : isSaved() ? 'Changes Saved' : 'Update Account Limits' }}
+          </button>
+        </div>
+      </section>
+
+      <!-- Colonna destra: utilizzo reale + policy -->
+      <aside class="side-column">
+        <div class="usage-card">
+          <h3>
+            <span class="material-symbols-outlined">analytics</span>
+            Limit Utilization
+          </h3>
+
+          <div class="usage-row">
+            <div class="usage-row-header">
+              <span>Daily Withdrawal</span>
+              <span>{{ dailyUsagePercent() }}%</span>
+            </div>
+            <div class="usage-bar">
+              <div class="usage-bar-fill" [style.width.%]="dailyUsagePercent()"></div>
+            </div>
+            <p class="usage-detail">{{ dailyWithdrawalUsed() | currency:'EUR' }} of {{ dailyWithdrawalLimit() | currency:'EUR' }} used today</p>
+          </div>
+
+          <div class="usage-row">
+            <div class="usage-row-header">
+              <span>Monthly Transfer</span>
+              <span>{{ monthlyUsagePercent() }}%</span>
+            </div>
+            <div class="usage-bar">
+              <div class="usage-bar-fill" [style.width.%]="monthlyUsagePercent()"></div>
+            </div>
+            <p class="usage-detail">{{ monthlyTransferUsed() | currency:'EUR' }} of {{ monthlyTransferLimit() | currency:'EUR' }} used this month</p>
+          </div>
+        </div>
+
+        <div class="warning-card">
+          <span class="material-symbols-outlined warning-icon">warning</span>
+          <div>
+            <p class="warning-title">Security Protocol Required</p>
+            <p class="warning-text">
+              Limit increases above &euro;10,000 require Secondary Supervisor Authorization and a recorded verbal
+              confirmation from the customer via secure line.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
 </main>
 
-<!-- Bottom Navigation -->
-<nav class="bottom-nav">
+<!-- Bottom Navigation (solo mobile) -->
+<nav class="bottom-nav mobile-only">
   @for (tab of navTabs; track tab.path) {
     <a
       class="nav-item"

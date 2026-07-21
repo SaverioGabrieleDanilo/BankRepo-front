@@ -1,0 +1,14 @@
+<aside class="desktop-sidebar desktop-only">
+  <nav class="sidebar-nav">
+    @for (tab of navTabs; track tab.path) {
+      <a
+        class="sidebar-item"
+        [routerLink]="tab.path"
+        routerLinkActive="sidebar-item--active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        <span class="material-symbols-outlined">{{ tab.icon }}</span>
+        <span>{{ tab.label }}</span>
+      </a>
+    }
+  </nav>
+</aside>

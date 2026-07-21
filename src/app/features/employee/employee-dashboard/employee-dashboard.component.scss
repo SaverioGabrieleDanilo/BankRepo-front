@@ -7,6 +7,20 @@
   line-height: 1;
 }
 
+.mobile-only {
+  @include bp.respond-to('md') {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: block;
+  }
+}
+
 // Struttura Header Statica Superiore
 .app-header {
   position: sticky;
@@ -459,8 +473,151 @@
   }
 }
 
+// Bento a due colonne (solo desktop)
+.dashboard-bento {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: (t.$base-space * 3);
+  align-items: start;
+}
+
+.section-title--lg {
+  display: flex;
+  align-items: center;
+  gap: t.$base-space;
+  font-size: t.$font-title-lg;
+  color: t.$primary;
+}
+
+.task-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: (t.$base-space * 3);
+  margin-bottom: (t.$base-space * 3);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.task-card-icon {
+  color: t.$primary;
+  font-size: 30px;
+  margin-bottom: t.$base-space;
+}
+
+.task-card-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: t.$primary;
+  line-height: 40px;
+}
+
+.task-card-cta {
+  margin-top: t.$gutter;
+  display: flex;
+  align-items: center;
+  gap: t.$base-space;
+  color: t.$primary;
+  font-size: t.$font-label-lg;
+  font-weight: 500;
+}
+
+.logs-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.logs-card-header {
+  padding: t.$gutter;
+  border-bottom: 1px solid t.$outline-variant;
+
+  h4 {
+    margin: 0;
+    font-size: t.$font-title-md;
+    color: t.$primary;
+  }
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: t.$gutter;
+    font-size: t.$font-label-md;
+    font-weight: 600;
+    color: t.$on-surface-variant;
+    background-color: t.$surface-container-low;
+  }
+
+  td {
+    padding: t.$gutter;
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+    border-top: 1px solid rgba(t.$outline-variant, 0.3);
+  }
+
+  .logs-customer {
+    display: flex;
+    align-items: center;
+    gap: t.$base-space;
+  }
+
+  .logs-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: t.$tertiary-fixed;
+    color: t.$on-tertiary-fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: t.$font-label-md;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .logs-time {
+    color: t.$on-surface-variant;
+    white-space: nowrap;
+  }
+
+  .logs-empty {
+    text-align: center;
+    color: t.$on-surface-variant;
+    padding: (t.$base-space * 3);
+  }
+}
+
+.quick-links-widget {
+  background-color: t.$surface-container-low;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: (t.$base-space * 3);
+
+  .section-title {
+    margin-bottom: (t.$base-space * 2);
+  }
+}
+
+.quick-links-grid--desktop {
+  grid-template-columns: 1fr;
+}
+
 @include bp.respond-to('md') {
   .main-container {
     padding: (t.$base-space * 4) t.$margin-desktop 112px t.$margin-desktop;
+    margin-left: 240px;
+  }
+
+  .bottom-nav {
+    display: none;
   }
 }

@@ -5,6 +5,7 @@ import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { EMPLOYEE_NAV_TABS } from '../employee-nav';
 import { initialsOf } from '../employee.utils';
 import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
+import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 
 export type CustomerStatus = 'active' | 'blocked' | 'pending';
 export type CustomerStatusFilter = CustomerStatus | 'all';
@@ -40,7 +41,7 @@ function toCustomerStatus(user: UserResponse): CustomerStatus {
 @Component({
   selector: 'app-employee-users',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu],
+  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent],
   templateUrl: './employee-users.component.html',
   styleUrls: ['./employee-users.component.scss'],
 })

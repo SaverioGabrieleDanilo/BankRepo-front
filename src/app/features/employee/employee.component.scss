@@ -13,6 +13,20 @@ $risk-medium-text: #854d0e;
   line-height: 1;
 }
 
+.mobile-only {
+  @include bp.respond-to('md') {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: block;
+  }
+}
+
 // Struttura Header Statica Superiore
 .app-header {
   position: sticky;
@@ -426,8 +440,120 @@ $risk-medium-text: #854d0e;
   }
 }
 
+// Tabella Approvazioni (solo desktop)
+.approval-table {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid rgba(t.$outline-variant, 0.5);
+  border-radius: 12px;
+  overflow: hidden;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background-color: t.$surface-container;
+
+    th {
+      text-align: left;
+      padding: t.$gutter;
+      font-size: t.$font-label-md;
+      font-weight: 600;
+      color: t.$on-surface-variant;
+      border-bottom: 1px solid t.$outline-variant;
+    }
+  }
+
+  .actions-col {
+    text-align: right;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(t.$outline-variant, 0.3);
+    transition: opacity 0.3s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &.removing {
+      opacity: 0.3;
+    }
+  }
+
+  td {
+    padding: t.$gutter;
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+  }
+
+  .table-applicant {
+    display: flex;
+    align-items: center;
+    gap: t.$gutter;
+  }
+
+  .table-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    font-size: t.$font-label-md;
+  }
+
+  .table-iban {
+    font-family: monospace;
+    font-size: t.$font-label-lg;
+    color: t.$on-surface-variant;
+  }
+
+  .table-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: t.$base-space;
+
+    button {
+      padding: (t.$base-space * 0.75) t.$gutter;
+      border-radius: 8px;
+      font-size: t.$font-label-md;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+
+      &:active {
+        transform: scale(0.97);
+      }
+    }
+
+    .btn-approve {
+      background-color: t.$primary;
+      color: t.$on-primary;
+      border: none;
+    }
+
+    .btn-reject {
+      background: transparent;
+      color: t.$error;
+      border: 1px solid t.$error;
+
+      &:hover {
+        background-color: rgba(t.$error-container, 0.2);
+      }
+    }
+  }
+
+  .empty-state {
+    padding: (t.$base-space * 4);
+  }
+}
+
 @include bp.respond-to('md') {
   .main-container {
     padding: (t.$base-space * 4) t.$margin-desktop 112px t.$margin-desktop;
+    margin-left: 240px;
+  }
+
+  .bottom-nav {
+    display: none;
   }
 }

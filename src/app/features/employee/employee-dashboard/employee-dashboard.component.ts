@@ -6,6 +6,7 @@ import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { EMPLOYEE_NAV_TABS } from '../employee-nav';
 import { initialsOf } from '../employee.utils';
 import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
+import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 
 export interface RecentActivity {
   id: number;
@@ -29,7 +30,7 @@ function timeAgo(isoDate: string): string {
 @Component({
   selector: 'app-employee-dashboard',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu],
+  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent],
   templateUrl: './employee-dashboard.component.html',
   styleUrls: ['./employee-dashboard.component.scss'],
 })

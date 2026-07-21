@@ -7,6 +7,20 @@
   line-height: 1;
 }
 
+.mobile-only {
+  @include bp.respond-to('md') {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: block;
+  }
+}
+
 // Struttura Header Statica Superiore
 .app-header {
   position: sticky;
@@ -73,6 +87,39 @@
     color: t.$on-secondary-container;
     font-weight: 600;
     font-size: 0.75rem;
+  }
+}
+
+// Ricerca in header (solo desktop)
+.header-search {
+  flex: 1;
+  max-width: 360px;
+  margin: 0 (t.$base-space * 3);
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .search-icon {
+    position: absolute;
+    left: t.$base-space;
+    color: t.$on-surface-variant;
+    font-size: 20px;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 t.$base-space 0 (t.$base-space * 4.5);
+    background-color: t.$surface-container-low;
+    border: 1px solid t.$outline-variant;
+    border-radius: 8px;
+    font-size: t.$font-body-md;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: t.$primary;
+    }
   }
 }
 
@@ -207,18 +254,69 @@
   }
 }
 
+// Statistiche desktop (3 card affiancate)
+.stats-grid-desktop {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: t.$gutter;
+  margin-bottom: (t.$base-space * 4);
+}
+
+.stat-card-desktop {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: (t.$base-space * 3);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  .stat-label {
+    font-size: t.$font-label-lg;
+    color: t.$on-surface-variant;
+  }
+
+  .stat-value {
+    display: block;
+    margin-top: t.$base-space;
+    font-size: 32px;
+    font-weight: 700;
+    color: t.$primary;
+    line-height: 40px;
+  }
+
+  &--blocked .stat-value {
+    color: t.$error;
+  }
+}
+
 // Header Lista Utenti
 .list-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: t.$gutter;
+  flex-wrap: wrap;
+  gap: t.$base-space;
 
   .list-title {
     font-size: t.$font-title-lg;
     font-weight: 500;
     color: t.$on-surface;
     margin: 0;
+  }
+}
+
+.list-header-right {
+  display: flex;
+  align-items: center;
+  gap: (t.$base-space * 2);
+}
+
+.results-count {
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+
+  strong {
+    color: t.$on-surface;
   }
 }
 
@@ -605,8 +703,117 @@
   margin-top: t.$base-space;
 }
 
+// Tabella Utenti (solo desktop)
+.customer-table {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid rgba(t.$outline-variant, 0.5);
+  border-radius: 12px;
+  overflow: hidden;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background-color: t.$surface-container;
+
+    th {
+      text-align: left;
+      padding: t.$gutter;
+      font-size: t.$font-label-md;
+      font-weight: 600;
+      color: t.$on-surface-variant;
+      border-bottom: 1px solid t.$outline-variant;
+    }
+  }
+
+  .actions-col {
+    text-align: right;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(t.$outline-variant, 0.3);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background-color: t.$surface-container-low;
+    }
+  }
+
+  td {
+    padding: t.$gutter;
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+  }
+
+  .table-code {
+    font-family: monospace;
+    color: t.$primary;
+  }
+
+  .table-customer {
+    display: flex;
+    align-items: center;
+    gap: t.$gutter;
+  }
+
+  .table-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    font-size: t.$font-label-md;
+  }
+
+  .table-email {
+    color: t.$on-surface-variant;
+  }
+
+  .table-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .icon-btn {
+    background: transparent;
+    border: none;
+    padding: t.$base-space;
+    border-radius: 8px;
+    color: t.$primary;
+    cursor: pointer;
+    display: flex;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: t.$surface-container-high;
+    }
+
+    &-danger {
+      color: t.$error;
+    }
+
+    &-success {
+      color: t.$on-tertiary-container;
+    }
+  }
+
+  .empty-text {
+    text-align: center;
+    padding: (t.$base-space * 4);
+  }
+}
+
 @include bp.respond-to('md') {
   .main-container {
     padding: (t.$base-space * 4) t.$margin-desktop 112px t.$margin-desktop;
+    margin-left: 240px;
+  }
+
+  .bottom-nav {
+    display: none;
   }
 }

@@ -2,12 +2,14 @@
 <header class="app-header">
   <div class="header-left">
     <app-employee-account-menu />
-    <h1 class="header-title">Nexus Admin</h1>
+    <h1 class="header-title">Nexus Employee</h1>
   </div>
   <div class="header-right">
     <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
   </div>
 </header>
+
+<app-employee-sidebar />
 
 <!-- Main Container -->
 <main class="main-container">
@@ -44,8 +46,8 @@
     </button>
   </div>
 
-  <!-- Lista Approvazioni -->
-  <div class="approval-list">
+  <!-- Mobile: Lista Card -->
+  <div class="approval-list mobile-only">
     @for (approval of filteredApprovals(); track approval.id; let i = $index) {
       <div
         class="approval-card"
@@ -82,10 +84,61 @@
       </div>
     }
   </div>
+
+  <!-- Desktop: Tabella -->
+  <div class="approval-table desktop-only">
+    <table>
+      <thead>
+        <tr>
+          <th>Applicant</th>
+          <th>IBAN</th>
+          <th>Deposit</th>
+          <th>Applied</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (approval of filteredApprovals(); track approval.id) {
+          <tr [class.removing]="isRemoving(approval.id)">
+            <td>
+              <div class="table-applicant">
+                <div class="approval-avatar approval-avatar--initials table-avatar">{{ approval.initials }}</div>
+                <span class="approval-name">{{ approval.name }}</span>
+              </div>
+            </td>
+            <td class="table-iban">{{ approval.accountType }}</td>
+            <td>{{ approval.balance | currency:'EUR' }}</td>
+            <td>{{ approval.openingDate | date:'dd/MM/yyyy' }}</td>
+            <td class="actions-col">
+              <div class="table-actions">
+                <button class="btn-approve" [disabled]="isRemoving(approval.id)" (click)="approve(approval.id)">Approve</button>
+                <button class="btn-reject" [disabled]="isRemoving(approval.id)" (click)="reject(approval.id)">Reject</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty-state">
+              <span class="material-symbols-outlined empty-icon">task_alt</span>
+              <p class="empty-text">
+                @if (isLoading()) {
+                  Caricamento...
+                } @else if (showTodayOnly() && approvals().length > 0) {
+                  Nessuna richiesta aperta oggi.
+                } @else {
+                  Nessuna richiesta in attesa di approvazione.
+                }
+              </p>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </main>
 
-<!-- Bottom Navigation -->
-<nav class="bottom-nav">
+<!-- Bottom Navigation (solo mobile) -->
+<nav class="bottom-nav mobile-only">
   @for (tab of navTabs; track tab.path) {
     <a
       class="nav-item"

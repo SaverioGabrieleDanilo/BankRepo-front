@@ -7,6 +7,20 @@
   line-height: 1;
 }
 
+.mobile-only {
+  @include bp.respond-to('md') {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: block;
+  }
+}
+
 // Struttura Header Statica Superiore
 .app-header {
   position: sticky;
@@ -274,8 +288,328 @@
   }
 }
 
+// Card Cliente (solo desktop)
+.customer-header-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: (t.$base-space * 3);
+  margin-bottom: t.$gutter;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: t.$gutter;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.customer-header-main {
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+}
+
+.customer-header-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: t.$primary-fixed;
+  color: t.$on-primary-fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: t.$font-headline-md;
+  flex-shrink: 0;
+}
+
+.customer-header-name {
+  font-size: t.$font-headline-md;
+  color: t.$primary;
+  margin: 0 0 4px 0;
+}
+
+.customer-header-iban {
+  display: flex;
+  align-items: center;
+  gap: t.$base-space;
+  font-size: t.$font-body-md;
+  color: t.$on-surface-variant;
+  margin: 0;
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+}
+
+.customer-header-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: t.$base-space;
+}
+
+.customer-header-updated {
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+  margin: 0;
+}
+
+// Riuso status-badge (stesso schema di employee-users)
+.status-badge {
+  padding: 4px (t.$base-space * 1.5);
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.status-active {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+
+  &.status-blocked {
+    background-color: t.$error-container;
+    color: t.$on-error-container;
+  }
+
+  &.status-pending {
+    background-color: t.$surface-container-high;
+    color: t.$on-surface-variant;
+  }
+}
+
+.account-switcher {
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+  margin-bottom: (t.$base-space * 3);
+
+  .form-label {
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+    color: t.$primary;
+    white-space: nowrap;
+  }
+
+  .form-input {
+    flex: 1;
+    max-width: 360px;
+    padding: t.$base-space t.$gutter;
+    border: 1px solid t.$outline-variant;
+    border-radius: 8px;
+    font-size: t.$font-body-md;
+    background-color: t.$surface-container-lowest;
+  }
+}
+
+// Griglia a due colonne (config + utilizzo)
+.limits-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: (t.$base-space * 3);
+  align-items: start;
+}
+
+.config-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: (t.$base-space * 3);
+}
+
+.config-card-header {
+  display: flex;
+  align-items: center;
+  gap: t.$base-space;
+  margin-bottom: (t.$base-space * 3);
+
+  .material-symbols-outlined {
+    color: t.$primary;
+  }
+
+  h2 {
+    font-size: t.$font-title-lg;
+    color: t.$on-surface;
+    margin: 0;
+  }
+}
+
+.config-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: t.$gutter;
+  align-items: center;
+  padding: t.$gutter 0;
+
+  h3 {
+    font-size: t.$font-title-md;
+    color: t.$on-surface;
+    margin: 0;
+  }
+
+  p {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+    margin: 4px 0 0 0;
+  }
+
+  .input-wrapper {
+    margin: 0;
+  }
+}
+
+.config-row-current {
+  text-align: center;
+
+  .config-current-label {
+    display: block;
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .config-current-value {
+    display: block;
+    font-size: t.$font-title-md;
+    font-weight: 600;
+    color: t.$on-surface;
+    margin-top: 4px;
+  }
+}
+
+.config-card hr {
+  border: none;
+  border-top: 1px solid rgba(t.$outline-variant, 0.3);
+  margin: 0;
+}
+
+.config-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: t.$gutter;
+  margin-top: (t.$base-space * 3);
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid t.$secondary;
+  color: t.$on-secondary-container;
+  font-size: t.$font-label-lg;
+  padding: t.$base-space (t.$base-space * 3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: t.$secondary-fixed;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.btn-save-desktop {
+  background-color: t.$primary;
+  color: t.$on-primary;
+  border: none;
+  font-size: t.$font-label-lg;
+  padding: t.$base-space (t.$base-space * 4);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: t.$base-space;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+// Colonna destra: utilizzo + policy
+.side-column {
+  display: flex;
+  flex-direction: column;
+  gap: t.$gutter;
+}
+
+.usage-card {
+  background-color: t.$surface-container;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: (t.$base-space * 3);
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: t.$base-space;
+    font-size: t.$font-title-md;
+    color: t.$on-surface;
+    margin: 0 0 (t.$base-space * 2) 0;
+
+    .material-symbols-outlined {
+      color: t.$secondary;
+    }
+  }
+}
+
+.usage-row {
+  margin-bottom: (t.$base-space * 2);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.usage-row-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+  margin-bottom: t.$base-space;
+}
+
+.usage-bar {
+  width: 100%;
+  height: 8px;
+  background-color: t.$surface-variant;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.usage-bar-fill {
+  height: 100%;
+  background-color: t.$secondary-container;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.usage-detail {
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+  margin: t.$base-space 0 0 0;
+}
+
 @include bp.respond-to('md') {
   .main-container {
     padding: (t.$base-space * 4) t.$margin-desktop 112px t.$margin-desktop;
+    margin-left: 240px;
+  }
+
+  .bottom-nav {
+    display: none;
   }
 }

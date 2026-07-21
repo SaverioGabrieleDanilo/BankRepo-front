@@ -2,10 +2,22 @@
 <header class="app-header">
   <div class="header-left">
     <app-employee-account-menu />
-    <h1 class="header-title">Nexus Admin</h1>
+    <h1 class="header-title">Nexus Employee</h1>
+  </div>
+  <div class="header-search desktop-only">
+    <span class="material-symbols-outlined search-icon">search</span>
+    <input
+      class="search-input"
+      type="text"
+      placeholder="Search customer ID or name..."
+      aria-label="Search Customers"
+      [value]="searchTerm()"
+      (input)="onSearchInput($any($event.target).value)" />
   </div>
   <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
 </header>
+
+<app-employee-sidebar />
 
 <!-- Main Container -->
 <main class="main-container">
@@ -16,8 +28,8 @@
     </div>
   }
 
-  <!-- Ricerca -->
-  <section class="search-section">
+  <!-- Ricerca (solo mobile: su desktop e' in header) -->
+  <section class="search-section mobile-only">
     <span class="material-symbols-outlined search-icon">search</span>
     <input
       class="search-input"
@@ -28,8 +40,8 @@
       (input)="onSearchInput($any($event.target).value)" />
   </section>
 
-  <!-- Statistiche -->
-  <section class="stats-section">
+  <!-- Statistiche: mobile (card totale + 2 righe) -->
+  <section class="stats-section mobile-only">
     <div class="stat-card-total">
       <span class="stat-label">Total Users</span>
       <span class="stat-value">{{ totalUsers() }}</span>
@@ -46,32 +58,53 @@
     </div>
   </section>
 
+  <!-- Statistiche: desktop (3 card affiancate) -->
+  <section class="stats-grid-desktop desktop-only">
+    <div class="stat-card-desktop">
+      <span class="stat-label">Total Users</span>
+      <span class="stat-value">{{ totalUsers() }}</span>
+    </div>
+    <div class="stat-card-desktop">
+      <span class="stat-label">Pending</span>
+      <span class="stat-value">{{ pendingCount() }}</span>
+    </div>
+    <div class="stat-card-desktop stat-card-desktop--blocked">
+      <span class="stat-label">Blocked</span>
+      <span class="stat-value">{{ blockedCount() }}</span>
+    </div>
+  </section>
+
   <!-- Header Lista -->
   <div class="list-header">
     <h2 class="list-title">Recent Users</h2>
-    <div class="filter-wrapper">
-      <button class="btn-filter" [class.btn-filter-active]="statusFilter() !== 'all'" (click)="toggleFilterMenu()">
-        <span class="material-symbols-outlined">filter_list</span>
-        {{ statusFilterLabels[statusFilter()] }}
-      </button>
-      @if (isFilterMenuOpen()) {
-        <div class="filter-scrim" (click)="closeFilterMenu()"></div>
-        <div class="filter-dropdown">
-          @for (option of statusFilterOptions; track option) {
-            <button
-              class="filter-option"
-              [class.filter-option-active]="statusFilter() === option"
-              (click)="setStatusFilter(option)">
-              {{ statusFilterLabels[option] }}
-            </button>
-          }
-        </div>
-      }
+    <div class="list-header-right">
+      <span class="results-count desktop-only">
+        Showing <strong>{{ filteredCustomers().length }}</strong> of {{ totalUsers() }}
+      </span>
+      <div class="filter-wrapper">
+        <button class="btn-filter" [class.btn-filter-active]="statusFilter() !== 'all'" (click)="toggleFilterMenu()">
+          <span class="material-symbols-outlined">filter_list</span>
+          {{ statusFilterLabels[statusFilter()] }}
+        </button>
+        @if (isFilterMenuOpen()) {
+          <div class="filter-scrim" (click)="closeFilterMenu()"></div>
+          <div class="filter-dropdown">
+            @for (option of statusFilterOptions; track option) {
+              <button
+                class="filter-option"
+                [class.filter-option-active]="statusFilter() === option"
+                (click)="setStatusFilter(option)">
+                {{ statusFilterLabels[option] }}
+              </button>
+            }
+          </div>
+        }
+      </div>
     </div>
   </div>
 
-  <!-- Lista Utenti -->
-  <div class="customer-list">
+  <!-- Mobile: Lista Utenti -->
+  <div class="customer-list mobile-only">
     @for (customer of filteredCustomers(); track customer.id) {
       <div class="customer-row" (click)="openActions(customer)">
         <div class="customer-main">
@@ -104,10 +137,76 @@
       </p>
     }
   </div>
+
+  <!-- Desktop: Tabella Utenti -->
+  <div class="customer-table desktop-only">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of filteredCustomers(); track customer.id) {
+          <tr>
+            <td class="table-code">{{ customer.customerCode }}</td>
+            <td>
+              <div class="table-customer">
+                <div class="customer-avatar customer-avatar--initials table-avatar">{{ customer.initials }}</div>
+                <span class="customer-name">{{ customer.name }}</span>
+              </div>
+            </td>
+            <td class="table-email">{{ customer.email }}</td>
+            <td>
+              <span
+                class="status-badge"
+                [class.status-active]="customer.status === 'active'"
+                [class.status-blocked]="customer.status === 'blocked'"
+                [class.status-pending]="customer.status === 'pending'">
+                {{ customer.status }}
+              </span>
+            </td>
+            <td class="actions-col">
+              <div class="table-actions">
+                @if (customer.status !== 'blocked') {
+                  <button class="icon-btn icon-btn-danger" title="Suspend" (click)="suspend(customer)">
+                    <span class="material-symbols-outlined">pause_circle</span>
+                  </button>
+                } @else {
+                  <button class="icon-btn icon-btn-success" title="Unblock" (click)="unblock(customer)">
+                    <span class="material-symbols-outlined">play_circle</span>
+                  </button>
+                }
+                <button class="icon-btn" title="View Profile" (click)="openActions(customer); showProfile()">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty-text">
+              @if (isLoading()) {
+                Caricamento...
+              } @else if (statusFilter() !== 'all' || searchTerm()) {
+                Nessun utente corrisponde ai filtri.
+              } @else {
+                Nessun utente trovato.
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </main>
 
-<!-- Bottom Navigation -->
-<nav class="bottom-nav">
+<!-- Bottom Navigation (solo mobile) -->
+<nav class="bottom-nav mobile-only">
   @for (tab of navTabs; track tab.path) {
     <a
       class="nav-item"
@@ -120,7 +219,7 @@
   }
 </nav>
 
-<!-- Foglio Azioni Rapide -->
+<!-- Foglio Azioni Rapide (condiviso mobile/desktop) -->
 @if (selectedCustomer(); as customer) {
   <div class="scrim" (click)="closeActions()"></div>
   <div class="action-sheet">

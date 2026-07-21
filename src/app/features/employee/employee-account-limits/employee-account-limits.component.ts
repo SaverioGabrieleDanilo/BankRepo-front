@@ -1,4 +1,5 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
@@ -10,11 +11,12 @@ import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { EMPLOYEE_NAV_TABS } from '../employee-nav';
 import { initialsOf } from '../employee.utils';
 import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
+import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 
 @Component({
   selector: 'app-employee-account-limits',
   standalone: true,
-  imports: [FormsModule, RouterLink, RouterLinkActive, EmployeeAccountMenu],
+  imports: [FormsModule, RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent, CurrencyPipe, DatePipe],
   templateUrl: './employee-account-limits.component.html',
   styleUrls: ['./employee-account-limits.component.scss'],
 })
@@ -39,9 +41,31 @@ export class EmployeeAccountLimitsPage implements OnInit {
     this.accounts().find((a) => a.id === this.selectedAccountId()) ?? null
   );
 
+  customerInitials = computed(() => initialsOf(this.selectedAccount()?.ownerFullName ?? ''));
+
   singleTransactionLimit = signal(0);
   dailyWithdrawalLimit = signal(0);
   monthlyTransferLimit = signal(0);
+
+  // Valori cosi' come caricati dal server, non toccati dall'input: servono per il
+  // confronto "Current Value" in UI e per "Reset Changes" senza dover ricontattare il backend.
+  originalSingleTransactionLimit = signal(0);
+  originalDailyWithdrawalLimit = signal(0);
+  originalMonthlyTransferLimit = signal(0);
+
+  // Utilizzo reale gia' calcolato dal backend (nessuna media/storico finto).
+  dailyWithdrawalUsed = signal(0);
+  monthlyTransferUsed = signal(0);
+  limitsUpdatedAt = signal<string | null>(null);
+
+  dailyUsagePercent = computed(() => this.usagePercent(this.dailyWithdrawalUsed(), this.dailyWithdrawalLimit()));
+  monthlyUsagePercent = computed(() => this.usagePercent(this.monthlyTransferUsed(), this.monthlyTransferLimit()));
+
+  hasUnsavedChanges = computed(() =>
+    this.singleTransactionLimit() !== this.originalSingleTransactionLimit() ||
+    this.dailyWithdrawalLimit() !== this.originalDailyWithdrawalLimit() ||
+    this.monthlyTransferLimit() !== this.originalMonthlyTransferLimit()
+  );
 
   isSaving = signal(false);
   isSaved = signal(false);
@@ -74,6 +98,12 @@ export class EmployeeAccountLimitsPage implements OnInit {
         this.singleTransactionLimit.set(limits.singleTransactionLimit);
         this.dailyWithdrawalLimit.set(limits.dailyWithdrawalLimit);
         this.monthlyTransferLimit.set(limits.monthlyTransferLimit);
+        this.originalSingleTransactionLimit.set(limits.singleTransactionLimit);
+        this.originalDailyWithdrawalLimit.set(limits.dailyWithdrawalLimit);
+        this.originalMonthlyTransferLimit.set(limits.monthlyTransferLimit);
+        this.dailyWithdrawalUsed.set(limits.dailyWithdrawalUsed);
+        this.monthlyTransferUsed.set(limits.monthlyTransferUsed);
+        this.limitsUpdatedAt.set(limits.updatedAt);
         this.isLoadingLimits.set(false);
       },
       error: () => {
@@ -81,6 +111,17 @@ export class EmployeeAccountLimitsPage implements OnInit {
         this.isLoadingLimits.set(false);
       },
     });
+  }
+
+  resetChanges(): void {
+    this.singleTransactionLimit.set(this.originalSingleTransactionLimit());
+    this.dailyWithdrawalLimit.set(this.originalDailyWithdrawalLimit());
+    this.monthlyTransferLimit.set(this.originalMonthlyTransferLimit());
+  }
+
+  private usagePercent(used: number, limit: number): number {
+    if (limit <= 0) return 0;
+    return Math.min(100, Math.round((used / limit) * 100));
   }
 
   onSingleLimitInput(event: Event): void {
@@ -113,6 +154,9 @@ export class EmployeeAccountLimitsPage implements OnInit {
       })
       .subscribe({
         next: () => {
+          this.originalSingleTransactionLimit.set(this.singleTransactionLimit());
+          this.originalDailyWithdrawalLimit.set(this.dailyWithdrawalLimit());
+          this.originalMonthlyTransferLimit.set(this.monthlyTransferLimit());
           this.isSaving.set(false);
           this.isSaved.set(true);
           setTimeout(() => this.isSaved.set(false), 2000);
