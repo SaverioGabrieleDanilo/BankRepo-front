@@ -1,12 +1,12 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { DecimalPipe, CurrencyPipe, SlicePipe } from '@angular/common';
 import { AccountDetailsService, Conto, Transaction } from './services/account_details.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-account-detail',
   standalone: true,
-  imports: [DecimalPipe, CurrencyPipe, SlicePipe],
+  imports: [DecimalPipe, CurrencyPipe, SlicePipe, RouterLink],
   templateUrl: './account-details.component.html',
   styleUrls: ['./account-details.component.scss']
 })

@@ -1,0 +1,26 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
+import { ApiBankAccount, BankAccount } from '../models/bank-account.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BankAccountService {
+  private http = inject(HttpClient);
+  private readonly baseUrl = 'http://localhost:8080/api/conti';
+
+  // Sostituisce i vecchi metodi duplicati in AccountDetails e TransferState
+  getUserAccounts(): Observable<BankAccount[]> {
+    return this.http.get<ApiBankAccount[]>(`${this.baseUrl}/user-accounts`).pipe(
+      map(data => data.map(item => ({
+        id: item.id,
+        iban: item.iban,
+        tipoConto: 'Conto Corrente ' + item.statusName,
+        saldoDisponibile: item.balance,
+        saldoContabile: item.contableBalance,
+        interessiMaturati: 0
+      })))
+    );
+  }
+}

@@ -1,24 +1,19 @@
 <div class="activity-item">
-    <div class="activity-item__info">
-        <!-- Icona dinamica calcolata dal signal computed -->
-        <div class="activity-item__icon">
-            <span class="material-symbols-outlined">{{ icon() }}</span>
-        </div>
-        <div>
-            <!-- Nome/Causale della transazione -->
-            <p class="activity-item__name">{{ transaction().description || 'Transazione' }}</p>
-            <!-- Data formattata in modo leggibile (es: 15 Lug 2026, 14:30) -->
-            <p class="activity-item__date">{{ transaction().createdAt | date:'dd MMM yyyy, HH:mm' }}</p>
-            
-            <!-- Mostriamo l'IBAN solo se è presente -->
-            @if (transaction().ibanMostrato) {
-                <span class="activity-item__iban">IBAN: {{ transaction().ibanMostrato }}</span>
-            }
-        </div>
+  <div class="activity-item__info">
+    <!-- Icona dinamica -->
+    <div class="activity-item__icon">
+      <span class="material-symbols-outlined">{{ icon() }}</span>
     </div>
-    
-    <!-- Colore condizionale: verde per entrate, rosso/nero per uscite -->
-    <p class="activity-item__amount" [class.activity-item__amount--incoming]="transaction().incoming">
-        {{ transaction().incoming ? '+' : '-' }} {{ transaction().amount | currency:'EUR':'symbol':'1.2-2' }}
-    </p>
+    <div>
+      <!-- Titolo/Causale della transazione -->
+      <p class="activity-item__name">{{ transaction().title || 'Transazione' }}</p>
+      <!-- Data già formattata dal service -->
+      <p class="activity-item__date">{{ transaction().date }}</p>
+    </div>
+  </div>
+  
+  <!-- Colore e segno condizionali (+ per entrate, - per uscite) -->
+  <p class="activity-item__amount" [class.activity-item__amount--incoming]="transaction().incoming">
+    {{ transaction().incoming ? '+' : '-' }} {{ transaction().amount | currency:'EUR':'symbol':'1.2-2' }}
+  </p>
 </div>

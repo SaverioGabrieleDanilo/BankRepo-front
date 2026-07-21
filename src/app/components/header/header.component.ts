@@ -26,7 +26,12 @@ export class Header {
   notifications = signal<Notification[]>([
     { id: 1, message: 'Bonifico ricevuto da Mario Rossi', time: '10 min fa', isRead: false },
     { id: 2, message: 'Limite mensile raggiunto al 80%', time: '2 ore fa', isRead: false },
-    { id: 3, message: 'Nuovo accesso da dispositivo sconosciuto', time: '1 giorno fa', isRead: true },
+    {
+      id: 3,
+      message: 'Nuovo accesso da dispositivo sconosciuto',
+      time: '1 giorno fa',
+      isRead: true,
+    },
   ]);
 
   constructor(private router: Router) {
@@ -55,16 +60,15 @@ export class Header {
     // 2. Mostra il pulsante Back se siamo in transfer, account-detail o nei dettagli transazione
     const isTransactionDetail = url.includes('/transactions') && url.includes('/details');
     this.showBackBtn.set(
-      url.includes('/transfer') || 
-      url.includes('/account-detail') || 
-      url.includes('/account-details') ||
-      isTransactionDetail
+      url.includes('/transfer') || url.includes('/accounts/history') || isTransactionDetail,
     );
 
     // 3. Aggiornamento dinamico del titolo
     if (url.includes('/transfer')) {
       this.title.set('Transfer');
-    } else if (url.includes('/account-detail') || url.includes('/account-details')) {
+    } else if (url.includes('/accounts/history')) {
+      this.title.set('Movimenti');
+    } else if (url.includes('/accounts')) {
       this.title.set('Dettagli conto');
     } else if (isTransactionDetail) {
       this.title.set('Dettagli transazione');

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { TransactionResponse } from '../activity-item/activity-item.component';
+import { ApiTransaction } from '../../account-details/services/account_details.service';
 
 // Spostata qui per pulizia architetturale
 export interface BankAccountBackend {
@@ -29,7 +29,7 @@ export class DashboardService {
     return this.http.get<BankAccountBackend[]>(this.accountsUrl);
   }
 
-  getTransactions(): Observable<TransactionResponse[]> {
-    return this.http.get<TransactionResponse[]>(this.transactionsUrl);
+  getTransactions(): Observable<ApiTransaction[]> {
+    return this.http.get<ApiTransaction[]>(this.transactionsUrl);
   }
 }

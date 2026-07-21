@@ -1,0 +1,201 @@
+<main class="history-container">
+
+  <!-- 1. ACCOUNT SELECTOR RESTILIZZATO -->
+  <section class="account-selector">
+    <div class="account-selector__header">
+      <span class="account-selector__label">Conto Attivo</span>
+      @if (selectedAccount(); as acc) {
+        <span class="account-selector__balance">
+          Saldo: {{ acc.saldoDisponibile | currency:'EUR':'symbol':'1.2-2' }}
+        </span>
+      }
+    </div>
+
+    <div class="account-card-select">
+      <div class="account-card-select__icon">
+        <span class="material-symbols-outlined">account_balance</span>
+      </div>
+
+      <div class="account-card-select__info">
+        <select 
+          class="account-card-select__native"
+          [ngModel]="selectedIban()"
+          (ngModelChange)="selectedIban.set($event)">
+          @for (acc of accounts(); track acc.id) {
+            <option [value]="acc.iban">
+              {{ acc.tipoConto }} — {{ acc.iban }}
+            </option>
+          } @empty {
+            <option value="" disabled>Nessun conto disponibile</option>
+          }
+        </select>
+        <span class="account-card-select__sub">{{ selectedIban() || 'Seleziona un conto' }}</span>
+      </div>
+
+      <span class="material-symbols-outlined account-card-select__chevron">expand_more</span>
+    </div>
+  </section>
+
+  <!-- 2. PERIOD SUMMARY GRID -->
+  <section class="summary-grid">
+    <div class="summary-card summary-card--income">
+      <div class="summary-card__header">
+        <span class="material-symbols-outlined">arrow_downward</span>
+        <p class="summary-card__label">Entrate</p>
+      </div>
+      <h3 class="summary-card__amount">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
+    </div>
+    
+    <div class="summary-card summary-card--expense">
+      <div class="summary-card__header">
+        <span class="material-symbols-outlined">arrow_upward</span>
+        <p class="summary-card__label">Uscite</p>
+      </div>
+      <h3 class="summary-card__amount">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
+    </div>
+  </section>
+
+  <!-- 3. ADVANCED FILTERS -->
+  <section class="filters-box">
+    <!-- Search Bar -->
+    <div class="filters-box__search">
+      <span class="material-symbols-outlined filters-box__search-icon">search</span>
+      <input 
+        type="text" 
+        class="filters-box__search-input" 
+        placeholder="Cerca per causale o tipologia..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)">
+    </div>
+
+    <!-- Type Switcher (Tabs) -->
+    <div class="filters-box__group">
+      <p class="filters-box__label">Tipo Transazione</p>
+      <div class="tab-switcher">
+        <button 
+          type="button"
+          class="tab-switcher__btn"
+          [class.tab-switcher__btn--active]="selectedType() === 'all'"
+          (click)="selectedType.set('all')">
+          Tutte
+        </button>
+        <button 
+          type="button"
+          class="tab-switcher__btn"
+          [class.tab-switcher__btn--active]="selectedType() === 'income'"
+          (click)="selectedType.set('income')">
+          Entrate
+        </button>
+        <button 
+          type="button"
+          class="tab-switcher__btn"
+          [class.tab-switcher__btn--active]="selectedType() === 'expense'"
+          (click)="selectedType.set('expense')">
+          Uscite
+        </button>
+      </div>
+    </div>
+
+    <!-- Date Range Switcher Chips -->
+    <div class="filters-box__group">
+      <p class="filters-box__label">Periodo</p>
+      <div class="chips-scroll hide-scrollbar">
+        <button 
+          type="button"
+          class="chip" 
+          [class.chip--active]="datePreset() === 'all'"
+          (click)="setDatePreset('all')">
+          Tutti i movimenti
+        </button>
+
+        <button 
+          type="button"
+          class="chip" 
+          [class.chip--active]="datePreset() === '30days'"
+          (click)="setDatePreset('30days')">
+          <span class="material-symbols-outlined">calendar_month</span>
+          Ultimi 30 Giorni
+        </button>
+
+        <button 
+          type="button"
+          class="chip" 
+          [class.chip--active]="datePreset() === 'thisMonth'"
+          (click)="setDatePreset('thisMonth')">
+          Mese Corrente
+        </button>
+
+        <button 
+          type="button"
+          class="chip" 
+          [class.chip--active]="datePreset() === 'custom'"
+          (click)="setDatePreset('custom')">
+          <span class="material-symbols-outlined">date_range</span>
+          Personalizzato
+        </button>
+      </div>
+    </div>
+
+    <!-- Input Date Range (visibili se preset custom o se impostati) -->
+    @if (datePreset() === 'custom') {
+      <div class="date-range-picker">
+        <div class="date-range-picker__field">
+          <label class="date-range-picker__label">Da</label>
+          <input 
+            type="date" 
+            class="date-range-picker__input"
+            [ngModel]="startDate()"
+            (ngModelChange)="startDate.set($event)">
+        </div>
+        <div class="date-range-picker__field">
+          <label class="date-range-picker__label">A</label>
+          <input 
+            type="date" 
+            class="date-range-picker__input"
+            [ngModel]="endDate()"
+            (ngModelChange)="endDate.set($event)">
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- 4. TRANSACTION LIST -->
+  <div class="tx-list">
+    <div class="tx-list__header">
+      <span>Data e Descrizione</span>
+      <span class="text-right">Importo</span>
+    </div>
+
+    <div class="tx-list__body">
+      @if (isLoading()) {
+        <div class="tx-list__loading">
+          <p>Caricamento movimenti in corso...</p>
+        </div>
+      } @else {
+        @for (tx of filteredTransactions(); track tx.id) {
+          <div class="tx-item" (click)="goToDetail(tx.id)">
+            <div class="tx-item__icon-wrapper" [class.tx-item__icon-wrapper--primary]="tx.incoming">
+              <span class="material-symbols-outlined">{{ tx.icon }}</span>
+            </div>
+            
+            <div class="tx-item__details">
+              <p class="tx-item__title">{{ tx.title }}</p>
+              <p class="tx-item__meta">{{ tx.date }} • {{ tx.category }}</p>
+            </div>
+            
+            <div class="tx-item__value">
+              <p class="tx-item__amount" [class.tx-item__amount--positive]="tx.incoming">
+                {{ tx.incoming ? '+' : '-' }}{{ tx.amount | currency:'EUR':'symbol':'1.2-2' }}
+              </p>
+            </div>
+          </div>
+        } @empty {
+          <div class="tx-list__empty">
+            <p>Nessuna transazione trovata per i criteri selezionati.</p>
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+</main>
