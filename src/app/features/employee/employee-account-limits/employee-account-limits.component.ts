@@ -44,8 +44,8 @@ export class EmployeeAccountLimitsPage implements OnInit {
 
   customerInitials = computed(() => initialsOf(this.selectedAccount()?.ownerFullName ?? ''));
 
-  // Un conto CHIUSO/RIFIUTATO/IN_ATTESA non puo' operare: i limiti non hanno senso da modificare.
-  isAccountEditable = computed(() => this.selectedAccount()?.status === 'ATTIVO');
+  // Un conto CLOSED/REJECTED/PENDING non puo' operare: i limiti non hanno senso da modificare.
+  isAccountEditable = computed(() => this.selectedAccount()?.status === 'ACTIVE');
 
   singleTransactionLimit = signal(0);
   dailyWithdrawalLimit = signal(0);

@@ -61,21 +61,21 @@
               </div>
 
               <div class="approval-card__actions">
-                @if (account.status === 'ATTIVO') {
+                @if (account.status === 'ACTIVE') {
                   <button
                     type="button"
                     class="approval-card__reject"
                     [disabled]="isBusy(account.id)"
-                    (click)="changeStatus(account, 'CHIUSO')"
+                    (click)="changeStatus(account, 'CLOSED')"
                   >
                     Chiudi conto
                   </button>
-                } @else if (account.status === 'CHIUSO' || account.status === 'RIFIUTATO') {
+                } @else if (account.status === 'CLOSED' || account.status === 'REJECTED') {
                   <button
                     type="button"
                     class="approval-card__approve"
                     [disabled]="isBusy(account.id)"
-                    (click)="changeStatus(account, 'ATTIVO')"
+                    (click)="changeStatus(account, 'ACTIVE')"
                   >
                     Riattiva
                   </button>
@@ -116,21 +116,21 @@
                   <td>{{ account.balance | currency: 'EUR' }}</td>
                   <td class="admin-table__actions-col">
                     <div class="admin-table__row-actions">
-                      @if (account.status === 'ATTIVO') {
+                      @if (account.status === 'ACTIVE') {
                         <button
                           type="button"
                           class="admin-table__reject"
                           [disabled]="isBusy(account.id)"
-                          (click)="changeStatus(account, 'CHIUSO')"
+                          (click)="changeStatus(account, 'CLOSED')"
                         >
                           Chiudi conto
                         </button>
-                      } @else if (account.status === 'CHIUSO' || account.status === 'RIFIUTATO') {
+                      } @else if (account.status === 'CLOSED' || account.status === 'REJECTED') {
                         <button
                           type="button"
                           class="admin-table__approve"
                           [disabled]="isBusy(account.id)"
-                          (click)="changeStatus(account, 'ATTIVO')"
+                          (click)="changeStatus(account, 'ACTIVE')"
                         >
                           Riattiva
                         </button>

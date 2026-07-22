@@ -3,17 +3,17 @@ import { ActivatedRoute } from '@angular/router';
 import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
-import { EmployeePage } from './employee.component';
-import { AccountAdminService, BankAccountAdmin } from '../../core/services/account-admin.service';
-import { KeycloakService } from '../../core/auth/keycloak.service';
-import { Page } from '../../core/services/user.service';
+import { EmployeeApprovalsPage } from './employee-approvals.component';
+import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
+import { KeycloakService } from '../../../core/auth/keycloak.service';
+import { Page } from '../../../core/services/user.service';
 
 function account(overrides: Partial<BankAccountAdmin> = {}): BankAccountAdmin {
   return {
     id: 1,
     iban: 'IT00X0000000000000000001',
     balance: 0,
-    status: 'IN_ATTESA',
+    status: 'PENDING',
     ownerId: 1,
     ownerUsername: 'mario.rossi',
     ownerFullName: 'Mario Rossi',
@@ -26,7 +26,7 @@ function pageOf(content: BankAccountAdmin[]): Page<BankAccountAdmin> {
   return { content, totalElements: content.length, totalPages: 1, number: 0, size: 100, first: true, last: true };
 }
 
-describe('EmployeePage', () => {
+describe('EmployeeApprovalsPage', () => {
   let getAccounts: ReturnType<typeof vi.fn>;
   let approve: ReturnType<typeof vi.fn>;
 
@@ -35,7 +35,7 @@ describe('EmployeePage', () => {
     approve = vi.fn();
 
     await TestBed.configureTestingModule({
-      imports: [EmployeePage],
+      imports: [EmployeeApprovalsPage],
       providers: [
         provideRouter([]),
         { provide: ActivatedRoute, useValue: {} },
@@ -44,14 +44,14 @@ describe('EmployeePage', () => {
       ],
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(EmployeePage);
+    const fixture = TestBed.createComponent(EmployeeApprovalsPage);
     fixture.detectChanges();
     return fixture;
   }
 
-  it('carica solo i conti IN_ATTESA, ignora gli altri stati', async () => {
+  it('carica solo i conti PENDING, ignora gli altri stati', async () => {
     const fixture = await setup(
-      of(pageOf([account({ id: 1, status: 'IN_ATTESA' }), account({ id: 2, status: 'ATTIVO' })]))
+      of(pageOf([account({ id: 1, status: 'PENDING' }), account({ id: 2, status: 'ACTIVE' })]))
     );
     const component = fixture.componentInstance;
 
@@ -76,7 +76,7 @@ describe('EmployeePage', () => {
     approve = vi.fn().mockReturnValue(of({}));
 
     await TestBed.configureTestingModule({
-      imports: [EmployeePage],
+      imports: [EmployeeApprovalsPage],
       providers: [
         provideRouter([]),
         { provide: ActivatedRoute, useValue: {} },
@@ -84,7 +84,7 @@ describe('EmployeePage', () => {
         { provide: KeycloakService, useValue: { userProfile: signal(null) } },
       ],
     }).compileComponents();
-    const fixture = TestBed.createComponent(EmployeePage);
+    const fixture = TestBed.createComponent(EmployeeApprovalsPage);
     fixture.detectChanges();
 
     fixture.componentInstance.approve(1);

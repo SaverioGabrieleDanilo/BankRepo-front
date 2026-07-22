@@ -184,6 +184,42 @@ $success: #10b981;
       margin: 4px 0 0 0;
     }
   }
+
+  &.no-account-card {
+    cursor: default;
+
+    .card-amount {
+      font-size: t.$font-title-lg;
+    }
+
+    .btn {
+      align-self: flex-start;
+      margin-top: (t.$base-space * 2);
+      padding: 12px (t.$base-space * 4);
+      border-radius: 8px;
+      font-size: t.$font-body-md;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s ease;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      &.btn-primary {
+        background-color: t.$on-primary;
+        color: t.$primary;
+      }
+    }
+
+    .error-text {
+      margin: (t.$base-space * 2) 0 0 0;
+      color: #fecaca;
+      font-size: t.$font-body-md;
+    }
+  }
 }
 
 // Blocco Transazioni

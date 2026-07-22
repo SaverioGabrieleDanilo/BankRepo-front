@@ -13,7 +13,7 @@ function account(overrides: Partial<BankAccountAdmin> = {}): BankAccountAdmin {
     id: 1,
     iban: 'IT00X0000000000000000001',
     balance: 0,
-    status: 'IN_ATTESA',
+    status: 'PENDING',
     ownerId: 1,
     ownerUsername: 'mario.rossi',
     ownerFullName: 'Mario Rossi',
@@ -64,9 +64,9 @@ describe('EmployeeDashboardPage', () => {
     return fixture;
   }
 
-  it('conta solo i conti IN_ATTESA come approvazioni pendenti', async () => {
+  it('conta solo i conti PENDING come approvazioni pendenti', async () => {
     const fixture = await setup(
-      of(pageOf([account({ status: 'IN_ATTESA' }), account({ id: 2, status: 'ATTIVO' })])),
+      of(pageOf([account({ status: 'PENDING' }), account({ id: 2, status: 'ACTIVE' })])),
       of(pageOf([]))
     );
     expect(fixture.componentInstance.pendingApprovalsCount()).toBe(1);

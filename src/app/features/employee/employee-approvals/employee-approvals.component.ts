@@ -1,12 +1,12 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AccountAdminService, BankAccountAdmin } from '../../core/services/account-admin.service';
-import { KeycloakService } from '../../core/auth/keycloak.service';
-import { EMPLOYEE_NAV_TABS } from './employee-nav';
-import { initialsOf } from './employee.utils';
-import { EmployeeAccountMenu } from './employee-account-menu/employee-account-menu.component';
-import { EmployeeSidebarComponent } from './employee-sidebar/employee-sidebar.component';
+import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
+import { KeycloakService } from '../../../core/auth/keycloak.service';
+import { EMPLOYEE_NAV_TABS } from '../employee-nav';
+import { initialsOf } from '../employee.utils';
+import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
+import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 
 export interface AccountApproval {
   id: number;
@@ -19,13 +19,13 @@ export interface AccountApproval {
 }
 
 @Component({
-  selector: 'app-employee',
+  selector: 'app-employee-approvals',
   standalone: true,
   imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent, CurrencyPipe, DatePipe],
-  templateUrl: './employee.component.html',
-  styleUrls: ['./employee.component.scss'],
+  templateUrl: './employee-approvals.component.html',
+  styleUrls: ['./employee-approvals.component.scss'],
 })
-export class EmployeePage implements OnInit {
+export class EmployeeApprovalsPage implements OnInit {
   private accountAdminService = inject(AccountAdminService);
   private keycloakService = inject(KeycloakService);
 
@@ -66,7 +66,7 @@ export class EmployeePage implements OnInit {
       next: (page) => {
         const today = new Date().toDateString();
         const pending: AccountApproval[] = page.content
-          .filter((acc) => acc.status === 'IN_ATTESA')
+          .filter((acc) => acc.status === 'PENDING')
           .map((acc: BankAccountAdmin) => ({
             id: acc.id,
             name: acc.ownerFullName,

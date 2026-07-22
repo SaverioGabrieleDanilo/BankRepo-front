@@ -34,7 +34,7 @@ export const STATUS_FILTER_LABELS: Record<CustomerStatusFilter, string> = {
 
 function toCustomerStatus(user: UserResponse): CustomerStatus {
   if (user.registrationStatus === 'PENDING') return 'pending';
-  if (user.status === 'SOSPESO' || user.status === 'CHIUSO') return 'blocked';
+  if (user.status === 'SUSPENDED' || user.status === 'CLOSED') return 'blocked';
   return 'active';
 }
 

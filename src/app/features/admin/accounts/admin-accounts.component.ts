@@ -27,8 +27,8 @@ export class AdminAccountsPage implements OnInit {
   totalElements = signal(0);
   sampledCount = signal(0);
 
-  activeAccounts = computed(() => this.accounts().filter((a) => a.status === 'ATTIVO'));
-  manageableAccounts = computed(() => this.accounts().filter((a) => a.status !== 'IN_ATTESA'));
+  activeAccounts = computed(() => this.accounts().filter((a) => a.status === 'ACTIVE'));
+  manageableAccounts = computed(() => this.accounts().filter((a) => a.status !== 'PENDING'));
   totalManagedAssets = computed(() => this.activeAccounts().reduce((sum, a) => sum + a.balance, 0));
   isSampleTruncated = computed(() => this.sampledCount() < this.totalElements());
 
@@ -54,7 +54,7 @@ export class AdminAccountsPage implements OnInit {
     });
   }
 
-  changeStatus(account: BankAccountAdmin, status: 'ATTIVO' | 'CHIUSO'): void {
+  changeStatus(account: BankAccountAdmin, status: 'ACTIVE' | 'CLOSED'): void {
     this.actionError.set(null);
     this.pendingIds.update((ids) => new Set(ids).add(account.id));
 
@@ -66,7 +66,7 @@ export class AdminAccountsPage implements OnInit {
           return next;
         });
         this.showToast(
-          status === 'ATTIVO'
+          status === 'ACTIVE'
             ? `Conto di ${account.ownerFullName} riattivato.`
             : `Conto di ${account.ownerFullName} chiuso.`
         );

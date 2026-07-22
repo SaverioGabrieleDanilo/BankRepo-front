@@ -151,10 +151,14 @@ export const routes: Routes = [
     data: { showHeader: false, showNav: false },
     title: 'Gestione Conti - Nexus Admin',
   },
+  { path: 'employee', redirectTo: 'employee/dashboard', pathMatch: 'full' },
   {
-    path: 'employee',
+    path: 'employee/approvals',
     canActivate: [authGuard, employeeGuard],
-    loadComponent: () => import('./features/employee/employee.component').then((m) => m.EmployeePage),
+    loadComponent: () =>
+      import('./features/employee/employee-approvals/employee-approvals.component').then(
+        (m) => m.EmployeeApprovalsPage
+      ),
     data: { showHeader: false, showNav: false },
     title: 'Gestione Approvazioni - Mia Applicazione',
   },

@@ -52,19 +52,75 @@ export class TransferDataPage implements OnInit {
   externalContacts = signal<Contact[]>([]);
 
   // --- VALIDAZIONE ---
+  // isFormValid = computed(() => {
+  //   const name = this.recipientName().trim();
+  //   const iban = this.recipientIban().replace(/\s/g, '').toUpperCase();
+  //   const currentAmount = this.amount();
+  //   const activeAccount = this.account();
+
+  //   const isNameValid = name.length >= 2;
+  //   const isIbanValid = /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban);
+  //   const maxBalance = activeAccount ? activeAccount.saldoDisponibile : 0;
+  //   const isAmountValid = currentAmount !== null && currentAmount > 0 && currentAmount <= maxBalance;
+
+  //   return !!activeAccount && isNameValid && isIbanValid && isAmountValid;
+  // });
   isFormValid = computed(() => {
     const name = this.recipientName().trim();
-    const iban = this.recipientIban().replace(/\s/g, '').toUpperCase();
+    const iban = this.recipientIban(); // La pulizia degli spazi la facciamo nel validatore
     const currentAmount = this.amount();
     const activeAccount = this.account();
 
     const isNameValid = name.length >= 2;
-    const isIbanValid = /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban);
+    // Chiamiamo il nostro nuovo metodo di validazione completa
+    const isIbanValid = this.validateItalianIban(iban); 
     const maxBalance = activeAccount ? activeAccount.saldoDisponibile : 0;
     const isAmountValid = currentAmount !== null && currentAmount > 0 && currentAmount <= maxBalance;
 
     return !!activeAccount && isNameValid && isIbanValid && isAmountValid;
   });
+
+  /**
+   * Valida sia la sintassi dell'IBAN italiano sia l'algoritmo Modulo 97.
+   */
+  private validateItalianIban(iban: string): boolean {
+    if (!iban) return false;
+
+    // Rimuoviamo spazi e portiamo in maiuscolo
+    const cleanIban = iban.replace(/\s/g, '').toUpperCase();
+
+    // 1. Controllo Regex Sintattico (IT + 2 cifre + 1 lett. + 10 cifre + 12 alfanum.)
+    const regex = /^IT\d{2}[A-Z]\d{10}[A-Z0-9]{12}$/;
+    if (!regex.test(cleanIban)) {
+      return false;
+    }
+
+    // 2. Controllo Algoritmo Modulo 97
+    // Spostiamo i primi 4 caratteri in fondo
+    const rearranged = cleanIban.substring(4) + cleanIban.substring(0, 4);
+    let numericString = '';
+
+    // Convertiamo le lettere in numeri (A=10, B=11...)
+    for (let i = 0; i < rearranged.length; i++) {
+      const char = rearranged.charAt(i);
+      if (char >= '0' && char <= '9') {
+        numericString += char;
+      } else {
+        // charCodeAt(0) di 'A' è 65. Quindi: (codice_carattere - 65) + 10
+        numericString += (char.charCodeAt(0) - 65 + 10).toString();
+      }
+    }
+
+    try {
+      // Usiamo BigInt perché la stringa numerica può superare i 30 caratteri
+      const ibanNumber = BigInt(numericString);
+      // Se il resto diviso 97 è 1, l'IBAN è valido
+      return ibanNumber % 97n === 1n;
+    } catch (e) {
+      // Se fallisce la conversione in BigInt per caratteri imprevisti
+      return false;
+    }
+  }
 
   // Selezione rapida di un destinatario recente dalla sidebar desktop
   fillRecipient(contact: Contact): void {

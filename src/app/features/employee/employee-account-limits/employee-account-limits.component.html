@@ -35,12 +35,12 @@
         <span>{{ acc.iban }}</span>
       </div>
       <div class="account-status-actions">
-        @if (acc.status === 'ATTIVO') {
-          <button class="action-btn action-btn-danger" [disabled]="isChangingStatus()" (click)="changeAccountStatus('CHIUSO')">
+        @if (acc.status === 'ACTIVE') {
+          <button class="action-btn action-btn-danger" [disabled]="isChangingStatus()" (click)="changeAccountStatus('CLOSED')">
             Chiudi conto
           </button>
-        } @else if (acc.status === 'CHIUSO' || acc.status === 'RIFIUTATO') {
-          <button class="action-btn action-btn-success" [disabled]="isChangingStatus()" (click)="changeAccountStatus('ATTIVO')">
+        } @else if (acc.status === 'CLOSED' || acc.status === 'REJECTED') {
+          <button class="action-btn action-btn-success" [disabled]="isChangingStatus()" (click)="changeAccountStatus('ACTIVE')">
             Riattiva conto
           </button>
         }
@@ -135,9 +135,9 @@
         <div class="customer-header-side">
           <span
             class="status-badge"
-            [class.status-active]="acc.status === 'ATTIVO'"
-            [class.status-pending]="acc.status === 'IN_ATTESA'"
-            [class.status-blocked]="acc.status === 'CHIUSO' || acc.status === 'RIFIUTATO'">
+            [class.status-active]="acc.status === 'ACTIVE'"
+            [class.status-pending]="acc.status === 'PENDING'"
+            [class.status-blocked]="acc.status === 'CLOSED' || acc.status === 'REJECTED'">
             {{ acc.status }}
           </span>
           <p class="customer-header-updated">Balance: {{ acc.balance | currency:'EUR' }}</p>
@@ -145,12 +145,12 @@
             <p class="customer-header-updated">Last Updated: {{ limitsUpdatedAt() | date:'dd/MM/yyyy HH:mm' }}</p>
           }
           <div class="account-status-actions">
-            @if (acc.status === 'ATTIVO') {
-              <button class="action-btn action-btn-danger" [disabled]="isChangingStatus()" (click)="changeAccountStatus('CHIUSO')">
+            @if (acc.status === 'ACTIVE') {
+              <button class="action-btn action-btn-danger" [disabled]="isChangingStatus()" (click)="changeAccountStatus('CLOSED')">
                 Chiudi conto
               </button>
-            } @else if (acc.status === 'CHIUSO' || acc.status === 'RIFIUTATO') {
-              <button class="action-btn action-btn-success" [disabled]="isChangingStatus()" (click)="changeAccountStatus('ATTIVO')">
+            } @else if (acc.status === 'CLOSED' || acc.status === 'REJECTED') {
+              <button class="action-btn action-btn-success" [disabled]="isChangingStatus()" (click)="changeAccountStatus('ACTIVE')">
                 Riattiva conto
               </button>
             }

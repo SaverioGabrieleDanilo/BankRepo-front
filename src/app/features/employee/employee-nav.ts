@@ -10,6 +10,6 @@ export interface EmployeeNavTab {
 export const EMPLOYEE_NAV_TABS: readonly EmployeeNavTab[] = [
   { label: 'KPIs', icon: 'dashboard', path: '/employee/dashboard' },
   { label: 'Users', icon: 'group', path: '/employee/users' },
-  { label: 'Approvals', icon: 'pending_actions', path: '/employee' },
-  { label: 'Txns', icon: 'monitoring', path: '/employee/account-limits' },
+  { label: 'Approvals', icon: 'pending_actions', path: '/employee/approvals' },
+  { label: 'Limits', icon: 'monitoring', path: '/employee/account-limits' },
 ];

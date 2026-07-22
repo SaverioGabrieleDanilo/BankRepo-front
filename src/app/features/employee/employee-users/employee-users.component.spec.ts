@@ -16,7 +16,7 @@ function user(overrides: Partial<UserResponse> = {}): UserResponse {
     lastName: 'Rossi',
     dateOfBirth: '1990-01-01',
     role: 'CUSTOMER',
-    status: 'ATTIVO',
+    status: 'ACTIVE',
     registrationStatus: 'APPROVED',
     createdAt: new Date().toISOString(),
     ...overrides,
@@ -46,16 +46,16 @@ describe('EmployeeUsersPage', () => {
 
   describe('caricamento e derivazione dello stato', () => {
     it('deriva "pending" da registrationStatus PENDING, indipendentemente dallo status', async () => {
-      const fixture = await setup(of(pageOf([user({ id: 1, registrationStatus: 'PENDING', status: 'ATTIVO' })])));
+      const fixture = await setup(of(pageOf([user({ id: 1, registrationStatus: 'PENDING', status: 'ACTIVE' })])));
       expect(fixture.componentInstance.customers()[0].status).toBe('pending');
     });
 
-    it('deriva "blocked" da status SOSPESO o CHIUSO', async () => {
+    it('deriva "blocked" da status SUSPENDED o CLOSED', async () => {
       const fixture = await setup(
         of(
           pageOf([
-            user({ id: 1, status: 'SOSPESO', registrationStatus: 'APPROVED' }),
-            user({ id: 2, status: 'CHIUSO', registrationStatus: 'APPROVED' }),
+            user({ id: 1, status: 'SUSPENDED', registrationStatus: 'APPROVED' }),
+            user({ id: 2, status: 'CLOSED', registrationStatus: 'APPROVED' }),
           ])
         )
       );
@@ -65,7 +65,7 @@ describe('EmployeeUsersPage', () => {
     });
 
     it('deriva "active" altrimenti', async () => {
-      const fixture = await setup(of(pageOf([user({ status: 'ATTIVO', registrationStatus: 'APPROVED' })])));
+      const fixture = await setup(of(pageOf([user({ status: 'ACTIVE', registrationStatus: 'APPROVED' })])));
       expect(fixture.componentInstance.customers()[0].status).toBe('active');
     });
 
@@ -74,8 +74,8 @@ describe('EmployeeUsersPage', () => {
         of(
           pageOf([
             user({ id: 1, registrationStatus: 'PENDING' }),
-            user({ id: 2, status: 'SOSPESO', registrationStatus: 'APPROVED' }),
-            user({ id: 3, registrationStatus: 'APPROVED', status: 'ATTIVO' }),
+            user({ id: 2, status: 'SUSPENDED', registrationStatus: 'APPROVED' }),
+            user({ id: 3, registrationStatus: 'APPROVED', status: 'ACTIVE' }),
           ])
         )
       );
@@ -97,9 +97,9 @@ describe('EmployeeUsersPage', () => {
       return setup(
         of(
           pageOf([
-            user({ id: 1, firstName: 'Mario', lastName: 'Rossi', registrationStatus: 'APPROVED', status: 'ATTIVO' }),
-            user({ id: 2, firstName: 'Luigi', lastName: 'Verdi', registrationStatus: 'PENDING', status: 'ATTIVO' }),
-            user({ id: 3, firstName: 'Anna', lastName: 'Bianchi', registrationStatus: 'APPROVED', status: 'SOSPESO' }),
+            user({ id: 1, firstName: 'Mario', lastName: 'Rossi', registrationStatus: 'APPROVED', status: 'ACTIVE' }),
+            user({ id: 2, firstName: 'Luigi', lastName: 'Verdi', registrationStatus: 'PENDING', status: 'ACTIVE' }),
+            user({ id: 3, firstName: 'Anna', lastName: 'Bianchi', registrationStatus: 'APPROVED', status: 'SUSPENDED' }),
           ])
         )
       );

@@ -36,7 +36,7 @@ export class AdminKpisPage implements OnInit {
   private accountsTotalElements = signal(0);
   private transactionsSample = signal<AdminTransaction[]>([]);
 
-  pendingAccountsSample = computed(() => this.accountsSample().filter((a) => a.status === 'IN_ATTESA'));
+  pendingAccountsSample = computed(() => this.accountsSample().filter((a) => a.status === 'PENDING'));
 
   topPendingRequests = computed(() =>
     [...this.pendingAccountsSample()]

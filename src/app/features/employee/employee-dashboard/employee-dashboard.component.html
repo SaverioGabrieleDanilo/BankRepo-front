@@ -41,7 +41,7 @@
               <p class="bento-label">Pending Approvals</p>
               <h4 class="bento-value">{{ pendingApprovalsCount() }}</h4>
             </div>
-            <button class="btn-review" routerLink="/employee">Review Now</button>
+            <button class="btn-review" routerLink="/employee/approvals">Review Now</button>
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@
         </h3>
       </div>
 
-      <div class="task-card" routerLink="/employee">
+      <div class="task-card" routerLink="/employee/approvals">
         <span class="material-symbols-outlined task-card-icon">pending_actions</span>
         <p class="bento-label">Pending Approvals</p>
         <div class="task-card-value">{{ pendingApprovalsCount() }}</div>

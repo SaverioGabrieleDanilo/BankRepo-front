@@ -42,7 +42,7 @@ export class AdminApprovalsPage implements OnInit {
   currentPage = signal(0);
   recentActions = signal<RecentAction[]>([]);
 
-  pendingAccounts = computed(() => this.accounts().filter((a) => a.status === 'IN_ATTESA'));
+  pendingAccounts = computed(() => this.accounts().filter((a) => a.status === 'PENDING'));
 
   filteredAccounts = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();

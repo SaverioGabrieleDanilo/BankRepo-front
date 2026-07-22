@@ -71,15 +71,15 @@ export class AdminUsersPage implements OnInit {
 
   readonly filters: { label: string; value: StatusFilter }[] = [
     { label: 'All Users', value: 'ALL' },
-    { label: 'Active', value: 'ATTIVO' },
-    { label: 'Suspended', value: 'SOSPESO' },
-    { label: 'Blocked', value: 'CHIUSO' },
+    { label: 'Active', value: 'ACTIVE' },
+    { label: 'Suspended', value: 'SUSPENDED' },
+    { label: 'Blocked', value: 'CLOSED' },
   ];
 
   readonly statusOptions: { label: string; value: UserStatus }[] = [
-    { label: 'Attiva', value: 'ATTIVO' },
-    { label: 'Sospendi', value: 'SOSPESO' },
-    { label: 'Chiudi', value: 'CHIUSO' },
+    { label: 'Attiva', value: 'ACTIVE' },
+    { label: 'Sospendi', value: 'SUSPENDED' },
+    { label: 'Chiudi', value: 'CLOSED' },
   ];
 
   ngOnInit(): void {
@@ -156,11 +156,11 @@ export class AdminUsersPage implements OnInit {
   }
 
   statusPillClass(status: UserStatus): string {
-    return { ATTIVO: 'active-pill', SOSPESO: 'suspended-pill', CHIUSO: 'blocked-pill' }[status];
+    return { ACTIVE: 'active-pill', SUSPENDED: 'suspended-pill', CLOSED: 'blocked-pill' }[status];
   }
 
   statusLabel(status: UserStatus): string {
-    return { ATTIVO: 'Active', SOSPESO: 'Suspended', CHIUSO: 'Blocked' }[status];
+    return { ACTIVE: 'Active', SUSPENDED: 'Suspended', CLOSED: 'Blocked' }[status];
   }
 
   registrationLabel(status: UserResponse['registrationStatus']): string {

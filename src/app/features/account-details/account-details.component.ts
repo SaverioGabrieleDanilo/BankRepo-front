@@ -29,6 +29,9 @@ export class AccountDetailsPage implements OnInit {
   limits = signal<AccountLimits | null>(null);
   isLoadingLimits = signal<boolean>(false);
 
+  isOpeningAccount = signal<boolean>(false);
+  openAccountError = signal<string | null>(null);
+
   dailyUsagePercent = computed(() =>
     this.usagePercent(this.limits()?.dailyWithdrawalUsed ?? 0, this.limits()?.dailyWithdrawalLimit ?? 0)
   );
@@ -70,6 +73,21 @@ export class AccountDetailsPage implements OnInit {
         else this.isLoading.set(false);
       },
       error: () => this.isLoading.set(false)
+    });
+  }
+
+  requestNewAccount(): void {
+    this.isOpeningAccount.set(true);
+    this.openAccountError.set(null);
+    this.bankingService.openBankAccount().subscribe({
+      next: () => {
+        this.isOpeningAccount.set(false);
+        this.loadDashboardData();
+      },
+      error: () => {
+        this.isOpeningAccount.set(false);
+        this.openAccountError.set('Impossibile completare la richiesta. Riprova più tardi.');
+      }
     });
   }
 

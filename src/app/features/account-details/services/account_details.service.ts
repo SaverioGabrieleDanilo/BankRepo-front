@@ -33,6 +33,15 @@ interface ApiConto {
   statusName: string;
 }
 
+// POST /api/bank-accounts/opening ritorna un BankAccountResponse (campo "status", non "statusName")
+interface ApiOpenedConto {
+  id: number;
+  iban: string;
+  balance: number;
+  contableBalance: number;
+  status: string;
+}
+
 // GET /api/bank-accounts/{id}/transactions ritorna una Page<TransactionAdminResponse>
 interface ApiPage<T> {
   content: T[];
@@ -83,6 +92,19 @@ export class AccountDetailsService {
         saldoContabile: item.contableBalance,
         interessiMaturati: 0 // Se non arriva dall'API
       })))
+    );
+  }
+
+  openBankAccount(): Observable<Conto> {
+    return this.http.post<ApiOpenedConto>(`${this.baseUrl}/bank-accounts/opening`, {}).pipe(
+      map(item => ({
+        id: item.id,
+        tipoConto: 'Conto Corrente ' + item.status,
+        iban: item.iban,
+        saldoDisponibile: item.balance,
+        saldoContabile: item.contableBalance,
+        interessiMaturati: 0
+      }))
     );
   }
 

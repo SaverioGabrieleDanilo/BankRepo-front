@@ -57,7 +57,7 @@ export class EmployeeDashboardPage implements OnInit {
     this.accountAdminService.getAccounts(0, 100).subscribe({
       next: (page) => {
         this.pendingApprovalsCount.set(
-          page.content.filter((acc) => acc.status === 'IN_ATTESA').length
+          page.content.filter((acc) => acc.status === 'PENDING').length
         );
       },
       error: () => this.loadError.set('Impossibile caricare i conti in attesa di approvazione.'),

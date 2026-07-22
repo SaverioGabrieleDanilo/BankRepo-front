@@ -16,7 +16,7 @@ function account(overrides: Partial<BankAccountAdmin> = {}): BankAccountAdmin {
     id: 1,
     iban: 'IT00X0000000000000000001',
     balance: 0,
-    status: 'ATTIVO',
+    status: 'ACTIVE',
     ownerId: 1,
     ownerUsername: 'mario.rossi',
     ownerFullName: 'Mario Rossi',

@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Page } from './user.service';
 
-export type AccountStatus = 'ATTIVO' | 'IN_ATTESA' | 'RIFIUTATO' | 'CHIUSO';
+export type AccountStatus = 'ACTIVE' | 'PENDING' | 'REJECTED' | 'CLOSED';
 
 export interface BankAccountAdmin {
   id: number;

@@ -10,7 +10,7 @@ interface UserProfile {
   email: string;
   username: string;
   joinedDate: string;
-  status: 'ATTIVO' | 'SOSPESO' | 'CHIUSO';
+  status: 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
 }
 
 @Component({
@@ -31,7 +31,7 @@ export class ProfilePage implements OnInit {
     email: '',
     username: '',
     joinedDate: 'N.D.',
-    status: 'ATTIVO'
+    status: 'ACTIVE'
   });
 
   isLoading = signal<boolean>(true);

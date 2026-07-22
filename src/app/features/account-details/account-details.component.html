@@ -5,37 +5,57 @@
     <section class="main-content">
 
       <!-- Card Saldo Dinamica (Cliccabile per aprire la modale) -->
-      <div class="balance-card" (click)="isModalOpen.set(true)">
-        <div class="card-bg-pattern"></div>
-        <div class="card-body">
-          <p class="card-label-secondary">{{ account()?.tipoConto }}</p>
-          <p class="card-iban">{{ account()?.iban }}</p>
-
-          <div class="card-row">
-            <div class="card-balance-section">
-              <p class="card-label-secondary">Saldo Disponibile</p>
-              <h2 class="card-amount">
-                {{ (account()?.saldoDisponibile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
-              </h2>
-            </div>
-            <span class="material-symbols-outlined card-icon">account_balance</span>
+      @if (!isLoading() && accounts().length === 0) {
+        <div class="balance-card no-account-card">
+          <div class="card-bg-pattern"></div>
+          <div class="card-body">
+            <p class="card-label-secondary">Nessun conto attivo</p>
+            <h2 class="card-amount">Richiedi l'apertura del tuo primo conto corrente</h2>
+            <button
+              class="btn btn-primary"
+              type="button"
+              [disabled]="isOpeningAccount()"
+              (click)="requestNewAccount()">
+              {{ isOpeningAccount() ? 'Richiesta in corso...' : 'Richiedi Apertura Conto' }}
+            </button>
+            @if (openAccountError()) {
+              <p class="error-text">{{ openAccountError() }}</p>
+            }
           </div>
-          <div class="card-footer-stats">
-            <div>
-              <p class="card-label-secondary">Saldo Contabile</p>
-              <p class="card-stat-value">
-                {{ (account()?.saldoContabile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
-              </p>
+        </div>
+      } @else {
+        <div class="balance-card" (click)="isModalOpen.set(true)">
+          <div class="card-bg-pattern"></div>
+          <div class="card-body">
+            <p class="card-label-secondary">{{ account()?.tipoConto }}</p>
+            <p class="card-iban">{{ account()?.iban }}</p>
+
+            <div class="card-row">
+              <div class="card-balance-section">
+                <p class="card-label-secondary">Saldo Disponibile</p>
+                <h2 class="card-amount">
+                  {{ (account()?.saldoDisponibile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
+                </h2>
+              </div>
+              <span class="material-symbols-outlined card-icon">account_balance</span>
             </div>
-            <div>
-              <p class="card-label-secondary">Interessi Maturati</p>
-              <p class="card-stat-value">
-                {{ (account()?.interessiMaturati ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
-              </p>
+            <div class="card-footer-stats">
+              <div>
+                <p class="card-label-secondary">Saldo Contabile</p>
+                <p class="card-stat-value">
+                  {{ (account()?.saldoContabile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
+                </p>
+              </div>
+              <div>
+                <p class="card-label-secondary">Interessi Maturati</p>
+                <p class="card-stat-value">
+                  {{ (account()?.interessiMaturati ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      }
 
       <!-- Pannello Transazioni -->
       <div class="transactions-panel">
