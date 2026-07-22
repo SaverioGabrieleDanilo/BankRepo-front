@@ -1,12 +1,12 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
-import { DecimalPipe, CurrencyPipe, SlicePipe } from '@angular/common';
-import { AccountDetailsService, Conto, Transaction } from './services/account_details.service';
+import { DecimalPipe, CurrencyPipe } from '@angular/common';
+import { AccountDetailsService, AccountLimits, Conto, Transaction } from './services/account_details.service';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-account-detail',
   standalone: true,
-  imports: [DecimalPipe, CurrencyPipe, SlicePipe, RouterLink],
+  imports: [DecimalPipe, CurrencyPipe, RouterLink],
   templateUrl: './account-details.component.html',
   styleUrls: ['./account-details.component.scss']
 })
@@ -18,13 +18,23 @@ export class AccountDetailsPage implements OnInit {
   // Stato
   filters = ['Tutti', 'Entrate', 'Uscite', 'Investimenti'];
   selectedFilter = signal<string>('Tutti');
-  
+
   accounts = signal<Conto[]>([]);
   account = signal<Conto | null>(null);
   transactions = signal<Transaction[]>([]); // La transazione ora deve avere la prop "incoming"
   isLoading = signal<boolean>(true);
   isSelectorOpen = signal<boolean>(false);
   isModalOpen = signal(false);
+
+  limits = signal<AccountLimits | null>(null);
+  isLoadingLimits = signal<boolean>(false);
+
+  dailyUsagePercent = computed(() =>
+    this.usagePercent(this.limits()?.dailyWithdrawalUsed ?? 0, this.limits()?.dailyWithdrawalLimit ?? 0)
+  );
+  monthlyUsagePercent = computed(() =>
+    this.usagePercent(this.limits()?.monthlyTransferUsed ?? 0, this.limits()?.monthlyTransferLimit ?? 0)
+  );
 
   // Computed per filtrare e limitare a 10 elementi
   filteredTransactions = computed(() => {
@@ -68,6 +78,7 @@ export class AccountDetailsPage implements OnInit {
     this.isSelectorOpen.set(false);
     this.isLoading.set(true);
     this.loadTransfers(acc.id, acc.iban);
+    this.loadLimits(acc.id);
   }
 
   toggleSelector(): void {
@@ -82,6 +93,25 @@ export class AccountDetailsPage implements OnInit {
       },
       error: () => this.isLoading.set(false)
     });
+  }
+
+  private loadLimits(accountId: number): void {
+    this.isLoadingLimits.set(true);
+    this.bankingService.getLimits(accountId).subscribe({
+      next: (limits) => {
+        this.limits.set(limits);
+        this.isLoadingLimits.set(false);
+      },
+      error: () => {
+        this.limits.set(null);
+        this.isLoadingLimits.set(false);
+      }
+    });
+  }
+
+  private usagePercent(used: number, limit: number): number {
+    if (limit <= 0) return 0;
+    return Math.min(100, Math.round((used / limit) * 100));
   }
 
   setFilter(filter: string): void {

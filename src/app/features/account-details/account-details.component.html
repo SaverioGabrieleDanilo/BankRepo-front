@@ -8,6 +8,9 @@
       <div class="balance-card" (click)="isModalOpen.set(true)">
         <div class="card-bg-pattern"></div>
         <div class="card-body">
+          <p class="card-label-secondary">{{ account()?.tipoConto }}</p>
+          <p class="card-iban">{{ account()?.iban }}</p>
+
           <div class="card-row">
             <div class="card-balance-section">
               <p class="card-label-secondary">Saldo Disponibile</p>
@@ -15,17 +18,19 @@
                 {{ (account()?.saldoDisponibile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
               </h2>
             </div>
-            <span class="material-symbols-outlined card-icon">account_balance_wallet</span>
+            <span class="material-symbols-outlined card-icon">account_balance</span>
           </div>
           <div class="card-footer-stats">
             <div>
-              <p class="card-label-secondary">IBAN</p>
-              <p class="card-stat-value">{{ account()?.iban | slice:0:10 }}...</p>
-            </div>
-            <div>
-              <p class="card-label-secondary">Contabile</p>
+              <p class="card-label-secondary">Saldo Contabile</p>
               <p class="card-stat-value">
                 {{ (account()?.saldoContabile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
+              </p>
+            </div>
+            <div>
+              <p class="card-label-secondary">Interessi Maturati</p>
+              <p class="card-stat-value">
+                {{ (account()?.interessiMaturati ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
               </p>
             </div>
           </div>
@@ -87,7 +92,79 @@
 
     <!-- Sidebar: Limiti e Azioni -->
     <aside class="sidebar-content">
-      <!-- (Il resto del contenuto della tua sidebar) -->
+
+      <!-- Card Limiti del Conto -->
+      <div class="limits-card">
+        <div class="limits-header">
+          <span class="material-symbols-outlined limit-icon-title">speed</span>
+          <h3 class="panel-title">Limiti del Conto</h3>
+        </div>
+
+        @if (isLoadingLimits()) {
+          <p class="empty-text">Caricamento limiti...</p>
+        } @else if (limits(); as lim) {
+          <div class="limits-body">
+            <div class="limit-progress-group">
+              <div class="limit-info-row">
+                <span class="limit-label">Singola Transazione</span>
+                <span class="limit-values">
+                  {{ lim.singleTransactionLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="limit-progress-group">
+              <div class="limit-info-row">
+                <span class="limit-label">Limite Giornaliero</span>
+                <span class="limit-values">
+                  {{ lim.dailyWithdrawalUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
+                  {{ lim.dailyWithdrawalLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+                </span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill primary-fill" [style.width.%]="dailyUsagePercent()"></div>
+              </div>
+            </div>
+
+            <div class="limit-progress-group">
+              <div class="limit-info-row">
+                <span class="limit-label">Limite Mensile</span>
+                <span class="limit-values">
+                  {{ lim.monthlyTransferUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
+                  {{ lim.monthlyTransferLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+                </span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill secondary-fill" [style.width.%]="monthlyUsagePercent()"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-outline">Modifica Massimali</button>
+        } @else {
+          <p class="empty-text">Massimali non disponibili.</p>
+        }
+      </div>
+
+      <!-- Azioni Rapide -->
+      <div class="quick-actions-grid">
+        <div class="action-tile">
+          <span class="material-symbols-outlined tile-icon">download</span>
+          <span class="tile-text">Estratto Conto</span>
+        </div>
+        <div class="action-tile">
+          <span class="material-symbols-outlined tile-icon">settings</span>
+          <span class="tile-text">Gestisci</span>
+        </div>
+      </div>
+
+      <!-- Banner Sicurezza -->
+      <div class="security-banner">
+        <div class="banner-image"></div>
+        <div class="banner-overlay">
+          <p class="banner-text">Protezione Nexus Secure attiva 24/7</p>
+        </div>
+      </div>
     </aside>
 
   </div>
