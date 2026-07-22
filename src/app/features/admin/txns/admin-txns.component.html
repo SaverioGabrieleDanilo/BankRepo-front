@@ -3,30 +3,51 @@
   <app-admin-topbar title="Monitoring" />
 
   <main class="admin-content">
-    <section class="admin-overview">
-      <h2 class="admin-overview__title">Txn Monitoring</h2>
-      <p class="admin-overview__subtitle">Feed delle transazioni eseguite sulla piattaforma.</p>
-    </section>
+    <div class="admin-search">
+      <div class="admin-search__field">
+        <span class="material-symbols-outlined">search</span>
+        <input
+          type="text"
+          placeholder="Cerca per nome, IBAN o ID transazione..."
+          [value]="searchTerm()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
 
-    <div class="admin-filters">
-      @for (filter of filters; track filter.value) {
+      <div class="admin-search__row">
+        <div class="admin-search__controls">
+          <div class="admin-filters">
+            @for (filter of filters; track filter.value) {
+              <button
+                type="button"
+                class="admin-filters__pill"
+                [class.admin-filters__pill--active]="typeFilter() === filter.value"
+                (click)="setFilter(filter.value)"
+              >
+                {{ filter.label }}
+              </button>
+            }
+          </div>
+
+          <div class="amount-range">
+            <span class="amount-range__label">Importo</span>
+            <div class="amount-range__fields">
+              <input type="number" placeholder="Min" min="0" (input)="onAmountMinInput($event)" />
+              <span class="amount-range__separator">–</span>
+              <input type="number" placeholder="Max" min="0" (input)="onAmountMaxInput($event)" />
+            </div>
+          </div>
+        </div>
+
         <button
           type="button"
-          class="admin-filters__pill"
-          [class.admin-filters__pill--active]="typeFilter() === filter.value"
-          (click)="setFilter(filter.value)"
+          class="admin-export-btn"
+          [disabled]="filteredTransactions().length === 0"
+          (click)="exportCsv()"
         >
-          {{ filter.label }}
+          <span class="material-symbols-outlined">download</span>
+          Esporta CSV
         </button>
-      }
-    </div>
-
-    <div class="amount-range">
-      <label class="amount-range__label">Importo</label>
-      <div class="amount-range__fields">
-        <input type="number" placeholder="Min" min="0" (input)="onAmountMinInput($event)" />
-        <span class="amount-range__separator">–</span>
-        <input type="number" placeholder="Max" min="0" (input)="onAmountMaxInput($event)" />
       </div>
     </div>
 
@@ -53,16 +74,12 @@
         </div>
       </section>
 
-      <section class="txn-list">
-        <div class="txn-list__header">
-          <h3>Recent Feed</h3>
-        </div>
-
-        @if (filteredTransactions().length === 0) {
-          <p class="admin-hint">Nessuna transazione trovata.</p>
-        } @else {
-          @for (tx of filteredTransactions(); track tx.id) {
-            <div class="txn-card">
+      @if (filteredTransactions().length === 0) {
+        <p class="admin-hint">Nessuna transazione trovata.</p>
+      } @else {
+        <section class="txn-list mobile-only">
+          @for (tx of pagedTransactions(); track tx.id) {
+            <div class="txn-card" (click)="openDetail(tx)">
               <div class="txn-card__row">
                 <div class="txn-card__title">
                   <span class="material-symbols-outlined txn-card__icon">{{ typeIcon(tx.type) }}</span>
@@ -73,7 +90,10 @@
                 </div>
                 <div class="txn-card__amount-col">
                   <span class="txn-card__amount">{{ tx.amount | currency: 'EUR' }}</span>
-                  <span class="status-pill">Completata</span>
+                  <span class="status-pill">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    Completata
+                  </span>
                 </div>
               </div>
 
@@ -92,10 +112,164 @@
               }
             </div>
           }
-        }
-      </section>
+
+          <div class="pagination pagination--mobile">
+            <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <span class="pagination__label">Pagina {{ currentPage() + 1 }} di {{ totalFilteredPages() }}</span>
+            <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="admin-table desktop-only">
+          <table>
+            <thead>
+              <tr>
+                <th>Transazione</th>
+                <th>Data &amp; Ora</th>
+                <th>Mittente</th>
+                <th>Destinatario</th>
+                <th>Importo</th>
+                <th>Tipo</th>
+                <th>Stato</th>
+                <th class="admin-table__actions-col">Azioni</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (tx of pagedTransactions(); track tx.id) {
+                <tr class="admin-table__row--clickable" (click)="openDetail(tx)">
+                  <td class="admin-table__mono">#TXN-{{ tx.id }}</td>
+                  <td>{{ tx.transactionDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+                  <td>
+                    <div class="admin-table__user">
+                      <span class="material-symbols-outlined admin-table__type-icon">{{ typeIcon(tx.type) }}</span>
+                      <div>
+                        <p class="admin-table__name">{{ tx.payerFullName }}</p>
+                        <p class="admin-table__role">{{ maskIban(tx.payerIban) }}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    @if (isSameAccount(tx)) {
+                      <span class="admin-table__role">— stesso conto —</span>
+                    } @else {
+                      <div>
+                        <p class="admin-table__name">{{ tx.payeeFullName }}</p>
+                        <p class="admin-table__role">{{ maskIban(tx.payeeIban) }}</p>
+                      </div>
+                    }
+                  </td>
+                  <td class="admin-table__amount">{{ tx.amount | currency: 'EUR' }}</td>
+                  <td><span class="type-pill">{{ typeLabel(tx.type) }}</span></td>
+                  <td>
+                    <span class="status-pill">
+                      <span class="material-symbols-outlined">check_circle</span>
+                      Completata
+                    </span>
+                  </td>
+                  <td class="admin-table__actions-col">
+                    <button
+                      type="button"
+                      class="admin-table__view-btn"
+                      aria-label="Vedi dettaglio transazione"
+                      (click)="openDetail(tx); $event.stopPropagation()"
+                    >
+                      <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+
+          <div class="pagination pagination--desktop">
+            <p class="pagination__label">
+              Risultati {{ showingRange().start }}–{{ showingRange().end }} di {{ filteredTransactions().length | number }}
+            </p>
+            <div class="pagination__controls">
+              <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              @for (page of visiblePages(); track page) {
+                <button
+                  type="button"
+                  class="pagination__page"
+                  [class.pagination__page--active]="page === currentPage()"
+                  (click)="goToPage(page)"
+                >
+                  {{ page + 1 }}
+                </button>
+              }
+              <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      }
     }
   </main>
 
 </div>
 </app-admin-shell>
+
+@if (selectedTransaction(); as tx) {
+  <div class="txn-modal-backdrop" role="dialog" aria-modal="true" aria-label="Dettaglio transazione" (click)="closeDetail()">
+    <div class="txn-modal" (click)="$event.stopPropagation()">
+      <header class="txn-modal__header">
+        <h3>Dettaglio Transazione <span class="admin-table__mono">#TXN-{{ tx.id }}</span></h3>
+        <button type="button" (click)="closeDetail()" aria-label="Chiudi">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+
+      <div class="txn-modal__body">
+        <div class="txn-modal__amount-row">
+          <h4>{{ tx.amount | currency: 'EUR' }}</h4>
+          <span class="status-pill">
+            <span class="material-symbols-outlined">check_circle</span>
+            Completata
+          </span>
+        </div>
+        <p class="txn-modal__date">{{ tx.transactionDate | date: "dd/MM/yyyy 'alle' HH:mm" }}</p>
+
+        <div class="txn-modal__parties">
+          <div>
+            <span class="txn-modal__field-label">Mittente</span>
+            <p class="txn-modal__field-value">{{ tx.payerFullName }}</p>
+            <p class="admin-table__mono">{{ maskIban(tx.payerIban) }}</p>
+          </div>
+          <div>
+            <span class="txn-modal__field-label">Destinatario</span>
+            @if (isSameAccount(tx)) {
+              <p class="txn-modal__field-value">— stesso conto —</p>
+            } @else {
+              <p class="txn-modal__field-value">{{ tx.payeeFullName }}</p>
+              <p class="admin-table__mono">{{ maskIban(tx.payeeIban) }}</p>
+            }
+          </div>
+        </div>
+
+        <div class="txn-modal__grid">
+          <div>
+            <span class="txn-modal__field-label">Tipo</span>
+            <p class="txn-modal__field-value">{{ typeLabel(tx.type) }}</p>
+          </div>
+          @if (tx.description) {
+            <div>
+              <span class="txn-modal__field-label">Causale</span>
+              <p class="txn-modal__field-value">{{ tx.description }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <footer class="txn-modal__footer">
+        <button type="button" class="txn-modal__close-btn" (click)="closeDetail()">Chiudi</button>
+      </footer>
+    </div>
+  </div>
+}

@@ -5,7 +5,7 @@
   <main class="admin-content">
     <section class="admin-overview">
       <h2 class="admin-overview__title">Overview</h2>
-      <p class="admin-overview__subtitle">Metriche in tempo reale su utenti e conti.</p>
+      <p class="admin-overview__subtitle">Metriche in tempo reale su utenti, conti e transazioni.</p>
     </section>
 
     @if (loading()) {
@@ -13,42 +13,129 @@
     } @else if (loadError()) {
       <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
     } @else {
-      <section class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-card__row">
-            <span class="material-symbols-outlined kpi-card__icon kpi-card__icon--secondary">group</span>
+      <section class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-card__icon bento-card__icon--secondary">
+            <span class="material-symbols-outlined">group</span>
           </div>
-          <p class="kpi-card__label">Active Users</p>
-          <p class="kpi-card__value kpi-card__value--secondary">{{ activeUsers() | number }}</p>
+          <p class="bento-card__label">Utenti Attivi</p>
+          <h3 class="bento-card__value">{{ activeUsers() | number }}</h3>
         </div>
 
-        <div class="kpi-card kpi-card--highlight">
-          <div class="kpi-card__row">
-            <span class="material-symbols-outlined kpi-card__icon">pending_actions</span>
-            @if (pendingApprovals() > 0) {
-              <span class="kpi-card__badge">DA RIVEDERE</span>
+        <div class="bento-card">
+          <div class="bento-card__row">
+            <div class="bento-card__icon bento-card__icon--tertiary">
+              <span class="material-symbols-outlined">pending_actions</span>
+            </div>
+            @if (isAccountSampleTruncated()) {
+              <span class="bento-card__tag">su campione</span>
             }
           </div>
-          <p class="kpi-card__label kpi-card__label--on-highlight">Pending Approvals</p>
-          <p class="kpi-card__value kpi-card__value--on-highlight">{{ pendingApprovals() }}</p>
+          <p class="bento-card__label">Approvazioni in Attesa</p>
+          <h3 class="bento-card__value">{{ pendingApprovals() }}</h3>
+          @if (avgWaitMinutes(); as wait) {
+            <div class="bento-card__footer">
+              <span>Attesa media (campione)</span>
+              <span class="bento-card__pill">{{ wait }} min</span>
+            </div>
+          }
         </div>
 
+        <div class="bento-card">
+          <div class="bento-card__icon bento-card__icon--primary">
+            <span class="material-symbols-outlined">payments</span>
+          </div>
+          <p class="bento-card__label">Volume (24h, campione)</p>
+          <h3 class="bento-card__value">{{ volumeLast24h() | currency: 'EUR' }}</h3>
+          <div class="volume-bars">
+            @for (bar of volumeBuckets(); track $index) {
+              <div class="volume-bars__bar" [style.height.%]="bar"></div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-grid">
         <div class="kpi-card kpi-card--wide">
           <div class="kpi-card__row">
             <span class="material-symbols-outlined kpi-card__icon kpi-card__icon--secondary">account_balance</span>
           </div>
-          <p class="kpi-card__label">Total Managed Assets</p>
+          <p class="kpi-card__label">Patrimonio Gestito</p>
           <p class="kpi-card__value kpi-card__value--secondary">{{ totalManagedAssets() | currency: 'EUR' }}</p>
         </div>
       </section>
 
-      <section class="coming-soon">
-        <span class="material-symbols-outlined">construction</span>
-        <p>
-          Volume transazioni, system health e activity feed richiedono nuovi endpoint lato backend
-          (lista/aggregazione transazioni, Actuator, audit log) — non ancora disponibili.
-        </p>
-      </section>
+      <div class="dashboard-split">
+        <section class="activity-panel">
+          <div class="activity-panel__header">
+            <h4>Transazioni Recenti</h4>
+          </div>
+
+          @if (recentTransactions().length === 0) {
+            <p class="admin-hint">Nessuna transazione nel campione caricato.</p>
+          } @else {
+            <div class="activity-list">
+              @for (tx of recentTransactions(); track tx.id) {
+                <div class="activity-item">
+                  <div class="activity-item__icon">
+                    <span class="material-symbols-outlined">{{ typeIcon(tx.type) }}</span>
+                  </div>
+                  <div class="activity-item__body">
+                    <div class="activity-item__row">
+                      <p class="activity-item__title">{{ typeLabel(tx.type) }}</p>
+                      <span class="activity-item__time">{{ relativeTime(tx.transactionDate) }}</span>
+                    </div>
+                    <p class="activity-item__detail">
+                      {{ tx.payerFullName }} ({{ maskIban(tx.payerIban) }})
+                      @if (tx.payerIban !== tx.payeeIban) {
+                        → {{ tx.payeeFullName }} ({{ maskIban(tx.payeeIban) }})
+                      }
+                    </p>
+                    <span class="activity-item__amount">{{ tx.amount | currency: 'EUR' }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </section>
+
+        <section class="side-panel">
+          <div class="side-card">
+            <h4 class="side-card__title">
+              <span class="material-symbols-outlined">hourglass_top</span>
+              Richieste in Coda
+            </h4>
+
+            @if (topPendingRequests().length === 0) {
+              <p class="admin-hint">Nessuna richiesta in attesa.</p>
+            } @else {
+              <div class="queue-list">
+                @for (account of topPendingRequests(); track account.id) {
+                  <div class="queue-list__row">
+                    <div>
+                      <p class="queue-list__name">{{ account.ownerFullName }}</p>
+                      <p class="queue-list__meta">{{ maskIban(account.iban) }}</p>
+                    </div>
+                    <span class="queue-list__time">{{ relativeTime(account.openingDate) }}</span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="side-card side-card--notice">
+            <h4 class="side-card__title">
+              <span class="material-symbols-outlined">construction</span>
+              Non ancora disponibile
+            </h4>
+            <p class="side-card__notice-text">
+              Stato di sistema (CPU/memoria/servizi) e un vero registro attività admin richiedono nuovi endpoint
+              backend: l'audit log oggi scrive solo su file di log (logger "AUDIT"), non su una tabella
+              interrogabile, e non è presente Actuator per le metriche di sistema.
+            </p>
+          </div>
+        </section>
+      </div>
     }
   </main>
 </div>

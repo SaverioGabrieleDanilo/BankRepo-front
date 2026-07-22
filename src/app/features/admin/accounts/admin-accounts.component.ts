@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AccountService } from '../shared/account.service';
-import { AdminAccount } from '../shared/account.model';
+import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 
@@ -15,7 +14,7 @@ const SAMPLE_SIZE = 200;
   styleUrl: './admin-accounts.component.scss',
 })
 export class AdminAccountsPage implements OnInit {
-  private readonly accountService = inject(AccountService);
+  private readonly accountService = inject(AccountAdminService);
 
   loading = signal(true);
   loadError = signal<string | null>(null);
@@ -24,7 +23,7 @@ export class AdminAccountsPage implements OnInit {
   pendingIds = signal<Set<number>>(new Set());
   private toastTimeout?: ReturnType<typeof setTimeout>;
 
-  accounts = signal<AdminAccount[]>([]);
+  accounts = signal<BankAccountAdmin[]>([]);
   totalElements = signal(0);
   sampledCount = signal(0);
 
@@ -55,7 +54,7 @@ export class AdminAccountsPage implements OnInit {
     });
   }
 
-  changeStatus(account: AdminAccount, status: 'ATTIVO' | 'CHIUSO'): void {
+  changeStatus(account: BankAccountAdmin, status: 'ATTIVO' | 'CHIUSO'): void {
     this.actionError.set(null);
     this.pendingIds.update((ids) => new Set(ids).add(account.id));
 
@@ -69,7 +68,7 @@ export class AdminAccountsPage implements OnInit {
         this.showToast(
           status === 'ATTIVO'
             ? `Conto di ${account.ownerFullName} riattivato.`
-            : `Conto di ${account.ownerFullName} sospeso.`
+            : `Conto di ${account.ownerFullName} chiuso.`
         );
         this.load();
       },

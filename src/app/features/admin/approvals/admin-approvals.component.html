@@ -3,12 +3,41 @@
   <app-admin-topbar title="Account Approvals" />
 
   <main class="admin-content">
-    <section class="admin-overview">
-      <h2 class="admin-overview__title">Approvals Queue</h2>
-      <p class="admin-overview__subtitle">
-        {{ pendingAccounts().length }} richieste di apertura conto in attesa
-      </p>
-    </section>
+    <div class="admin-search">
+      <div class="admin-search__field">
+        <span class="material-symbols-outlined">search</span>
+        <input
+          type="text"
+          placeholder="Cerca per nome, username o IBAN..."
+          [value]="searchTerm()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="admin-search__row">
+        <select
+          class="admin-batch-select"
+          [value]="batchAction()"
+          (change)="onBatchActionChange($event)"
+          [disabled]="selectedIds().size === 0"
+        >
+          <option value="">Azioni Multiple ({{ selectedIds().size }})</option>
+          <option value="approve">Approva Selezionati</option>
+          <option value="reject">Rifiuta Selezionati</option>
+        </select>
+        <button type="button" class="admin-batch-apply" [disabled]="!batchAction() || selectedIds().size === 0" (click)="applyBatchAction()">
+          Applica
+        </button>
+        <button type="button" class="admin-export-btn" [disabled]="filteredAccounts().length === 0" (click)="exportCsv()">
+          <span class="material-symbols-outlined">download</span>
+          Esporta CSV
+        </button>
+        <button type="button" class="admin-refresh-btn" (click)="load()">
+          <span class="material-symbols-outlined">refresh</span>
+          Aggiorna
+        </button>
+      </div>
+    </div>
 
     @if (actionError()) {
       <p class="admin-hint admin-hint--error">{{ actionError() }}</p>
@@ -31,14 +60,19 @@
           <p class="kpi-card__label">Deposito Totale</p>
           <p class="kpi-card__value">{{ totalDeposits() | currency: 'EUR' }}</p>
         </div>
+        <div class="kpi-card kpi-card--highlight">
+          <span class="material-symbols-outlined kpi-card--highlight__icon">account_balance</span>
+          <p class="kpi-card__label">Conti Totali</p>
+          <p class="kpi-card__value">{{ totalElements() | number }}</p>
+        </div>
       </section>
 
-      @if (pendingAccounts().length === 0) {
+      @if (filteredAccounts().length === 0) {
         <p class="admin-hint">Nessuna richiesta in attesa.</p>
       } @else {
         <!-- Mobile: card list -->
         <section class="approvals-list mobile-only">
-          @for (account of pendingAccounts(); track account.id) {
+          @for (account of pagedAccounts(); track account.id) {
             <div class="approval-card">
               <div class="approval-card__row">
                 <div class="approval-card__owner">
@@ -82,6 +116,16 @@
               </div>
             </div>
           }
+
+          <div class="pagination pagination--mobile">
+            <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <span class="pagination__label">Pagina {{ currentPage() + 1 }} di {{ totalFilteredPages() }}</span>
+            <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
         </section>
 
         <!-- Desktop: data table -->
@@ -89,6 +133,9 @@
           <table>
             <thead>
               <tr>
+                <th class="admin-table__checkbox-col">
+                  <input type="checkbox" [checked]="allOnPageSelected()" (change)="toggleSelectAllOnPage()" />
+                </th>
                 <th>Richiedente</th>
                 <th>IBAN</th>
                 <th>Data Richiesta</th>
@@ -97,8 +144,11 @@
               </tr>
             </thead>
             <tbody>
-              @for (account of pendingAccounts(); track account.id) {
+              @for (account of pagedAccounts(); track account.id) {
                 <tr>
+                  <td class="admin-table__checkbox-col">
+                    <input type="checkbox" [checked]="isSelected(account.id)" (change)="toggleSelect(account.id)" />
+                  </td>
                   <td>
                     <div class="admin-table__user">
                       <div class="admin-table__avatar">
@@ -137,6 +187,36 @@
               }
             </tbody>
           </table>
+
+          <div class="pagination pagination--desktop">
+            <p class="pagination__label">
+              Risultati {{ showingRange().start }}–{{ showingRange().end }} di {{ filteredAccounts().length | number }}
+            </p>
+            <div class="pagination__controls">
+              <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      }
+
+      @if (recentActions().length > 0) {
+        <section class="recent-actions">
+          <h4 class="recent-actions__title">Attività Recenti</h4>
+          <div class="recent-actions__list">
+            @for (item of recentActions(); track $index) {
+              <div class="recent-actions__row">
+                <span>{{ item.name }}</span>
+                <span class="recent-actions__badge" [class.recent-actions__badge--approved]="item.approved">
+                  {{ item.approved ? 'APPROVATO' : 'RIFIUTATO' }}
+                </span>
+              </div>
+            }
+          </div>
         </section>
       }
     }

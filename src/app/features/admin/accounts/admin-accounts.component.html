@@ -5,7 +5,7 @@
   <main class="admin-content">
     <section class="admin-overview">
       <h2 class="admin-overview__title">Gestione Conti</h2>
-      <p class="admin-overview__subtitle">Sospendi o riattiva i conti dei clienti</p>
+      <p class="admin-overview__subtitle">Chiudi o riattiva i conti dei clienti</p>
     </section>
 
     @if (actionError()) {
@@ -68,7 +68,7 @@
                     [disabled]="isBusy(account.id)"
                     (click)="changeStatus(account, 'CHIUSO')"
                   >
-                    Sospendi
+                    Chiudi conto
                   </button>
                 } @else if (account.status === 'CHIUSO' || account.status === 'RIFIUTATO') {
                   <button
@@ -123,7 +123,7 @@
                           [disabled]="isBusy(account.id)"
                           (click)="changeStatus(account, 'CHIUSO')"
                         >
-                          Sospendi
+                          Chiudi conto
                         </button>
                       } @else if (account.status === 'CHIUSO' || account.status === 'RIFIUTATO') {
                         <button

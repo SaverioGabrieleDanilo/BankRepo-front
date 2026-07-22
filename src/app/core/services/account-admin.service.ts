@@ -30,6 +30,11 @@ export interface AccountLimitsResponse extends AccountLimitsPayload {
   updatedAt: string;
 }
 
+export interface AccountStats {
+  pendingApprovals: number;
+  totalManagedAssets: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AccountAdminService {
   private http = inject(HttpClient);
@@ -44,6 +49,10 @@ export class AccountAdminService {
 
   approve(accountId: number, approved: boolean): Observable<unknown> {
     return this.http.patch(`${this.baseUrl}/${accountId}/approve`, { approved });
+  }
+
+  getStats(): Observable<AccountStats> {
+    return this.http.get<AccountStats>(`${this.baseUrl}/stats`);
   }
 
   changeStatus(accountId: number, status: AccountStatus): Observable<BankAccountAdmin> {

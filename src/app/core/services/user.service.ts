@@ -30,6 +30,10 @@ export interface Page<T> {
   last: boolean;
 }
 
+export interface UserStats {
+  activeUsers: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private http = inject(HttpClient);
@@ -43,8 +47,12 @@ export class UserService {
     return this.http.get<UserResponse>(`${this.baseUrl}/${id}`);
   }
 
-  getPaginated(page = 0, size = 20): Observable<Page<UserResponse>> {
-    const params = new HttpParams().set('page', page).set('size', size);
+  // Il filtro per stato e' applicato server-side quando fornito (vedi admin-users.component.ts).
+  getPaginated(page = 0, size = 20, status?: UserStatus): Observable<Page<UserResponse>> {
+    let params = new HttpParams().set('page', page).set('size', size);
+    if (status) {
+      params = params.set('status', status);
+    }
     return this.http.get<Page<UserResponse>>(this.baseUrl, { params });
   }
 
@@ -54,5 +62,9 @@ export class UserService {
 
   updateRegistrationStatus(id: number, registrationStatus: RegistrationStatus): Observable<UserResponse> {
     return this.http.patch<UserResponse>(`${this.baseUrl}/${id}/registration-status`, { registrationStatus });
+  }
+
+  getStats(): Observable<UserStats> {
+    return this.http.get<UserStats>(`${this.baseUrl}/stats`);
   }
 }

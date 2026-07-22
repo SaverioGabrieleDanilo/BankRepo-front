@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UserService } from './user.service';
-import { AdminUser, UserStatus } from './user.model';
+import { UserService, UserResponse, UserStatus } from '../../../core/services/user.service';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 
@@ -19,7 +18,7 @@ const PAGE_SIZE = 10;
 export class AdminUsersPage implements OnInit {
   private readonly userService = inject(UserService);
 
-  users = signal<AdminUser[]>([]);
+  users = signal<UserResponse[]>([]);
   totalElements = signal(0);
   loading = signal(true);
   loadError = signal<string | null>(null);
@@ -94,7 +93,7 @@ export class AdminUsersPage implements OnInit {
     const status = this.statusFilter();
     const statusParam = status === 'ALL' ? undefined : status;
 
-    this.userService.getUsers(this.currentPage(), PAGE_SIZE, statusParam).subscribe({
+    this.userService.getPaginated(this.currentPage(), PAGE_SIZE, statusParam).subscribe({
       next: (page) => {
         this.users.set(page.content);
         this.totalElements.set(page.totalElements);
@@ -141,14 +140,14 @@ export class AdminUsersPage implements OnInit {
     this.openMenuId.set(null);
   }
 
-  changeStatus(user: AdminUser, status: UserStatus): void {
+  changeStatus(user: UserResponse, status: UserStatus): void {
     this.openMenuId.set(null);
     if (user.status === status) return;
 
     this.actionError.set(null);
-    this.userService.changeStatus(user.id, status).subscribe({
-      next: (updated) => {
-        this.users.update((list) => list.map((u) => (u.id === updated.id ? updated : u)));
+    this.userService.updateStatus(user.id, status).subscribe({
+      next: () => {
+        this.load();
       },
       error: () => {
         this.actionError.set(`Impossibile aggiornare lo stato di ${user.username}.`);
@@ -164,7 +163,7 @@ export class AdminUsersPage implements OnInit {
     return { ATTIVO: 'Active', SOSPESO: 'Suspended', CHIUSO: 'Blocked' }[status];
   }
 
-  registrationLabel(status: AdminUser['registrationStatus']): string {
+  registrationLabel(status: UserResponse['registrationStatus']): string {
     return { PENDING: 'Pending approval', APPROVED: 'Approved', REJECTED: 'Rejected' }[status];
   }
 

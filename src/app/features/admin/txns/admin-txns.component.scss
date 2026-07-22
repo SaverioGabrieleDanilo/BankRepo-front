@@ -1,4 +1,5 @@
 @use 'tokens' as t;
+@use 'breakpoints' as bp;
 
 .admin-page {
   min-height: 100dvh;
@@ -11,19 +12,17 @@
   padding: t.$margin-mobile;
 }
 
-.admin-overview {
-  margin-bottom: t.$margin-mobile;
-
-  &__title {
-    font-size: 28px;
-    font-weight: 600;
-    color: t.$on-surface;
+.mobile-only {
+  @include bp.respond-to('md') {
+    display: none;
   }
+}
 
-  &__subtitle {
-    color: t.$on-surface-variant;
-    font-size: t.$font-body-md;
-    margin-top: 4px;
+.desktop-only {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: block;
   }
 }
 
@@ -36,10 +35,63 @@
   }
 }
 
+// --- Barra di ricerca e filtri ---
+
+.admin-search {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: t.$base-space * 2;
+  padding: t.$margin-mobile;
+  margin-bottom: t.$margin-mobile * 1.5;
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: t.$base-space;
+    padding: 10px t.$margin-mobile;
+    border-radius: t.$base-space * 1.5;
+    background-color: t.$surface-container-low;
+    border: 1px solid t.$outline-variant;
+
+    .material-symbols-outlined {
+      color: t.$on-surface-variant;
+      font-size: 20px;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      background: none;
+      outline: none;
+      font-size: t.$font-body-md;
+      color: t.$on-surface;
+
+      &::placeholder {
+        color: t.$on-surface-variant;
+      }
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: t.$margin-mobile;
+    margin-top: t.$base-space * 2;
+  }
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: t.$margin-mobile;
+  }
+}
+
 .admin-filters {
   display: flex;
   gap: t.$base-space;
-  margin-bottom: t.$margin-mobile;
   overflow-x: auto;
   scrollbar-width: none;
 
@@ -71,7 +123,6 @@
   display: flex;
   align-items: center;
   gap: t.$base-space * 1.5;
-  margin-bottom: t.$margin-mobile;
 
   &__label {
     font-size: t.$font-label-md;
@@ -90,7 +141,7 @@
   }
 
   input {
-    width: 100px;
+    width: 90px;
     padding: 8px 12px;
     border-radius: t.$base-space;
     border: 1px solid t.$outline-variant;
@@ -113,6 +164,32 @@
     appearance: textfield;
   }
 }
+
+.admin-export-btn {
+  display: flex;
+  align-items: center;
+  gap: t.$base-space;
+  padding: 10px t.$margin-mobile;
+  border-radius: t.$base-space * 1.5;
+  border: 1px solid t.$outline-variant;
+  background-color: t.$surface-container-lowest;
+  color: t.$primary;
+  font-size: t.$font-label-lg;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background-color: t.$surface-container-low;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+// --- KPI ---
 
 .kpi-grid {
   display: grid;
@@ -148,16 +225,9 @@
   }
 }
 
+// --- Lista mobile ---
+
 .txn-list {
-  &__header {
-    margin-bottom: t.$base-space * 1.5;
-
-    h3 {
-      font-size: t.$font-title-lg;
-      color: t.$on-surface;
-    }
-  }
-
   display: flex;
   flex-direction: column;
   gap: t.$base-space * 1.5;
@@ -169,6 +239,11 @@
   border-radius: t.$base-space * 2;
   padding: t.$margin-mobile;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+
+  &:hover {
+    border-color: t.$secondary;
+  }
 
   &__row {
     display: flex;
@@ -237,6 +312,9 @@
 }
 
 .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 10px;
@@ -245,4 +323,326 @@
   letter-spacing: 0.5px;
   background-color: #e0f2f1;
   color: #00695c;
+
+  .material-symbols-outlined {
+    font-size: 12px;
+  }
+}
+
+.type-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background-color: t.$surface-container-highest;
+  color: t.$on-surface-variant;
+}
+
+// --- Tabella desktop ---
+
+.admin-table {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: t.$base-space * 2;
+  overflow: hidden;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background-color: t.$surface-container-low;
+
+    th {
+      text-align: left;
+      padding: t.$base-space * 1.5 t.$margin-mobile;
+      font-size: t.$font-label-md;
+      font-weight: 600;
+      color: t.$on-surface-variant;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid t.$outline-variant;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid t.$outline-variant;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  td {
+    padding: t.$base-space * 1.5 t.$margin-mobile;
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+    vertical-align: middle;
+  }
+
+  &__row--clickable {
+    cursor: pointer;
+
+    &:hover {
+      background-color: t.$surface-container-low;
+    }
+  }
+
+  &__mono {
+    font-family: monospace;
+    font-size: t.$font-label-lg;
+    color: t.$secondary;
+  }
+
+  &__amount {
+    font-weight: 700;
+    color: t.$on-background;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: t.$base-space;
+  }
+
+  &__type-icon {
+    color: t.$secondary;
+    font-size: 20px;
+  }
+
+  &__name {
+    font-weight: 500;
+    color: t.$on-surface;
+  }
+
+  &__role {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+
+  &__actions-col {
+    width: 56px;
+    text-align: right;
+  }
+
+  &__view-btn {
+    background: none;
+    border: none;
+    color: t.$outline;
+    padding: 6px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+
+    &:hover {
+      color: t.$primary;
+      background-color: t.$surface-container;
+    }
+  }
+}
+
+// --- Paginazione ---
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: t.$margin-mobile;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: none;
+    color: t.$on-surface-variant;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: t.$surface-container-low;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  &__label {
+    font-size: t.$font-label-lg;
+    color: t.$on-surface-variant;
+  }
+
+  &--mobile {
+    justify-content: center;
+    padding: t.$margin-mobile 0;
+  }
+
+  &--desktop {
+    justify-content: space-between;
+    padding: t.$margin-mobile;
+    border-top: 1px solid t.$outline-variant;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__page {
+    width: 32px;
+    height: 32px;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+
+    &--active {
+      background-color: t.$primary;
+      color: t.$on-primary;
+    }
+  }
+}
+
+// --- Modale dettaglio transazione ---
+
+.txn-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: t.$margin-mobile;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.txn-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background-color: t.$surface-container-lowest;
+  border-radius: t.$base-space * 2;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: t.$margin-mobile t.$margin-desktop;
+    background-color: t.$surface;
+    border-bottom: 1px solid t.$outline-variant;
+
+    h3 {
+      font-size: t.$font-title-lg;
+      color: t.$primary;
+      display: flex;
+      align-items: center;
+      gap: t.$base-space;
+      margin: 0;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: t.$on-surface-variant;
+      cursor: pointer;
+      padding: t.$base-space;
+      border-radius: 50%;
+
+      &:hover {
+        background-color: t.$surface-container;
+      }
+    }
+  }
+
+  &__body {
+    padding: t.$margin-desktop;
+    overflow-y: auto;
+  }
+
+  &__amount-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: t.$base-space;
+  }
+
+  &__amount-row h4 {
+    font-size: 32px;
+    font-weight: 700;
+    color: t.$on-background;
+    margin: 0;
+  }
+
+  &__date {
+    color: t.$on-surface-variant;
+    font-size: t.$font-body-md;
+    margin: 0 0 t.$margin-mobile;
+  }
+
+  &__parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: t.$margin-mobile;
+    background-color: t.$surface-container-low;
+    border: 1px solid t.$outline-variant;
+    border-radius: t.$base-space * 1.5;
+    padding: t.$margin-mobile;
+    margin-bottom: t.$margin-mobile;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: t.$margin-mobile;
+  }
+
+  &__field-label {
+    display: block;
+    font-size: t.$font-label-md;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: t.$on-surface-variant;
+    margin-bottom: 4px;
+  }
+
+  &__field-value {
+    font-size: t.$font-body-lg;
+    color: t.$on-surface;
+    margin: 0;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: t.$margin-mobile t.$margin-desktop;
+    border-top: 1px solid t.$outline-variant;
+    background-color: t.$surface;
+  }
+
+  &__close-btn {
+    padding: t.$base-space * 1.25 t.$margin-desktop;
+    border-radius: t.$base-space;
+    border: 1px solid t.$outline-variant;
+    background: none;
+    color: t.$on-surface-variant;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: t.$surface-container-low;
+    }
+  }
 }
