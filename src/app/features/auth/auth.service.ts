@@ -22,6 +22,6 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   register(request: RegisterRequest): Observable<unknown> {
-    return this.http.post(`${this.baseUrl}/utenti/registra`, request);
+    return this.http.post(`${this.baseUrl}/users/register`, request);
   }
 }

@@ -38,7 +38,7 @@ export interface AccountStats {
 @Injectable({ providedIn: 'root' })
 export class AccountAdminService {
   private http = inject(HttpClient);
-  private baseUrl = `${environment.apiUrl}/conti`;
+  private baseUrl = `${environment.apiUrl}/bank-accounts`;
 
   // Il backend non espone un filtro per stato: si pagina e si filtra lato
   // client (vedi anche employee.component.ts).

@@ -16,8 +16,8 @@ export interface Customer {
   initials: string;
   customerCode: string;
   status: CustomerStatus;
-  // Dati aggiuntivi per "View Profile": arrivano gia' con GET /api/utenti, nessuna
-  // chiamata dedicata — GET /api/utenti/{id} oggi risponde 403 a un EMPLOYEE che
+  // Dati aggiuntivi per "View Profile": arrivano gia' con GET /api/users, nessuna
+  // chiamata dedicata — GET /api/users/{id} oggi risponde 403 a un EMPLOYEE che
   // non sia anche proprietario o ADMIN, quindi una fetch singola fallirebbe.
   username: string;
   email: string;

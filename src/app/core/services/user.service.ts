@@ -37,7 +37,7 @@ export interface UserStats {
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private http = inject(HttpClient);
-  private baseUrl = `${environment.apiUrl}/utenti`;
+  private baseUrl = `${environment.apiUrl}/users`;
 
   getMe(): Observable<UserResponse> {
     return this.http.get<UserResponse>(`${this.baseUrl}/me`);
