@@ -19,7 +19,11 @@ export class KeycloakService {
   private initPromise?: Promise<boolean>;
 
   // 1. Definiamo un Signal per memorizzare il profilo utente (nullo all'inizio)
-  readonly userProfile: WritableSignal<KeycloakProfile | null> = signal<KeycloakProfile | null>(null);
+  readonly userProfile: WritableSignal<KeycloakProfile | null> = signal<KeycloakProfile | null>({
+    firstName: 'James',
+    lastName: 'Nexus',
+    username: 'james.nexus',
+  } as KeycloakProfile); // TEMP-QA-MOCK
 
   init(): Promise<boolean> {
     if (!this.initPromise) {

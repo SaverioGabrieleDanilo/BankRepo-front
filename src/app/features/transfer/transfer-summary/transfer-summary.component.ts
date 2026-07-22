@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -22,7 +22,14 @@ export class TransferSummaryPage {
   isProcessing = signal<boolean>(false);
   errorMessage = signal<string | null>(null); // Gestione degli errori a schermo
   
-  executionDate = new Date(); 
+  executionDate = new Date();
+
+  // Saldo previsto dopo l'esecuzione del bonifico (card "Post-Transfer Outlook" desktop)
+  projectedBalance = computed(() => {
+    const data = this.transferData();
+    if (!data) return 0;
+    return (data.sourceBalance ?? 0) - (data.amount ?? 0);
+  });
 
   // --- ACTIONS ---
   goBack() {

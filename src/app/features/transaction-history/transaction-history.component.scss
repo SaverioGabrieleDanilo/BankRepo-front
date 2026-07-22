@@ -6,7 +6,7 @@
   width: 100%;
   max-width: t.$container-max-width;
   margin: 0 auto;
-  
+
   padding-top: calc(64px + (t.$base-space * 3));
   padding-bottom: calc(64px + env(safe-area-inset-bottom) + (t.$base-space * 4));
   padding-left: t.$margin-mobile;
@@ -29,109 +29,212 @@
   &::-webkit-scrollbar { display: none; }
 }
 
-/* Account Selector Modernizzato Card Style */
-.account-selector {
-  margin-top: calc(t.$base-space * 2);
+/* --- 1. HEADING + ACCOUNT PILLS (desktop) --- */
+.page-heading {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(t.$base-space * 2);
   margin-bottom: calc(t.$base-space * 3);
 
-  &__header {
+  @include bp.respond-to('md') {
+    display: flex;
+  }
+
+  &__title {
+    font-size: t.$font-headline-md;
+    color: t.$on-surface;
+    margin: 0 0 4px;
+  }
+
+  &__subtitle {
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+    margin: 0;
+  }
+}
+
+.account-pills {
+  display: flex;
+  gap: calc(t.$base-space * 1.5);
+  flex-wrap: wrap;
+}
+
+.account-pill {
+  display: flex;
+  align-items: center;
+  gap: calc(t.$base-space * 1.5);
+  padding: calc(t.$base-space * 1) calc(t.$base-space * 2);
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  .material-symbols-outlined {
+    color: t.$outline;
+    font-size: 20px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  &__name {
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__iban {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+  }
+
+  &--active {
+    background-color: t.$primary-container;
+    border-color: t.$primary-container;
+
+    .material-symbols-outlined,
+    .account-pill__name,
+    .account-pill__iban {
+      color: t.$on-primary;
+    }
+  }
+}
+
+/* --- 2. HERO SALDO (mobile) --- */
+.account-hero {
+  position: relative;
+  margin-top: calc(t.$base-space * 2);
+  margin-bottom: calc(t.$base-space * 3);
+  padding: calc(t.$base-space * 3);
+  border-radius: 20px;
+  background-color: t.$primary-container;
+  color: t.$on-primary;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  @include bp.respond-to('md') {
+    display: none;
+  }
+
+  &__top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: calc(t.$base-space * 1);
+    align-items: flex-start;
+    margin-bottom: calc(t.$base-space * 3);
+  }
+
+  &__name {
+    font-size: t.$font-title-lg;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  &__iban {
+    font-size: t.$font-label-md;
+    color: t.$on-primary-container;
+    margin: 0;
+  }
+
+  &__icon {
+    font-size: 22px;
+    opacity: 0.85;
   }
 
   &__label {
     font-size: t.$font-label-md;
-    color: t.$outline;
+    color: t.$on-primary-container;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    font-weight: 600;
+    margin: 0 0 4px;
   }
 
   &__balance {
-    font-size: t.$font-label-lg;
-    font-weight: 600;
-    color: t.$primary;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  &__native-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    border: none;
+    cursor: pointer;
   }
 }
 
-.account-card-select {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: calc(t.$base-space * 1.5);
-  padding: calc(t.$base-space * 1.5) calc(t.$base-space * 2);
+/* --- 3. STATS GRID (desktop) --- */
+.stats-grid {
+  display: none;
+  gap: t.$gutter;
+  margin-bottom: calc(t.$base-space * 4);
+
+  @include bp.respond-to('md') {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp.respond-to('lg') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-card {
+  padding: calc(t.$base-space * 2.5);
   background-color: t.$surface-container-lowest;
   border: 1px solid t.$outline-variant;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-  transition: all 0.2s ease;
+  border-radius: 12px;
 
-  &:hover {
-    border-color: t.$primary;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  }
-
-  &__icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background-color: t.$primary-fixed-dim;
-    color: t.$on-primary-fixed-variant;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-
-    span { font-size: 22px; }
-  }
-
-  &__info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  &__native {
-    width: 100%;
-    border: none;
-    background: transparent;
-    font-size: t.$font-title-md;
-    font-weight: 600;
-    color: t.$on-surface;
-    appearance: none;
-    cursor: pointer;
-    padding-right: calc(t.$base-space * 3);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
-
-    &:focus { outline: none; }
-  }
-
-  &__sub {
+  &__label {
     font-size: t.$font-label-md;
     color: t.$outline;
-    margin-top: 2px;
+    margin: 0 0 8px;
   }
 
-  &__chevron {
-    position: absolute;
-    right: 16px;
-    pointer-events: none;
+  &__amount {
+    font-size: t.$font-title-lg;
+    font-weight: 700;
+    color: t.$on-surface;
+    margin: 0;
+
+    &--income { color: #059669; }
+    &--expense { color: t.$error; }
+  }
+
+  &__hint {
+    font-size: t.$font-label-md;
     color: t.$outline;
-    font-size: 24px;
+    margin: 8px 0 0;
+  }
+
+  &--balance {
+    background-color: t.$primary-container;
+    border-color: t.$primary-container;
+
+    .stat-card__label,
+    .stat-card__hint { color: t.$on-primary-container; }
+    .stat-card__amount { color: t.$on-primary; }
   }
 }
 
-/* Period Summary Cards Grid */
+/* --- 4. SUMMARY ENTRATE/USCITE (mobile) --- */
 .summary-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: t.$gutter;
   margin-bottom: calc(t.$base-space * 4);
+
+  @include bp.respond-to('md') {
+    display: none;
+  }
 }
 
 .summary-card {
@@ -170,7 +273,7 @@
   }
 }
 
-/* Advanced Filters Box */
+/* --- 5. ADVANCED FILTERS --- */
 .filters-box {
   display: flex;
   flex-direction: column;
@@ -206,6 +309,27 @@
     }
   }
 
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: calc(t.$base-space * 2.5);
+
+    @include bp.respond-to('md') {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+  }
+
+  &__group {
+    min-width: 0;
+
+    &--grow {
+      @include bp.respond-to('md') {
+        flex: 1;
+      }
+    }
+  }
+
   &__label {
     font-size: t.$font-label-md;
     color: t.$outline;
@@ -213,6 +337,30 @@
     letter-spacing: 0.05em;
     margin-bottom: calc(t.$base-space * 1);
     font-weight: 600;
+  }
+
+  &__export {
+    display: none;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    background-color: t.$surface-container-lowest;
+    border: 1px solid t.$outline-variant;
+    border-radius: 12px;
+    color: t.$on-surface-variant;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    @include bp.respond-to('md') {
+      display: flex;
+    }
+
+    &:hover {
+      border-color: t.$primary;
+      color: t.$primary;
+    }
   }
 }
 
@@ -224,6 +372,10 @@
   border-radius: 12px;
   gap: 4px;
 
+  @include bp.respond-to('md') {
+    width: fit-content;
+  }
+
   &__btn {
     flex: 1;
     padding: calc(t.$base-space * 1) calc(t.$base-space * 1.5);
@@ -234,6 +386,7 @@
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s ease;
+    white-space: nowrap;
 
     &--active {
       background-color: #ffffff;
@@ -275,7 +428,7 @@
   }
 }
 
-/* Selector Intervallo Data Personalizzato */
+/* Selettore Intervallo Data Personalizzato */
 .date-range-picker {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -284,6 +437,10 @@
   background-color: t.$surface-container-lowest;
   border: 1px solid t.$outline-variant;
   border-radius: 12px;
+
+  @include bp.respond-to('md') {
+    grid-template-columns: repeat(2, minmax(0, 220px));
+  }
 
   &__field {
     display: flex;
@@ -313,37 +470,24 @@
   }
 }
 
-/* Transaction List Structure */
-.tx-list {
-  background-color: t.$surface-container-lowest;
-  border: 1px solid t.$outline-variant;
-  border-radius: 12px;
-  overflow: hidden;
-
-  &__header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    padding: calc(t.$base-space * 1.5) calc(t.$base-space * 2);
-    background-color: t.$surface-container-low;
-    border-bottom: 1px solid t.$outline-variant;
-    
-    span {
-      font-size: t.$font-label-lg;
-      color: t.$outline;
-      font-weight: 500;
-    }
+/* --- 6a. LISTA TRANSAZIONI RAGGRUPPATA PER GIORNO (mobile) --- */
+.tx-groups {
+  @include bp.respond-to('md') {
+    display: none;
   }
 
-  &__body {
-    display: flex;
-    flex-direction: column;
-    
-    & > * + * {
-      border-top: 1px solid t.$outline-variant;
-    }
+  &__label {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin: calc(t.$base-space * 3) 0 calc(t.$base-space * 1);
+
+    &:first-child { margin-top: 0; }
   }
 
-  &__loading, &__empty {
+  &__status {
     padding: calc(t.$base-space * 4);
     text-align: center;
     color: t.$outline;
@@ -351,8 +495,18 @@
   }
 }
 
-/* Transaction Item Elements */
-.tx-item {
+.tx-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  overflow: hidden;
+
+  & > * + * {
+    border-top: 1px solid t.$outline-variant;
+  }
+}
+
+.tx-row {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -365,23 +519,26 @@
     background-color: t.$surface-container;
   }
 
-  &__icon-wrapper {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
+  &__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     background-color: t.$surface-container-high;
     color: t.$on-surface-variant;
 
-    span { font-size: 20px; }
+    span { font-size: 22px; }
 
-    &--primary {
-      background-color: t.$primary-fixed-dim;
-      color: t.$on-primary-fixed-variant;
-    }
+    &.icon-blue { background-color: #dbeafe; color: #1d4ed8; }
+    &.icon-teal { background-color: #ccfbf1; color: #0f766e; }
+    &.icon-purple { background-color: #ede9fe; color: #6d28d9; }
+    &.icon-orange { background-color: #ffedd5; color: #c2410c; }
   }
+
+  &__details { min-width: 0; }
 
   &__title {
     font-size: t.$font-title-md;
@@ -389,6 +546,9 @@
     margin: 0;
     line-height: 1.2;
     font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__meta {
@@ -398,14 +558,282 @@
   }
 
   &__amount {
-    font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 700;
     color: t.$on-surface;
     margin: 0;
+    white-space: nowrap;
 
     &--positive {
       color: #059669;
     }
+  }
+}
+
+/* --- 6b. TABELLA TRANSAZIONI (desktop) --- */
+.tx-table {
+  display: none;
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  overflow: hidden;
+
+  @include bp.respond-to('md') {
+    display: block;
+  }
+
+  &__scroll {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+      text-align: left;
+      padding: calc(t.$base-space * 1.5) calc(t.$base-space * 2);
+      background-color: t.$surface-container-low;
+      border-bottom: 1px solid t.$outline-variant;
+      font-size: t.$font-label-md;
+      color: t.$outline;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: calc(t.$base-space * 2);
+      border-bottom: 1px solid t.$outline-variant;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+  }
+
+  &__row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: t.$surface-container;
+    }
+  }
+
+  &__status {
+    text-align: center;
+    padding: calc(t.$base-space * 4);
+    color: t.$outline;
+    font-size: t.$font-body-md;
+  }
+
+  &__date {
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+    margin: 0;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__subdate {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 2px 0 0;
+    white-space: nowrap;
+  }
+
+  &__merchant {
+    display: flex;
+    align-items: center;
+    gap: calc(t.$base-space * 1.5);
+    min-width: 220px;
+  }
+
+  &__title {
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  &__tags {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 2px 0 0;
+  }
+
+  &__amount {
+    font-size: t.$font-body-md;
+    font-weight: 700;
+    color: t.$on-surface;
+    white-space: nowrap;
+
+    &--positive {
+      color: #059669;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(t.$base-space * 2);
+    padding: calc(t.$base-space * 2);
+    border-top: 1px solid t.$outline-variant;
+  }
+
+  &__pagination-info {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 0;
+  }
+
+  &__pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.category-pill {
+  display: inline-block;
+  padding: 4px calc(t.$base-space * 1.5);
+  background-color: t.$surface-container-high;
+  color: t.$on-surface-variant;
+  border-radius: 999px;
+  font-size: t.$font-label-md;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: t.$font-body-md;
+  color: t.$on-surface;
+  white-space: nowrap;
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: t.$outline;
+
+    &--completed { background-color: #059669; }
+    &--pending { background-color: #d97706; }
+    &--failed { background-color: t.$error; }
+  }
+}
+
+.pagination-nav,
+.pagination-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid t.$outline-variant;
+  border-radius: 8px;
+  background-color: t.$surface-container-lowest;
+  color: t.$on-surface-variant;
+  font-size: t.$font-label-lg;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  .material-symbols-outlined { font-size: 18px; }
+
+  &:hover:not(:disabled) {
+    border-color: t.$primary;
+    color: t.$primary;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.pagination-btn--active {
+  background-color: t.$primary;
+  border-color: t.$primary;
+  color: t.$on-primary;
+}
+
+.pagination-ellipsis {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: t.$outline;
+}
+
+/* --- 7. PROMO CARDS (desktop) --- */
+.promo-grid {
+  display: none;
+  grid-template-columns: 1fr;
+  gap: t.$gutter;
+  margin-top: calc(t.$base-space * 4);
+
+  @include bp.respond-to('md') {
+    display: grid;
+  }
+
+  @include bp.respond-to('lg') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.promo-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(t.$base-space * 2);
+  padding: calc(t.$base-space * 3);
+  border-radius: 16px;
+  text-decoration: none;
+
+  &__title {
+    font-size: t.$font-title-md;
+    margin: 0 0 4px;
+    color: inherit;
+  }
+
+  &__text {
+    font-size: t.$font-body-md;
+    margin: 0 0 12px;
+    color: inherit;
+    opacity: 0.85;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    color: inherit;
+
+    .material-symbols-outlined { font-size: 18px; }
+  }
+
+  &__icon {
+    font-size: 40px;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+
+  &--statement {
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+  }
+
+  &--security {
+    background-color: t.$error-container;
+    color: t.$on-error-container;
   }
 }

@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, map, of } from 'rxjs';
 import { ApiTransaction, Transaction, TransferFormData } from '../models/transfer.model';
 
 @Injectable({
@@ -23,8 +23,18 @@ export class TransferService {
     );
   }
 
-  // 2. Storico transazioni globale dell'utente (usato nella Dashboard)
+  // TEMP-QA-MOCK
   getUserGlobalTransfers(): Observable<Transaction[]> {
+    return of([
+      { id: 1, title: 'Apple Store', date: 'Oggi, 10:24', amount: 1299, incoming: false } as unknown as Transaction,
+      { id: 2, title: 'Monthly Salary', date: 'Ieri', amount: 8500, incoming: true } as unknown as Transaction,
+      { id: 3, title: 'The Grill House', date: '24 Ott', amount: 84.20, incoming: false } as unknown as Transaction,
+      { id: 4, title: 'British Airways', date: '22 Ott', amount: 2120, incoming: false } as unknown as Transaction,
+    ]);
+  }
+
+  // 2. Storico transazioni globale dell'utente (usato nella Dashboard)
+  getUserGlobalTransfersReal(): Observable<Transaction[]> {
     return this.http.get<ApiTransaction[]>(`${this.baseUrl}/api/transactions/user-transfers`).pipe(
       map(apiData => this.sortAndMapTransactions(apiData))
     );
@@ -64,7 +74,8 @@ export class TransferService {
       tags: 'Trasferimento',
       amount: item.amount,
       icon: item.incoming ? 'south_east' : 'north_east',
-      incoming: item.incoming
+      incoming: item.incoming,
+      status: item.status
     }));
   }
 }

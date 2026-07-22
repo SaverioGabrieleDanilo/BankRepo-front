@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
@@ -26,6 +26,13 @@ export interface Account {
   balanceContable: number;
   balanceAvailable: number;
   type: 'checking' | 'savings' | 'investment';
+}
+
+type ChartRange = '1D' | '1W' | '1M';
+
+interface QuickContact {
+  name: string;
+  initials: string;
 }
 
 @Component({
@@ -106,4 +113,26 @@ export class DashboardComponent {
 
   isTrendPositive = computed(() => this.data().trendPercentage >= 0);
   absoluteTrendPercentage = computed(() => Math.abs(this.data().trendPercentage));
+
+  // --- Grafico "Portfolio Performance" (placeholder, in attesa di uno storico reale) ---
+  private readonly chartDataByRange: Record<ChartRange, number[]> = {
+    '1D': [40, 55, 45, 60, 50, 70, 65],
+    '1W': [35, 50, 42, 68, 58, 90, 78],
+    '1M': [30, 45, 55, 40, 65, 60, 85],
+  };
+
+  chartRanges: ChartRange[] = ['1D', '1W', '1M'];
+  selectedRange = signal<ChartRange>('1W');
+  chartBars = computed(() => this.chartDataByRange[this.selectedRange()]);
+
+  selectRange(range: ChartRange): void {
+    this.selectedRange.set(range);
+  }
+
+  // --- "Quick Send" (placeholder, rimanda al flusso di trasferimento reale) ---
+  quickContacts: QuickContact[] = [
+    { name: 'Sara', initials: 'SA' },
+    { name: 'Marco', initials: 'MA' },
+    { name: 'Elena', initials: 'EL' },
+  ];
 }

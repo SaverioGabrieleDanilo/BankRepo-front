@@ -1,14 +1,51 @@
 @use 'tokens' as t;
-// @use 'breakpoints' as bp;
+@use 'breakpoints' as bp;
 
 // --- LAYOUT PRINCIPALE ---
 .dashboard-main {
   margin-top: 80px;
-  padding: 0 t.$margin-mobile;
+  padding: 0 t.$margin-mobile 32px;
   max-width: t.$container-max-width;
   margin-left: auto;
   margin-right: auto;
   flex-grow: 1;
+
+  @include bp.respond-to('md') {
+    padding: 0 t.$margin-desktop 48px;
+  }
+}
+
+// --- GRIGLIA DESKTOP: CONTENUTO PRINCIPALE + SIDEBAR ---
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: t.$gutter;
+
+  @include bp.respond-to('lg') {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: t.$gutter;
+
+    @include bp.respond-to('lg') {
+      grid-column: span 8;
+    }
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: t.$gutter;
+
+    @include bp.respond-to('lg') {
+      grid-column: span 4;
+    }
+  }
 }
 
 // --- TOP APP BAR ---
@@ -73,7 +110,6 @@
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  margin-bottom: t.$gutter;
 
   &__label {
     font-size: t.$font-label-md;
@@ -129,8 +165,6 @@
 
 // --- SEZIONE ACCOUNT ---
 .accounts-section {
-  margin-bottom: 32px;
-
   &__header {
     display: flex;
     justify-content: space-between;
@@ -152,11 +186,25 @@
   }
 }
 
+.accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  // Su desktop i conti si affiancano invece di impilarsi
+  @include bp.respond-to('lg') {
+    flex-direction: row;
+    align-items: stretch;
+
+    > app-account-card {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
 
 // --- SEZIONE TRANSAZIONI ---
 .activity-section {
-  margin-bottom: 32px;
-
    &__header {
     display: flex;
     justify-content: space-between;
@@ -169,6 +217,20 @@
     color: t.$primary;
     margin-bottom: 0px;
   }
+
+  &__statements-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    margin-top: 12px;
+    color: t.$secondary;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    background-color: t.$surface-container-lowest;
+    border: 1px solid t.$outline-variant;
+    border-radius: 12px;
+    text-decoration: none;
+  }
 }
 
 .activity-list {
@@ -176,6 +238,138 @@
   border: 1px solid t.$outline-variant;
   border-radius: 12px;
   overflow: hidden;
+}
+
+// --- GRAFICO ANDAMENTO (placeholder) ---
+.performance-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 20px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__title {
+    font-size: t.$font-title-lg;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  &__ranges {
+    display: flex;
+    gap: 4px;
+    background-color: t.$surface-container-low;
+    border-radius: 999px;
+    padding: 4px;
+  }
+
+  &__range-btn {
+    background: transparent;
+    border: none;
+    color: t.$on-surface-variant;
+    font-size: t.$font-label-md;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &--active {
+      background-color: t.$primary;
+      color: t.$on-primary;
+    }
+  }
+
+  &__chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 160px;
+  }
+
+  &__bar {
+    flex: 1;
+    background-color: t.$secondary-container;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+    min-height: 4px;
+  }
+}
+
+// --- QUICK SEND (placeholder) ---
+.quick-send-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 20px;
+
+  &__title {
+    font-size: t.$font-title-lg;
+    color: t.$primary;
+    margin: 0 0 16px;
+  }
+
+  &__contacts {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  &__contact-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: t.$font-label-lg;
+    font-weight: 700;
+
+    &--add {
+      background-color: t.$surface-container-high;
+      color: t.$primary;
+    }
+  }
+
+  &__contact-name {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+
+  &__send-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background-color: t.$primary;
+    color: t.$on-primary;
+    font-weight: 600;
+    font-size: t.$font-label-lg;
+    border-radius: 999px;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
 }
 
 // --- FAB E NAVIGATION ---

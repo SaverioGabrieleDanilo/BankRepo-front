@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 export interface TransferData {
   source: string;              // Es. "Conto Corrente" (usato per la grafica)
   sourceIban: string;          // Es. "IT60X..." (l'IBAN reale per l'API)
+  sourceBalance: number;       // Saldo disponibile del conto sorgente (per il riepilogo desktop)
   isInternalTransfer: boolean;
   recipientName: string;
   recipientIban: string;

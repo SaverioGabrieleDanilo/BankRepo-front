@@ -1,42 +1,81 @@
 <main class="history-container">
 
-  <!-- 1. ACCOUNT SELECTOR RESTILIZZATO -->
-  <section class="account-selector">
-    <div class="account-selector__header">
-      <span class="account-selector__label">Conto Attivo</span>
-      @if (selectedAccount(); as acc) {
-        <span class="account-selector__balance">
-          Saldo: {{ acc.saldoDisponibile | currency:'EUR':'symbol':'1.2-2' }}
-        </span>
-      }
+  <!-- 1. HEADING + ACCOUNT PILLS (solo desktop) -->
+  <header class="page-heading">
+    <div>
+      <h1 class="page-heading__title">Cronologia Movimenti</h1>
+      <p class="page-heading__subtitle">Gestisci e controlla l'attività dei tuoi conti</p>
     </div>
 
-    <div class="account-card-select">
-      <div class="account-card-select__icon">
-        <span class="material-symbols-outlined">account_balance</span>
-      </div>
+    <div class="account-pills">
+      @for (acc of accounts(); track acc.id) {
+        <button
+          type="button"
+          class="account-pill"
+          [class.account-pill--active]="acc.iban === selectedIban()"
+          (click)="selectedIban.set(acc.iban)">
+          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span class="account-pill__text">
+            <span class="account-pill__name">{{ acc.tipoConto }}</span>
+            <span class="account-pill__iban">{{ maskIban(acc.iban) }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </header>
 
-      <div class="account-card-select__info">
-        <select 
-          class="account-card-select__native"
-          [ngModel]="selectedIban()"
-          (ngModelChange)="selectedIban.set($event)">
-          @for (acc of accounts(); track acc.id) {
-            <option [value]="acc.iban">
-              {{ acc.tipoConto }} — {{ acc.iban }}
-            </option>
-          } @empty {
-            <option value="" disabled>Nessun conto disponibile</option>
-          }
-        </select>
-        <span class="account-card-select__sub">{{ selectedIban() || 'Seleziona un conto' }}</span>
+  <!-- 2. HERO SALDO (solo mobile) -->
+  <section class="account-hero">
+    <div class="account-hero__top">
+      <div class="account-hero__info">
+        <p class="account-hero__name">{{ selectedAccount()?.tipoConto || 'Seleziona un conto' }}</p>
+        <p class="account-hero__iban">{{ maskIban(selectedIban()) }}</p>
       </div>
+      <span class="material-symbols-outlined account-hero__icon">account_balance_wallet</span>
+    </div>
 
-      <span class="material-symbols-outlined account-card-select__chevron">expand_more</span>
+    <p class="account-hero__label">Saldo Disponibile</p>
+    <p class="account-hero__balance">{{ selectedAccount()?.saldoDisponibile | currency:'EUR':'symbol':'1.2-2' }}</p>
+
+    <select
+      class="account-hero__native-select"
+      aria-label="Seleziona conto"
+      [ngModel]="selectedIban()"
+      (ngModelChange)="selectedIban.set($event)">
+      @for (acc of accounts(); track acc.id) {
+        <option [value]="acc.iban">{{ acc.tipoConto }} — {{ acc.iban }}</option>
+      } @empty {
+        <option value="" disabled>Nessun conto disponibile</option>
+      }
+    </select>
+  </section>
+
+  <!-- 3. STATS GRID (solo desktop) -->
+  <section class="stats-grid">
+    <div class="stat-card stat-card--balance">
+      <p class="stat-card__label">Saldo Disponibile</p>
+      <h3 class="stat-card__amount">{{ selectedAccount()?.saldoDisponibile | currency:'EUR':'symbol':'1.2-2' }}</h3>
+      <p class="stat-card__hint">Aggiornato in tempo reale</p>
+    </div>
+
+    <div class="stat-card">
+      <p class="stat-card__label">Entrate Totali</p>
+      <h3 class="stat-card__amount stat-card__amount--income">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
+    </div>
+
+    <div class="stat-card">
+      <p class="stat-card__label">Uscite Totali</p>
+      <h3 class="stat-card__amount stat-card__amount--expense">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
+    </div>
+
+    <div class="stat-card">
+      <p class="stat-card__label">Da Confermare</p>
+      <h3 class="stat-card__amount">{{ pendingTransactions().length }} Transazioni</h3>
+      <p class="stat-card__hint">Totale {{ pendingTotal() | currency:'EUR':'symbol':'1.2-2' }}</p>
     </div>
   </section>
 
-  <!-- 2. PERIOD SUMMARY GRID -->
+  <!-- 4. SUMMARY ENTRATE/USCITE (solo mobile, riepilogo rapido del periodo) -->
   <section class="summary-grid">
     <div class="summary-card summary-card--income">
       <div class="summary-card__header">
@@ -45,7 +84,7 @@
       </div>
       <h3 class="summary-card__amount">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
-    
+
     <div class="summary-card summary-card--expense">
       <div class="summary-card__header">
         <span class="material-symbols-outlined">arrow_upward</span>
@@ -55,85 +94,91 @@
     </div>
   </section>
 
-  <!-- 3. ADVANCED FILTERS -->
+  <!-- 5. ADVANCED FILTERS -->
   <section class="filters-box">
     <!-- Search Bar -->
     <div class="filters-box__search">
       <span class="material-symbols-outlined filters-box__search-icon">search</span>
-      <input 
-        type="text" 
-        class="filters-box__search-input" 
+      <input
+        type="text"
+        class="filters-box__search-input"
         placeholder="Cerca per causale o tipologia..."
         [ngModel]="searchQuery()"
         (ngModelChange)="searchQuery.set($event)">
     </div>
 
-    <!-- Type Switcher (Tabs) -->
-    <div class="filters-box__group">
-      <p class="filters-box__label">Tipo Transazione</p>
-      <div class="tab-switcher">
-        <button 
-          type="button"
-          class="tab-switcher__btn"
-          [class.tab-switcher__btn--active]="selectedType() === 'all'"
-          (click)="selectedType.set('all')">
-          Tutte
-        </button>
-        <button 
-          type="button"
-          class="tab-switcher__btn"
-          [class.tab-switcher__btn--active]="selectedType() === 'income'"
-          (click)="selectedType.set('income')">
-          Entrate
-        </button>
-        <button 
-          type="button"
-          class="tab-switcher__btn"
-          [class.tab-switcher__btn--active]="selectedType() === 'expense'"
-          (click)="selectedType.set('expense')">
-          Uscite
-        </button>
+    <div class="filters-box__row">
+      <!-- Type Switcher (Tabs) -->
+      <div class="filters-box__group">
+        <p class="filters-box__label">Tipo Transazione</p>
+        <div class="tab-switcher">
+          <button
+            type="button"
+            class="tab-switcher__btn"
+            [class.tab-switcher__btn--active]="selectedType() === 'all'"
+            (click)="selectedType.set('all')">
+            Tutte
+          </button>
+          <button
+            type="button"
+            class="tab-switcher__btn"
+            [class.tab-switcher__btn--active]="selectedType() === 'income'"
+            (click)="selectedType.set('income')">
+            Entrate
+          </button>
+          <button
+            type="button"
+            class="tab-switcher__btn"
+            [class.tab-switcher__btn--active]="selectedType() === 'expense'"
+            (click)="selectedType.set('expense')">
+            Uscite
+          </button>
+        </div>
       </div>
-    </div>
 
-    <!-- Date Range Switcher Chips -->
-    <div class="filters-box__group">
-      <p class="filters-box__label">Periodo</p>
-      <div class="chips-scroll hide-scrollbar">
-        <button 
-          type="button"
-          class="chip" 
-          [class.chip--active]="datePreset() === 'all'"
-          (click)="setDatePreset('all')">
-          Tutti i movimenti
-        </button>
+      <!-- Date Range Switcher Chips -->
+      <div class="filters-box__group filters-box__group--grow">
+        <p class="filters-box__label">Periodo</p>
+        <div class="chips-scroll hide-scrollbar">
+          <button
+            type="button"
+            class="chip"
+            [class.chip--active]="datePreset() === 'all'"
+            (click)="setDatePreset('all')">
+            Tutti i movimenti
+          </button>
 
-        <button 
-          type="button"
-          class="chip" 
-          [class.chip--active]="datePreset() === '30days'"
-          (click)="setDatePreset('30days')">
-          <span class="material-symbols-outlined">calendar_month</span>
-          Ultimi 30 Giorni
-        </button>
+          <button
+            type="button"
+            class="chip"
+            [class.chip--active]="datePreset() === '30days'"
+            (click)="setDatePreset('30days')">
+            <span class="material-symbols-outlined">calendar_month</span>
+            Ultimi 30 Giorni
+          </button>
 
-        <button 
-          type="button"
-          class="chip" 
-          [class.chip--active]="datePreset() === 'thisMonth'"
-          (click)="setDatePreset('thisMonth')">
-          Mese Corrente
-        </button>
+          <button
+            type="button"
+            class="chip"
+            [class.chip--active]="datePreset() === 'thisMonth'"
+            (click)="setDatePreset('thisMonth')">
+            Mese Corrente
+          </button>
 
-        <button 
-          type="button"
-          class="chip" 
-          [class.chip--active]="datePreset() === 'custom'"
-          (click)="setDatePreset('custom')">
-          <span class="material-symbols-outlined">date_range</span>
-          Personalizzato
-        </button>
+          <button
+            type="button"
+            class="chip"
+            [class.chip--active]="datePreset() === 'custom'"
+            (click)="setDatePreset('custom')">
+            <span class="material-symbols-outlined">date_range</span>
+            Personalizzato
+          </button>
+        </div>
       </div>
+
+      <button type="button" class="filters-box__export" (click)="exportCsv()" aria-label="Esporta movimenti in CSV">
+        <span class="material-symbols-outlined">download</span>
+      </button>
     </div>
 
     <!-- Input Date Range (visibili se preset custom o se impostati) -->
@@ -141,16 +186,16 @@
       <div class="date-range-picker">
         <div class="date-range-picker__field">
           <label class="date-range-picker__label">Da</label>
-          <input 
-            type="date" 
+          <input
+            type="date"
             class="date-range-picker__input"
             [ngModel]="startDate()"
             (ngModelChange)="startDate.set($event)">
         </div>
         <div class="date-range-picker__field">
           <label class="date-range-picker__label">A</label>
-          <input 
-            type="date" 
+          <input
+            type="date"
             class="date-range-picker__input"
             [ngModel]="endDate()"
             (ngModelChange)="endDate.set($event)">
@@ -159,43 +204,145 @@
     }
   </section>
 
-  <!-- 4. TRANSACTION LIST -->
-  <div class="tx-list">
-    <div class="tx-list__header">
-      <span>Data e Descrizione</span>
-      <span class="text-right">Importo</span>
-    </div>
+  <!-- 6a. LISTA TRANSAZIONI RAGGRUPPATA PER GIORNO (solo mobile) -->
+  <div class="tx-groups">
+    @if (isLoading()) {
+      <p class="tx-groups__status">Caricamento movimenti in corso...</p>
+    } @else if (dayGroups().length === 0) {
+      <p class="tx-groups__status">Nessuna transazione trovata per i criteri selezionati.</p>
+    } @else {
+      @for (group of dayGroups(); track group.label) {
+        <p class="tx-groups__label">{{ group.label }}</p>
+        <div class="tx-card">
+          @for (tx of group.items; track tx.id) {
+            <div class="tx-row" (click)="goToDetail(tx.id)">
+              <div class="tx-row__icon" [ngClass]="iconBgClass(tx)">
+                <span class="material-symbols-outlined">{{ tx.icon }}</span>
+              </div>
 
-    <div class="tx-list__body">
-      @if (isLoading()) {
-        <div class="tx-list__loading">
-          <p>Caricamento movimenti in corso...</p>
-        </div>
-      } @else {
-        @for (tx of filteredTransactions(); track tx.id) {
-          <div class="tx-item" (click)="goToDetail(tx.id)">
-            <div class="tx-item__icon-wrapper" [class.tx-item__icon-wrapper--primary]="tx.incoming">
-              <span class="material-symbols-outlined">{{ tx.icon }}</span>
-            </div>
-            
-            <div class="tx-item__details">
-              <p class="tx-item__title">{{ tx.title }}</p>
-              <p class="tx-item__meta">{{ tx.date }} • {{ tx.category }}</p>
-            </div>
-            
-            <div class="tx-item__value">
-              <p class="tx-item__amount" [class.tx-item__amount--positive]="tx.incoming">
+              <div class="tx-row__details">
+                <p class="tx-row__title">{{ tx.title }}</p>
+                <p class="tx-row__meta">{{ tx.date }} • {{ tx.category }}</p>
+              </div>
+
+              <p class="tx-row__amount" [class.tx-row__amount--positive]="tx.incoming">
                 {{ tx.incoming ? '+' : '-' }}{{ tx.amount | currency:'EUR':'symbol':'1.2-2' }}
               </p>
             </div>
-          </div>
-        } @empty {
-          <div class="tx-list__empty">
-            <p>Nessuna transazione trovata per i criteri selezionati.</p>
-          </div>
-        }
+          }
+        </div>
       }
-    </div>
+    }
   </div>
+
+  <!-- 6b. TABELLA TRANSAZIONI (solo desktop) -->
+  <div class="tx-table">
+    <div class="tx-table__scroll">
+      <table class="tx-table__table">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Movimento</th>
+            <th>Categoria</th>
+            <th>Stato</th>
+            <th class="text-right">Importo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (isLoading()) {
+            <tr><td colspan="5" class="tx-table__status">Caricamento movimenti in corso...</td></tr>
+          } @else if (paginatedTransactions().length === 0) {
+            <tr><td colspan="5" class="tx-table__status">Nessuna transazione trovata per i criteri selezionati.</td></tr>
+          } @else {
+            @for (tx of paginatedTransactions(); track tx.id) {
+              <tr class="tx-table__row" (click)="goToDetail(tx.id)">
+                <td>
+                  <p class="tx-table__date">{{ dateLabel(tx) }}</p>
+                  <p class="tx-table__subdate">{{ tx.date }}</p>
+                </td>
+                <td>
+                  <div class="tx-table__merchant">
+                    <div class="tx-row__icon" [ngClass]="iconBgClass(tx)">
+                      <span class="material-symbols-outlined">{{ tx.icon }}</span>
+                    </div>
+                    <div>
+                      <p class="tx-table__title">{{ tx.title }}</p>
+                      <p class="tx-table__tags">{{ tx.tags }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="category-pill">{{ tx.category }}</span></td>
+                <td>
+                  <span class="status">
+                    <span class="status__dot" [ngClass]="'status__dot--' + statusInfo(tx).cls"></span>
+                    {{ statusInfo(tx).label }}
+                  </span>
+                </td>
+                <td class="text-right">
+                  <span class="tx-table__amount" [class.tx-table__amount--positive]="tx.incoming">
+                    {{ tx.incoming ? '+' : '-' }}{{ tx.amount | currency:'EUR':'symbol':'1.2-2' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (!isLoading() && filteredTransactions().length > 0) {
+      <div class="tx-table__pagination">
+        <p class="tx-table__pagination-info">
+          Mostrando {{ (currentPage() - 1) * pageSize + 1 }}-{{ (currentPage() - 1) * pageSize + paginatedTransactions().length }}
+          di {{ filteredTransactions().length }} transazioni
+        </p>
+
+        <div class="tx-table__pagination-controls">
+          <button type="button" class="pagination-nav" [disabled]="currentPage() === 1" (click)="prevPage()">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+
+          @for (p of pageNumbers(); track $index) {
+            @if (p === '...') {
+              <span class="pagination-ellipsis">…</span>
+            } @else {
+              <button
+                type="button"
+                class="pagination-btn"
+                [class.pagination-btn--active]="p === currentPage()"
+                (click)="goToPage(p)">
+                {{ p }}
+              </button>
+            }
+          }
+
+          <button type="button" class="pagination-nav" [disabled]="currentPage() === totalPages()" (click)="nextPage()">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- 7. PROMO CARDS (solo desktop) -->
+  <section class="promo-grid">
+    <a class="promo-card promo-card--statement" routerLink="/accounts/history">
+      <div class="promo-card__body">
+        <h4 class="promo-card__title">Estratto Conto Mensile</h4>
+        <p class="promo-card__text">Il riepilogo finanziario del mese corrente è pronto per la consultazione.</p>
+        <span class="promo-card__cta">Vai al Report <span class="material-symbols-outlined">arrow_forward</span></span>
+      </div>
+      <span class="promo-card__icon material-symbols-outlined">description</span>
+    </a>
+
+    <a class="promo-card promo-card--security" routerLink="/profile">
+      <div class="promo-card__body">
+        <h4 class="promo-card__title">Centro Sicurezza</h4>
+        <p class="promo-card__text">Controlla i dispositivi collegati e l'attività recente sul tuo profilo.</p>
+        <span class="promo-card__cta">Verifica Account <span class="material-symbols-outlined">arrow_forward</span></span>
+      </div>
+      <span class="promo-card__icon material-symbols-outlined">shield</span>
+    </a>
+  </section>
 
 </main>

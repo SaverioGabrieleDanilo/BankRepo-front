@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
+import { KeycloakService } from '../../core/auth/keycloak.service';
 
 interface Notification {
   id: number;
@@ -18,10 +19,26 @@ interface Notification {
   styleUrls: ['./header.component.scss'],
 })
 export class Header {
+  protected keycloakService = inject(KeycloakService);
+
   title = signal<string>('Nexus Bank');
   showNotifications = signal<boolean>(false);
   isNotificationOpen = signal<boolean>(false);
   showBackBtn = signal<boolean>(false);
+
+  userDisplayName = computed(() => {
+    const user = this.keycloakService.userProfile();
+    if (!user) return '';
+    return [user.firstName, user.lastName].filter(Boolean).join(' ') || user.username || '';
+  });
+
+  userInitials = computed(() => {
+    const user = this.keycloakService.userProfile();
+    if (!user) return '';
+    const first = user.firstName?.[0] ?? user.username?.[0] ?? '';
+    const last = user.lastName?.[0] ?? '';
+    return (first + last).toUpperCase();
+  });
 
   notifications = signal<Notification[]>([
     { id: 1, message: 'Bonifico ricevuto da Mario Rossi', time: '10 min fa', isRead: false },

@@ -8,133 +8,161 @@
       <p>Verifica i dettagli dell'operazione prima di procedere.</p>
     </header>
 
-    <!-- Bento Grid Summary -->
-    <div class="bento-grid">
-      
-      <!-- Amount Card -->
-      <div class="bento-card amount-card">
-        <span class="card-label">Importo Totale</span>
-        <div class="amount-display">
-          <span class="amount-value">{{ data.amount | currency:'EUR':'symbol':'1.2-2' }}</span>
-          <span class="amount-currency">EUR</span>
-        </div>
-        <div class="status-badge">
-          <span class="material-symbols-outlined icon-filled">check_circle</span>
-          <span>Fondi Disponibili</span>
-        </div>
-      </div>
+    <div class="summary-layout">
 
-      <!-- Transfer Type Side Card -->
-      <div class="bento-card type-card">
-        <div class="type-info">
-          <span class="card-label">Tipo di Trasferimento</span>
-          <h3>{{ data.isInternalTransfer ? 'Giroconto Interno' : 'Bonifico Istantaneo' }}</h3>
-        </div>
-        <div class="fee-divider">
-          <span class="fee-label">Commissioni</span>
-          <span class="fee-value">{{ data.isInternalTransfer ? '€ 0,00' : '€ 1,50' }}</span>
-        </div>
-      </div>
+      <!-- Colonna Principale -->
+      <div class="summary-col-main">
+        <div class="bento-grid">
 
-      <!-- Recipient Information -->
-      <div class="bento-card details-card">
-        <div class="card-header">
-          <div class="icon-wrapper secondary">
-            <span class="material-symbols-outlined">person</span>
-          </div>
-          <div class="header-text">
-            <span class="card-label">Destinatario</span>
-            <h4>{{ data.recipientName }}</h4>
-          </div>
-        </div>
-        <div class="details-list">
-          <div class="detail-item">
-            <span class="detail-label">IBAN</span>
-            <p class="iban-text">{{ data.recipientIban || 'Conto Interno' }}</p>
-          </div>
-          
-          @if (!data.isInternalTransfer) {
-            <div class="detail-item">
-              <span class="detail-label">Banca Tesoriere</span>
-              <p>Banca del Beneficiario</p>
+          <!-- Amount Card -->
+          <div class="bento-card amount-card">
+            <span class="card-label">Importo Totale</span>
+            <div class="amount-display">
+              <span class="amount-value">{{ data.amount | currency:'EUR':'symbol':'1.2-2' }}</span>
+              <span class="amount-currency">EUR</span>
             </div>
-          }
+            <div class="status-badge">
+              <span class="material-symbols-outlined icon-filled">check_circle</span>
+              <span>Fondi Disponibili</span>
+            </div>
+          </div>
+
+          <!-- Transfer Type Side Card -->
+          <div class="bento-card type-card">
+            <div class="type-info">
+              <span class="card-label">Tipo di Trasferimento</span>
+              <h3>{{ data.isInternalTransfer ? 'Giroconto Interno' : 'Bonifico Istantaneo' }}</h3>
+            </div>
+            <div class="fee-divider">
+              <span class="fee-label">Commissioni</span>
+              <span class="fee-value">{{ data.isInternalTransfer ? '€ 0,00' : '€ 1,50' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-grid cards-row">
+          <!-- Recipient Information -->
+          <div class="bento-card details-card">
+            <div class="card-header">
+              <div class="icon-wrapper secondary">
+                <span class="material-symbols-outlined">person</span>
+              </div>
+              <div class="header-text">
+                <span class="card-label">Destinatario</span>
+                <h4>{{ data.recipientName }}</h4>
+              </div>
+            </div>
+            <div class="details-list">
+              <div class="detail-item">
+                <span class="detail-label">IBAN</span>
+                <p class="iban-text">{{ data.recipientIban || 'Conto Interno' }}</p>
+              </div>
+
+              @if (!data.isInternalTransfer) {
+                <div class="detail-item">
+                  <span class="detail-label">Banca Tesoriere</span>
+                  <p>Banca del Beneficiario</p>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Source & Details -->
+          <div class="bento-card details-card">
+            <div class="card-header">
+              <div class="icon-wrapper primary">
+                <span class="material-symbols-outlined">account_balance</span>
+              </div>
+              <div class="header-text">
+                <span class="card-label">Conto di Addebito</span>
+                <h4>{{ data.source }}</h4>
+              </div>
+            </div>
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-label">Data di Esecuzione</span>
+                <p>{{ executionDate | date:'dd MMM yyyy' }}</p>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Causale</span>
+                <p>{{ data.reason }}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Source & Details -->
-      <div class="bento-card details-card">
-        <div class="card-header">
-          <div class="icon-wrapper primary">
-            <span class="material-symbols-outlined">account_balance</span>
+      <!-- Colonna Laterale (solo desktop: si affianca alla principale) -->
+      <aside class="summary-col-side">
+
+        <!-- Security Notice -->
+        <div class="security-notice-card">
+          <div class="icon-wrapper">
+            <span class="material-symbols-outlined">verified_user</span>
           </div>
-          <div class="header-text">
-            <span class="card-label">Conto di Addebito</span>
-            <h4>{{ data.source }}</h4>
-          </div>
-        </div>
-        <div class="details-grid">
-          <div class="detail-item">
-            <span class="detail-label">Data di Esecuzione</span>
-            <p>{{ executionDate | date:'dd MMM yyyy' }}</p>
-          </div>
-          <div class="detail-item">
-            <span class="detail-label">Causale</span>
-            <p>{{ data.reason }}</p>
+          <div class="notice-text">
+            <h5>Sicurezza Nexus Shield</h5>
+            <p>Controlla attentamente l'IBAN del destinatario. Una volta confermato, il bonifico istantaneo non può essere revocato. Stai autorizzando una transazione sicura verso un beneficiario verificato.</p>
           </div>
         </div>
-      </div>
 
-      <!-- Security Notice -->
-      <div class="security-notice-card">
-        <div class="icon-wrapper">
-          <span class="material-symbols-outlined">verified_user</span>
+        <!-- Post-Transfer Outlook (solo desktop) -->
+        <div class="outlook-card">
+          <span class="card-label">Post-Transfer Outlook</span>
+          <div class="outlook-row">
+            <span>Saldo Attuale</span>
+            <span>{{ data.sourceBalance | currency:'EUR':'symbol':'1.2-2' }}</span>
+          </div>
+          <div class="outlook-row outlook-row--negative">
+            <span>Importo Bonifico</span>
+            <span>-{{ data.amount | currency:'EUR':'symbol':'1.2-2' }}</span>
+          </div>
+          <div class="outlook-row outlook-row--total">
+            <span>Saldo Previsto</span>
+            <span>{{ projectedBalance() | currency:'EUR':'symbol':'1.2-2' }}</span>
+          </div>
         </div>
-        <div class="notice-text">
-          <h5>Sicurezza Nexus Shield</h5>
-          <p>Controlla attentamente l'IBAN del destinatario. Una volta confermato, il bonifico istantaneo non può essere revocato. Stai autorizzando una transazione sicura verso un beneficiario verificato.</p>
+
+        <!-- Feedback visivo in caso di errore server -->
+        @if (errorMessage()) {
+          <div class="alert-box error" style="display: flex; gap: 12px; align-items: center; background: #fde8e8; border: 1px solid #f8b4b4; padding: 16px; border-radius: 12px; color: #9b1c1c;">
+            <span class="material-symbols-outlined" style="color: #c81e1e;">error</span>
+            <div>
+              <strong style="display: block; margin-bottom: 2px;">Errore Transazione</strong>
+              <span style="font-size: 14px;">{{ errorMessage() }}</span>
+            </div>
+          </div>
+        }
+
+        <!-- Pulsanti di Azione -->
+        <div class="actions-stack">
+          <button
+            class="btn btn-primary"
+            type="button"
+            (click)="confirmTransfer()"
+            [disabled]="isProcessing()">
+            <span class="material-symbols-outlined icon-filled">
+              {{ isProcessing() ? 'hourglass_empty' : 'lock' }}
+            </span>
+            {{ isProcessing() ? 'Elaborazione...' : 'Conferma e Invia' }}
+          </button>
+
+          <button
+            class="btn btn-outline"
+            type="button"
+            (click)="goBack()"
+            [disabled]="isProcessing()">
+            <span class="material-symbols-outlined">edit</span>
+            Modifica Dati
+          </button>
         </div>
-      </div>
 
-    </div>
-
-    <!-- Feedback visivo in caso di errore server -->
-    @if (errorMessage()) {
-      <div class="alert-box error" style="margin: 20px 0; display: flex; gap: 12px; align-items: center; background: #fde8e8; border: 1px solid #f8b4b4; padding: 16px; border-radius: 12px; color: #9b1c1c;">
-        <span class="material-symbols-outlined" style="color: #c81e1e;">error</span>
-        <div>
-          <strong style="display: block; margin-bottom: 2px;">Errore Transazione</strong>
-          <span style="font-size: 14px;">{{ errorMessage() }}</span>
+        <!-- Footer di Aiuto -->
+        <div class="help-section">
+          <p>Hai bisogno di aiuto? <a href="#">Contatta l'assistenza</a></p>
         </div>
-      </div>
-    }
+      </aside>
 
-    <!-- Pulsanti di Azione -->
-    <div class="actions-stack">
-      <button 
-        class="btn btn-primary" 
-        type="button" 
-        (click)="confirmTransfer()"
-        [disabled]="isProcessing()">
-        <span class="material-symbols-outlined icon-filled">
-          {{ isProcessing() ? 'hourglass_empty' : 'lock' }}
-        </span>
-        {{ isProcessing() ? 'Elaborazione...' : 'Conferma e Invia' }}
-      </button>
-      
-      <button 
-        class="btn btn-outline" 
-        type="button" 
-        (click)="goBack()"
-        [disabled]="isProcessing()">
-        <span class="material-symbols-outlined">edit</span>
-        Modifica Dati
-      </button>
-    </div>
-
-    <!-- Footer di Aiuto -->
-    <div class="help-section">
-      <p>Hai bisogno di aiuto? <a href="#">Contatta l'assistenza</a></p>
     </div>
 
   </main>

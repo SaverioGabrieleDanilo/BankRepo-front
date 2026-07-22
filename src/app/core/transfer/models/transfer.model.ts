@@ -18,6 +18,7 @@ export interface Transaction {
   amount: number;
   icon: string;
   incoming: boolean;
+  status?: string;
 }
 
 export interface TransferFormData {

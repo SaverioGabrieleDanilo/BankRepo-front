@@ -5,11 +5,36 @@
     border: 1px solid t.$outline-variant;
     border-radius: 12px;
     padding: 16px;
-    margin-bottom: 16px;
     transition: all 0.2s ease;
 
     &:hover {
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    // Variante "conto principale": evidenziata nell'affiancamento desktop
+    &--highlighted {
+        background-color: t.$primary-container;
+        border-color: t.$primary-container;
+
+        .account-card__name,
+        .account-card__bal-val--main {
+            color: t.$on-primary;
+        }
+
+        .account-card__iban,
+        .account-card__bal-label {
+            color: t.$on-primary-container;
+        }
+
+        .account-card__icon--checking,
+        .account-card__icon--savings {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: t.$on-primary;
+        }
+
+        > .material-symbols-outlined {
+            color: t.$on-primary;
+        }
     }
 
     &__header {

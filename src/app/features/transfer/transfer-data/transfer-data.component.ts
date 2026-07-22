@@ -71,6 +71,19 @@ export class TransferDataPage implements OnInit {
     return isNameValid /* && isIbanValid*/ && isAmountValid;
   });
 
+  // Selezione rapida di un destinatario recente dalla sidebar desktop
+  fillRecipient(contact: Contact): void {
+    if (this.isInternalTransfer()) return;
+    this.recipientName.set(contact.name);
+    this.recipientIban.set(contact.iban);
+  }
+
+  // Maschera l'IBAN mostrando solo le ultime 4 cifre (sidebar desktop)
+  maskIban(iban: string): string {
+    const clean = (iban || '').replace(/\s+/g, '');
+    return '**** ' + clean.slice(-4);
+  }
+
   isAccountSelectedAsDestination(acc: Conto): boolean {
     const destIban = this.recipientIban()?.replace(/\s+/g, '').toUpperCase();
     if (!this.isInternalTransfer() || !destIban) return false;
@@ -135,6 +148,7 @@ export class TransferDataPage implements OnInit {
     const payload: TransferData = {
       source: this.sourceAccount(),
       sourceIban: selectedAccount ? selectedAccount.iban : '', // <--- NUOVO: Passiamo l'IBAN reale!
+      sourceBalance: selectedAccount ? selectedAccount.saldoDisponibile : 0,
       isInternalTransfer: this.isInternalTransfer(),
       recipientName: this.recipientName(),
       recipientIban: this.recipientIban(),
