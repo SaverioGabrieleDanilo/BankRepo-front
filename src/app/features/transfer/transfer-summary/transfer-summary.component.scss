@@ -1,4 +1,5 @@
 @use 'tokens' as t;
+@use 'breakpoints' as bp;
 
 .summary-page {
   color: t.$on-surface;
@@ -10,6 +11,44 @@
   padding: 0 t.$margin-mobile;
   max-width: t.$container-max-width;
   margin: 0 auto;
+}
+
+/* --- Layout a due colonne (solo desktop) --- */
+.summary-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @include bp.respond-to('md') {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+}
+
+.summary-col-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+
+  @include bp.respond-to('md') {
+    flex: 2;
+  }
+}
+
+.summary-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+
+  @include bp.respond-to('md') {
+    flex: 1;
+    max-width: 360px;
+    position: sticky;
+    top: calc(t.$base-space * 3 + 64px);
+  }
 }
 
 /* --- INTESTAZIONE PAGINA --- */
@@ -258,12 +297,6 @@
   gap: 1.5rem;
   text-align: center;
 
-  @media (min-width: 768px) {
-    grid-column: span 12;
-    flex-direction: row;
-    text-align: left;
-  }
-
   .icon-wrapper {
     width: 4rem;
     height: 4rem;
@@ -294,18 +327,48 @@
   }
 }
 
+/* --- POST-TRANSFER OUTLOOK (solo desktop) --- */
+.outlook-card {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: block;
+    background-color: t.$surface-container-lowest;
+    border: 1px solid t.$outline-variant;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .outlook-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+
+    &--negative span:last-child {
+      color: #c81e1e;
+    }
+
+    &--total {
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid t.$outline-variant;
+      font-weight: 700;
+      font-size: t.$font-title-md;
+      color: t.$primary;
+    }
+  }
+}
+
 /* --- PULSANTI AZIONE --- */
 .actions-stack {
-  margin-top: 3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1rem;
-
-  @media (min-width: 768px) {
-    flex-direction: row-reverse; /* Inverte l'ordine su desktop (Primario a dx) */
-  }
 
   .btn {
     width: 100%;
@@ -320,11 +383,6 @@
     gap: 0.75rem;
     transition: all 0.2s;
     border: none;
-
-    @media (min-width: 768px) {
-      width: auto;
-      padding: 0 2.5rem;
-    }
 
     &:active { transform: scale(0.95); }
 
@@ -353,7 +411,6 @@
 
 /* --- FOOTER AIUTO --- */
 .help-section {
-  margin-top: 4rem;
   text-align: center;
 
   p {

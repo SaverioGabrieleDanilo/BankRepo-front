@@ -9,7 +9,13 @@
     <h1 class="app-header__title">{{ title() }}</h1>
   </div>
 
-  <!-- Lato Destro: Notifiche -->
+  <!-- Centro: Ricerca (solo desktop) -->
+  <div class="app-header__search">
+    <span class="material-symbols-outlined">search</span>
+    <input type="text" placeholder="Search accounts or transactions..." />
+  </div>
+
+  <!-- Lato Destro: Notifiche + Utente -->
   <div class="app-header__right">
     @if (showNotifications()) {
       <button class="app-header__notif-btn" (click)="isNotificationOpen.set(!isNotificationOpen())">
@@ -30,6 +36,12 @@
           }
         </div>
       }
+    }
+    @if (userDisplayName(); as name) {
+      <div class="app-header__user">
+        <div class="app-header__avatar">{{ userInitials() }}</div>
+        <span class="app-header__user-name">{{ name }}</span>
+      </div>
     }
     <app-logout-button class="app-header__logout" />
   </div>

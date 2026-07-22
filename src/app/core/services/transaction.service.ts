@@ -47,7 +47,7 @@ export class TransactionService {
   // Giroconto: stessa forma della richiesta di transfer(), ma il backend
   // valida che sourceIban e targetIban appartengano allo stesso titolare.
   giroconto(request: MoneyTransferRequest): Observable<TransactionResult> {
-    return this.http.post<TransactionResult>(`${this.baseUrl}/giroconto`, request);
+    return this.http.post<TransactionResult>(`${this.baseUrl}/internal-transfer`, request);
   }
 
   // GET /api/transactions (admin, paginato) - non supporta ordinamento

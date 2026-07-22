@@ -1,0 +1,8 @@
+@use 'breakpoints' as bp;
+
+main.main--with-sidebar {
+  @include bp.respond-to('md') {
+    display: block;
+    margin-left: 240px;
+  }
+}

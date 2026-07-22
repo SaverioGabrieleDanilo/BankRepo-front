@@ -3,18 +3,24 @@ import { Router, NavigationEnd, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
 import { BottomNavbar } from './components/navigation/bottom-navbar/bottom-navbar.component';
+import { SidebarNav } from './components/navigation/sidebar-nav/sidebar-nav.component';
 import { Header } from './components/header/header.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, BottomNavbar, Header],
+  imports: [RouterOutlet, BottomNavbar, SidebarNav, Header],
+  styleUrl: './app.scss',
   template: `
     @if (showHead()) {
       <app-header></app-header>
     }
 
-    <main>
+    @if (showNav()) {
+      <app-sidebar-nav></app-sidebar-nav>
+    }
+
+    <main [class.main--with-sidebar]="showNav()">
       <router-outlet></router-outlet>
     </main>
 

@@ -1,0 +1,58 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.sidebar-nav {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    width: 240px;
+    padding: t.$gutter (t.$base-space * 2);
+    box-sizing: border-box;
+    background-color: t.$surface-container-lowest;
+    border-right: 1px solid t.$outline-variant;
+    z-index: 40;
+    overflow-y: auto;
+  }
+}
+
+.sidebar-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  color: t.$on-surface-variant;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  .material-symbols-outlined {
+    font-size: 22px;
+    font-variation-settings: 'FILL' 0, 'wght' 400;
+  }
+
+  &:hover {
+    background-color: t.$surface-container-high;
+    color: t.$primary;
+  }
+
+  &.sidebar-nav__item--active {
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400;
+    }
+  }
+}
+
+.sidebar-nav__label {
+  font-size: t.$font-label-lg;
+}

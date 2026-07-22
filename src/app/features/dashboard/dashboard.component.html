@@ -1,101 +1,163 @@
 <main class="dashboard-main">
-    <!-- Profilo Keycloak -->
-    @if (keycloakService.userProfile(); as user) {
+
+  <!-- 1. KEYCLOAK HEADER -->
+  @if (keycloakService.userProfile(); as user) {
     <section class="welcome-section">
-        <h2 class="welcome-section__title">Hello, {{ user.firstName }}</h2>
-        <p class="welcome-section__subtitle">Your financial overview is ready.</p>
+      <h2 class="welcome-section__title">Hello, {{ user.firstName }}</h2>
+      <p class="welcome-section__subtitle">Your financial overview is ready.</p>
     </section>
-    }
+  }
 
-    <!-- 2. STATO CARICAMENTO RISORSA CONTI -->
-    @if (accountsResource.isLoading()) {
+  <!-- 2. STATO CARICAMENTO / ERRORE CONTI -->
+  @if (accountsResource.isLoading()) {
     <div class="dashboard-loader-state">
-        <p>Caricamento dei tuoi dati finanziari...</p>
+      <p>Caricamento dei tuoi dati finanziari...</p>
     </div>
-    } @else if (accountsResource.error()) {
+  } @else if (accountsResource.error()) {
     <div class="dashboard-error-state">
-        <p>Non è stato possibile caricare i dati del conto. Riprova più tardi.</p>
+      <p>Non è stato possibile caricare i dati del conto. Riprova più tardi.</p>
     </div>
-    } @else {
+  } @else {
 
-    <!-- 3. SEZIONE PATRIMONIO / SALDO TOTALE (Mostrata solo se i conti sono caricati) -->
-    <section class="balance-card">
-        <p class="balance-card__label">Total Net Worth</p>
-        <div class="balance-card__display">
+    <div class="dashboard-layout">
+      <!-- COLONNA PRINCIPALE -->
+      <div class="dashboard-layout__main">
+
+        <!-- 3. CARTELLA SALDO E STATISTICHE -->
+        <section class="balance-card">
+          <p class="balance-card__label">Total Net Worth</p>
+
+          <div class="balance-card__display">
             <span class="balance-card__amount">{{ totalNetWorth() | currency:'EUR':'symbol' }}</span>
 
             <span class="balance-card__trend" [class.balance-card__trend--negative]="!isTrendPositive()">
-                <span class="material-symbols-outlined">
-                    {{ isTrendPositive() ? 'arrow_upward' : 'arrow_downward' }}
-                </span>
-                {{ absoluteTrendPercentage() }}%
+              <span class="material-symbols-outlined">
+                {{ isTrendPositive() ? 'arrow_upward' : 'arrow_downward' }}
+              </span>
+              {{ absoluteTrendPercentage() }}%
             </span>
-        </div>
+          </div>
 
-        <div class="balance-card__stats">
+          <div class="balance-card__stats">
             <div class="balance-card__stat-item">
-                <p class="balance-card__stat-label">Income this month</p>
-                <p class="balance-card__stat-value">
-                    {{ data().monthlyIncome | currency:'EUR':'symbol' }}
-                </p>
+              <p class="balance-card__stat-label">Income this month</p>
+              <p class="balance-card__stat-value">
+                {{ (data().monthlyIncome) | currency:'EUR':'symbol' }}
+              </p>
             </div>
+
             <div class="balance-card__stat-item">
-                <p class="balance-card__stat-label">Expenses this month</p>
-                <p class="balance-card__stat-value balance-card__stat-value--expense">
-                    <!-- Mostra le spese solo se superiori a zero -->
-                    @if (data().monthlyExpenses > 0) {
-                    -{{ data().monthlyExpenses | currency:'EUR':'symbol' }}
-                    } @else {
-                    {{ 0 | currency:'EUR':'symbol' }}
-                    }
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. SEZIONE CONTI CORRENTI -->
-    <section class="accounts-section">
-        <div class="accounts-section__header">
-            <h3 class="accounts-section__title">Your Accounts</h3>
-            <a class="accounts-section__manage-btn" href="/account-details">
-                Manage <span class="material-symbols-outlined">chevron_right</span>
-            </a>
-        </div>
-
-        <div class="accounts-list">
-            @for (acc of mappedAccounts(); track acc.iban) {
-            <app-account-card [account]="acc" />
-            } @empty {
-            <p class="empty-text">Nessun conto corrente associato a questo profilo.</p>
-            }
-        </div>
-    </section>
-
-    <!-- 5. SEZIONE TRANSAZIONI RECENTI -->
-    <!-- Sezione Transazioni Recenti -->
-    <section class="activity-section">
-        <div class="activity-section__header">
-            <h3 class="activity-section__title">Recent Transactions</h3>
-            <a class="accounts-section__manage-btn" href="/account-details">
-                View <span class="material-symbols-outlined">chevron_right</span>
-            </a>
-        </div>
-
-        <div class="activity-list">
-            @if (transactionsResource.isLoading()) {
-                <p class="loading-text">Aggiornamento transazioni...</p>
-            } @else if (transactionsResource.error()) {
-                <p class="error-text">Impossibile caricare le transazioni recenti.</p>
-            } @else {
-                <!-- Cicliamo solo sulle prime 5 transazioni calcolate -->
-                @for (tx of recentTransactions(); track tx.transactionId) {
-                    <app-activity-card [transaction]="tx" />
-                } @empty {
-                    <p class="empty-text">Non ci sono transazioni recenti.</p>
+              <p class="balance-card__stat-label">Expenses this month</p>
+              <p class="balance-card__stat-value balance-card__stat-value--expense">
+                @if (data().monthlyExpenses > 0) {
+                  -{{ data().monthlyExpenses | currency:'EUR':'symbol' }}
+                } @else {
+                  {{ 0 | currency:'EUR':'symbol' }}
                 }
-            }
-        </div>
-    </section>
+              </p>
+            </div>
+          </div>
+        </section>
 
-    }
+        <!-- 4. SEZIONE CONTI CORRENTI -->
+        <section class="accounts-section">
+          <div class="accounts-section__header">
+            <h3 class="accounts-section__title">Your Accounts</h3>
+            <a class="accounts-section__manage-btn" routerLink="/accounts">
+              Manage <span class="material-symbols-outlined">chevron_right</span>
+            </a>
+          </div>
+
+          <div class="accounts-list">
+            @for (acc of mappedAccounts(); track acc.iban; let isFirst = $first) {
+              <app-account-card [account]="acc" [highlighted]="isFirst" />
+            } @empty {
+              <p class="empty-text">Nessun conto corrente associato a questo profilo.</p>
+            }
+          </div>
+        </section>
+
+        <!-- 6. GRAFICO ANDAMENTO (placeholder in attesa di uno storico reale) -->
+        <section class="performance-card">
+          <div class="performance-card__header">
+            <h3 class="performance-card__title">Portfolio Performance</h3>
+            <div class="performance-card__ranges">
+              @for (range of chartRanges; track range) {
+                <button
+                  class="performance-card__range-btn"
+                  [class.performance-card__range-btn--active]="selectedRange() === range"
+                  (click)="selectRange(range)">
+                  {{ range }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="performance-card__chart">
+            @for (value of chartBars(); track $index) {
+              <div class="performance-card__bar" [style.height.%]="value"></div>
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- SIDEBAR: ATTIVITA' + QUICK SEND -->
+      <aside class="dashboard-layout__sidebar">
+
+        <!-- 5. SEZIONE TRANSAZIONI RECENTI -->
+        <section class="activity-section">
+          <div class="activity-section__header">
+            <h3 class="activity-section__title">Recent Transactions</h3>
+            <a class="accounts-section__manage-btn" routerLink="/transactions">
+              View <span class="material-symbols-outlined">chevron_right</span>
+            </a>
+          </div>
+
+          <div class="activity-list">
+            @if (transactionsResource.isLoading()) {
+              <p class="loading-text">Aggiornamento transazioni...</p>
+            } @else if (transactionsResource.error()) {
+              <p class="error-text">Impossibile caricare le transazioni recenti.</p>
+            } @else {
+              @for (tx of recentTransactions(); track tx.id) {
+                <!-- Usa app-activity-item che corrisponde alla classe ActivityItem importata nel .ts -->
+                <app-activity-item [transaction]="tx" />
+              } @empty {
+                <p class="empty-text">Non ci sono transazioni recenti.</p>
+              }
+            }
+          </div>
+
+          <a class="activity-section__statements-btn" routerLink="/accounts/history">
+            Download Statements
+          </a>
+        </section>
+
+        <!-- 7. QUICK SEND (placeholder, rimanda al flusso di trasferimento) -->
+        <section class="quick-send-card">
+          <h3 class="quick-send-card__title">Quick Send</h3>
+
+          <div class="quick-send-card__contacts">
+            @for (contact of quickContacts; track contact.name) {
+              <a class="quick-send-card__contact" routerLink="/transfer">
+                <span class="quick-send-card__contact-avatar">{{ contact.initials }}</span>
+                <span class="quick-send-card__contact-name">{{ contact.name }}</span>
+              </a>
+            }
+            <a class="quick-send-card__contact" routerLink="/transfer">
+              <span class="quick-send-card__contact-avatar quick-send-card__contact-avatar--add">
+                <span class="material-symbols-outlined">add</span>
+              </span>
+              <span class="quick-send-card__contact-name">Add</span>
+            </a>
+          </div>
+
+          <a class="quick-send-card__send-btn" routerLink="/transfer">
+            Send Money <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </section>
+      </aside>
+    </div>
+
+  }
 </main>

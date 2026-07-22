@@ -22,6 +22,7 @@ export interface Transaction {
   tags: string;
   amount: number;
   icon: string;
+  incoming: boolean; // <--- AGGIUNTO: Necessario per il template HTML
 }
 
 interface ApiConto {
@@ -32,7 +33,7 @@ interface ApiConto {
   statusName: string;
 }
 
-// GET /api/conti/{id}/transazioni ritorna una Page<TransactionAdminResponse>
+// GET /api/bank-accounts/{id}/transactions ritorna una Page<TransactionAdminResponse>
 interface ApiPage<T> {
   content: T[];
 }
@@ -73,7 +74,7 @@ export class AccountDetailsService {
   private baseUrl = environment.apiUrl;
 
   getUserAccounts(): Observable<Conto[]> {
-    return this.http.get<ApiConto[]>(`${this.baseUrl}/conti/user-accounts`).pipe(
+    return this.http.get<ApiConto[]>(`${this.baseUrl}/bank-accounts/user-accounts`).pipe(
       map(data => data.map(item => ({
         id: item.id,
         iban: item.iban,
@@ -86,11 +87,11 @@ export class AccountDetailsService {
   }
 
   // Il backend non identifica le transazioni per IBAN ma per id del conto:
-  // GET /api/conti/{id}/transazioni. ownIban serve solo lato client per
+  // GET /api/bank-accounts/{id}/transactions. ownIban serve solo lato client per
   // capire se una transazione e' entrata o uscita rispetto a QUESTO conto.
   getUserTransfers(accountId: number, ownIban: string): Observable<Transaction[]> {
     return this.http.get<ApiPage<ApiAccountTransaction>>(
-      `${this.baseUrl}/conti/${accountId}/transazioni`,
+      `${this.baseUrl}/bank-accounts/${accountId}/transactions`,
       { params: { page: 0, size: 50 } }
     ).pipe(
       map(pageResult => pageResult.content.map(item => {
@@ -103,12 +104,13 @@ export class AccountDetailsService {
           tags: item.type,
           amount: incoming ? Math.abs(item.amount) : -Math.abs(item.amount),
           icon: TYPE_ICON[item.type] ?? 'payments',
+          incoming,
         } satisfies Transaction;
       }))
     );
   }
 
   getLimits(accountId: number): Observable<AccountLimits> {
-    return this.http.get<AccountLimits>(`${this.baseUrl}/conti/${accountId}/limits`);
+    return this.http.get<AccountLimits>(`${this.baseUrl}/bank-accounts/${accountId}/limits`);
   }
 }

@@ -1,79 +1,130 @@
 <main class="main-content">
-  @if (isLoading()) {
-  <div class="loader-container">
-    <p>Caricamento dati in corso...</p>
-  </div>
-  } @else {
-  <form class="transfer-form" (submit)="$event.preventDefault()">
 
-    <!-- Source Account: Selettore coerente con lo stile dei Bento Box -->
-    <div class="form-field">
-      <label>Source Account</label>
+  <!-- Intestazione Pagina (solo desktop) -->
+  <header class="page-heading">
+    <h1>Transfer Funds</h1>
+    <p>Securely move money between your accounts or to a third party.</p>
+  </header>
 
-      <div class="custom-select-trigger" (click)="isSelectorOpen.set(true)">
-        <div class="trigger-left">
-          <span class="material-symbols-outlined select-icon-left">account_balance_wallet</span>
-          <div class="account-details-brief">
-            @if (account()) {
-            <span class="account-name">{{ account()?.tipoConto }}</span>
-            <span class="account-iban">{{ account()?.iban }}</span>
-            } @else {
-            <span class="placeholder-text">Select a source account...</span>
-            }
+  <div class="transfer-layout">
+    <div class="transfer-form-col">
+      @if (isLoading()) {
+      <div class="loader-container">
+        <p>Caricamento dati in corso...</p>
+      </div>
+      } @else {
+      <form class="transfer-form" (submit)="$event.preventDefault()">
+
+        <!-- Source Account: Selettore coerente con lo stile dei Bento Box -->
+        <div class="form-field">
+          <label>Source Account</label>
+
+          <div class="custom-select-trigger" (click)="isSelectorOpen.set(true)">
+            <div class="trigger-left">
+              <span class="material-symbols-outlined select-icon-left">account_balance_wallet</span>
+              <div class="account-details-brief">
+                @if (account()) {
+                <span class="account-name">{{ account()?.tipoConto }}</span>
+                <span class="account-iban">{{ account()?.iban }}</span>
+                } @else {
+                <span class="placeholder-text">Select a source account...</span>
+                }
+              </div>
+            </div>
+            <div class="trigger-right">
+              <span class="material-symbols-outlined select-arrow">expand_more</span>
+            </div>
           </div>
-        </div>
-        <div class="trigger-right">
-          <span class="material-symbols-outlined select-arrow">expand_more</span>
-        </div>
-      </div>
 
-      <!-- Saldo spostato allineato a destra sotto la card -->
-      @if (account()) {
-      <div class="account-balance-helper">
-        Available: <span class="highlight-text">€ {{ account()?.saldoDisponibile | number:'1.2-2' }}</span>
-      </div>
+          <!-- Saldo spostato allineato a destra sotto la card -->
+          @if (account()) {
+          <div class="account-balance-helper">
+            Available: <span class="highlight-text">€ {{ account()?.saldoDisponibile | number:'1.2-2' }}</span>
+          </div>
+          }
+        </div>
+
+        <!-- 1. Componente Destinatario -->
+        <app-recipient-selector [(isInternal)]="isInternalTransfer" [(recipientName)]="recipientName"
+          [(recipientIban)]="recipientIban" [(reason)]="reason" [internalAccounts]="internalAccounts()"
+          [externalContacts]="externalContacts()" [sourceAccountIban]="account()?.iban">
+        </app-recipient-selector>
+        <!-- 2. Componente Importo -->
+        <app-amount-input [(amount)]="amount">
+        </app-amount-input>
+
+        <!-- Reason (Causale) -->
+        <div class="form-field">
+          <label for="reason">Reason (Causal)</label>
+          <textarea id="reason" class="form-control textarea-control" [(ngModel)]="reason" name="reason"
+            placeholder="e.g. Invoice #2024-05 Rent" rows="2"></textarea>
+        </div>
+
+        <!-- 3. Componente Opzioni Avanzate -->
+        <app-advanced-options [disabled]="isInternalTransfer()">
+        </app-advanced-options>
+
+        <!-- Action -->
+        <div class="actions-stack">
+          <button type="button" class="btn btn-primary" (click)="proceedToSummary()" [disabled]="!isFormValid()">
+            Continua al Riepilogo
+          </button>
+        </div>
+
+      </form>
       }
+
+      <!-- Disclaimer Footer -->
+      <div class="transfer-disclaimer">
+        <p>Transactions are processed according to SEPA regulations. Processing times may vary between 1-3 business days
+          depending on the recipient bank.</p>
+        <div class="security-icons">
+          <span class="material-symbols-outlined">lock_person</span>
+          <span class="material-symbols-outlined">verified</span>
+          <span class="material-symbols-outlined">shield</span>
+        </div>
+      </div>
     </div>
 
-    <!-- 1. Componente Destinatario -->
-    <app-recipient-selector [(isInternal)]="isInternalTransfer" [(recipientName)]="recipientName"
-      [(recipientIban)]="recipientIban" [(reason)]="reason" [internalAccounts]="internalAccounts()"
-      [externalContacts]="externalContacts()" [sourceAccountIban]="account()?.iban">
-    </app-recipient-selector>
-    <!-- 2. Componente Importo -->
-    <app-amount-input [(amount)]="amount">
-    </app-amount-input>
+    <!-- Sidebar (solo desktop) -->
+    @if (!isLoading()) {
+    <aside class="transfer-sidebar">
+      <div class="sidebar-card">
+        <h3 class="sidebar-card__title">Recent Recipients</h3>
+        <div class="recent-recipients-list">
+          @for (contact of externalContacts(); track contact.iban) {
+          <button type="button" class="recipient-chip" (click)="fillRecipient(contact)">
+            <span class="recipient-chip__avatar material-symbols-outlined">person</span>
+            <span class="recipient-chip__text">
+              <span class="recipient-chip__name">{{ contact.name }}</span>
+              <span class="recipient-chip__iban">{{ maskIban(contact.iban) }}</span>
+            </span>
+          </button>
+          }
+        </div>
+      </div>
 
-    <!-- Reason (Causale) -->
-    <div class="form-field">
-      <label for="reason">Reason (Causal)</label>
-      <textarea id="reason" class="form-control textarea-control" [(ngModel)]="reason" name="reason"
-        placeholder="e.g. Invoice #2024-05 Rent" rows="2"></textarea>
-    </div>
+      <div class="sidebar-card sidebar-card--accent">
+        <span class="material-symbols-outlined sidebar-card__icon">shield</span>
+        <h3 class="sidebar-card__title">Secure Transactions</h3>
+        <p>Every transfer is encrypted and verified through Nexus Secure ID multi-factor authentication.</p>
+      </div>
 
-    <!-- 3. Componente Opzioni Avanzate -->
-    <app-advanced-options [disabled]="isInternalTransfer()">
-    </app-advanced-options>
-
-    <!-- Action -->
-    <div class="actions-stack">
-      <button type="button" class="btn btn-primary" (click)="proceedToSummary()" [disabled]="!isFormValid()">
-        Continua al Riepilogo
-      </button>
-    </div>
-
-  </form>
-  }
-
-  <!-- Disclaimer Footer -->
-  <div class="transfer-disclaimer">
-    <p>Transactions are processed according to SEPA regulations. Processing times may vary between 1-3 business days
-      depending on the recipient bank.</p>
-    <div class="security-icons">
-      <span class="material-symbols-outlined">lock_person</span>
-      <span class="material-symbols-outlined">verified</span>
-      <span class="material-symbols-outlined">shield</span>
-    </div>
+      <div class="sidebar-card">
+        <h3 class="sidebar-card__title">Helpful Tips</h3>
+        <ul class="tips-list">
+          <li>
+            <span class="material-symbols-outlined">info</span>
+            Transfers within Nexus Bank accounts are processed instantly.
+          </li>
+          <li>
+            <span class="material-symbols-outlined">schedule</span>
+            Cut-off time for same-day SEPA processing is 16:30 CET.
+          </li>
+        </ul>
+      </div>
+    </aside>
+    }
   </div>
 </main>
 

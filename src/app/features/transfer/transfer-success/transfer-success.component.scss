@@ -1,4 +1,5 @@
 @use 'tokens' as t;
+@use 'breakpoints' as bp;
 
 .success-page {
     position: relative;
@@ -36,6 +37,39 @@
     padding: 0 t.$margin-mobile;
     display: flex;
     flex-direction: column;
+
+    @include bp.respond-to('md') {
+        max-width: t.$container-max-width;
+        padding: 0 t.$margin-desktop;
+    }
+}
+
+/* --- Layout a due colonne (solo desktop) --- */
+@include bp.respond-to('md') {
+    .success-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "amount details"
+            "actions details";
+        align-items: start;
+        gap: 2rem;
+    }
+
+    .amount-card {
+        grid-area: amount;
+        margin-bottom: 0;
+    }
+
+    .details-section {
+        grid-area: details;
+    }
+
+    .actions-stack {
+        grid-area: actions;
+        margin-top: 0;
+        align-self: end;
+    }
 }
 
 /* --- SUCCESS HEADER --- */
@@ -173,11 +207,23 @@
         display: flex;
         flex-direction: column;
         gap: t.$gutter;
+
+        @include bp.respond-to('md') {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 1.5rem;
+        }
     }
 
     .details-row {
         display: flex;
         flex-direction: column;
+
+        @include bp.respond-to('md') {
+            &.full-width {
+                grid-column: span 2;
+            }
+        }
 
         &.flex-between {
             flex-direction: row;
@@ -235,6 +281,34 @@
 
         span {
             font-size: 20px;
+        }
+    }
+}
+
+/* --- NOTA SICUREZZA (solo desktop) --- */
+.security-note {
+    display: none;
+
+    @include bp.respond-to('md') {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin: 0 1.5rem 1.5rem;
+        padding: 1rem;
+        background-color: t.$surface-container-low;
+        border-radius: 0.5rem;
+
+        .material-symbols-outlined {
+            color: t.$secondary;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        p {
+            font-size: t.$font-label-md;
+            color: t.$on-surface-variant;
+            margin: 0;
+            line-height: 1.4;
         }
     }
 }

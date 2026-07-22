@@ -1,11 +1,18 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { rxResource } from '@angular/core/rxjs-interop';
+
+// Sub-componenti UI
 import { AccountCard } from './account-card/account-card.component';
 import { ActivityItem } from './activity-item/activity-item.component';
-import { AbsPipe } from '../../shared/pipes/abs.pipe';
-import { CurrencyPipe } from '@angular/common';
+
+// Servizi Core e Modelli
 import { KeycloakService } from '../../core/auth/keycloak.service';
-import { DashboardService, BankAccountBackend } from './services/dashboard.service';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
+import { TransferService } from '../../core/transfer/services/transfer.service';
+import { Transaction } from '../../core/transfer/models/transfer.model';
+import { BankAccount } from '../../core/bank-account/models/bank-account.model';
 
 interface OverviewData {
   trendPercentage: number;
@@ -21,52 +28,61 @@ export interface Account {
   type: 'checking' | 'savings' | 'investment';
 }
 
+type ChartRange = '1D' | '1W' | '1M';
+
+interface QuickContact {
+  name: string;
+  initials: string;
+}
+
 @Component({
   selector: 'app-dashboard',
-  imports: [AccountCard, ActivityItem, AbsPipe, CurrencyPipe],
   standalone: true,
+  imports: [
+    AccountCard,
+    ActivityItem,
+    CurrencyPipe,
+    RouterLink // <--- Indispensabile per far funzionare routerLink nel template
+  ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent {
   protected keycloakService = inject(KeycloakService);
-  private dashboardService = inject(DashboardService);
+  private bankAccountService = inject(BankAccountService);
+  private transferService = inject(TransferService);
 
-  // Risorse reattive per conti e transazioni
+  // Risorsa conti (dati reali dal backend)
   accountsResource = rxResource({
-    stream: () => this.dashboardService.getAccounts(),
+    stream: () => this.bankAccountService.getUserAccountsReal(),
   });
 
+  // Risorsa transazioni (dati reali dal backend)
   transactionsResource = rxResource({
-    stream: () => this.dashboardService.getTransactions(),
+    stream: () => this.transferService.getUserGlobalTransfersReal(),
   });
 
-  recentTransactions = computed(() => {
+  // Primi 5 movimenti
+  recentTransactions = computed<Transaction[]>(() => {
     const allTransactions = this.transactionsResource.value() ?? [];
-
-    // Creiamo una copia per non mutare l'array originale e ordiniamo per data decrescente
-    return [...allTransactions]
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-      .slice(0, 5);
+    return allTransactions.slice(0, 5);
   });
 
-  // Calcola dinamicamente Income, Expenses e Trend in base alle transazioni reali
+  // Calcolo statistiche mensili
   data = computed<OverviewData>(() => {
     const transactions = this.transactionsResource.value() ?? [];
 
     let monthlyIncome = 0;
     let monthlyExpenses = 0;
 
-    // Ipotizzando che le transazioni abbiano un campo 'amount' (positivo per entrate, negativo per uscite)
     transactions.forEach((tx) => {
-      if (tx.amount > 0) {
+      if (tx.incoming) {
         monthlyIncome += tx.amount;
       } else {
-        monthlyExpenses += Math.abs(tx.amount); // Sommiamo come valore assoluto
+        monthlyExpenses += tx.amount;
       }
     });
 
-    // Calcolo di un trend fittizio o reale (es. rapporto entrate/uscite o un valore di default se non ci sono dati)
     const totalDiff = monthlyIncome - monthlyExpenses;
     const trendPercentage = monthlyIncome > 0 ? (totalDiff / monthlyIncome) * 100 : 0;
 
@@ -77,22 +93,46 @@ export class DashboardComponent {
     };
   });
 
+  // Mappatura conti per <app-account-card>
   mappedAccounts = computed<Account[]>(() => {
     const rawAccounts = this.accountsResource.value() ?? [];
-    return rawAccounts.map((acc: BankAccountBackend) => ({
-      name: acc.statusName === 'IN_ATTESA' ? 'Conto in Attivazione' : 'Conto Principale',
+    return rawAccounts.map((acc: BankAccount) => ({
+      name: acc.tipoConto,
       iban: acc.iban,
-      balanceContable: acc.contableBalance,
-      balanceAvailable: acc.balance,
-      type: acc.balance > 50000 ? 'savings' : 'checking',
+      balanceContable: acc.saldoContabile,
+      balanceAvailable: acc.saldoDisponibile,
+      type: acc.saldoDisponibile > 50000 ? 'savings' : 'checking',
     }));
   });
 
+  // Patrimonio totale
   totalNetWorth = computed(() => {
     const rawAccounts = this.accountsResource.value() ?? [];
-    return rawAccounts.reduce((sum, acc) => sum + acc.balance, 0);
+    return rawAccounts.reduce((sum, acc) => sum + acc.saldoDisponibile, 0);
   });
 
   isTrendPositive = computed(() => this.data().trendPercentage >= 0);
   absoluteTrendPercentage = computed(() => Math.abs(this.data().trendPercentage));
+
+  // --- Grafico "Portfolio Performance" (placeholder, in attesa di uno storico reale) ---
+  private readonly chartDataByRange: Record<ChartRange, number[]> = {
+    '1D': [40, 55, 45, 60, 50, 70, 65],
+    '1W': [35, 50, 42, 68, 58, 90, 78],
+    '1M': [30, 45, 55, 40, 65, 60, 85],
+  };
+
+  chartRanges: ChartRange[] = ['1D', '1W', '1M'];
+  selectedRange = signal<ChartRange>('1W');
+  chartBars = computed(() => this.chartDataByRange[this.selectedRange()]);
+
+  selectRange(range: ChartRange): void {
+    this.selectedRange.set(range);
+  }
+
+  // --- "Quick Send" (placeholder, rimanda al flusso di trasferimento reale) ---
+  quickContacts: QuickContact[] = [
+    { name: 'Sara', initials: 'SA' },
+    { name: 'Marco', initials: 'MA' },
+    { name: 'Elena', initials: 'EL' },
+  ];
 }

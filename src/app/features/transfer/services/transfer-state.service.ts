@@ -7,6 +7,7 @@ export interface TransferData {
   sourceAccountId: number;
   sourceIban: string;
   sourceLabel: string;
+  sourceBalance: number;
   isInternalTransfer: boolean;
   recipientName: string;
   recipientIban: string;
@@ -40,7 +41,7 @@ export class TransferStateService {
   private baseUrl = environment.apiUrl;
 
   getUserAccounts(): Observable<Conto[]> {
-    return this.http.get<ApiConto[]>(`${this.baseUrl}/conti/user-accounts`).pipe(
+    return this.http.get<ApiConto[]>(`${this.baseUrl}/bank-accounts/user-accounts`).pipe(
       map(data => data.map(item => ({
         id: item.id,
         iban: item.iban,

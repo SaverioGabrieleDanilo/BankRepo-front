@@ -1,5 +1,5 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
-import { CommonModule, CurrencyPipe, SlicePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TransferStateService, TransferData, Conto } from '../services/transfer-state.service';
@@ -14,8 +14,6 @@ import { AdvancedOptionsComponent } from './advanced-options/advanced-options.co
   standalone: true,
   imports: [
     CommonModule,
-    CurrencyPipe,
-    SlicePipe,
     FormsModule,
     RecipientSelector,
     AmountInputComponent,
@@ -67,6 +65,19 @@ export class TransferDataPage implements OnInit {
 
     return !!activeAccount && isNameValid && isIbanValid && isAmountValid;
   });
+
+  // Selezione rapida di un destinatario recente dalla sidebar desktop
+  fillRecipient(contact: Contact): void {
+    if (this.isInternalTransfer()) return;
+    this.recipientName.set(contact.name);
+    this.recipientIban.set(contact.iban);
+  }
+
+  // Maschera l'IBAN mostrando solo le ultime 4 cifre (sidebar desktop)
+  maskIban(iban: string): string {
+    const clean = (iban || '').replace(/\s+/g, '');
+    return '**** ' + clean.slice(-4);
+  }
 
   isAccountSelectedAsDestination(acc: Conto): boolean {
     const destIban = this.recipientIban()?.replace(/\s+/g, '').toUpperCase();
@@ -120,6 +131,7 @@ export class TransferDataPage implements OnInit {
       sourceAccountId: source.id,
       sourceIban: source.iban,
       sourceLabel: source.tipoConto,
+      sourceBalance: source.saldoDisponibile,
       isInternalTransfer: this.isInternalTransfer(),
       recipientName: this.recipientName(),
       recipientIban: this.recipientIban(),

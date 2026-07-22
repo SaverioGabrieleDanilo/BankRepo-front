@@ -3,17 +3,41 @@
 
 .main-content {
   overflow-x: hidden;
-  padding-bottom: 96px; // Previene la sovrapposizione con la bottom nav fixed
+  padding-bottom: 96px; // Previene la sovrapposizione con la bottom nav fixed su mobile[cite: 2]
+
+  // Reset per desktop: rimuoviamo lo spazio extra dato che la bottom nav viene nascosta
+  @include bp.respond-to('lg') {
+    padding-bottom: 0;
+  }
 }
 
 // --- HERO SECTION ---
 .hero {
   position: relative;
   padding: 48px t.$margin-mobile 32px;
+  
+  // Ripristiniamo Flexbox per il mobile per evitare l'accavallamento[cite: 2]
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+
+  @include bp.respond-to('lg') {
+    // Passiamo a Grid solo da desktop in su
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+      "title mockup"
+      "subtitle mockup"
+      "actions mockup";
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+    max-width: t.$container-max-width;
+    margin: 0 auto;
+    gap: 0;
+    padding: 96px t.$margin-desktop 64px;
+  }
 
   &__background {
     position: absolute;
@@ -23,40 +47,60 @@
     left: 50%;
     transform: translateX(-50%);
     width: 150%;
-    height: 500px;
-    background: gradient(linear, left top, left bottom, from(rgba(t.$primary-fixed, 0.3)), to(transparent));
+    height: 500px; //[cite: 9]
     background: linear-gradient(to bottom, rgba(t.$primary-fixed, 0.3), transparent);
     border-radius: 100%;
+
+    @include bp.respond-to('lg') {
+      width: 100vw;
+      height: 700px;
+      border-radius: 0 0 50% 50%;
+    }
   }
 
   &__title {
     font-size: t.$font-headline-lg-mobile;
     font-weight: 600;
     color: t.$primary;
-    margin-bottom: 16px;
+    margin-bottom: 16px; // Ripristinato il margine originale[cite: 2]
     max-width: 280px;
 
     @include bp.respond-to('md') {
       font-size: t.$font-headline-lg;
       max-width: 600px;
     }
+    
+    @include bp.respond-to('lg') {
+      grid-area: title; // Spostato all'interno della media query
+      margin-bottom: 0; 
+    }
   }
 
   &__subtitle {
     font-size: t.$font-body-lg;
     color: t.$on-surface-variant;
-    margin-bottom: 32px;
+    margin-bottom: 32px; // Ripristinato il margine originale[cite: 2]
     max-width: 320px;
 
     @include bp.respond-to('md') {
       max-width: 500px;
+    }
+    
+    @include bp.respond-to('lg') {
+      grid-area: subtitle; // Spostato all'interno della media query
+      margin-bottom: 0; 
     }
   }
 
   &__actions {
     width: 100%;
     max-width: 340px;
-    margin-bottom: 48px;
+    margin-bottom: 48px; // Ripristinato il margine originale[cite: 2]
+    
+    @include bp.respond-to('lg') {
+      grid-area: actions; // Spostato all'interno della media query
+      margin-bottom: 0;
+    }
   }
 
   &__login {
@@ -74,11 +118,21 @@
       font-weight: 700;
     }
   }
+  
+  app-mockup {
+    @include bp.respond-to('lg') {
+      grid-area: mockup; // Spostato all'interno della media query
+      justify-self: end;
+      transform: scale(1.1);
+    }
+  }
 }
 
-// Bottone CTA generico riutilizzabile nella pagina
+// Bottone CTA generico
 .btn-cta {
   width: 100%;
+  display: inline-block; // Aggiunto per fixare il rendering sui tag <a>
+  text-align: center;    // Aggiunto per centrare il testo sui tag <a>
   background-color: t.$primary-container;
   color: t.$on-primary;
   padding: 16px 32px;
@@ -92,15 +146,12 @@
   &:active { transform: scale(0.95); }
 }
 
-// --- MOCKUP SMARTPHONE ---
-
-
 // --- VALUE PROPOSITIONS LAYOUT ---
 .features-layout {
   padding: 48px t.$margin-mobile;
 
   @include bp.respond-to('md') {
-    padding: 48px t.$margin-desktop;
+    padding: 64px t.$margin-desktop;
     max-width: t.$container-max-width;
     margin: 0 auto;
   }
@@ -109,23 +160,22 @@
     font-size: t.$font-title-lg;
     color: t.$on-surface;
     text-align: center;
-    margin-bottom: 32px;
+    margin-bottom: 40px;
+    
+    @include bp.respond-to('md') {
+      font-size: t.$font-headline-md;
+    }
   }
 
   &__grid {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: t.$gutter;
 
-    // Disposizione su griglia responsive da Desktop in su
+    // Disposizione su griglia responsive elegante
     @include bp.respond-to('md') {
-      flex-direction: row;
-      flex-wrap: wrap;
-      
-      app-feature-card {
-        flex: 1;
-        min-width: 280px; // Permette la flessibilità se lo schermo si restringe
-      }
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
     }
   }
 }
@@ -150,19 +200,20 @@
     @include bp.respond-to('md') {
       flex-direction: row;
       justify-content: center;
-      gap: 48px;
+      gap: 64px;
     }
   }
 
   &__item {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     text-align: center;
   }
 
   &__icon {
     color: t.$primary;
+    font-size: 28px;
   }
 
   &__text {
@@ -181,7 +232,7 @@
   @include bp.respond-to('md') {
     max-width: t.$container-max-width;
     margin: 0 auto;
-    padding: 64px t.$margin-desktop;
+    padding: 80px t.$margin-desktop;
   }
 
   &__card {
@@ -190,12 +241,13 @@
     height: 256px;
     border-radius: 9999px; // Ovale Mobile
     overflow: hidden;
-    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIwU0SisZe9OL2e4Z1yvgCqqWvs2CGJuUNDslAvFEwbew7HjW6gOFFXUmRz3yiBp37_iQ6bvKxdnGClhe2StRlDcciM0fGDuayvQ9rzTA44M8d8DsRMUePz_uJO1vwwmBCot-QG452_dJK9xNO56woxxsZ69XbdE_GP-ikufyVPrpFMpdH30ag30UwVMSoAGOgAns1X0CU7HLx2NBmUZ81JkksX0iTmv8nM7YG-XqkRZyBodx06Z7zpkKpSV1BftnuLr0hGUqKb0Ui'); // Sostituisci con asset locale se preferisci
+    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIwU0SisZe9OL2e4Z1yvgCqqWvs2CGJuUNDslAvFEwbew7HjW6gOFFXUmRz3yiBp37_iQ6bvKxdnGClhe2StRlDcciM0fGDuayvQ9rzTA44M8d8DsRMUePz_uJO1vwwmBCot-QG452_dJK9xNO56woxxsZ69XbdE_GP-ikufyVPrpFMpdH30ag30UwVMSoAGOgAns1X0CU7HLx2NBmUZ81JkksX0iTmv8nM7YG-XqkRZyBodx06Z7zpkKpSV1BftnuLr0hGUqKb0Ui'); 
     background-size: cover;
     background-position: center;
 
     @include bp.respond-to('md') {
       border-radius: 24px; // Rettangolo smussato elegante per Desktop
+      height: 340px; // Proporzioni aumentate su desktop
     }
   }
 
@@ -216,10 +268,18 @@
   &__title {
     font-size: t.$font-headline-md;
     margin-bottom: 8px;
+    
+    @include bp.respond-to('md') {
+      font-size: t.$font-headline-lg;
+    }
   }
 
   &__subtitle {
     font-size: t.$font-body-md;
+    
+    @include bp.respond-to('md') {
+      font-size: t.$font-body-lg;
+    }
   }
 }
 
@@ -235,8 +295,12 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 16px t.$margin-mobile calc(16px + env(safe-area-inset-bottom)); // Supporto iPhone notch nativo
+  padding: 16px t.$margin-mobile calc(16px + env(safe-area-inset-bottom)); 
   border-top: 1px solid t.$outline-variant;
+
+  @include bp.respond-to('lg') {
+    display: none; // Nascondiamo la barra inferiore su schermi di grandi dimensioni
+  }
 
   &__cta {
     background-color: t.$secondary-container;
@@ -272,7 +336,7 @@
   }
 }
 
-// --- KEYFRAMES PER ANIMAZIONE SKELETON PULSE ---
+// --- KEYFRAMES ---
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: .5; }

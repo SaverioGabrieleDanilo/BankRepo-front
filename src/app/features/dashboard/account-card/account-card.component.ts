@@ -22,6 +22,9 @@ export class AccountCard {
   // CORRETTO: Riceve l'oggetto graficamente mappato "Account"
   account = input.required<Account>();
 
+  // Variante evidenziata (conto principale) usata nel layout desktop affiancato
+  highlighted = input<boolean>(false);
+
   // Calcola e formatta l'IBAN oscurato
   maskedIban = computed(() => {
     const rawIban = this.account().iban;
