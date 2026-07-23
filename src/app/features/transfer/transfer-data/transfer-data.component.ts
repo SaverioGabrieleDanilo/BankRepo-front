@@ -8,6 +8,7 @@ import { TransferStateService, TransferData, Conto } from '../services/transfer-
 import { RecipientSelector, Contact } from './recipient-selector/recipient-selector.component';
 import { AmountInputComponent } from './amount-input/amount-input.component';
 import { AdvancedOptionsComponent } from './advanced-options/advanced-options.component';
+import { TransferSkeleton } from '../transfer-skeleton/transfer-skeleton.component';
 
 @Component({
   selector: 'app-transfer-data',
@@ -17,7 +18,8 @@ import { AdvancedOptionsComponent } from './advanced-options/advanced-options.co
     FormsModule,
     RecipientSelector,
     AmountInputComponent,
-    AdvancedOptionsComponent
+    AdvancedOptionsComponent,
+    TransferSkeleton,
   ],
   templateUrl: './transfer-data.component.html',
   styleUrls: ['./transfer-data.component.scss'],

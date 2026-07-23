@@ -731,6 +731,45 @@ $success: #10b981;
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
+// --- Limits loading/error inline ---
+.limits-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.limits-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: (t.$base-space * 2) 0;
+  text-align: center;
+
+  .material-symbols-outlined {
+    font-size: 28px;
+    color: t.$outline;
+    margin-bottom: 4px;
+  }
+
+  &__retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    margin-top: 8px;
+    background-color: t.$primary;
+    color: t.$on-primary;
+    border: none;
+    border-radius: 999px;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    cursor: pointer;
+
+    .material-symbols-outlined { font-size: 16px; }
+    &:active { transform: scale(0.96); }
+  }
+}
+
 // Media Query Desktop gestito tramite Mixin custom
 @include bp.respond-to('md') {
   .app-header {

@@ -1,11 +1,14 @@
 <main class="main-container">
+  @if (isLoading()) {
+    <app-account-details-skeleton />
+  } @else {
   <div class="bento-grid">
 
     <!-- Sezione Principale: Saldo e Transazioni -->
     <section class="main-content">
 
       <!-- Card Saldo Dinamica (Cliccabile per aprire la modale) -->
-      @if (!isLoading() && accounts().length === 0) {
+      @if (accounts().length === 0) {
         <div class="balance-card no-account-card">
           <div class="card-bg-pattern"></div>
           <div class="card-body">
@@ -73,34 +76,26 @@
         </div>
 
         <div class="transaction-list">
-          @if (isLoading()) {
-            <div class="empty-state">
-              <p class="empty-text">Caricamento movimenti in corso...</p>
-            </div>
-          } @else {
-            @for (tx of filteredTransactions(); track tx.id) {
-              <div class="transaction-item" (click)="goToDetail((tx.id).toString())">
-                <div class="tx-info-block">
-                  <!-- USA tx.incoming PER IL COLORE DELL'ICONA -->
-                  <div class="tx-icon-frame" [class.incoming]="tx.incoming">
-                    <span class="material-symbols-outlined">{{ tx.icon }}</span>
-                  </div>
-                  <div>
-                    <p class="tx-title">{{ tx.title }}</p>
-                    <p class="tx-meta">{{ tx.date }} • {{ tx.tags }}</p>
-                  </div>
+          @for (tx of filteredTransactions(); track tx.id) {
+            <div class="transaction-item" (click)="goToDetail((tx.id).toString())">
+              <div class="tx-info-block">
+                <div class="tx-icon-frame" [class.incoming]="tx.incoming">
+                  <span class="material-symbols-outlined">{{ tx.icon }}</span>
                 </div>
-                <!-- USA tx.incoming PER STILE E SEGNO (+ o -) DELL'IMPORTO -->
-                <p class="tx-amount" [class.positive]="tx.incoming">
-                  {{ tx.incoming ? '+' : '-' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
-                </p>
+                <div>
+                  <p class="tx-title">{{ tx.title }}</p>
+                  <p class="tx-meta">{{ tx.date }} • {{ tx.tags }}</p>
+                </div>
               </div>
-            } @empty {
-              <div class="empty-state">
-                <span class="material-symbols-outlined empty-icon">info</span>
-                <p class="empty-text">Nessuna transazione trovata.</p>
-              </div>
-            }
+              <p class="tx-amount" [class.positive]="tx.incoming">
+                {{ tx.incoming ? '+' : '-' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
+              </p>
+            </div>
+          } @empty {
+            <div class="empty-state">
+              <span class="material-symbols-outlined empty-icon">info</span>
+              <p class="empty-text">Nessuna transazione trovata.</p>
+            </div>
           }
         </div>
       </div>
@@ -117,7 +112,10 @@
         </div>
 
         @if (isLoadingLimits()) {
-          <p class="empty-text">Caricamento limiti...</p>
+          <div class="limits-loading">
+            <span class="material-symbols-outlined" style="font-size:20px; color: t.$outline;">hourglass_empty</span>
+            <p class="empty-text">Caricamento limiti...</p>
+          </div>
         } @else if (limits(); as lim) {
           <div class="limits-body">
             <div class="limit-progress-group">
@@ -158,7 +156,13 @@
 
           <button class="btn-outline">Modifica Massimali</button>
         } @else {
-          <p class="empty-text">Massimali non disponibili.</p>
+          <div class="limits-error">
+            <span class="material-symbols-outlined">cloud_off</span>
+            <p class="empty-text">Impossibile caricare i limiti.</p>
+            <button class="limits-error__retry" (click)="loadLimits(account()!.id)">
+              <span class="material-symbols-outlined">refresh</span> Riprova
+            </button>
+          </div>
         }
       </div>
 
@@ -188,6 +192,7 @@
     </aside>
 
   </div>
+  }
 </main>
 
 <!-- BOTTOM SHEET: Modale per cambiare conto -->

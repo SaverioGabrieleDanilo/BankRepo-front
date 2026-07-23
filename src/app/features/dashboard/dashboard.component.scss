@@ -424,3 +424,42 @@
     color: #10b981; // Verde di default
     &--negative { color: #ba1a1a; } // Rosso se scende
 }
+
+// --- Activity error inline ---
+.activity-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: (t.$base-space * 4) (t.$base-space * 2);
+  text-align: center;
+
+  .material-symbols-outlined {
+    font-size: 32px;
+    color: t.$outline;
+    margin-bottom: t.$base-space;
+  }
+
+  p {
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+    margin: 0 0 (t.$base-space * 2);
+  }
+
+  &__retry {
+    display: inline-flex;
+    align-items: center;
+    gap: (t.$base-space * 0.5);
+    padding: (t.$base-space * 1) (t.$base-space * 3);
+    background-color: t.$primary;
+    color: t.$on-primary;
+    border: none;
+    border-radius: 999px;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    cursor: pointer;
+
+    .material-symbols-outlined { font-size: 18px; }
+
+    &:active { transform: scale(0.96); }
+  }
+}

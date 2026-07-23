@@ -1,0 +1,98 @@
+<main class="skel">
+  <div class="skel__grid">
+
+    <!-- Colonna principale -->
+    <section class="skel__main">
+
+      <!-- Balance card -->
+      <div class="skel__balance">
+        <div class="skel__balance-inner">
+          <div class="skel__bar skel__bar--label"></div>
+          <div class="skel__bar skel__bar--iban"></div>
+          <div class="skel__balance-row">
+            <div class="skel__balance-left">
+              <div class="skel__bar skel__bar--label-sm"></div>
+              <div class="skel__bar skel__bar--amount-lg"></div>
+            </div>
+            <div class="skel__icon-circle"></div>
+          </div>
+          <div class="skel__balance-footer">
+            <div class="skel__stat-block">
+              <div class="skel__bar skel__bar--label-sm"></div>
+              <div class="skel__bar skel__bar--stat-val"></div>
+            </div>
+            <div class="skel__stat-block">
+              <div class="skel__bar skel__bar--label-sm"></div>
+              <div class="skel__bar skel__bar--stat-val"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transactions panel -->
+      <div class="skel__panel">
+        <div class="skel__panel-header">
+          <div class="skel__bar skel__bar--panel-title"></div>
+          <div class="skel__bar skel__bar--link"></div>
+        </div>
+        <div class="skel__chips">
+          @for (i of [1,2,3,4]; track i) {
+            <div class="skel__bar skel__bar--chip"></div>
+          }
+        </div>
+        <div class="skel__tx-list">
+          @for (i of [1,2,3,4,5]; track i) {
+            <div class="skel__tx-row">
+              <div class="skel__tx-left">
+                <div class="skel__avatar-circle"></div>
+                <div class="skel__tx-text">
+                  <div class="skel__bar skel__bar--tx-title"></div>
+                  <div class="skel__bar skel__bar--tx-meta"></div>
+                </div>
+              </div>
+              <div class="skel__bar skel__bar--tx-amount"></div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="skel__sidebar">
+
+      <!-- Limits card -->
+      <div class="skel__limits">
+        <div class="skel__limits-header">
+          <div class="skel__icon-square"></div>
+          <div class="skel__bar skel__bar--panel-title"></div>
+        </div>
+        @for (i of [1,2,3]; track i) {
+          <div class="skel__limit-group">
+            <div class="skel__limit-row">
+              <div class="skel__bar skel__bar--limit-label"></div>
+              <div class="skel__bar skel__bar--limit-value"></div>
+            </div>
+            @if (i > 1) {
+              <div class="skel__bar skel__bar--progress"></div>
+            }
+          </div>
+        }
+        <div class="skel__bar skel__bar--btn-outline"></div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="skel__actions">
+        @for (i of [1,2,3]; track i) {
+          <div class="skel__action-tile">
+            <div class="skel__icon-circle-sm"></div>
+            <div class="skel__bar skel__bar--action-text"></div>
+          </div>
+        }
+      </div>
+
+      <!-- Security banner -->
+      <div class="skel__banner"></div>
+    </aside>
+
+  </div>
+</main>

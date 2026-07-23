@@ -207,7 +207,12 @@
   <!-- 6a. LISTA TRANSAZIONI RAGGRUPPATA PER GIORNO (solo mobile) -->
   <div class="tx-groups">
     @if (isLoading()) {
-      <p class="tx-groups__status">Caricamento movimenti in corso...</p>
+      <app-transaction-history-skeleton />
+    } @else if (loadError()) {
+      <app-error-state
+        title="Errore nel caricamento"
+        message="Non è stato possibile recuperare le transazioni. Riprova più tardi."
+        (onRetry)="loadTransactions(selectedIban())" />
     } @else if (dayGroups().length === 0) {
       <p class="tx-groups__status">Nessuna transazione trovata per i criteri selezionati.</p>
     } @else {
@@ -251,6 +256,14 @@
         <tbody>
           @if (isLoading()) {
             <tr><td colspan="5" class="tx-table__status">Caricamento movimenti in corso...</td></tr>
+          } @else if (loadError()) {
+            <tr><td colspan="5">
+              <app-error-state
+                title="Errore nel caricamento"
+                message="Non è stato possibile recuperare le transazioni."
+                [showRetry]="true"
+                (onRetry)="loadTransactions(selectedIban())" />
+            </td></tr>
           } @else if (paginatedTransactions().length === 0) {
             <tr><td colspan="5" class="tx-table__status">Nessuna transazione trovata per i criteri selezionati.</td></tr>
           } @else {

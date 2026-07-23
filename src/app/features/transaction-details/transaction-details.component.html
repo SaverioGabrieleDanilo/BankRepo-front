@@ -1,13 +1,12 @@
 <main class="transaction-container">
   
   @if (isLoading()) {
-    <div class="loading-state">
-      <p>Caricamento dettagli in corso...</p>
-    </div>
+    <app-transaction-details-skeleton />
   } @else if (errorMessage()) {
-    <div class="error-state">
-      <p>{{ errorMessage() }}</p>
-    </div>
+    <app-error-state
+      title="Transazione non trovata"
+      [message]="errorMessage()"
+      (onRetry)="fetchTransactionDetails(route.snapshot.paramMap.get('id')!)" />
   } @else if (transaction(); as tx) {
     
     <!-- Transaction Summary Header -->

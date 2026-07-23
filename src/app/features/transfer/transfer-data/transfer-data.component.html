@@ -9,9 +9,7 @@
   <div class="transfer-layout">
     <div class="transfer-form-col">
       @if (isLoading()) {
-      <div class="loader-container">
-        <p>Caricamento dati in corso...</p>
-      </div>
+      <app-transfer-skeleton />
       } @else {
       <form class="transfer-form" (submit)="$event.preventDefault()">
 

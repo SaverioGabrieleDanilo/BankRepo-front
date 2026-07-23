@@ -12,9 +12,10 @@
   @if (accountsResource.isLoading()) {
     <app-dashboard-skeleton />
   } @else if (accountsResource.error()) {
-    <div class="dashboard-error-state">
-      <p>Non è stato possibile caricare i dati del conto. Riprova più tardi.</p>
-    </div>
+    <app-error-state
+      title="Impossibile caricare il dashboard"
+      message="Non è stato possibile recuperare i tuoi dati finanziari. Controlla la connessione e riprova."
+      (onRetry)="accountsResource.reload()" />
   } @else {
 
     <div class="dashboard-layout">
@@ -115,7 +116,13 @@
             @if (transactionsResource.isLoading()) {
               <p class="loading-text">Aggiornamento transazioni...</p>
             } @else if (transactionsResource.error()) {
-              <p class="error-text">Impossibile caricare le transazioni recenti.</p>
+              <div class="activity-error">
+                <span class="material-symbols-outlined">cloud_off</span>
+                <p>Impossibile caricare le transazioni.</p>
+                <button class="activity-error__retry" (click)="transactionsResource.reload()">
+                  <span class="material-symbols-outlined">refresh</span> Riprova
+                </button>
+              </div>
             } @else {
               @for (tx of recentTransactions(); track tx.id) {
                 <!-- Usa app-activity-item che corrisponde alla classe ActivityItem importata nel .ts -->

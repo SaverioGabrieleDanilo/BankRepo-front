@@ -8,6 +8,8 @@ import { BankAccountService } from '../../core/bank-account/services/bank-accoun
 import { TransferService } from '../../core/transfer/services/transfer.service';
 import { Transaction } from '../../core/transfer/models/transfer.model';
 import { BankAccount } from '../../core/bank-account/models/bank-account.model';
+import { TransactionHistorySkeleton } from './transaction-history-skeleton/transaction-history-skeleton.component';
+import { ErrorState } from '../../shared/components/error-state/error-state.component';
 
 export type DatePreset = 'all' | '30days' | 'thisMonth' | 'custom';
 
@@ -31,7 +33,7 @@ const ICON_PALETTE = ['icon-blue', 'icon-teal', 'icon-purple', 'icon-orange'];
 @Component({
   selector: 'app-transaction-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, CurrencyPipe, RouterLink],
+  imports: [CommonModule, FormsModule, CurrencyPipe, RouterLink, TransactionHistorySkeleton, ErrorState],
   templateUrl: './transaction-history.component.html',
   styleUrls: ['./transaction-history.component.scss']
 })
@@ -53,6 +55,7 @@ export class TransactionHistoryComponent implements OnInit {
 
   rawTransactions = signal<Transaction[]>([]);
   isLoading = signal<boolean>(false);
+  loadError = signal<boolean>(false);
 
   // Paginazione (vista tabellare desktop)
   currentPage = signal<number>(1);
@@ -199,8 +202,9 @@ export class TransactionHistoryComponent implements OnInit {
     });
   }
 
-  private loadTransactions(iban: string): void {
+  loadTransactions(iban: string): void {
     this.isLoading.set(true);
+    this.loadError.set(false);
     this.transferService.getTransfersByIban(iban).subscribe({
       next: (data) => {
         this.rawTransactions.set(data);
@@ -209,6 +213,7 @@ export class TransactionHistoryComponent implements OnInit {
       error: (err) => {
         console.error('Errore durante il recupero delle transazioni:', err);
         this.isLoading.set(false);
+        this.loadError.set(true);
       }
     });
   }

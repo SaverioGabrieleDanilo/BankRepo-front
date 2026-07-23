@@ -1,0 +1,280 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+@mixin pulse {
+  animation: pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skel__bar {
+  border-radius: 8px;
+  background-color: t.$surface-container-high;
+  @include pulse;
+}
+
+.skel {
+  max-width: t.$container-max-width;
+  margin: 0 auto;
+  padding: (t.$base-space * 4) t.$margin-mobile 112px;
+  margin-top: 64px;
+
+  @include bp.respond-to('md') {
+    padding: (t.$base-space * 4) t.$margin-desktop;
+  }
+}
+
+.skel__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: t.$gutter;
+
+  @include bp.respond-to('md') {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+.skel__main {
+  display: flex;
+  flex-direction: column;
+  gap: t.$gutter;
+
+  @include bp.respond-to('md') {
+    grid-column: span 8;
+  }
+}
+
+.skel__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: t.$gutter;
+
+  @include bp.respond-to('md') {
+    grid-column: span 4;
+  }
+}
+
+// ---- Balance card ----
+.skel__balance {
+  background-color: t.$primary-container;
+  border-radius: 12px;
+  padding: (t.$base-space * 4);
+}
+
+.skel__balance-inner {
+  display: flex;
+  flex-direction: column;
+  gap: (t.$base-space * 3);
+}
+
+.skel__bar--label    { width: 100px; height: 12px; background-color: rgba(255,255,255,0.25); }
+.skel__bar--label-sm { width: 90px;  height: 10px; background-color: rgba(255,255,255,0.25); }
+.skel__bar--iban     { width: 220px; height: 12px; background-color: rgba(255,255,255,0.2); }
+
+.skel__balance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.skel__balance-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skel__bar--amount-lg {
+  width: 200px;
+  height: 32px;
+  background-color: rgba(255,255,255,0.35);
+}
+
+.skel__icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.2);
+  @include pulse;
+}
+
+.skel__balance-footer {
+  display: flex;
+  gap: (t.$base-space * 4);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: (t.$base-space * 3);
+}
+
+.skel__stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skel__bar--stat-val { width: 120px; height: 14px; background-color: rgba(255,255,255,0.3); }
+
+// ---- Panel (transactions) ----
+.skel__panel {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.skel__panel-header {
+  padding: (t.$base-space * 3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid t.$outline-variant;
+}
+
+.skel__bar--panel-title { width: 160px; height: 16px; }
+.skel__bar--link        { width: 60px;  height: 12px; }
+
+.skel__chips {
+  display: flex;
+  gap: t.$base-space;
+  padding: (t.$base-space * 2) (t.$base-space * 3);
+}
+
+.skel__bar--chip {
+  width: 80px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: t.$surface-container-high;
+}
+
+.skel__tx-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.skel__tx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: t.$gutter (t.$base-space * 3);
+  min-height: 72px;
+  border-bottom: 1px solid t.$outline-variant;
+
+  &:last-child { border-bottom: none; }
+}
+
+.skel__tx-left {
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+}
+
+.skel__avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: t.$surface-container-high;
+  flex-shrink: 0;
+  @include pulse;
+}
+
+.skel__tx-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skel__bar--tx-title { width: 140px; height: 12px; }
+.skel__bar--tx-meta  { width: 100px; height: 10px; background-color: t.$surface-container-highest; }
+.skel__bar--tx-amount { width: 72px; height: 14px; border-radius: 999px; }
+
+// ---- Limits card ----
+.skel__limits {
+  background-color: t.$surface-container-low;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: (t.$base-space * 3);
+  display: flex;
+  flex-direction: column;
+  gap: (t.$base-space * 3);
+}
+
+.skel__limits-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skel__icon-square {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: t.$surface-container-high;
+  @include pulse;
+}
+
+.skel__limit-group {
+  display: flex;
+  flex-direction: column;
+  gap: t.$base-space;
+}
+
+.skel__limit-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.skel__bar--limit-label { width: 130px; height: 10px; }
+.skel__bar--limit-value { width: 100px; height: 10px; }
+
+.skel__bar--progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: t.$surface-container-highest;
+}
+
+.skel__bar--btn-outline {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid t.$outline-variant;
+  background-color: transparent;
+}
+
+// ---- Quick actions ----
+.skel__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: t.$gutter;
+}
+
+.skel__action-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: t.$gutter;
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  gap: t.$base-space;
+}
+
+.skel__icon-circle-sm {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: t.$surface-container-high;
+  @include pulse;
+}
+
+.skel__bar--action-text { width: 60px; height: 10px; }
+
+// ---- Security banner ----
+.skel__banner {
+  height: 192px;
+  border-radius: 12px;
+  background-color: t.$surface-container-high;
+  @include pulse;
+}

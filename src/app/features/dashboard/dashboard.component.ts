@@ -7,6 +7,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { AccountCard } from './account-card/account-card.component';
 import { ActivityItem } from './activity-item/activity-item.component';
 import { DashboardSkeleton } from './dashboard-skeleton/dashboard-skeleton.component';
+import { ErrorState } from '../../shared/components/error-state/error-state.component';
 
 // Servizi Core e Modelli
 import { KeycloakService } from '../../core/auth/keycloak.service';
@@ -43,6 +44,7 @@ interface QuickContact {
     AccountCard,
     ActivityItem,
     DashboardSkeleton,
+    ErrorState,
     CurrencyPipe,
     RouterLink,
   ],

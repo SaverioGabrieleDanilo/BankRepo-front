@@ -2,15 +2,17 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TransactionService, TransactionDetail } from './services/transaction-details.service'; // Adatta il percorso
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { TransactionDetailsSkeleton } from './transaction-details-skeleton/transaction-details-skeleton.component';
+import { ErrorState } from '../../shared/components/error-state/error-state.component';
 
 @Component({
   selector: 'app-transaction-detail',
-  imports: [CurrencyPipe, DatePipe],
+  imports: [CurrencyPipe, DatePipe, TransactionDetailsSkeleton, ErrorState],
   templateUrl: './transaction-details.component.html',
   styleUrls: ['./transaction-details.component.scss']
 })
 export class TransactionDetailComponent implements OnInit {
-  private route = inject(ActivatedRoute);
+  protected route = inject(ActivatedRoute);
   private transactionService = inject(TransactionService);
 
   // Signals per lo stato
