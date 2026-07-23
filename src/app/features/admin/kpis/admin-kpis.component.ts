@@ -129,15 +129,15 @@ export class AdminKpisPage implements OnInit {
   }
 
   typeLabel(type: AdminTransaction['type']): string {
-    return { VERSAMENTO: 'Versamento', PRELIEVO: 'Prelievo', BONIFICO: 'Bonifico', GIROCONTO: 'Giroconto' }[type];
+    return { DEPOSIT: 'Versamento', WITHDRAWAL: 'Prelievo', BANK_TRANSFER: 'Bonifico', INTERNAL_TRANSFER: 'Giroconto' }[type];
   }
 
   typeIcon(type: AdminTransaction['type']): string {
     return {
-      VERSAMENTO: 'add_circle',
-      PRELIEVO: 'remove_circle',
-      BONIFICO: 'send',
-      GIROCONTO: 'swap_horiz',
+      DEPOSIT: 'add_circle',
+      WITHDRAWAL: 'remove_circle',
+      BANK_TRANSFER: 'send',
+      INTERNAL_TRANSFER: 'swap_horiz',
     }[type];
   }
 }

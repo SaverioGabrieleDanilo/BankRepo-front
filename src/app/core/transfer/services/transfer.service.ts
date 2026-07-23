@@ -50,13 +50,13 @@ export class TransferService {
   }
 
   // Il backend non espone un flag "incoming": va dedotto dal tipo e, per i
-  // trasferimenti (BONIFICO/GIROCONTO), dalla presenza della fee (valorizzata
+  // trasferimenti (BANK_TRANSFER/INTERNAL_TRANSFER), dalla presenza della fee (valorizzata
   // solo lato payer, vedi TransactionServiceImpl.getUserTransactions).
   private isIncoming(item: ApiTransaction): boolean {
     switch (item.type) {
-      case 'VERSAMENTO':
+      case 'DEPOSIT':
         return true;
-      case 'PRELIEVO':
+      case 'WITHDRAWAL':
         return false;
       default:
         return item.fee == null;

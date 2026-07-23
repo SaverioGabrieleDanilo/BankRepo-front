@@ -660,6 +660,73 @@ $success: #10b981;
   .sheet-item-iban { font-size: 0.85em; color: t.$on-surface-variant; display: block; }
 }
 
+// Form del modale "Nuovo Conto"
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: t.$base-space;
+  margin-bottom: (t.$base-space * 3);
+}
+
+.form-label {
+  font-size: t.$font-body-md;
+  font-weight: 500;
+  color: t.$on-surface-variant;
+}
+
+.form-input {
+  padding: 12px (t.$base-space * 2);
+  border: 1px solid t.$outline-variant;
+  border-radius: 8px;
+  font-size: t.$font-body-lg;
+  color: t.$on-surface;
+  background-color: t.$surface-container-lowest;
+
+  &:focus {
+    outline: none;
+    border-color: t.$primary;
+  }
+}
+
+.sheet-actions {
+  display: flex;
+  gap: t.$base-space * 2;
+  margin-top: (t.$base-space * 2);
+}
+
+.btn {
+  flex: 1;
+  padding: 12px (t.$base-space * 3);
+  border-radius: 8px;
+  border: none;
+  font-size: t.$font-body-md;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  background-color: t.$primary;
+  color: t.$on-primary;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid t.$outline-variant;
+  color: t.$on-surface;
+}
+
+.error-text {
+  margin: 0 0 (t.$base-space * 2) 0;
+  color: t.$error;
+  font-size: t.$font-body-md;
+}
+
 // Animazioni
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }

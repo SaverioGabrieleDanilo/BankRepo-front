@@ -6,6 +6,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 // Sub-componenti UI
 import { AccountCard } from './account-card/account-card.component';
 import { ActivityItem } from './activity-item/activity-item.component';
+import { DashboardSkeleton } from './dashboard-skeleton/dashboard-skeleton.component';
 
 // Servizi Core e Modelli
 import { KeycloakService } from '../../core/auth/keycloak.service';
@@ -41,8 +42,9 @@ interface QuickContact {
   imports: [
     AccountCard,
     ActivityItem,
+    DashboardSkeleton,
     CurrencyPipe,
-    RouterLink // <--- Indispensabile per far funzionare routerLink nel template
+    RouterLink,
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',

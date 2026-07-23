@@ -25,7 +25,7 @@ function account(overrides: Partial<BankAccountAdmin> = {}): BankAccountAdmin {
 function transaction(overrides: Partial<TransactionAdmin> = {}): TransactionAdmin {
   return {
     id: 1,
-    type: 'VERSAMENTO',
+    type: 'DEPOSIT',
     amount: 100,
     status: 'ESEGUITA',
     description: null,
@@ -81,7 +81,7 @@ describe('EmployeeDashboardPage', () => {
     expect(activity.length).toBe(1);
     expect(activity[0].customerName).toBe('Mario Rossi');
     expect(activity[0].customerInitials).toBe('MR');
-    expect(activity[0].description).toContain('VERSAMENTO');
+    expect(activity[0].description).toContain('DEPOSIT');
     expect(fixture.componentInstance.isLoading()).toBe(false);
   });
 

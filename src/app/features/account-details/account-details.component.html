@@ -14,13 +14,9 @@
             <button
               class="btn btn-primary"
               type="button"
-              [disabled]="isOpeningAccount()"
-              (click)="requestNewAccount()">
-              {{ isOpeningAccount() ? 'Richiesta in corso...' : 'Richiedi Apertura Conto' }}
+              (click)="openNewAccountModal()">
+              Richiedi Apertura Conto
             </button>
-            @if (openAccountError()) {
-              <p class="error-text">{{ openAccountError() }}</p>
-            }
           </div>
         </div>
       } @else {
@@ -176,6 +172,10 @@
           <span class="material-symbols-outlined tile-icon">settings</span>
           <span class="tile-text">Gestisci</span>
         </div>
+        <div class="action-tile" (click)="openNewAccountModal()">
+          <span class="material-symbols-outlined tile-icon">add_circle</span>
+          <span class="tile-text">Nuovo Conto</span>
+        </div>
       </div>
 
       <!-- Banner Sicurezza -->
@@ -209,6 +209,45 @@
             }
           </div>
         }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- BOTTOM SHEET: Modale per aprire un nuovo conto -->
+@if (isNewAccountModalOpen()) {
+  <div class="bottom-sheet-backdrop" (click)="closeNewAccountModal()">
+    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title">Nuovo Conto Corrente</h3>
+
+      <div class="form-group">
+        <label class="form-label" for="new-account-balance">Saldo iniziale (opzionale)</label>
+        <input
+          #balanceInput
+          id="new-account-balance"
+          class="form-input"
+          type="number"
+          min="0"
+          step="0.01"
+          placeholder="0,00">
+      </div>
+
+      @if (openAccountError()) {
+        <p class="error-text">{{ openAccountError() }}</p>
+      }
+
+      <div class="sheet-actions">
+        <button class="btn btn-secondary" type="button" (click)="closeNewAccountModal()">
+          Annulla
+        </button>
+        <button
+          class="btn btn-primary"
+          type="button"
+          [disabled]="isOpeningAccount()"
+          (click)="confirmNewAccount(balanceInput.value)">
+          {{ isOpeningAccount() ? 'Richiesta in corso...' : 'Conferma' }}
+        </button>
       </div>
     </div>
   </div>

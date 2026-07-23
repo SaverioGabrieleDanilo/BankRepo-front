@@ -59,10 +59,10 @@ interface ApiAccountTransaction {
 }
 
 const TYPE_ICON: Record<string, string> = {
-  BONIFICO: 'sync_alt',
-  GIROCONTO: 'sync_alt',
-  VERSAMENTO: 'savings',
-  PRELIEVO: 'atm',
+  BANK_TRANSFER: 'sync_alt',
+  INTERNAL_TRANSFER: 'sync_alt',
+  DEPOSIT: 'savings',
+  WITHDRAWAL: 'atm',
 };
 
 export interface AccountLimits {
@@ -95,8 +95,9 @@ export class AccountDetailsService {
     );
   }
 
-  openBankAccount(): Observable<Conto> {
-    return this.http.post<ApiOpenedConto>(`${this.baseUrl}/bank-accounts/opening`, {}).pipe(
+  openBankAccount(initialBalance?: number): Observable<Conto> {
+    const body = initialBalance != null ? { initialBalance } : {};
+    return this.http.post<ApiOpenedConto>(`${this.baseUrl}/bank-accounts/opening`, body).pipe(
       map(item => ({
         id: item.id,
         tipoConto: 'Conto Corrente ' + item.status,

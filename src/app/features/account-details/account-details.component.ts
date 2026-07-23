@@ -25,6 +25,7 @@ export class AccountDetailsPage implements OnInit {
   isLoading = signal<boolean>(true);
   isSelectorOpen = signal<boolean>(false);
   isModalOpen = signal(false);
+  isNewAccountModalOpen = signal(false);
 
   limits = signal<AccountLimits | null>(null);
   isLoadingLimits = signal<boolean>(false);
@@ -76,12 +77,33 @@ export class AccountDetailsPage implements OnInit {
     });
   }
 
-  requestNewAccount(): void {
+  openNewAccountModal(): void {
+    this.openAccountError.set(null);
+    this.isNewAccountModalOpen.set(true);
+  }
+
+  closeNewAccountModal(): void {
+    this.isNewAccountModalOpen.set(false);
+    this.openAccountError.set(null);
+  }
+
+  confirmNewAccount(initialBalanceInput: string): void {
+    let initialBalance: number | undefined;
+    if (initialBalanceInput?.trim()) {
+      const parsed = parseFloat(initialBalanceInput.replace(',', '.'));
+      if (isNaN(parsed) || parsed < 0) {
+        this.openAccountError.set('Inserisci un saldo iniziale valido.');
+        return;
+      }
+      initialBalance = parsed;
+    }
+
     this.isOpeningAccount.set(true);
     this.openAccountError.set(null);
-    this.bankingService.openBankAccount().subscribe({
+    this.bankingService.openBankAccount(initialBalance).subscribe({
       next: () => {
         this.isOpeningAccount.set(false);
+        this.isNewAccountModalOpen.set(false);
         this.loadDashboardData();
       },
       error: () => {

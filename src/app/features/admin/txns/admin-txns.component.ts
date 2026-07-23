@@ -39,10 +39,10 @@ export class AdminTxnsPage implements OnInit {
 
   readonly filters: { label: string; value: TypeFilter }[] = [
     { label: 'Tutte', value: 'ALL' },
-    { label: 'Versamenti', value: 'VERSAMENTO' },
-    { label: 'Prelievi', value: 'PRELIEVO' },
-    { label: 'Bonifici', value: 'BONIFICO' },
-    { label: 'Giroconti', value: 'GIROCONTO' },
+    { label: 'Versamenti', value: 'DEPOSIT' },
+    { label: 'Prelievi', value: 'WITHDRAWAL' },
+    { label: 'Bonifici', value: 'BANK_TRANSFER' },
+    { label: 'Giroconti', value: 'INTERNAL_TRANSFER' },
   ];
 
   filteredTransactions = computed(() => {
@@ -177,15 +177,15 @@ export class AdminTxnsPage implements OnInit {
   }
 
   typeLabel(type: TransactionType): string {
-    return { VERSAMENTO: 'Versamento', PRELIEVO: 'Prelievo', BONIFICO: 'Bonifico', GIROCONTO: 'Giroconto' }[type];
+    return { DEPOSIT: 'Versamento', WITHDRAWAL: 'Prelievo', BANK_TRANSFER: 'Bonifico', INTERNAL_TRANSFER: 'Giroconto' }[type];
   }
 
   typeIcon(type: TransactionType): string {
     return {
-      VERSAMENTO: 'add_circle',
-      PRELIEVO: 'remove_circle',
-      BONIFICO: 'send',
-      GIROCONTO: 'swap_horiz',
+      DEPOSIT: 'add_circle',
+      WITHDRAWAL: 'remove_circle',
+      BANK_TRANSFER: 'send',
+      INTERNAL_TRANSFER: 'swap_horiz',
     }[type];
   }
 

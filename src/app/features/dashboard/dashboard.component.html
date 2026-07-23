@@ -10,9 +10,7 @@
 
   <!-- 2. STATO CARICAMENTO / ERRORE CONTI -->
   @if (accountsResource.isLoading()) {
-    <div class="dashboard-loader-state">
-      <p>Caricamento dei tuoi dati finanziari...</p>
-    </div>
+    <app-dashboard-skeleton />
   } @else if (accountsResource.error()) {
     <div class="dashboard-error-state">
       <p>Non è stato possibile caricare i dati del conto. Riprova più tardi.</p>

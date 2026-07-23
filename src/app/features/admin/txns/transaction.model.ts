@@ -1,4 +1,4 @@
-export type TransactionType = 'VERSAMENTO' | 'PRELIEVO' | 'BONIFICO' | 'GIROCONTO';
+export type TransactionType = 'DEPOSIT' | 'WITHDRAWAL' | 'BANK_TRANSFER' | 'INTERNAL_TRANSFER';
 export type TransactionStatus = 'ESEGUITA';
 
 export interface AdminTransaction {
