@@ -1,6 +1,6 @@
 <app-admin-shell active="approvals">
 <div class="admin-page">
-  <app-admin-topbar title="Account Approvals" />
+  <app-admin-topbar title="Account Approvels" />
 
   <main class="admin-content">
     <div class="admin-search">
@@ -8,7 +8,7 @@
         <span class="material-symbols-outlined">search</span>
         <input
           type="text"
-          placeholder="Cerca per nome, username o IBAN..."
+          placeholder="Search by name, username or IBAN..."
           [value]="searchTerm()"
           (input)="onSearchInput($event)"
         />
@@ -21,20 +21,20 @@
           (change)="onBatchActionChange($event)"
           [disabled]="selectedIds().size === 0"
         >
-          <option value="">Azioni Multiple ({{ selectedIds().size }})</option>
-          <option value="approve">Approva Selezionati</option>
-          <option value="reject">Rifiuta Selezionati</option>
+          <option value="">Batch Actions ({{ selectedIds().size }})</option>
+          <option value="approve">Approve Selected</option>
+          <option value="reject">Reject Selected</option>
         </select>
         <button type="button" class="admin-batch-apply" [disabled]="!batchAction() || selectedIds().size === 0" (click)="applyBatchAction()">
-          Applica
+          Apply
         </button>
         <button type="button" class="admin-export-btn" [disabled]="filteredAccounts().length === 0" (click)="exportCsv()">
           <span class="material-symbols-outlined">download</span>
-          Esporta CSV
+          Export CSV
         </button>
         <button type="button" class="admin-refresh-btn" (click)="load()">
           <span class="material-symbols-outlined">refresh</span>
-          Aggiorna
+          Refresh
         </button>
       </div>
     </div>
@@ -44,31 +44,31 @@
     }
 
     @if (loading()) {
-      <p class="admin-hint">Caricamento richieste...</p>
+      <p class="admin-hint">Loading requests...</p>
     } @else if (loadError()) {
       <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
     } @else {
       <section class="kpi-grid">
         <div class="kpi-card">
-          <p class="kpi-card__label">In Attesa</p>
+          <p class="kpi-card__label">Pending</p>
           <p class="kpi-card__value">{{ pendingAccounts().length }}</p>
           @if (isSampleTruncated()) {
-            <p class="kpi-card__caveat">su campione di {{ sampledCount() }} conti</p>
+            <p class="kpi-card__caveat">on a sample of {{ sampledCount() }} accounts</p>
           }
         </div>
         <div class="kpi-card">
-          <p class="kpi-card__label">Deposito Totale</p>
+          <p class="kpi-card__label">Total Deposits</p>
           <p class="kpi-card__value">{{ totalDeposits() | currency: 'EUR' }}</p>
         </div>
         <div class="kpi-card kpi-card--highlight">
           <span class="material-symbols-outlined kpi-card--highlight__icon">account_balance</span>
-          <p class="kpi-card__label">Conti Totali</p>
+          <p class="kpi-card__label">Total Accounts</p>
           <p class="kpi-card__value">{{ totalElements() | number }}</p>
         </div>
       </section>
 
       @if (filteredAccounts().length === 0) {
-        <p class="admin-hint">Nessuna richiesta in attesa.</p>
+        <p class="admin-hint">No pending requests.</p>
       } @else {
         <!-- Mobile: card list -->
         <section class="approvals-list mobile-only">
@@ -82,7 +82,7 @@
                     <p class="approval-card__username">&#64;{{ account.ownerUsername }}</p>
                   </div>
                 </div>
-                <span class="status-pill">In Attesa</span>
+                <span class="status-pill">Pending</span>
               </div>
 
               <div class="approval-card__detail">
@@ -91,7 +91,7 @@
                   <span class="approval-card__detail-value">{{ maskIban(account.iban) }}</span>
                 </div>
                 <div>
-                  <span class="approval-card__detail-label">Saldo</span>
+                  <span class="approval-card__detail-label">Balance</span>
                   <span class="approval-card__detail-value">{{ account.balance | currency: 'EUR' }}</span>
                 </div>
               </div>
@@ -103,7 +103,7 @@
                   [disabled]="isBusy(account.id)"
                   (click)="decide(account, true)"
                 >
-                  Approva
+                  Approve
                 </button>
                 <button
                   type="button"
@@ -111,7 +111,7 @@
                   [disabled]="isBusy(account.id)"
                   (click)="decide(account, false)"
                 >
-                  Rifiuta
+                  Reject
                 </button>
               </div>
             </div>
@@ -121,7 +121,7 @@
             <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
               <span class="material-symbols-outlined">chevron_left</span>
             </button>
-            <span class="pagination__label">Pagina {{ currentPage() + 1 }} di {{ totalFilteredPages() }}</span>
+            <span class="pagination__label">Page {{ currentPage() + 1 }} of {{ totalFilteredPages() }}</span>
             <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
               <span class="material-symbols-outlined">chevron_right</span>
             </button>
@@ -136,11 +136,11 @@
                 <th class="admin-table__checkbox-col">
                   <input type="checkbox" [checked]="allOnPageSelected()" (change)="toggleSelectAllOnPage()" />
                 </th>
-                <th>Richiedente</th>
+                <th>Requester</th>
                 <th>IBAN</th>
-                <th>Data Richiesta</th>
-                <th>Saldo</th>
-                <th class="admin-table__actions-col">Azioni</th>
+                <th>Request Date</th>
+                <th>Balance</th>
+                <th class="admin-table__actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -171,7 +171,7 @@
                         [disabled]="isBusy(account.id)"
                         (click)="decide(account, true)"
                       >
-                        Approva
+                        Approve
                       </button>
                       <button
                         type="button"
@@ -179,7 +179,7 @@
                         [disabled]="isBusy(account.id)"
                         (click)="decide(account, false)"
                       >
-                        Rifiuta
+                        Reject
                       </button>
                     </div>
                   </td>
@@ -190,7 +190,7 @@
 
           <div class="pagination pagination--desktop">
             <p class="pagination__label">
-              Risultati {{ showingRange().start }}–{{ showingRange().end }} di {{ filteredAccounts().length | number }}
+              Results {{ showingRange().start }}–{{ showingRange().end }} of {{ filteredAccounts().length | number }}
             </p>
             <div class="pagination__controls">
               <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
@@ -206,13 +206,13 @@
 
       @if (recentActions().length > 0) {
         <section class="recent-actions">
-          <h4 class="recent-actions__title">Attività Recenti</h4>
+          <h4 class="recent-actions__title">Recent Activity</h4>
           <div class="recent-actions__list">
             @for (item of recentActions(); track $index) {
               <div class="recent-actions__row">
                 <span>{{ item.name }}</span>
                 <span class="recent-actions__badge" [class.recent-actions__badge--approved]="item.approved">
-                  {{ item.approved ? 'APPROVATO' : 'RIFIUTATO' }}
+                  {{ item.approved ? 'APPROVED' : 'REJECTED' }}
                 </span>
               </div>
             }

@@ -1,28 +1,34 @@
 @use 'tokens' as t;
 // @use 'breakpoints' as bp;
 
-// --- INDICATORI DI AVANZAMENTO (DOTS) ---
+// --- INDICATORE DI AVANZAMENTO (STEP BAR) ---
 .reg-progress {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
     margin-bottom: 32px;
 
-    &__dot {
-        height: 8px;
-        width: 8px;
-        border-radius: 50%;
-        background-color: t.$outline-variant;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    &__label {
+        font-size: t.$font-label-md;
+        font-weight: 600;
+        color: t.$primary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 0 0 8px;
+    }
+
+    &__track {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+
+    &__segment {
+        height: 4px;
+        flex: 1;
+        border-radius: 9999px;
+        background-color: t.$surface-variant;
+        transition: background-color 0.3s ease;
 
         &--active {
-            width: 24px;
-            border-radius: 9999px;
             background-color: t.$primary;
-        }
-
-        &--completed {
-            background-color: t.$secondary;
         }
     }
 }
@@ -118,9 +124,9 @@
 
     &:focus {
         outline: none;
-        border-color: #00B8D4 !important; // Ciano personalizzato originale
-        border-width: 2px !important;
-        box-shadow: 0 0 0 1px #00B8D4;
+        border-color: t.$tertiary-container;
+        border-width: 2px;
+        box-shadow: 0 0 0 1px t.$tertiary-container;
     }
 }
 

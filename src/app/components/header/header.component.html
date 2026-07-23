@@ -1,5 +1,5 @@
 <header class="app-header">
-  <!-- Lato Sinistro: Back Button + Titolo -->
+  <!-- Left side: Back Button + Title -->
   <div class="app-header__left">
     @if (showBackBtn()) {
       <button class="app-header__back" (click)="onBack()">
@@ -9,30 +9,30 @@
     <h1 class="app-header__title">{{ title() }}</h1>
   </div>
 
-  <!-- Centro: Ricerca (solo desktop) -->
+  <!-- Center: Search (desktop only) -->
   <div class="app-header__search">
     <span class="material-symbols-outlined">search</span>
     <input type="text" placeholder="Search accounts or transactions..." />
   </div>
 
-  <!-- Lato Destro: Notifiche + Utente -->
+  <!-- Right side: Notifications + User -->
   <div class="app-header__right">
     @if (showNotifications()) {
       <button class="app-header__notif-btn" (click)="isNotificationOpen.set(!isNotificationOpen())">
         <span class="material-symbols-outlined">notifications</span>
       </button>
 
-      <!-- Tendina Notifiche -->
+      <!-- Notifications dropdown -->
       @if (isNotificationOpen()) {
         <div class="notif-dropdown">
-          <div class="notif-dropdown__header">Notifiche</div>
+          <div class="notif-dropdown__header">Notifications</div>
           @for (notif of notifications(); track notif.id) {
             <div class="notif-item" [class.notif-item--unread]="!notif.isRead">
               <p class="notif-item__text">{{ notif.message }}</p>
               <span class="notif-item__time">{{ notif.time }}</span>
             </div>
           } @empty {
-            <div class="notif-dropdown__empty">Nessuna notifica</div>
+            <div class="notif-dropdown__empty">No notifications</div>
           }
         </div>
       }

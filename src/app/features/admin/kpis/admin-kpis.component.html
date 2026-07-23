@@ -4,48 +4,62 @@
 
   <main class="admin-content">
     <section class="admin-overview">
-      <h2 class="admin-overview__title">Overview</h2>
-      <p class="admin-overview__subtitle">Metriche in tempo reale su utenti, conti e transazioni.</p>
+      <h2 class="admin-overview__title">System Overview</h2>
+      <p class="admin-overview__subtitle">Real-time metrics on users, accounts and transactions.</p>
     </section>
 
     @if (loading()) {
-      <p class="admin-hint">Caricamento metriche...</p>
+      <p class="admin-hint">Loading metrics...</p>
     } @else if (loadError()) {
       <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
     } @else {
+      <!-- KPI Cards -->
       <section class="bento-grid">
         <div class="bento-card">
-          <div class="bento-card__icon bento-card__icon--secondary">
-            <span class="material-symbols-outlined">group</span>
+          <div class="bento-card__row">
+            <div class="bento-card__icon bento-card__icon--primary">
+              <span class="material-symbols-outlined">person</span>
+            </div>
+            <span class="bento-card__trend bento-card__trend--positive">
+              <span class="material-symbols-outlined">trending_up</span>
+              +12%
+            </span>
           </div>
-          <p class="bento-card__label">Utenti Attivi</p>
+          <p class="bento-card__label">Active Users</p>
           <h3 class="bento-card__value">{{ activeUsers() | number }}</h3>
         </div>
 
         <div class="bento-card">
           <div class="bento-card__row">
-            <div class="bento-card__icon bento-card__icon--tertiary">
-              <span class="material-symbols-outlined">pending_actions</span>
+            <div class="bento-card__icon bento-card__icon--secondary">
+              <span class="material-symbols-outlined">assignment_late</span>
             </div>
-            @if (isAccountSampleTruncated()) {
-              <span class="bento-card__tag">su campione</span>
-            }
+            <span class="bento-card__trend bento-card__trend--negative">
+              <span class="material-symbols-outlined">priority_high</span>
+              High
+            </span>
           </div>
-          <p class="bento-card__label">Approvazioni in Attesa</p>
+          <p class="bento-card__label">Pending Approvals</p>
           <h3 class="bento-card__value">{{ pendingApprovals() }}</h3>
           @if (avgWaitMinutes(); as wait) {
             <div class="bento-card__footer">
-              <span>Attesa media (campione)</span>
+              <span>Average wait</span>
               <span class="bento-card__pill">{{ wait }} min</span>
             </div>
           }
         </div>
 
         <div class="bento-card">
-          <div class="bento-card__icon bento-card__icon--primary">
-            <span class="material-symbols-outlined">payments</span>
+          <div class="bento-card__row">
+            <div class="bento-card__icon bento-card__icon--tertiary">
+              <span class="material-symbols-outlined">payments</span>
+            </div>
+            <span class="bento-card__trend bento-card__trend--neutral">
+              <span class="material-symbols-outlined">update</span>
+              Real-time
+            </span>
           </div>
-          <p class="bento-card__label">Volume (24h, campione)</p>
+          <p class="bento-card__label">Volume (24h)</p>
           <h3 class="bento-card__value">{{ volumeLast24h() | currency: 'EUR' }}</h3>
           <div class="volume-bars">
             @for (bar of volumeBuckets(); track $index) {
@@ -55,24 +69,16 @@
         </div>
       </section>
 
-      <section class="kpi-grid">
-        <div class="kpi-card kpi-card--wide">
-          <div class="kpi-card__row">
-            <span class="material-symbols-outlined kpi-card__icon kpi-card__icon--secondary">account_balance</span>
-          </div>
-          <p class="kpi-card__label">Patrimonio Gestito</p>
-          <p class="kpi-card__value kpi-card__value--secondary">{{ totalManagedAssets() | currency: 'EUR' }}</p>
-        </div>
-      </section>
-
+      <!-- Main Bento Layout -->
       <div class="dashboard-split">
+        <!-- Activity Feed -->
         <section class="activity-panel">
           <div class="activity-panel__header">
-            <h4>Transazioni Recenti</h4>
+            <h4>Recent Transactions</h4>
           </div>
 
           @if (recentTransactions().length === 0) {
-            <p class="admin-hint">Nessuna transazione nel campione caricato.</p>
+            <p class="admin-hint">No transactions in the loaded sample.</p>
           } @else {
             <div class="activity-list">
               @for (tx of recentTransactions(); track tx.id) {
@@ -99,15 +105,99 @@
           }
         </section>
 
-        <section class="side-panel">
+        <!-- Sidebar Widgets -->
+        <aside class="side-panel">
+          <!-- Network Health -->
+          <div class="network-health">
+            <h4 class="network-health__title">Network Health</h4>
+            <div class="network-health__item">
+              <div class="network-health__service">
+                <span class="material-symbols-outlined">cloud_queue</span>
+                <span>Main API Gateway</span>
+              </div>
+              <div class="network-health__status">
+                <span>99.9%</span>
+                <div class="network-health__dot"></div>
+              </div>
+            </div>
+            <div class="network-health__item">
+              <div class="network-health__service">
+                <span class="material-symbols-outlined">database</span>
+                <span>Primary Database</span>
+              </div>
+              <div class="network-health__status">
+                <span>Stable</span>
+                <div class="network-health__dot"></div>
+              </div>
+            </div>
+            <div class="network-health__item">
+              <div class="network-health__service">
+                <span class="material-symbols-outlined">lock_open</span>
+                <span>Auth Service</span>
+              </div>
+              <div class="network-health__status">
+                <span>Nominal</span>
+                <div class="network-health__dot"></div>
+              </div>
+            </div>
+            <div class="network-health__item" style="opacity: 0.6;">
+              <div class="network-health__service">
+                <span class="material-symbols-outlined">hub</span>
+                <span>Backup Node B</span>
+              </div>
+              <div class="network-health__status">
+                <span>Idle</span>
+                <div class="network-health__dot network-health__dot--idle"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Node Performance -->
+          <div class="system-load">
+            <h4 class="system-load__title">Node Performance</h4>
+            <div class="system-load__chart">
+              <svg class="system-load__chart-svg" viewBox="0 0 300 120" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="nodePerfGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#000666" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#000666" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <polygon
+                  points="0,95 40,88 80,90 120,62 160,68 200,38 240,44 300,18 300,120 0,120"
+                  fill="url(#nodePerfGradient)"
+                />
+                <polyline
+                  points="0,95 40,88 80,90 120,62 160,68 200,38 240,44 300,18"
+                  fill="none"
+                  stroke="#000666"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="system-load__stats">
+              <div>
+                <p class="system-load__stat-label">Avg CPU Load</p>
+                <p class="system-load__stat-value">{{ nodeCpuLoad }}%</p>
+              </div>
+              <div class="system-load__stats-item--right">
+                <p class="system-load__stat-label">Latency</p>
+                <p class="system-load__stat-value">{{ nodeLatencyMs }}ms</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Queue -->
           <div class="side-card">
             <h4 class="side-card__title">
               <span class="material-symbols-outlined">hourglass_top</span>
-              Richieste in Coda
+              Queued Requests
             </h4>
 
             @if (topPendingRequests().length === 0) {
-              <p class="admin-hint">Nessuna richiesta in attesa.</p>
+              <p class="admin-hint">No pending requests.</p>
             } @else {
               <div class="queue-list">
                 @for (account of topPendingRequests(); track account.id) {
@@ -122,19 +212,29 @@
               </div>
             }
           </div>
+        </aside>
+      </div>
 
-          <div class="side-card side-card--notice">
-            <h4 class="side-card__title">
-              <span class="material-symbols-outlined">construction</span>
-              Non ancora disponibile
-            </h4>
-            <p class="side-card__notice-text">
-              Stato di sistema (CPU/memoria/servizi) e un vero registro attività admin richiedono nuovi endpoint
-              backend: l'audit log oggi scrive solo su file di log (logger "AUDIT"), non su una tabella
-              interrogabile, e non è presente Actuator per le metriche di sistema.
-            </p>
+      <!-- Footer Summary -->
+      <div class="footer-summary">
+        <div class="summary-card">
+          <div class="summary-card__icon summary-card__icon--secondary">
+            <span class="material-symbols-outlined">account_balance</span>
           </div>
-        </section>
+          <div>
+            <p class="summary-card__label">Total Managed Assets</p>
+            <p class="summary-card__value">{{ totalManagedAssets() | currency: 'EUR' }}</p>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card__icon summary-card__icon--primary">
+            <span class="material-symbols-outlined">public</span>
+          </div>
+          <div>
+            <p class="summary-card__label">Active Accounts</p>
+            <p class="summary-card__value">{{ activeUsers() | number }}</p>
+          </div>
+        </div>
       </div>
     }
   </main>

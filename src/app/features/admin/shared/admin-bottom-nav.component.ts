@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   templateUrl: './admin-bottom-nav.component.html',
-  styleUrl: './admin-bottom-nav.component.scss',
+  styleUrls: ['./admin-bottom-nav.component.scss'],
 })
 export class AdminBottomNavComponent {
   active = input<'kpis' | 'users' | 'approvals' | 'accounts' | 'txns'>('kpis');

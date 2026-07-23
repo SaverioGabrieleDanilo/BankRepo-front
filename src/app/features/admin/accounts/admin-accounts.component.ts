@@ -11,7 +11,7 @@ const SAMPLE_SIZE = 200;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
   templateUrl: './admin-accounts.component.html',
-  styleUrl: './admin-accounts.component.scss',
+  styleUrls: ['./admin-accounts.component.scss'],
 })
 export class AdminAccountsPage implements OnInit {
   private readonly accountService = inject(AccountAdminService);
@@ -48,7 +48,7 @@ export class AdminAccountsPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Impossibile caricare i conti. Riprova più tardi.');
+        this.loadError.set('Unable to load accounts. Please try again later.');
         this.loading.set(false);
       },
     });
@@ -67,13 +67,13 @@ export class AdminAccountsPage implements OnInit {
         });
         this.showToast(
           status === 'ACTIVE'
-            ? `Conto di ${account.ownerFullName} riattivato.`
-            : `Conto di ${account.ownerFullName} chiuso.`
+            ? `Account for ${account.ownerFullName} reactivated.`
+            : `Account for ${account.ownerFullName} closed.`
         );
         this.load();
       },
       error: () => {
-        this.actionError.set(`Impossibile aggiornare lo stato del conto di ${account.ownerFullName}.`);
+        this.actionError.set(`Unable to update the status of ${account.ownerFullName}'s account.`);
         this.pendingIds.update((ids) => {
           const next = new Set(ids);
           next.delete(account.id);

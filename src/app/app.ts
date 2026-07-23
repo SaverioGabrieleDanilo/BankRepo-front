@@ -10,7 +10,7 @@ import { Header } from './components/header/header.component';
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, BottomNavbar, SidebarNav, Header],
-  styleUrl: './app.scss',
+  styleUrls: ['./app.scss'],
   template: `
     @if (showHead()) {
       <app-header></app-header>

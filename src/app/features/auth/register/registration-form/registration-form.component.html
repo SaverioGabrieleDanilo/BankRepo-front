@@ -1,9 +1,10 @@
 <div class="reg-progress">
-        <div class="reg-progress__dot" [class.reg-progress__dot--active]="currentStep() === 1"
-            [class.reg-progress__dot--completed]="currentStep() > 1"></div>
-        <div class="reg-progress__dot" [class.reg-progress__dot--active]="currentStep() === 2"
-            [class.reg-progress__dot--completed]="currentStep() > 2"></div>
-        <div class="reg-progress__dot" [class.reg-progress__dot--active]="currentStep() === 3"></div>
+        <p class="reg-progress__label">Step {{ currentStep() }} of 3</p>
+        <div class="reg-progress__track">
+            <div class="reg-progress__segment" [class.reg-progress__segment--active]="currentStep() >= 1"></div>
+            <div class="reg-progress__segment" [class.reg-progress__segment--active]="currentStep() >= 2"></div>
+            <div class="reg-progress__segment" [class.reg-progress__segment--active]="currentStep() >= 3"></div>
+        </div>
     </div>
 
     <form class="reg-form" id="registrationForm" (submit)="onSubmit($event)">
@@ -12,20 +13,20 @@
             [class.reg-step--hidden]="currentStep() !== 1">
             <div class="reg-step__header">
                 <h2 class="reg-step__title">Personal Details</h2>
-                <p class="reg-step__subtitle">Let's start with your identity. This information must match your official
-                    ID.</p>
+                <p class="reg-step__subtitle">Let's start with your identity. This information must match
+                    your official document.</p>
             </div>
 
             <div class="reg-step__fields">
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Name</label>
-                    <input class="reg-form__input" placeholder="e.g. John" required type="text"
+                    <label class="reg-form__label">First Name</label>
+                    <input class="reg-form__input" placeholder="e.g. Mario" required type="text"
                         [value]="firstName()" (input)="onFirstNameInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Surname</label>
-                    <input class="reg-form__input" placeholder="e.g. Doe" required type="text"
+                    <label class="reg-form__label">Last Name</label>
+                    <input class="reg-form__input" placeholder="e.g. Rossi" required type="text"
                         [value]="lastName()" (input)="onLastNameInput($event)" />
                 </div>
 
@@ -36,10 +37,10 @@
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Fiscal Code (SSN)</label>
+                    <label class="reg-form__label">Tax ID (Codice Fiscale)</label>
                     <input class="reg-form__input reg-form__input--uppercase" maxlength="16"
-                        placeholder="16-character code" required type="text" />
-                    <span class="reg-form__helper">Enter your unique tax identification number.</span>
+                        placeholder="RSSMRA80A01H501U" required type="text" />
+                    <span class="reg-form__helper">Enter your unique 16-character alphanumeric code.</span>
                 </div>
             </div>
 
@@ -62,20 +63,20 @@
                 <div class="reg-form__group">
                     <label class="reg-form__label">Username</label>
                     <div class="reg-form__icon-wrapper">
-                        <input class="reg-form__input reg-form__input--icon-left" placeholder="Unique handle" required
-                            type="text" [value]="username()" (input)="onUsernameInput($event)" />
+                        <input class="reg-form__input reg-form__input--icon-left" placeholder="Unique username"
+                            required type="text" [value]="username()" (input)="onUsernameInput($event)" />
                         <span class="material-symbols-outlined reg-form__icon-left">person</span>
                     </div>
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Email Address</label>
+                    <label class="reg-form__label">Email address</label>
                     <div class="reg-form__icon-wrapper">
                         <input class="reg-form__input reg-form__input--icon-left" placeholder="email@example.com"
                             required type="email" [value]="email()" (input)="onEmailInput($event)" />
                         <span class="material-symbols-outlined reg-form__icon-left">mail</span>
                     </div>
-                    <span class="reg-form__helper">We'll send a verification code here.</span>
+                    <span class="reg-form__helper">We'll send your verification code here.</span>
                 </div>
             </div>
 
@@ -155,8 +156,8 @@
                             <span class="material-symbols-outlined reg-form__checkbox-custom">check</span>
                         </div>
                         <span class="reg-form__legal-text">
-                            I agree to the <a class="reg-form__legal-link" href="#">Terms & Conditions</a> and the
-                            Privacy Policy for Nexus Bank operations.
+                            I accept the <a class="reg-form__legal-link" href="#">Terms and Conditions</a> and
+                            the Privacy Policy for Nexus Bank operations.
                         </span>
                     </label>
                 </div>

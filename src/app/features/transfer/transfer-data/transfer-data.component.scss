@@ -93,11 +93,33 @@
   border-radius: 12px;
   padding: calc(t.$base-space * 3);
 
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: calc(t.$base-space * 2);
+
+    .sidebar-card__title {
+      margin: 0;
+    }
+  }
+
   &__title {
     font-size: t.$font-title-md;
     font-weight: 700;
     color: t.$on-surface;
     margin: 0 0 calc(t.$base-space * 2);
+  }
+
+  &__link {
+    font-size: t.$font-label-md;
+    font-weight: 600;
+    color: t.$primary;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   &__icon {
@@ -126,6 +148,23 @@
   display: flex;
   flex-direction: column;
   gap: calc(t.$base-space * 0.5);
+}
+
+.recent-recipients-empty {
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+  margin: 0;
+  line-height: 1.5;
+
+  a {
+    color: t.$primary;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
 .recipient-chip {

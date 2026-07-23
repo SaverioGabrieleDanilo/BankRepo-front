@@ -1,21 +1,21 @@
 import { Component, input, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 
-// Importa l'interfaccia unificata Transaction
-import { Transaction } from '../../../core/transfer/models/transfer.model'; // Adegua il path se diverso
+// Import the unified Transaction interface
+import { Transaction } from '../../../core/transfer/models/transfer.model'; // Adjust the path if different
 
 @Component({
   selector: 'app-activity-item',
   standalone: true,
   imports: [CommonModule, CurrencyPipe],
   templateUrl: './activity-item.component.html',
-  styleUrl: './activity-item.component.scss',
+  styleUrls: ['./activity-item.component.scss'],
 })
 export class ActivityItem {
-  // Ora accettiamo il modello unificato Transaction
+  // We now accept the unified Transaction model
   transaction = input.required<Transaction>();
 
-  // Calcoliamo l'icona: usa quella fornita dal service oppure una freccia di default
+  // Compute the icon: use the one provided by the service, or a default arrow
   icon = computed(() => {
     const tx = this.transaction();
     

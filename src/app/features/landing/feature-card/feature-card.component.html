@@ -1,12 +1,26 @@
-<div class="feature-card">
+<div class="feature-card" [class.feature-card--dark]="dark()">
   <div class="feature-card__icon" [class]="iconContainerClass()">
     <span class="material-symbols-outlined">{{ iconName() }}</span>
   </div>
-  
-  <div class="feature-card__content">
-    <h3 class="feature-card__title">{{ title() }}</h3>
-    <p class="feature-card__description">{{ description() }}</p>
-  </div>
-</div>
 
-    
+  <h3 class="feature-card__title">{{ title() }}</h3>
+  <p class="feature-card__description">{{ description() }}</p>
+
+  @if (bullets().length) {
+    <ul class="feature-card__list">
+      @for (bullet of bullets(); track bullet) {
+        <li class="feature-card__list-item">
+          <span class="material-symbols-outlined feature-card__list-icon">check_circle</span>
+          <span>{{ bullet }}</span>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (linkText()) {
+    <a class="feature-card__link" [href]="linkHref()">
+      {{ linkText() }}
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </a>
+  }
+</div>

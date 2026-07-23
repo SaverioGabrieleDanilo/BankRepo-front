@@ -11,7 +11,17 @@ export class FeatureCardComponent {
   iconName = input.required<string>();
   title = input.required<string>();
   description = input.required<string>();
-  
+
   // Input opzionale con un valore di default
   iconContainerClass = input<string>('bg-primary');
+
+  // Elenco puntato opzionale sotto la descrizione
+  bullets = input<string[]>([]);
+
+  // Link opzionale in calce alla card
+  linkText = input<string>('');
+  linkHref = input<string>('#');
+
+  // Variante scura, usata sulle card su sfondo primary (es. sezione Corporate)
+  dark = input<boolean>(false);
 }

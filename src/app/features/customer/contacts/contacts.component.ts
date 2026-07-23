@@ -1,0 +1,154 @@
+import { Component, inject, OnInit, signal, computed } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ContactService, Contact, CreateContactRequest } from '../../../core/services/contact.service';
+
+@Component({
+  selector: 'app-contacts',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './contacts.component.html',
+  styleUrls: ['./contacts.component.scss'],
+})
+export class ContactsPage implements OnInit {
+  private contactService = inject(ContactService);
+
+  contacts = signal<Contact[]>([]);
+  isLoading = signal(true);
+  loadError = signal<string | null>(null);
+  deleteError = signal<string | null>(null);
+  searchTerm = signal('');
+  selectedContact = signal<Contact | null>(null);
+  confirmDelete = signal(false);
+
+  showForm = signal(false);
+  formName = signal('');
+  formSurname = signal('');
+  formIban = signal('');
+  formEmail = signal('');
+  formNote = signal('');
+  formError = signal<string | null>(null);
+  isSaving = signal(false);
+
+  filteredContacts = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    if (!term) return this.contacts();
+    return this.contacts().filter(
+      (c) =>
+        c.name.toLowerCase().includes(term) ||
+        c.surname.toLowerCase().includes(term) ||
+        c.iban.toLowerCase().includes(term) ||
+        (c.email && c.email.toLowerCase().includes(term)),
+    );
+  });
+
+  totalCount = computed(() => this.contacts().length);
+
+  ngOnInit(): void {
+    this.loadContacts();
+  }
+
+  private loadContacts(): void {
+    this.isLoading.set(true);
+    this.loadError.set(null);
+    this.contactService.getContacts().subscribe({
+      next: (data) => {
+        this.contacts.set(data);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.loadError.set("Unable to load the address book. Please try again later.");
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  onSearchInput(term: string): void {
+    this.searchTerm.set(term);
+  }
+
+  getInitials(contact: Contact): string {
+    return `${contact.name.charAt(0)}${contact.surname.charAt(0)}`.toUpperCase();
+  }
+
+  openForm(): void {
+    this.formName.set('');
+    this.formSurname.set('');
+    this.formIban.set('');
+    this.formEmail.set('');
+    this.formNote.set('');
+    this.formError.set(null);
+    this.showForm.set(true);
+  }
+
+  closeForm(): void {
+    this.showForm.set(false);
+    this.formError.set(null);
+  }
+
+  saveContact(): void {
+    const request: CreateContactRequest = {
+      name: this.formName().trim(),
+      surname: this.formSurname().trim(),
+      iban: this.formIban().trim(),
+      email: this.formEmail().trim() || undefined,
+      note: this.formNote().trim() || undefined,
+    };
+
+    if (!request.name || !request.surname || !request.iban) {
+      this.formError.set('First name, last name and IBAN are required.');
+      return;
+    }
+
+    this.isSaving.set(true);
+    this.formError.set(null);
+
+    this.contactService.createContact(request).subscribe({
+      next: (created) => {
+        this.contacts.update((list) => [created, ...list]);
+        this.isSaving.set(false);
+        this.closeForm();
+      },
+      error: () => {
+        this.formError.set('Error while saving the contact.');
+        this.isSaving.set(false);
+      },
+    });
+  }
+
+  openContact(contact: Contact): void {
+    this.selectedContact.set(contact);
+    this.confirmDelete.set(false);
+    this.deleteError.set(null);
+  }
+
+  closeContact(): void {
+    this.selectedContact.set(null);
+    this.confirmDelete.set(false);
+    this.deleteError.set(null);
+  }
+
+  promptDelete(): void {
+    this.confirmDelete.set(true);
+  }
+
+  cancelDelete(): void {
+    this.confirmDelete.set(false);
+    this.deleteError.set(null);
+  }
+
+  deleteContact(): void {
+    const contact = this.selectedContact();
+    if (!contact) return;
+
+    this.contactService.deleteContact(contact.id).subscribe({
+      next: () => {
+        this.contacts.update((list) => list.filter((c) => c.id !== contact.id));
+        this.closeContact();
+      },
+      error: () => {
+        this.deleteError.set("Error while deleting the contact.");
+        this.confirmDelete.set(false);
+      },
+    });
+  }
+}

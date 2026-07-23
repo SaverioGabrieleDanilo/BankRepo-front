@@ -2,16 +2,16 @@ import { Component, inject } from '@angular/core';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 
 /**
- * Non renderizza piu' un form locale: il login vero avviene sulla pagina di
- * Keycloak (tema banca-theme, stesso aspetto di questa app). Qui si fa solo
- * il redirect - vedi keycloak/themes/banca-theme nel repo backend per la UI
- * effettiva che l'utente vede.
+ * No longer renders a local form: the actual login happens on the
+ * Keycloak page (banca-theme, same look as this app). This just does
+ * the redirect - see keycloak/themes/banca-theme in the backend repo for the
+ * actual UI the user sees.
  */
 @Component({
   selector: 'app-login',
   imports: [],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss',
+  styleUrls: ['./login.component.scss'],
 })
 export class Login {
   private readonly keycloakService = inject(KeycloakService);

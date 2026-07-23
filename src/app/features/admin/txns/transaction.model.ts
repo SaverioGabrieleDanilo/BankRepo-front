@@ -1,5 +1,5 @@
 export type TransactionType = 'DEPOSIT' | 'WITHDRAWAL' | 'BANK_TRANSFER' | 'INTERNAL_TRANSFER';
-export type TransactionStatus = 'ESEGUITA';
+export type TransactionStatus = 'EXECUTED';
 
 export interface AdminTransaction {
   id: number;

@@ -4,7 +4,7 @@
     <button class="account-header__back" (click)="onBack()">
       <span class="material-symbols-outlined">arrow_back</span>
     </button>
-    <h1 class="account-header__title">Dettaglio Conto</h1>
+    <h1 class="account-header__title">Account Details</h1>
   </div>
   <div class="account-header__right">
     <span class="account-header__brand">Nexus Bank</span>
@@ -17,7 +17,7 @@
 <main class="account-main">
   <div class="account-grid">
 
-    <!-- Colonna Principale -->
+    <!-- Main Column -->
     <section class="account-grid__main">
       <!-- Balance Card -->
       <div class="balance-card">
@@ -29,33 +29,33 @@
           <span class="material-symbols-outlined">account_balance</span>
         </div>
         <div class="balance-card__mid">
-          <p>Saldo Disponibile</p>
+          <p>Available Balance</p>
           <h2>{{ account().availableBalance | currency:'EUR' }}</h2>
         </div>
         <div class="balance-card__footer">
           <div>
-            <p>Saldo Contabile</p>
+            <p>Accounting Balance</p>
             <p>{{ account().accountingBalance | currency:'EUR' }}</p>
           </div>
           <div>
-            <p>Interessi Maturati</p>
+            <p>Accrued Interest</p>
             <p>{{ account().interestEarned | currency:'EUR' }}</p>
           </div>
         </div>
       </div>
 
-      <!-- Filtri -->
+      <!-- Filters -->
       <div class="filter-bar">
-        <button class="filter-btn filter-btn--active">Tutti</button>
-        <button class="filter-btn">Entrate</button>
-        <button class="filter-btn">Uscite</button>
+        <button class="filter-btn filter-btn--active">All</button>
+        <button class="filter-btn">Income</button>
+        <button class="filter-btn">Expenses</button>
       </div>
 
-      <!-- Transazioni -->
+      <!-- Transactions -->
       <div class="transaction-section">
         <div class="section-head">
-          <h3>Transazioni Recenti</h3>
-          <button>Vedi tutto <span class="material-symbols-outlined">chevron_right</span></button>
+          <h3>Recent Transactions</h3>
+          <button>View all <span class="material-symbols-outlined">chevron_right</span></button>
         </div>
         <div class="transaction-list">
           @for (tx of recentTransactions(); track tx.id) {
@@ -70,7 +70,7 @@
               <p class="tx-item__amount">{{ tx.amount | currency:'EUR' }}</p>
             </div>
           } @empty {
-            <p class="tx-item__empty">Nessuna transazione recente.</p>
+            <p class="tx-item__empty">No recent transactions.</p>
           }
         </div>
       </div>
@@ -79,24 +79,24 @@
     <!-- Sidebar -->
     <aside class="account-grid__sidebar">
       <div class="limits-card">
-        <h3><span class="material-symbols-outlined">speed</span> Limiti del Conto</h3>
+        <h3><span class="material-symbols-outlined">speed</span> Account Limits</h3>
         @if (limits(); as l) {
           <div class="limit-bar">
-            <div class="limit-bar__text"><span>Prelievo Giornaliero</span><span>{{ l.dailyWithdrawalUsed | currency:'EUR' }} / {{ l.dailyWithdrawalLimit | currency:'EUR' }}</span></div>
+            <div class="limit-bar__text"><span>Daily Withdrawal</span><span>{{ l.dailyWithdrawalUsed | currency:'EUR' }} / {{ l.dailyWithdrawalLimit | currency:'EUR' }}</span></div>
             <div class="progress">
               <div [style.width.%]="dailyWithdrawalUsage()"></div>
             </div>
           </div>
           <div class="limit-bar">
-            <div class="limit-bar__text"><span>Singola Transazione</span><span>{{ l.singleTransactionLimit | currency:'EUR' }}</span></div>
+            <div class="limit-bar__text"><span>Single Transaction</span><span>{{ l.singleTransactionLimit | currency:'EUR' }}</span></div>
           </div>
         }
-        <button class="btn-outline" (click)="editLimits()">Modifica Massimali</button>
+        <button class="btn-outline" (click)="editLimits()">Edit Limits</button>
       </div>
 
       <div class="quick-actions">
-        <button class="action-card"><span class="material-symbols-outlined">file_download</span> Estratto Conto</button>
-        <button class="action-card"><span class="material-symbols-outlined">settings</span> Gestisci</button>
+        <button class="action-card"><span class="material-symbols-outlined">file_download</span> Account Statement</button>
+        <button class="action-card"><span class="material-symbols-outlined">settings</span> Manage</button>
       </div>
     </aside>
   </div>

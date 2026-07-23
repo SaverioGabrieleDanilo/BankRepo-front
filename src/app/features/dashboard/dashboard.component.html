@@ -8,21 +8,21 @@
     </section>
   }
 
-  <!-- 2. STATO CARICAMENTO / ERRORE CONTI -->
+  <!-- 2. ACCOUNTS LOADING / ERROR STATE -->
   @if (accountsResource.isLoading()) {
     <app-dashboard-skeleton />
   } @else if (accountsResource.error()) {
     <app-error-state
-      title="Impossibile caricare il dashboard"
-      message="Non è stato possibile recuperare i tuoi dati finanziari. Controlla la connessione e riprova."
+      title="Unable to load the dashboard"
+      message="We could not retrieve your financial data. Check your connection and try again."
       (onRetry)="accountsResource.reload()" />
   } @else {
 
     <div class="dashboard-layout">
-      <!-- COLONNA PRINCIPALE -->
+      <!-- MAIN COLUMN -->
       <div class="dashboard-layout__main">
 
-        <!-- 3. CARTELLA SALDO E STATISTICHE -->
+        <!-- 3. BALANCE AND STATISTICS CARD -->
         <section class="balance-card">
           <p class="balance-card__label">Total Net Worth</p>
 
@@ -58,7 +58,7 @@
           </div>
         </section>
 
-        <!-- 4. SEZIONE CONTI CORRENTI -->
+        <!-- 4. CHECKING ACCOUNTS SECTION -->
         <section class="accounts-section">
           <div class="accounts-section__header">
             <h3 class="accounts-section__title">Your Accounts</h3>
@@ -71,12 +71,12 @@
             @for (acc of mappedAccounts(); track acc.iban; let isFirst = $first) {
               <app-account-card [account]="acc" [highlighted]="isFirst" />
             } @empty {
-              <p class="empty-text">Nessun conto corrente associato a questo profilo.</p>
+              <p class="empty-text">No checking account associated with this profile.</p>
             }
           </div>
         </section>
 
-        <!-- 6. GRAFICO ANDAMENTO (placeholder in attesa di uno storico reale) -->
+        <!-- 6. PERFORMANCE CHART (placeholder pending real history data) -->
         <section class="performance-card">
           <div class="performance-card__header">
             <h3 class="performance-card__title">Portfolio Performance</h3>
@@ -100,10 +100,10 @@
         </section>
       </div>
 
-      <!-- SIDEBAR: ATTIVITA' + QUICK SEND -->
+      <!-- SIDEBAR: ACTIVITY + QUICK SEND -->
       <aside class="dashboard-layout__sidebar">
 
-        <!-- 5. SEZIONE TRANSAZIONI RECENTI -->
+        <!-- 5. RECENT TRANSACTIONS SECTION -->
         <section class="activity-section">
           <div class="activity-section__header">
             <h3 class="activity-section__title">Recent Transactions</h3>
@@ -114,21 +114,21 @@
 
           <div class="activity-list">
             @if (transactionsResource.isLoading()) {
-              <p class="loading-text">Aggiornamento transazioni...</p>
+              <p class="loading-text">Updating transactions...</p>
             } @else if (transactionsResource.error()) {
               <div class="activity-error">
                 <span class="material-symbols-outlined">cloud_off</span>
-                <p>Impossibile caricare le transazioni.</p>
+                <p>Unable to load transactions.</p>
                 <button class="activity-error__retry" (click)="transactionsResource.reload()">
-                  <span class="material-symbols-outlined">refresh</span> Riprova
+                  <span class="material-symbols-outlined">refresh</span> Retry
                 </button>
               </div>
             } @else {
               @for (tx of recentTransactions(); track tx.id) {
-                <!-- Usa app-activity-item che corrisponde alla classe ActivityItem importata nel .ts -->
+                <!-- Uses app-activity-item, matching the ActivityItem class imported in the .ts -->
                 <app-activity-item [transaction]="tx" />
               } @empty {
-                <p class="empty-text">Non ci sono transazioni recenti.</p>
+                <p class="empty-text">There are no recent transactions.</p>
               }
             }
           </div>
@@ -138,7 +138,7 @@
           </a>
         </section>
 
-        <!-- 7. QUICK SEND (placeholder, rimanda al flusso di trasferimento) -->
+        <!-- 7. QUICK SEND (placeholder, links to the transfer flow) -->
         <section class="quick-send-card">
           <h3 class="quick-send-card__title">Quick Send</h3>
 

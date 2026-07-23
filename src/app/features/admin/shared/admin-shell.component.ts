@@ -7,7 +7,7 @@ import { AdminBottomNavComponent } from './admin-bottom-nav.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AdminSidebarComponent, AdminBottomNavComponent],
   templateUrl: './admin-shell.component.html',
-  styleUrl: './admin-shell.component.scss',
+  styleUrls: ['./admin-shell.component.scss'],
 })
 export class AdminShellComponent {
   active = input<'kpis' | 'users' | 'approvals' | 'accounts' | 'txns'>('kpis');

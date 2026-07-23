@@ -9,13 +9,13 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./advanced-options.component.scss']
 })
 export class AdvancedOptionsComponent {
-  // Input che riceve lo stato dal padre (isInternalTransfer)
+  // Input that receives state from the parent (isInternalTransfer)
   disabled = input<boolean>(false);
 
   showAdvanced = signal<boolean>(false);
 
   constructor() {
-    // Se il trasferimento diventa un giroconto, chiudiamo il pannello in automatico
+    // If the transfer becomes an internal transfer, close the panel automatically
     effect(() => {
       if (this.disabled()) {
         this.showAdvanced.set(false);
@@ -24,7 +24,7 @@ export class AdvancedOptionsComponent {
   }
 
   toggleAdvanced() {
-    // Se disabilitato, impediamo l'apertura
+    // If disabled, prevent opening
     if (this.disabled()) return;
     this.showAdvanced.update((current) => !current);
   }

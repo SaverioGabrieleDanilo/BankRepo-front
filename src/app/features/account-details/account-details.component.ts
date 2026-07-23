@@ -16,13 +16,13 @@ export class AccountDetailsPage implements OnInit {
   private bankingService = inject(AccountDetailsService);
 
 
-  // Stato
-  filters = ['Tutti', 'Entrate', 'Uscite', 'Investimenti'];
-  selectedFilter = signal<string>('Tutti');
+  // State
+  filters = ['All', 'Income', 'Expenses', 'Investments'];
+  selectedFilter = signal<string>('All');
 
   accounts = signal<Conto[]>([]);
   account = signal<Conto | null>(null);
-  transactions = signal<Transaction[]>([]); // La transazione ora deve avere la prop "incoming"
+  transactions = signal<Transaction[]>([]); // The transaction must now have the "incoming" prop
   isLoading = signal<boolean>(true);
   isSelectorOpen = signal<boolean>(false);
   isModalOpen = signal(false);
@@ -41,24 +41,24 @@ export class AccountDetailsPage implements OnInit {
     this.usagePercent(this.limits()?.monthlyTransferUsed ?? 0, this.limits()?.monthlyTransferLimit ?? 0)
   );
 
-  // Computed per filtrare e limitare a 10 elementi
+  // Computed to filter and cap the list at 10 items
   filteredTransactions = computed(() => {
     const activeFilter = this.selectedFilter();
     const all = this.transactions();
 
     let filtered = all;
 
-    // Logica di filtro basata sul nuovo flag "incoming" dal backend
-    if (activeFilter === 'Entrate') {
+    // Filtering logic based on the new "incoming" flag from the backend
+    if (activeFilter === 'Income') {
       filtered = all.filter(t => t.incoming === true);
-    } else if (activeFilter === 'Uscite') {
+    } else if (activeFilter === 'Expenses') {
       filtered = all.filter(t => t.incoming === false);
-    } else if (activeFilter !== 'Tutti') {
-      // Per altri filtri come "Investimenti", basati su eventuali categorie o "type"
+    } else if (activeFilter !== 'All') {
+      // For other filters like "Investments", based on category or "type"
       filtered = all.filter(t => t.category === activeFilter);
     }
 
-    // Ritorna SOLO le ultime 10 transazioni
+    // Return ONLY the last 10 transactions
     return filtered.slice(0, 10);
   });
 
@@ -93,7 +93,7 @@ export class AccountDetailsPage implements OnInit {
     if (initialBalanceInput?.trim()) {
       const parsed = parseFloat(initialBalanceInput.replace(',', '.'));
       if (isNaN(parsed) || parsed < 0) {
-        this.openAccountError.set('Inserisci un saldo iniziale valido.');
+        this.openAccountError.set('Enter a valid initial balance.');
         return;
       }
       initialBalance = parsed;
@@ -109,7 +109,7 @@ export class AccountDetailsPage implements OnInit {
       },
       error: () => {
         this.isOpeningAccount.set(false);
-        this.openAccountError.set('Impossibile completare la richiesta. Riprova più tardi.');
+        this.openAccountError.set('Unable to complete the request. Please try again later.');
       }
     });
   }
@@ -136,7 +136,7 @@ export class AccountDetailsPage implements OnInit {
     });
   }
 
-  private loadLimits(accountId: number): void {
+  loadLimits(accountId: number): void {
     this.isLoadingLimits.set(true);
     this.bankingService.getLimits(accountId).subscribe({
       next: (limits) => {
@@ -164,7 +164,7 @@ export class AccountDetailsPage implements OnInit {
   }
 
   goToDetail(transactionId: string) {
-    // Naviga verso /transactions/TXN-7721-0092-B882
+    // Navigate to /transactions/TXN-7721-0092-B882
     this.router.navigate(['/transactions', transactionId, 'details']);
   }
 }

@@ -4,8 +4,8 @@
 
   <main class="admin-content">
     <section class="admin-overview">
-      <h2 class="admin-overview__title">Gestione Conti</h2>
-      <p class="admin-overview__subtitle">Chiudi o riattiva i conti dei clienti</p>
+      <h2 class="admin-overview__title">Account Management</h2>
+      <p class="admin-overview__subtitle">Close or reactivate customer accounts</p>
     </section>
 
     @if (actionError()) {
@@ -13,26 +13,26 @@
     }
 
     @if (loading()) {
-      <p class="admin-hint">Caricamento conti...</p>
+      <p class="admin-hint">Loading accounts...</p>
     } @else if (loadError()) {
       <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
     } @else {
       <section class="kpi-grid">
         <div class="kpi-card">
-          <p class="kpi-card__label">Conti Attivi</p>
+          <p class="kpi-card__label">Active Accounts</p>
           <p class="kpi-card__value">{{ activeAccounts().length }}</p>
           @if (isSampleTruncated()) {
-            <p class="kpi-card__caveat">su campione di {{ sampledCount() }} conti</p>
+            <p class="kpi-card__caveat">on a sample of {{ sampledCount() }} accounts</p>
           }
         </div>
         <div class="kpi-card">
-          <p class="kpi-card__label">Patrimonio Gestito</p>
+          <p class="kpi-card__label">Managed Assets</p>
           <p class="kpi-card__value">{{ totalManagedAssets() | currency: 'EUR' }}</p>
         </div>
       </section>
 
       @if (manageableAccounts().length === 0) {
-        <p class="admin-hint">Nessun conto da gestire.</p>
+        <p class="admin-hint">No accounts to manage.</p>
       } @else {
         <!-- Mobile: card list -->
         <section class="approvals-list mobile-only">
@@ -55,7 +55,7 @@
                   <span class="approval-card__detail-value">{{ maskIban(account.iban) }}</span>
                 </div>
                 <div>
-                  <span class="approval-card__detail-label">Saldo</span>
+                  <span class="approval-card__detail-label">Balance</span>
                   <span class="approval-card__detail-value">{{ account.balance | currency: 'EUR' }}</span>
                 </div>
               </div>
@@ -68,7 +68,7 @@
                     [disabled]="isBusy(account.id)"
                     (click)="changeStatus(account, 'CLOSED')"
                   >
-                    Chiudi conto
+                    Close account
                   </button>
                 } @else if (account.status === 'CLOSED' || account.status === 'REJECTED') {
                   <button
@@ -77,7 +77,7 @@
                     [disabled]="isBusy(account.id)"
                     (click)="changeStatus(account, 'ACTIVE')"
                   >
-                    Riattiva
+                    Reactivate
                   </button>
                 }
               </div>
@@ -90,11 +90,11 @@
           <table>
             <thead>
               <tr>
-                <th>Titolare</th>
+                <th>Account Holder</th>
                 <th>IBAN</th>
-                <th>Stato</th>
-                <th>Saldo</th>
-                <th class="admin-table__actions-col">Azioni</th>
+                <th>Status</th>
+                <th>Balance</th>
+                <th class="admin-table__actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -123,7 +123,7 @@
                           [disabled]="isBusy(account.id)"
                           (click)="changeStatus(account, 'CLOSED')"
                         >
-                          Chiudi conto
+                          Close account
                         </button>
                       } @else if (account.status === 'CLOSED' || account.status === 'REJECTED') {
                         <button
@@ -132,7 +132,7 @@
                           [disabled]="isBusy(account.id)"
                           (click)="changeStatus(account, 'ACTIVE')"
                         >
-                          Riattiva
+                          Reactivate
                         </button>
                       }
                     </div>

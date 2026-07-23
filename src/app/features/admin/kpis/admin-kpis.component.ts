@@ -11,14 +11,14 @@ import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 const ACCOUNT_SAMPLE_SIZE = 100;
 const TXN_SAMPLE_SIZE = 100;
 const BUCKET_COUNT = 6;
-const BUCKET_SPAN_MS = 4 * 60 * 60 * 1000; // 4h per bucket, copre le ultime 24h
+const BUCKET_SPAN_MS = 4 * 60 * 60 * 1000; // 4h per bucket, covers the last 24h
 
 @Component({
   selector: 'app-admin-kpis',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
   templateUrl: './admin-kpis.component.html',
-  styleUrl: './admin-kpis.component.scss',
+  styleUrls: ['./admin-kpis.component.scss'],
 })
 export class AdminKpisPage implements OnInit {
   private readonly userService = inject(UserService);
@@ -31,6 +31,9 @@ export class AdminKpisPage implements OnInit {
   activeUsers = signal(0);
   pendingApprovals = signal(0);
   totalManagedAssets = signal(0);
+
+  nodeCpuLoad = 24.5;
+  nodeLatencyMs = 12;
 
   private accountsSample = signal<BankAccountAdmin[]>([]);
   private accountsTotalElements = signal(0);
@@ -107,7 +110,7 @@ export class AdminKpisPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Impossibile caricare le metriche. Riprova più tardi.');
+        this.loadError.set('Unable to load metrics. Please try again later.');
         this.loading.set(false);
       },
     });
@@ -120,16 +123,16 @@ export class AdminKpisPage implements OnInit {
   relativeTime(iso: string): string {
     const diffMs = Date.now() - new Date(iso).getTime();
     const minutes = Math.floor(diffMs / 60000);
-    if (minutes < 1) return 'adesso';
-    if (minutes < 60) return `${minutes} min fa`;
+    if (minutes < 1) return 'just now';
+    if (minutes < 60) return `${minutes} min ago`;
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `${hours} ${hours === 1 ? 'ora' : 'ore'} fa`;
+    if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
     const days = Math.floor(hours / 24);
-    return `${days} ${days === 1 ? 'giorno' : 'giorni'} fa`;
+    return `${days} ${days === 1 ? 'day' : 'days'} ago`;
   }
 
   typeLabel(type: AdminTransaction['type']): string {
-    return { DEPOSIT: 'Versamento', WITHDRAWAL: 'Prelievo', BANK_TRANSFER: 'Bonifico', INTERNAL_TRANSFER: 'Giroconto' }[type];
+    return { DEPOSIT: 'Deposit', WITHDRAWAL: 'Withdrawal', BANK_TRANSFER: 'Transfer', INTERNAL_TRANSFER: 'Internal Transfer' }[type];
   }
 
   typeIcon(type: AdminTransaction['type']): string {

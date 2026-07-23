@@ -13,18 +13,18 @@ import { AuthService } from '../../auth.service';
   styleUrls: ['./registration-form.component.scss']
 })
 export class RegistrationFormComponent {
-  // --- SEGNALE DI USCITA (OUTPUT) ---
-  // Notifica il padre quando l'utente clicca "Back" dal primo step per uscire dalla pagina
+  // --- EXIT SIGNAL (OUTPUT) ---
+  // Notifies the parent when the user clicks "Back" from the first step to leave the page
   exitRegistration = output<void>();
 
   constructor(private authService: AuthService, private router: Router) {}
 
-  // --- SIGNALS DI STATO INTERNO ---
+  // --- INTERNAL STATE SIGNALS ---
   currentStep = signal<number>(1);
   isPasswordVisible = signal<boolean>(false);
   passwordValue = signal<string>('');
 
-  // --- SIGNALS DEI CAMPI ANAGRAFICI (necessari per collegare la registrazione al backend) ---
+  // --- PERSONAL DATA FIELD SIGNALS (needed to connect registration to the backend) ---
   firstName = signal('');
   lastName = signal('');
   username = signal('');
@@ -54,11 +54,11 @@ export class RegistrationFormComponent {
     this.dateOfBirth.set((event.target as HTMLInputElement).value);
   }
 
-  // --- SIGNALS COMPUTATI (VALIDAZIONE PASSWORD) ---
-  // Controlli separati (non piu' un solo "cifra O simbolo") per rispecchiare esattamente
-  // la password policy del realm Keycloak: length(8) + digits(1) + upperCase(1) +
-  // lowerCase(1) + specialChars(1) — altrimenti l'UI dice "valida" su password che
-  // il backend rifiuta comunque.
+  // --- COMPUTED SIGNALS (PASSWORD VALIDATION) ---
+  // Separate checks (no longer a single "digit OR symbol") to exactly mirror
+  // the Keycloak realm's password policy: length(8) + digits(1) + upperCase(1) +
+  // lowerCase(1) + specialChars(1) — otherwise the UI says "valid" for passwords
+  // the backend rejects anyway.
   hasMinLength = computed(() => this.passwordValue().length >= 8);
   hasDigit = computed(() => /[0-9]/.test(this.passwordValue()));
   hasLowercase = computed(() => /[a-z]/.test(this.passwordValue()));
@@ -78,7 +78,7 @@ export class RegistrationFormComponent {
     return score;
   });
 
-  // --- CONTROLLO DELLA NAVIGAZIONE DEGLI STEP ---
+  // --- STEP NAVIGATION CONTROL ---
   goToStep(step: number): void {
     if (step >= 1 && step <= 3) {
       this.currentStep.set(step);
@@ -89,12 +89,12 @@ export class RegistrationFormComponent {
     if (this.currentStep() > 1) {
       this.currentStep.update(step => step - 1);
     } else {
-      // Se siamo al primo step, comunichiamo al padre che l'utente vuole uscire
+      // If we're on the first step, tell the parent the user wants to exit
       this.exitRegistration.emit();
     }
   }
 
-  // --- UTILITY COMPONENT ---
+  // --- COMPONENT UTILITIES ---
   togglePassword(): void {
     this.isPasswordVisible.update(visible => !visible);
   }
@@ -123,7 +123,7 @@ export class RegistrationFormComponent {
       },
       error: () => {
         this.isLoading.set(false);
-        this.errorMessage.set('Registrazione fallita. Controlla i dati inseriti e riprova.');
+        this.errorMessage.set('Registration failed. Check the information you entered and try again.');
       }
     });
   }

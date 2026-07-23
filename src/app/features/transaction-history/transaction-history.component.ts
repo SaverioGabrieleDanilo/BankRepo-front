@@ -3,7 +3,7 @@ import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
-// Servizi e Modelli
+// Services and Models
 import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
 import { TransferService } from '../../core/transfer/services/transfer.service';
 import { Transaction } from '../../core/transfer/models/transfer.model';
@@ -25,8 +25,8 @@ interface TransactionStatus {
 
 const PAGE_SIZE = 5;
 const MONTH_NAMES_IT = [
-  'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
-  'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
 ];
 const ICON_PALETTE = ['icon-blue', 'icon-teal', 'icon-purple', 'icon-orange'];
 
@@ -42,13 +42,13 @@ export class TransactionHistoryComponent implements OnInit {
   private transferService = inject(TransferService);
   private router = inject(Router);
 
-  // Stati Reattivi
+  // Reactive State
   accounts = signal<BankAccount[]>([]);
   selectedIban = signal<string>('');
   searchQuery = signal<string>('');
   selectedType = signal<'all' | 'income' | 'expense'>('all');
 
-  // Filtri per Data
+  // Date Filters
   datePreset = signal<DatePreset>('all');
   startDate = signal<string>('');
   endDate = signal<string>('');
@@ -57,16 +57,16 @@ export class TransactionHistoryComponent implements OnInit {
   isLoading = signal<boolean>(false);
   loadError = signal<boolean>(false);
 
-  // Paginazione (vista tabellare desktop)
+  // Pagination (desktop table view)
   currentPage = signal<number>(1);
   readonly pageSize = PAGE_SIZE;
 
-  // Conto attualmente selezionato (per mostrare il saldo e i dettagli nella card)
+  // Currently selected account (to show balance and details in the card)
   selectedAccount = computed(() => {
     return this.accounts().find(acc => acc.iban === this.selectedIban());
   });
 
-  // 1. Filtro Combinato (Testo + Tipo + Date Range)
+  // 1. Combined Filter (Text + Type + Date Range)
   filteredTransactions = computed(() => {
     let list = this.rawTransactions();
     const query = this.searchQuery().toLowerCase().trim();
@@ -74,19 +74,19 @@ export class TransactionHistoryComponent implements OnInit {
     const start = this.startDate();
     const end = this.endDate();
 
-    // Filtro per testo
+    // Text filter
     if (query) {
       list = list.filter(tx => tx.title.toLowerCase().includes(query));
     }
 
-    // Filtro per tipologia
+    // Type filter
     if (type === 'income') {
       list = list.filter(tx => tx.incoming);
     } else if (type === 'expense') {
       list = list.filter(tx => !tx.incoming);
     }
 
-    // Filtro per data inizio
+    // Start date filter
     if (start) {
       const startTime = new Date(start).setHours(0, 0, 0, 0);
       list = list.filter(tx => {
@@ -95,7 +95,7 @@ export class TransactionHistoryComponent implements OnInit {
       });
     }
 
-    // Filtro per data fine
+    // End date filter
     if (end) {
       const endTime = new Date(end).setHours(23, 59, 59, 999);
       list = list.filter(tx => {
@@ -107,21 +107,21 @@ export class TransactionHistoryComponent implements OnInit {
     return list;
   });
 
-  // 2. Calcolo Entrate
+  // 2. Compute Income
   totalIncomes = computed(() => {
     return this.filteredTransactions()
       .filter(tx => tx.incoming)
       .reduce((sum, tx) => sum + tx.amount, 0);
   });
 
-  // 3. Calcolo Uscite
+  // 3. Compute Expenses
   totalExpenses = computed(() => {
     return this.filteredTransactions()
       .filter(tx => !tx.incoming)
       .reduce((sum, tx) => sum + tx.amount, 0);
   });
 
-  // 4. Transazioni in lavorazione (card "Da Confermare" della vista desktop)
+  // 4. Pending transactions (the "Pending" card in the desktop view)
   pendingTransactions = computed(() => {
     return this.filteredTransactions().filter(tx => this.statusInfo(tx).cls === 'pending');
   });
@@ -130,7 +130,7 @@ export class TransactionHistoryComponent implements OnInit {
     return this.pendingTransactions().reduce((sum, tx) => sum + tx.amount, 0);
   });
 
-  // 5. Raggruppamento per giorno (vista mobile)
+  // 5. Grouping by day (mobile view)
   dayGroups = computed<TransactionGroup[]>(() => {
     const groups: TransactionGroup[] = [];
     for (const tx of this.filteredTransactions()) {
@@ -145,7 +145,7 @@ export class TransactionHistoryComponent implements OnInit {
     return groups;
   });
 
-  // 6. Paginazione (vista tabellare desktop)
+  // 6. Pagination (desktop table view)
   totalPages = computed(() => Math.max(1, Math.ceil(this.filteredTransactions().length / this.pageSize)));
 
   paginatedTransactions = computed(() => {
@@ -179,7 +179,7 @@ export class TransactionHistoryComponent implements OnInit {
       }
     }, { allowSignalWrites: true });
 
-    // Torna a pagina 1 ogni volta che cambia un filtro o il conto attivo
+    // Return to page 1 whenever a filter or the active account changes
     effect(() => {
       this.searchQuery();
       this.selectedType();
@@ -198,7 +198,7 @@ export class TransactionHistoryComponent implements OnInit {
           this.selectedIban.set(data[0].iban);
         }
       },
-      error: (err) => console.error('Errore durante il recupero dei conti:', err)
+      error: (err) => console.error('Error while retrieving accounts:', err)
     });
   }
 
@@ -211,14 +211,14 @@ export class TransactionHistoryComponent implements OnInit {
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('Errore durante il recupero delle transazioni:', err);
+        console.error('Error while retrieving transactions:', err);
         this.isLoading.set(false);
         this.loadError.set(true);
       }
     });
   }
 
-  // Gestione preset data rapida
+  // Quick date preset handling
   setDatePreset(preset: DatePreset): void {
     this.datePreset.set(preset);
     const today = new Date();
@@ -242,7 +242,7 @@ export class TransactionHistoryComponent implements OnInit {
     this.router.navigate(['/transactions', txId, 'details']);
   }
 
-  // Navigazione pagine (vista tabellare desktop)
+  // Page navigation (desktop table view)
   goToPage(page: number): void {
     this.currentPage.set(Math.min(Math.max(1, page), this.totalPages()));
   }
@@ -255,7 +255,7 @@ export class TransactionHistoryComponent implements OnInit {
     this.goToPage(this.currentPage() + 1);
   }
 
-  // Etichetta leggibile per data ("Oggi", "Ieri" o "12 Settembre")
+  // Readable date label ("Today", "Yesterday" or "12 September")
   dateLabel(tx: Transaction): string {
     const d = this.parseTxDate(tx.date);
     const dCompare = new Date(d);
@@ -267,26 +267,26 @@ export class TransactionHistoryComponent implements OnInit {
     const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
 
-    if (dCompare.getTime() === today.getTime()) return 'Oggi';
-    if (dCompare.getTime() === yesterday.getTime()) return 'Ieri';
+    if (dCompare.getTime() === today.getTime()) return 'Today';
+    if (dCompare.getTime() === yesterday.getTime()) return 'Yesterday';
     return `${d.getDate()} ${MONTH_NAMES_IT[d.getMonth()]}`;
   }
 
-  // Stato leggibile della transazione, derivato dal campo reale restituito dal backend
+  // Readable transaction status, derived from the actual field returned by the backend
   statusInfo(tx: Transaction): TransactionStatus {
     const raw = (tx.status || '').toUpperCase();
     if (raw.includes('PEND') || raw.includes('PROCESS')) {
-      return { label: 'In Lavorazione', cls: 'pending' };
+      return { label: 'Processing', cls: 'pending' };
     }
     if (raw.includes('FAIL') || raw.includes('REJECT') || raw.includes('ERROR')) {
-      return { label: 'Fallita', cls: 'failed' };
+      return { label: 'Failed', cls: 'failed' };
     }
-    return { label: 'Completata', cls: 'completed' };
+    return { label: 'Completed', cls: 'completed' };
   }
 
-  // Colore dell'avatar icona, deterministico in base al titolo della transazione
-  // (usa il titolo e non incoming/icon perché questi ultimi hanno solo 2 valori possibili
-  // e produrrebbero sempre lo stesso colore per tutte le entrate o tutte le uscite)
+  // Icon avatar color, deterministic based on the transaction title
+  // (uses the title rather than incoming/icon because those only have 2 possible values
+  // and would always produce the same color for all income or all expenses)
   iconBgClass(tx: Transaction): string {
     const key = tx.title || '';
     let hash = 0;
@@ -296,17 +296,17 @@ export class TransactionHistoryComponent implements OnInit {
     return ICON_PALETTE[hash];
   }
 
-  // Maschera l'IBAN mostrando solo le ultime 4 cifre
+  // Masks the IBAN showing only the last 4 digits
   maskIban(iban: string | undefined): string {
     if (!iban) return '';
     const clean = iban.replace(/\s+/g, '');
     return '**** ' + clean.slice(-4);
   }
 
-  // Esporta le transazioni attualmente filtrate in formato CSV
+  // Exports the currently filtered transactions in CSV format
   exportCsv(): void {
     const rows = this.filteredTransactions();
-    const header = ['Data', 'Descrizione', 'Categoria', 'Stato', 'Importo'];
+    const header = ['Date', 'Description', 'Category', 'Status', 'Amount'];
     const lines = [header.join(';')];
 
     for (const tx of rows) {
@@ -320,12 +320,12 @@ export class TransactionHistoryComponent implements OnInit {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `movimenti-${this.selectedIban() || 'conto'}.csv`;
+    link.download = `transactions-${this.selectedIban() || 'account'}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   }
 
-  // Helper interno per convertire la stringa data 'GG/MM/AAAA' in Date
+  // Internal helper to convert a 'DD/MM/YYYY' date string into a Date
   private parseTxDate(dateStr: string): Date {
     const parts = dateStr.split('/');
     if (parts.length === 3) {

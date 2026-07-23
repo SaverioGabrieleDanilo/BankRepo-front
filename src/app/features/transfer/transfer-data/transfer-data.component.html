@@ -1,6 +1,6 @@
 <main class="main-content">
 
-  <!-- Intestazione Pagina (solo desktop) -->
+  <!-- Page heading (desktop only) -->
   <header class="page-heading">
     <h1>Transfer Funds</h1>
     <p>Securely move money between your accounts or to a third party.</p>
@@ -13,7 +13,7 @@
       } @else {
       <form class="transfer-form" (submit)="$event.preventDefault()">
 
-        <!-- Source Account: Selettore coerente con lo stile dei Bento Box -->
+        <!-- Source Account: Selector consistent with the Bento Box style -->
         <div class="form-field">
           <label>Source Account</label>
 
@@ -34,7 +34,7 @@
             </div>
           </div>
 
-          <!-- Saldo spostato allineato a destra sotto la card -->
+          <!-- Balance moved to align right below the card -->
           @if (account()) {
           <div class="account-balance-helper">
             Available: <span class="highlight-text">€ {{ account()?.saldoDisponibile | number:'1.2-2' }}</span>
@@ -42,12 +42,12 @@
           }
         </div>
 
-        <!-- 1. Componente Destinatario -->
+        <!-- 1. Recipient Component -->
         <app-recipient-selector [(isInternal)]="isInternalTransfer" [(recipientName)]="recipientName"
           [(recipientIban)]="recipientIban" [(reason)]="reason" [internalAccounts]="internalAccounts()"
           [externalContacts]="externalContacts()" [sourceAccountIban]="account()?.iban">
         </app-recipient-selector>
-        <!-- 2. Componente Importo -->
+        <!-- 2. Amount Component -->
         <app-amount-input [(amount)]="amount">
         </app-amount-input>
 
@@ -58,14 +58,14 @@
             placeholder="e.g. Invoice #2024-05 Rent" rows="2"></textarea>
         </div>
 
-        <!-- 3. Componente Opzioni Avanzate -->
+        <!-- 3. Advanced Options Component -->
         <app-advanced-options [disabled]="isInternalTransfer()">
         </app-advanced-options>
 
         <!-- Action -->
         <div class="actions-stack">
           <button type="button" class="btn btn-primary" (click)="proceedToSummary()" [disabled]="!isFormValid()">
-            Continua al Riepilogo
+            Continue to Summary
           </button>
         </div>
 
@@ -84,11 +84,14 @@
       </div>
     </div>
 
-    <!-- Sidebar (solo desktop) -->
+    <!-- Sidebar (desktop only) -->
     @if (!isLoading()) {
     <aside class="transfer-sidebar">
       <div class="sidebar-card">
-        <h3 class="sidebar-card__title">Recent Recipients</h3>
+        <div class="sidebar-card__header">
+          <h3 class="sidebar-card__title">Recent Recipients</h3>
+          <a class="sidebar-card__link" routerLink="/customer/contacts">Address Book</a>
+        </div>
         <div class="recent-recipients-list">
           @for (contact of externalContacts(); track contact.iban) {
           <button type="button" class="recipient-chip" (click)="fillRecipient(contact)">
@@ -98,6 +101,10 @@
               <span class="recipient-chip__iban">{{ maskIban(contact.iban) }}</span>
             </span>
           </button>
+          } @empty {
+          <p class="recent-recipients-empty">
+            No saved recipients. <a routerLink="/customer/contacts">Add one</a>.
+          </p>
           }
         </div>
       </div>
@@ -126,13 +133,13 @@
   </div>
 </main>
 
-<!-- BOTTOM SHEET: Copiata e fusa dall'approccio del tuo account-details -->
-<!-- BOTTOM SHEET: Aggiornato per disabilitare conti in conflitto -->
+<!-- BOTTOM SHEET: Copied and merged from the account-details approach -->
+<!-- BOTTOM SHEET: Updated to disable conflicting accounts -->
 @if (isSelectorOpen()) {
 <div class="bottom-sheet-backdrop" (click)="isSelectorOpen.set(false)">
   <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <h3 class="sheet-title">Seleziona Conto</h3>
+    <h3 class="sheet-title">Select Account</h3>
 
     <div class="sheet-list">
       @for (acc of accounts(); track acc.id) {
@@ -144,9 +151,9 @@
           <span class="sheet-item-name">{{ acc.tipoConto }}</span>
           <span class="sheet-item-iban">{{ acc.iban }}</span>
 
-          <!-- Badge informativo se il conto è bloccato perché già scelto come destinatario -->
+          <!-- Info badge if the account is locked because it's already chosen as the recipient -->
           @if (isAccountSelectedAsDestination(acc)) {
-          <span class="sheet-item-badge">Destinatario selezionato</span>
+          <span class="sheet-item-badge">Recipient selected</span>
           }
         </div>
 

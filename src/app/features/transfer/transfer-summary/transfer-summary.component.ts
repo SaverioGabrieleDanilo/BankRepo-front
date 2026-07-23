@@ -7,7 +7,7 @@ import { TransactionService } from '../../../core/services/transaction.service';
 @Component({
   selector: 'app-transfer-summary',
   standalone: true,
-  // Importiamo DatePipe e CurrencyPipe per formattare dati e valuta nell'HTML
+  // Import DatePipe and CurrencyPipe to format dates and currency in the HTML
   imports: [CommonModule, CurrencyPipe, DatePipe],
   templateUrl: './transfer-summary.component.html',
   styleUrls: ['./transfer-summary.component.scss']
@@ -23,10 +23,10 @@ export class TransferSummaryPage {
   isProcessing = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
 
-  // Impostiamo la data di oggi per il riepilogo
+  // Set today's date for the summary
   executionDate = new Date();
 
-  // Saldo previsto dopo l'esecuzione del bonifico (card "Post-Transfer Outlook" desktop)
+  // Projected balance after the transfer is executed (desktop "Post-Transfer Outlook" card)
   projectedBalance = computed(() => {
     const data = this.transferData();
     if (!data) return 0;
@@ -59,14 +59,14 @@ export class TransferSummaryPage {
     call.subscribe({
       next: () => {
         this.isProcessing.set(false);
-        // Non cancelliamo transferState qui: transfer-success.component.ts
-        // legge ancora questi dati per mostrare la ricevuta, e li cancella
-        // lui stesso quando l'utente torna alla dashboard.
+        // We don't clear transferState here: transfer-success.component.ts
+        // still reads this data to show the receipt, and clears it
+        // itself when the user returns to the dashboard.
         this.router.navigate(['/transfer/success']);
       },
       error: (err) => {
         this.isProcessing.set(false);
-        this.errorMessage.set(err?.error?.message ?? 'Operazione non riuscita. Riprova.');
+        this.errorMessage.set(err?.error?.message ?? 'The operation failed. Please try again.');
       },
     });
   }

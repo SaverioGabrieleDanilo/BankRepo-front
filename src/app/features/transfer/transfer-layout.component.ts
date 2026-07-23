@@ -7,15 +7,15 @@ import {TransferStateService} from "./services/transfer-state.service";
   selector: 'app-transfer-page',
   standalone: true,
   imports: [RouterOutlet],
-  providers: [TransferStateService], // Forniamo il servizio solo a questo componente e ai suoi figli
-  // Il servizio viene creato quando si carica questa pagina
-  // e condiviso automaticamente con i 3 step figli
+  providers: [TransferStateService], // Provide the service only to this component and its children
+  // The service is created when this page loads
+  // and shared automatically with the 3 child steps
   template: `
     <div class="wizard-container">
-      <!-- Qui potresti mettere una barra di step visiva -->
-      
-      <!-- Qui Angular inietterà i componenti dati/riepilogo/eseguito -->
-      <router-outlet></router-outlet> 
+      <!-- A visual step bar could go here -->
+
+      <!-- Angular will inject the data/summary/success components here -->
+      <router-outlet></router-outlet>
     </div>
   `
 })

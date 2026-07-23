@@ -1,86 +1,174 @@
 @use 'tokens' as t;
-// @use 'breakpoints' as bp;
+@use 'breakpoints' as bp;
 
-// --- APP BAR TOP NAVIGATION ---
-.reg-header {
-    background-color: t.$surface;
-    border-bottom: 1px solid t.$outline-variant;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+// --- LAYOUT A DUE COLONNE ---
+.reg-layout {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 0 t.$margin-mobile;
-    height: 64px;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
 
-    &__back {
+    @include bp.respond-to('md') {
+        flex-direction: row;
+    }
+}
+
+// --- COLONNA VISUAL (SOLO DESKTOP) ---
+.reg-visual {
+    display: none;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background-color: t.$primary-container;
+    background-image: radial-gradient(rgba(t.$on-primary, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+
+    @include bp.respond-to('md') {
+        display: flex;
+        width: 50%;
+    }
+
+    &__watermark {
+        position: absolute;
+        right: -48px;
+        bottom: -48px;
+        font-size: 320px;
+        line-height: 1;
+        color: rgba(t.$on-primary, 0.06);
+        pointer-events: none;
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 100%;
+        padding: 48px;
+        color: t.$on-primary;
+    }
+
+    &__brand {
+        font-size: t.$font-headline-lg;
+        font-weight: 700;
+        color: t.$primary-fixed;
+        margin-bottom: 16px;
+    }
+
+    &__tagline {
+        font-size: t.$font-title-lg;
+        max-width: 320px;
+        color: t.$secondary-fixed;
+    }
+
+    &__security {
         display: flex;
         align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: transform 0.1s ease;
+        gap: 8px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: t.$font-label-lg;
+        color: t.$tertiary-fixed;
 
-        &:active {
-            transform: scale(0.95);
-        }
-
-        &-icon {
-            color: t.$primary;
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
         }
     }
 
+    &__security-text {
+        font-size: t.$font-body-md;
+        max-width: 360px;
+        color: t.$primary-fixed-dim;
+    }
+}
+
+// --- COLONNA FORM ---
+.reg-panel {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: t.$surface-container-lowest;
+    overflow-y: auto;
+
+    @include bp.respond-to('md') {
+        width: 50%;
+    }
+}
+
+// --- APP BAR MOBILE ---
+.reg-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 t.$margin-mobile;
+    height: 64px;
+    border-bottom: 1px solid t.$outline-variant;
+    background-color: t.$surface-container-lowest;
+
+    @include bp.respond-to('md') {
+        display: none;
+    }
+
     &__title {
-        font-size: t.$font-headline-md;
+        font-size: t.$font-title-md;
         font-weight: 700;
         color: t.$primary;
         margin: 0;
     }
 
-    &__spacer {
-        width: 40px;
+    &__close {
+        color: t.$on-surface-variant;
+        cursor: pointer;
+        transition: transform 0.1s ease;
+
+        &:active {
+            transform: scale(0.9);
+        }
     }
 }
 
 // --- CONTENITORE CENTRALE PRINCIPALE ---
 .reg-main {
+    flex: 1;
     width: 100%;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 32px t.$margin-mobile;
-    min-height: calc(100vh - 64px);
+    max-width: 448px;
+    margin: 0 auto;
+    padding: 48px t.$margin-mobile;
     display: flex;
     flex-direction: column;
-}
+    justify-content: center;
 
-// --- HERO BANNER IMAGE ---
-.reg-hero {
-    margin-bottom: 32px;
-    border-radius: 12px;
-    overflow: hidden;
-    height: 160px;
-    position: relative;
-    background-color: t.$surface-container-lowest;
-    border: 1px solid rgba(t.$outline-variant, 0.4);
-
-    &__image {
-        width: 100%;
-        height: 100%;
-        background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKahfyKNAg21MmvVIesPtyIpEjLjpsPREzx9Fz4Qx46NiRp7k8MjuxIqqRK48hK2SK2bzUT6RCxYzlTpseZwS22TyMngkJfUYKtgQHZSoZ_9uzjT3jfsgUAKQrPJDV56bp8SVuaPFn9V-kuLEXRURSMb3Q-gFLrfgQwNapRAErsg7jqxVz2JEGXZv5DlwNRv-x1cyAu5TfDOOLo3XqKRqo07HLa3tONwTINXS97Pgx2QLxtv9ueGQ9Exx-myLD4UIEBtDJivLWOqg');
-        background-size: cover;
-        background-position: center;
-    }
-
-    &__overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.2), transparent);
+    @include bp.respond-to('md') {
+        padding: 48px;
     }
 }
 
+// --- BADGE SICUREZZA MOBILE ---
+.reg-mobile-security {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid t.$outline-variant;
+    color: t.$outline;
+    font-size: t.$font-label-md;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 1;
+    }
+
+    @include bp.respond-to('md') {
+        display: none;
+    }
+}
 
 .btn-outline {
     width: 100%;
@@ -98,34 +186,31 @@
     }
 }
 
-// --- SECURE TRUST FOOTER ---
+// --- FOOTER LEGALE ---
 .reg-footer {
-    margin-top: 48px;
-    padding: 24px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
     text-align: center;
-    border-top: 1px solid t.$outline-variant;
 
-    &__security {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        color: t.$on-surface-variant;
+    @include bp.respond-to('md') {
+        justify-content: flex-start;
+    }
+
+    &__link {
         font-size: t.$font-label-md;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 8px;
+        color: t.$on-surface-variant;
+        transition: color 0.2s ease;
 
-        span {
-            font-size: 18px;
-            font-variation-settings: 'FILL' 1;
+        &:hover {
+            color: t.$primary;
         }
     }
 
-    &__text {
-        font-size: t.$font-label-md;
-        color: rgba(t.$on-surface-variant, 0.7);
-        line-height: 1.5;
+    &__dot {
+        color: t.$outline-variant;
     }
 }
 

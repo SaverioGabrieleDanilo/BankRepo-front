@@ -1,5 +1,5 @@
-// Rispecchia TransactionResponse del backend: non espone un flag "incoming" o
-// payer/payee diretto, va derivato lato client da type + fee (vedi
+// Mirrors the backend's TransactionResponse: it doesn't expose an "incoming"
+// flag or direct payer/payee, it must be derived client-side from type + fee (see
 // TransferService.sortAndMapTransactions).
 export interface ApiTransaction {
   transactionId: number;
@@ -14,7 +14,7 @@ export interface ApiTransaction {
 export interface Transaction {
   id: number;
   title: string;
-  category: 'Entrate' | 'Uscite' | 'Investimenti';
+  category: 'Income' | 'Expenses' | 'Investments';
   date: string;
   tags: string;
   amount: number;
@@ -24,9 +24,9 @@ export interface Transaction {
 }
 
 export interface TransferFormData {
-  source: string;              // Es. "Conto Corrente Premium"
-  sourceIban: string;          // L'IBAN reale del mittente
-  isInternalTransfer: boolean; // Giroconto vs Bonifico esterno
+  source: string;              // E.g. "Conto Corrente Premium"
+  sourceIban: string;          // The sender's real IBAN
+  isInternalTransfer: boolean; // Internal transfer vs external transfer
   recipientName: string;
   recipientIban: string;
   amount: number | null;

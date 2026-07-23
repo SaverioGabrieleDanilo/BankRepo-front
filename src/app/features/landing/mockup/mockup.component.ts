@@ -4,6 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-mockup',
   imports: [],
   templateUrl: './mockup.component.html',
-  styleUrl: './mockup.component.scss',
+  styleUrls: ['./mockup.component.scss'],
 })
 export class Mockup {}

@@ -16,9 +16,9 @@ export interface Customer {
   initials: string;
   customerCode: string;
   status: CustomerStatus;
-  // Dati aggiuntivi per "View Profile": arrivano gia' con GET /api/users, nessuna
-  // chiamata dedicata — GET /api/users/{id} oggi risponde 403 a un EMPLOYEE che
-  // non sia anche proprietario o ADMIN, quindi una fetch singola fallirebbe.
+  // Additional data for "View Profile": already comes with GET /api/users, no
+  // dedicated call needed — GET /api/users/{id} currently returns 403 for an EMPLOYEE
+  // that isn't also the owner or an ADMIN, so a single fetch would fail.
   username: string;
   email: string;
   dateOfBirth: string;
@@ -26,10 +26,10 @@ export interface Customer {
 }
 
 export const STATUS_FILTER_LABELS: Record<CustomerStatusFilter, string> = {
-  all: 'Tutti',
-  active: 'Attivi',
-  pending: 'In attesa',
-  blocked: 'Bloccati',
+  all: 'All',
+  active: 'Active',
+  pending: 'Pending',
+  blocked: 'Blocked',
 };
 
 function toCustomerStatus(user: UserResponse): CustomerStatus {
@@ -55,10 +55,10 @@ export class EmployeeUsersPage implements OnInit {
     return initialsOf(`${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim() || profile.username || '');
   });
 
-  // Il backend non espone un endpoint di statistiche aggregate: totalUsers
-  // arriva dal campo totalElements della pagina (conteggio reale su tutti
-  // gli utenti), mentre pending/blocked sono calcolati sulla pagina caricata
-  // (accurati solo se tutti gli utenti rientrano in una pagina).
+  // The backend doesn't expose an aggregate statistics endpoint: totalUsers
+  // comes from the page's totalElements field (a real count across all
+  // users), while pending/blocked are computed on the loaded page
+  // (accurate only if all users fit within a single page).
   totalUsers = signal(0);
   pendingCount = signal(0);
   blockedCount = signal(0);
@@ -106,7 +106,7 @@ export class EmployeeUsersPage implements OnInit {
       },
       error: () => {
         this.isLoading.set(false);
-        this.loadError.set('Impossibile caricare l\'elenco utenti. Riprova più tardi.');
+        this.loadError.set('Unable to load the user list. Please try again later.');
       },
     });
   }

@@ -13,7 +13,7 @@ const PAGE_SIZE = 10;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
   templateUrl: './admin-users.component.html',
-  styleUrl: './admin-users.component.scss',
+  styleUrls: ['./admin-users.component.scss'],
 })
 export class AdminUsersPage implements OnInit {
   private readonly userService = inject(UserService);
@@ -31,9 +31,9 @@ export class AdminUsersPage implements OnInit {
   statusFilter = signal<StatusFilter>('ALL');
   openMenuId = signal<number | null>(null);
 
-  // Il filtro per stato è applicato server-side (vedi load()) così la paginazione
-  // resta corretta; qui filtriamo solo per il termine di ricerca, sulla pagina già
-  // caricata. L'ordine (stato poi nome) arriva già corretto dal backend.
+  // Status filter is applied server-side (see load()) so pagination
+  // stays correct; we only filter by search term on the already-loaded page.
+  // Order (status then name) comes correct from backend.
   filteredUsers = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     if (!term) return this.users();
@@ -77,9 +77,9 @@ export class AdminUsersPage implements OnInit {
   ];
 
   readonly statusOptions: { label: string; value: UserStatus }[] = [
-    { label: 'Attiva', value: 'ACTIVE' },
-    { label: 'Sospendi', value: 'SUSPENDED' },
-    { label: 'Chiudi', value: 'CLOSED' },
+    { label: 'Activate', value: 'ACTIVE' },
+    { label: 'Suspend', value: 'SUSPENDED' },
+    { label: 'Close', value: 'CLOSED' },
   ];
 
   ngOnInit(): void {
@@ -101,7 +101,7 @@ export class AdminUsersPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Impossibile caricare gli utenti. Riprova più tardi.');
+        this.loadError.set('Unable to load users. Please try again later.');
         this.loading.set(false);
       },
     });
@@ -150,7 +150,7 @@ export class AdminUsersPage implements OnInit {
         this.load();
       },
       error: () => {
-        this.actionError.set(`Impossibile aggiornare lo stato di ${user.username}.`);
+        this.actionError.set(`Unable to update the status of ${user.username}.`);
       },
     });
   }
@@ -168,6 +168,6 @@ export class AdminUsersPage implements OnInit {
   }
 
   onAddUser(): void {
-    console.log('Creazione nuovo utente da admin: non ancora implementata.');
+    console.log('New user creation from admin: not yet implemented.');
   }
 }

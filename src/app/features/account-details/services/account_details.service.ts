@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 
-// --- INTERFACCE ---
+// --- INTERFACES ---
 export interface Conto {
   id: number;
   tipoConto: string;      // es. 'Conto Corrente Premium'
@@ -13,16 +13,16 @@ export interface Conto {
   interessiMaturati: number;
 }
 
-// L'interfaccia di ciò che usa il tuo componente
+// The interface your component consumes
 export interface Transaction {
   id: number;
   title: string;
-  category: 'Entrate' | 'Uscite' | 'Investimenti';
+  category: 'Income' | 'Expenses' | 'Investments';
   date: string;
   tags: string;
   amount: number;
   icon: string;
-  incoming: boolean; // <--- AGGIUNTO: Necessario per il template HTML
+  incoming: boolean; // <--- ADDED: Required by the HTML template
 }
 
 interface ApiConto {
@@ -33,7 +33,7 @@ interface ApiConto {
   statusName: string;
 }
 
-// POST /api/bank-accounts/opening ritorna un BankAccountResponse (campo "status", non "statusName")
+// POST /api/bank-accounts/opening returns a BankAccountResponse ("status" field, not "statusName")
 interface ApiOpenedConto {
   id: number;
   iban: string;
@@ -42,7 +42,7 @@ interface ApiOpenedConto {
   status: string;
 }
 
-// GET /api/bank-accounts/{id}/transactions ritorna una Page<TransactionAdminResponse>
+// GET /api/bank-accounts/{id}/transactions returns a Page<TransactionAdminResponse>
 interface ApiPage<T> {
   content: T[];
 }
@@ -72,6 +72,13 @@ export interface AccountLimits {
   monthlyTransferLimit: number;
   dailyWithdrawalUsed: number;
   monthlyTransferUsed: number;
+  updatedAt?: string;
+}
+
+export interface UpdateAccountLimitsRequest {
+  dailyWithdrawalLimit: number;
+  singleTransactionLimit: number;
+  monthlyTransferLimit: number;
 }
 
 // --- SERVICE ---
@@ -109,9 +116,9 @@ export class AccountDetailsService {
     );
   }
 
-  // Il backend non identifica le transazioni per IBAN ma per id del conto:
-  // GET /api/bank-accounts/{id}/transactions. ownIban serve solo lato client per
-  // capire se una transazione e' entrata o uscita rispetto a QUESTO conto.
+  // The backend doesn't identify transactions by IBAN but by account id:
+  // GET /api/bank-accounts/{id}/transactions. ownIban is only used client-side to
+  // figure out whether a transaction is incoming or outgoing relative to THIS account.
   getUserTransfers(accountId: number, ownIban: string): Observable<Transaction[]> {
     return this.http.get<ApiPage<ApiAccountTransaction>>(
       `${this.baseUrl}/bank-accounts/${accountId}/transactions`,
@@ -122,7 +129,7 @@ export class AccountDetailsService {
         return {
           id: item.id,
           title: item.description?.trim() || item.type,
-          category: incoming ? 'Entrate' : 'Uscite',
+          category: incoming ? 'Income' : 'Expenses',
           date: new Date(item.transactionDate).toLocaleDateString('it-IT'),
           tags: item.type,
           amount: incoming ? Math.abs(item.amount) : -Math.abs(item.amount),
@@ -135,5 +142,11 @@ export class AccountDetailsService {
 
   getLimits(accountId: number): Observable<AccountLimits> {
     return this.http.get<AccountLimits>(`${this.baseUrl}/bank-accounts/${accountId}/limits`);
+  }
+
+  // Self-service: the backend allows the CUSTOMER to modify the limits
+  // only for their own account (ownership check on the server side).
+  updateLimits(accountId: number, request: UpdateAccountLimitsRequest): Observable<AccountLimits> {
+    return this.http.put<AccountLimits>(`${this.baseUrl}/bank-accounts/${accountId}/limits`, request);
   }
 }

@@ -1,7 +1,7 @@
 <div class="account-card" [class.account-card--highlighted]="highlighted()">
     <div class="account-card__header">
         <div class="account-card__info">
-            <!-- La classe cambia dinamicamente in base al tipo di conto -->
+            <!-- The class changes dynamically based on the account type -->
             <div class="account-card__icon" [class]="'account-card__icon--' + account().type">
                 <span class="material-symbols-outlined">
                     {{ account().type === 'savings' ? 'savings' : 'payments' }}
@@ -9,7 +9,7 @@
             </div>
             <div>
                 <p class="account-card__name">{{ account().name }}</p>
-                <!-- Utilizziamo l'IBAN protetto tramite il computed signal -->
+                <!-- We use the masked IBAN via the computed signal -->
                 <p class="account-card__iban">{{ maskedIban() }}</p>
             </div>
         </div>

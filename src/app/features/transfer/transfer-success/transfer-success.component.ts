@@ -1,5 +1,5 @@
 import { Component, ElementRef, ViewChild, AfterViewInit, HostListener, signal, computed, inject } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Include DatePipe e DecimalPipe
+import { CommonModule } from '@angular/common'; // Includes DatePipe and DecimalPipe
 import { Router } from '@angular/router';
 import { TransferStateService } from '../services/transfer-state.service';
 
@@ -13,24 +13,24 @@ import { TransferStateService } from '../services/transfer-state.service';
 export class TransferSuccessPage implements AfterViewInit {
   // --- INJECTIONS ---
   private router = inject(Router);
-  private transferState = inject(TransferStateService); // Iniettiamo il service condiviso
+  private transferState = inject(TransferStateService); // Inject the shared service
 
   @ViewChild('confettiCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
   
   // Visual state
   isCopied = signal<boolean>(false);
 
-  // --- DATI DINAMICI DELLA TRANSAZIONE ---
-  // Sostituiamo i dati statici con un computed basato sullo stato del servizio
+  // --- DYNAMIC TRANSACTION DATA ---
+  // Replace static data with a computed based on the service state
   transactionData = computed(() => {
     const data = this.transferState.transferData();
-    
-    // Fallback nel caso in cui i dati non ci siano
-    if (!data) return null; 
+
+    // Fallback in case the data is missing
+    if (!data) return null;
 
     return {
       amount: data.amount,
-      date: new Date(), // Data di esecuzione attuale
+      date: new Date(), // Current execution date
       reference: 'TRX-' + Math.random().toString(36).substring(2, 10).toUpperCase(),
       recipientName: data.recipientName,
       recipientIban: data.recipientIban || 'Internal Account',
@@ -54,21 +54,21 @@ export class TransferSuccessPage implements AfterViewInit {
   }
 
   downloadReceipt() {
-    console.log('Avvio download PDF per:', this.transactionData()?.reference);
-    // Logica scaricamento ricevuta
+    console.log('Starting PDF download for:', this.transactionData()?.reference);
+    // Receipt download logic
   }
 
   goToDashboard() {
-    // 1. Puliamo i dati del bonifico per sicurezza e per i bonifici futuri
+    // 1. Clear the transfer data for security and for future transfers
     this.transferState.clearData();
-    
-    // 2. Navighiamo effettivamente alla dashboard
+
+    // 2. Actually navigate to the dashboard
     this.router.navigate(['/dashboard']);
-    console.log('Navigo alla Dashboard e cancello i dati del bonifico');
+    console.log('Navigating to Dashboard and clearing transfer data');
   }
 
   // --- CONFETTI LOGIC (Micro-Interaction) ---
-  // Mantenuta esattamente identica: è scritta molto bene.
+  // Kept exactly as-is: it's written very well.
 
   private ctx: CanvasRenderingContext2D | null = null;
   private particles: any[] = [];
@@ -80,7 +80,7 @@ export class TransferSuccessPage implements AfterViewInit {
       this.ctx = canvas.getContext('2d');
       this.resizeCanvas();
       
-      // Avvia l'animazione con un leggero ritardo per fluidità
+      // Start the animation with a slight delay for smoothness
       setTimeout(() => {
         this.createConfetti();
         this.animateConfetti();
@@ -139,7 +139,7 @@ export class TransferSuccessPage implements AfterViewInit {
       }
     }
 
-    // Ferma il loop quando tutte le particelle sono svanite
+    // Stop the loop once all particles have faded out
     if (activeParticles) {
       this.animationFrameId = requestAnimationFrame(this.animateConfetti);
     }

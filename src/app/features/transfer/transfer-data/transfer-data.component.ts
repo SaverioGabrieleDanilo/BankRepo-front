@@ -1,10 +1,11 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TransferStateService, TransferData, Conto } from '../services/transfer-state.service';
+import { ContactService } from '../../../core/services/contact.service';
 
-// --- IMPORT DEI SOTTO-COMPONENTI E INTERFACCE ---
+// --- SUB-COMPONENT AND INTERFACE IMPORTS ---
 import { RecipientSelector, Contact } from './recipient-selector/recipient-selector.component';
 import { AmountInputComponent } from './amount-input/amount-input.component';
 import { AdvancedOptionsComponent } from './advanced-options/advanced-options.component';
@@ -16,6 +17,7 @@ import { TransferSkeleton } from '../transfer-skeleton/transfer-skeleton.compone
   imports: [
     CommonModule,
     FormsModule,
+    RouterLink,
     RecipientSelector,
     AmountInputComponent,
     AdvancedOptionsComponent,
@@ -26,34 +28,35 @@ import { TransferSkeleton } from '../transfer-skeleton/transfer-skeleton.compone
 })
 export class TransferDataPage implements OnInit {
   private transferStateService = inject(TransferStateService);
+  private contactService = inject(ContactService);
   private router = inject(Router);
 
-  // --- STATO CONTI ---
+  // --- ACCOUNT STATE ---
   accounts = signal<Conto[]>([]);
-  account = signal<Conto | null>(null); // Il conto attualmente selezionato
+  account = signal<Conto | null>(null); // The currently selected account
   isLoading = signal<boolean>(true);
   isSelectorOpen = signal<boolean>(false);
 
-  // --- STATO DEL FORM ---
+  // --- FORM STATE ---
   isInternalTransfer = signal<boolean>(false);
   recipientName = signal<string>('');
   recipientIban = signal<string>('');
   amount = signal<number | null>(null);
   reason = signal<string>('');
 
-  // Conti interni disponibili come destinazione di un giroconto: tutti i
-  // conti dell'utente tranne quello di addebito selezionato.
+  // Internal accounts available as the destination of an internal transfer: all of the
+  // user's accounts except the selected debit account.
   internalAccounts = computed<Contact[]>(() =>
     this.accounts()
       .filter((acc) => acc.id !== this.account()?.id)
       .map((acc) => ({ name: acc.tipoConto, iban: acc.iban }))
   );
 
-  // Nessuna rubrica contatti esterni esiste sul backend: l'IBAN esterno va
-  // inserito manualmente (il campo di input lo supporta gia').
+  // User's beneficiary address book (see /customer/contacts), used as
+  // quick suggestions for external transfers.
   externalContacts = signal<Contact[]>([]);
 
-  // --- VALIDAZIONE ---
+  // --- VALIDATION ---
   // isFormValid = computed(() => {
   //   const name = this.recipientName().trim();
   //   const iban = this.recipientIban().replace(/\s/g, '').toUpperCase();
@@ -69,13 +72,13 @@ export class TransferDataPage implements OnInit {
   // });
   isFormValid = computed(() => {
     const name = this.recipientName().trim();
-    const iban = this.recipientIban(); // La pulizia degli spazi la facciamo nel validatore
+    const iban = this.recipientIban(); // Whitespace is stripped inside the validator
     const currentAmount = this.amount();
     const activeAccount = this.account();
 
     const isNameValid = name.length >= 2;
-    // Chiamiamo il nostro nuovo metodo di validazione completa
-    const isIbanValid = this.validateItalianIban(iban); 
+    // Call our new full validation method
+    const isIbanValid = this.validateItalianIban(iban);
     const maxBalance = activeAccount ? activeAccount.saldoDisponibile : 0;
     const isAmountValid = currentAmount !== null && currentAmount > 0 && currentAmount <= maxBalance;
 
@@ -83,55 +86,55 @@ export class TransferDataPage implements OnInit {
   });
 
   /**
-   * Valida sia la sintassi dell'IBAN italiano sia l'algoritmo Modulo 97.
+   * Validates both the Italian IBAN syntax and the Modulo 97 algorithm.
    */
   private validateItalianIban(iban: string): boolean {
     if (!iban) return false;
 
-    // Rimuoviamo spazi e portiamo in maiuscolo
+    // Strip whitespace and uppercase
     const cleanIban = iban.replace(/\s/g, '').toUpperCase();
 
-    // 1. Controllo Regex Sintattico (IT + 2 cifre + 1 lett. + 10 cifre + 12 alfanum.)
+    // 1. Syntax regex check (IT + 2 digits + 1 letter + 10 digits + 12 alphanumeric)
     const regex = /^IT\d{2}[A-Z]\d{10}[A-Z0-9]{12}$/;
     if (!regex.test(cleanIban)) {
       return false;
     }
 
-    // 2. Controllo Algoritmo Modulo 97
-    // Spostiamo i primi 4 caratteri in fondo
+    // 2. Modulo 97 algorithm check
+    // Move the first 4 characters to the end
     const rearranged = cleanIban.substring(4) + cleanIban.substring(0, 4);
     let numericString = '';
 
-    // Convertiamo le lettere in numeri (A=10, B=11...)
+    // Convert letters to numbers (A=10, B=11...)
     for (let i = 0; i < rearranged.length; i++) {
       const char = rearranged.charAt(i);
       if (char >= '0' && char <= '9') {
         numericString += char;
       } else {
-        // charCodeAt(0) di 'A' è 65. Quindi: (codice_carattere - 65) + 10
+        // charCodeAt(0) of 'A' is 65. So: (char_code - 65) + 10
         numericString += (char.charCodeAt(0) - 65 + 10).toString();
       }
     }
 
     try {
-      // Usiamo BigInt perché la stringa numerica può superare i 30 caratteri
+      // Use BigInt because the numeric string can exceed 30 characters
       const ibanNumber = BigInt(numericString);
-      // Se il resto diviso 97 è 1, l'IBAN è valido
+      // If the remainder mod 97 is 1, the IBAN is valid
       return ibanNumber % 97n === 1n;
     } catch (e) {
-      // Se fallisce la conversione in BigInt per caratteri imprevisti
+      // If BigInt conversion fails on unexpected characters
       return false;
     }
   }
 
-  // Selezione rapida di un destinatario recente dalla sidebar desktop
+  // Quick selection of a recent recipient from the desktop sidebar
   fillRecipient(contact: Contact): void {
     if (this.isInternalTransfer()) return;
     this.recipientName.set(contact.name);
     this.recipientIban.set(contact.iban);
   }
 
-  // Maschera l'IBAN mostrando solo le ultime 4 cifre (sidebar desktop)
+  // Masks the IBAN showing only the last 4 digits (desktop sidebar)
   maskIban(iban: string): string {
     const clean = (iban || '').replace(/\s+/g, '');
     return '**** ' + clean.slice(-4);
@@ -147,6 +150,16 @@ export class TransferDataPage implements OnInit {
 
   ngOnInit() {
     this.loadTransferData();
+    this.loadContacts();
+  }
+
+  private loadContacts(): void {
+    this.contactService.getContacts().subscribe({
+      next: (contacts) => {
+        this.externalContacts.set(contacts.map((c) => ({ name: `${c.name} ${c.surname}`, iban: c.iban })));
+      },
+      error: () => this.externalContacts.set([]),
+    });
   }
 
   loadTransferData(): void {
@@ -155,18 +168,18 @@ export class TransferDataPage implements OnInit {
       next: (conti) => {
         this.accounts.set(conti);
 
-        const datiSalvati = this.transferStateService.transferData();
-        if (datiSalvati) {
-          // Cerchiamo il conto salvato per IBAN (piu' affidabile dell'id), fallback sul primo disponibile.
-          const matchingAccount = conti.find((c) => datiSalvati.sourceIban && c.iban === datiSalvati.sourceIban)
+        const savedData = this.transferStateService.transferData();
+        if (savedData) {
+          // Look up the saved account by IBAN (more reliable than id), fallback to the first available.
+          const matchingAccount = conti.find((c) => savedData.sourceIban && c.iban === savedData.sourceIban)
             ?? conti[0] ?? null;
           if (matchingAccount) this.selectAccount(matchingAccount);
 
-          this.isInternalTransfer.set(datiSalvati.isInternalTransfer);
-          this.recipientName.set(datiSalvati.recipientName);
-          this.recipientIban.set(datiSalvati.recipientIban);
-          this.amount.set(datiSalvati.amount);
-          this.reason.set(datiSalvati.reason);
+          this.isInternalTransfer.set(savedData.isInternalTransfer);
+          this.recipientName.set(savedData.recipientName);
+          this.recipientIban.set(savedData.recipientIban);
+          this.amount.set(savedData.amount);
+          this.reason.set(savedData.reason);
         } else if (conti.length > 0) {
           this.selectAccount(conti[0]);
         }

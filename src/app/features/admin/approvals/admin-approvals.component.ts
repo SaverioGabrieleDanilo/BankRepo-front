@@ -8,7 +8,7 @@ type BatchAction = '' | 'approve' | 'reject';
 
 const SAMPLE_SIZE = 200;
 const ROWS_PER_PAGE = 10;
-const CSV_HEADER = ['ID', 'Richiedente', 'Username', 'IBAN', 'Saldo', 'Data Richiesta'];
+const CSV_HEADER = ['ID', 'Requester', 'Username', 'IBAN', 'Balance', 'Request Date'];
 
 interface RecentAction {
   name: string;
@@ -20,7 +20,7 @@ interface RecentAction {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
   templateUrl: './admin-approvals.component.html',
-  styleUrl: './admin-approvals.component.scss',
+  styleUrls: ['./admin-approvals.component.scss'],
 })
 export class AdminApprovalsPage implements OnInit {
   private readonly accountService = inject(AccountAdminService);
@@ -94,7 +94,7 @@ export class AdminApprovalsPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Impossibile caricare le richieste di apertura conto. Riprova più tardi.');
+        this.loadError.set('Unable to load account opening requests. Please try again later.');
         this.loading.set(false);
       },
     });
@@ -175,12 +175,12 @@ export class AdminApprovalsPage implements OnInit {
         });
         this.recentActions.update((list) => [{ name: account.ownerFullName, approved }, ...list].slice(0, 5));
         this.showToast(
-          approved ? `Conto di ${account.ownerFullName} approvato.` : `Conto di ${account.ownerFullName} rifiutato.`
+          approved ? `Account for ${account.ownerFullName} approved.` : `Account for ${account.ownerFullName} rejected.`
         );
         this.load();
       },
       error: () => {
-        this.actionError.set(`Impossibile aggiornare la richiesta di ${account.ownerFullName}.`);
+        this.actionError.set(`Unable to update the request of ${account.ownerFullName}.`);
         this.pendingIds.update((ids) => {
           const next = new Set(ids);
           next.delete(account.id);
@@ -217,7 +217,7 @@ export class AdminApprovalsPage implements OnInit {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `richieste_apertura_conto_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `account_opening_requests_${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   }

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 
 export interface PartyInfo {
   firstName: string;
@@ -20,13 +21,13 @@ export interface TransactionDetail {
 @Injectable({
   providedIn: 'root'
 })
-export class TransactionService { // (o la classe del tuo service esistente)
+export class TransactionDetailsService {
 
-  private apiUrl = 'http://localhost:8080/api/transactions'; // Modifica con il tuo url base
+  private baseUrl = `${environment.apiUrl}/transactions`;
 
   constructor(private http: HttpClient) {}
 
   getTransactionDetails(id: string | number): Observable<TransactionDetail> {
-    return this.http.get<TransactionDetail>(`${this.apiUrl}/${id}/details`);
+    return this.http.get<TransactionDetail>(`${this.baseUrl}/${id}/details`);
   }
 }

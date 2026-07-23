@@ -4,21 +4,21 @@
   } @else {
   <div class="bento-grid">
 
-    <!-- Sezione Principale: Saldo e Transazioni -->
+    <!-- Main Section: Balance and Transactions -->
     <section class="main-content">
 
-      <!-- Card Saldo Dinamica (Cliccabile per aprire la modale) -->
+      <!-- Dynamic Balance Card (clickable to open the modal) -->
       @if (accounts().length === 0) {
         <div class="balance-card no-account-card">
           <div class="card-bg-pattern"></div>
           <div class="card-body">
-            <p class="card-label-secondary">Nessun conto attivo</p>
-            <h2 class="card-amount">Richiedi l'apertura del tuo primo conto corrente</h2>
+            <p class="card-label-secondary">No active account</p>
+            <h2 class="card-amount">Request the opening of your first checking account</h2>
             <button
               class="btn btn-primary"
               type="button"
               (click)="openNewAccountModal()">
-              Richiedi Apertura Conto
+              Request Account Opening
             </button>
           </div>
         </div>
@@ -31,7 +31,7 @@
 
             <div class="card-row">
               <div class="card-balance-section">
-                <p class="card-label-secondary">Saldo Disponibile</p>
+                <p class="card-label-secondary">Available Balance</p>
                 <h2 class="card-amount">
                   {{ (account()?.saldoDisponibile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
                 </h2>
@@ -40,13 +40,13 @@
             </div>
             <div class="card-footer-stats">
               <div>
-                <p class="card-label-secondary">Saldo Contabile</p>
+                <p class="card-label-secondary">Accounting Balance</p>
                 <p class="card-stat-value">
                   {{ (account()?.saldoContabile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
                 </p>
               </div>
               <div>
-                <p class="card-label-secondary">Interessi Maturati</p>
+                <p class="card-label-secondary">Accrued Interest</p>
                 <p class="card-stat-value">
                   {{ (account()?.interessiMaturati ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
                 </p>
@@ -56,13 +56,13 @@
         </div>
       }
 
-      <!-- Pannello Transazioni -->
+      <!-- Transactions Panel -->
       <div class="transactions-panel">
         <div class="panel-header">
           <div class="panel-title-container">
-            <h3 class="panel-title">Ultime 10 Transazioni</h3>
+            <h3 class="panel-title">Last 10 Transactions</h3>
             <a class="btn-text" routerLink="/accounts/history">
-              Vedi tutto <span class="material-symbols-outlined text-sm">chevron_right</span>
+              View all <span class="material-symbols-outlined text-sm">chevron_right</span>
             </a>
           </div>
 
@@ -94,33 +94,33 @@
           } @empty {
             <div class="empty-state">
               <span class="material-symbols-outlined empty-icon">info</span>
-              <p class="empty-text">Nessuna transazione trovata.</p>
+              <p class="empty-text">No transactions found.</p>
             </div>
           }
         </div>
       </div>
     </section>
 
-    <!-- Sidebar: Limiti e Azioni -->
+    <!-- Sidebar: Limits and Actions -->
     <aside class="sidebar-content">
 
-      <!-- Card Limiti del Conto -->
+      <!-- Account Limits Card -->
       <div class="limits-card">
         <div class="limits-header">
           <span class="material-symbols-outlined limit-icon-title">speed</span>
-          <h3 class="panel-title">Limiti del Conto</h3>
+          <h3 class="panel-title">Account Limits</h3>
         </div>
 
         @if (isLoadingLimits()) {
           <div class="limits-loading">
             <span class="material-symbols-outlined" style="font-size:20px; color: t.$outline;">hourglass_empty</span>
-            <p class="empty-text">Caricamento limiti...</p>
+            <p class="empty-text">Loading limits...</p>
           </div>
         } @else if (limits(); as lim) {
           <div class="limits-body">
             <div class="limit-progress-group">
               <div class="limit-info-row">
-                <span class="limit-label">Singola Transazione</span>
+                <span class="limit-label">Single Transaction</span>
                 <span class="limit-values">
                   {{ lim.singleTransactionLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
                 </span>
@@ -129,7 +129,7 @@
 
             <div class="limit-progress-group">
               <div class="limit-info-row">
-                <span class="limit-label">Limite Giornaliero</span>
+                <span class="limit-label">Daily Limit</span>
                 <span class="limit-values">
                   {{ lim.dailyWithdrawalUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
                   {{ lim.dailyWithdrawalLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
@@ -142,7 +142,7 @@
 
             <div class="limit-progress-group">
               <div class="limit-info-row">
-                <span class="limit-label">Limite Mensile</span>
+                <span class="limit-label">Monthly Limit</span>
                 <span class="limit-values">
                   {{ lim.monthlyTransferUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
                   {{ lim.monthlyTransferLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
@@ -154,39 +154,44 @@
             </div>
           </div>
 
-          <button class="btn-outline">Modifica Massimali</button>
+          <button
+            class="btn-outline"
+            [routerLink]="['/customer/account-limits']"
+            [queryParams]="{ accountId: account()?.id }">
+            Edit Limits
+          </button>
         } @else {
           <div class="limits-error">
             <span class="material-symbols-outlined">cloud_off</span>
-            <p class="empty-text">Impossibile caricare i limiti.</p>
+            <p class="empty-text">Unable to load limits.</p>
             <button class="limits-error__retry" (click)="loadLimits(account()!.id)">
-              <span class="material-symbols-outlined">refresh</span> Riprova
+              <span class="material-symbols-outlined">refresh</span> Retry
             </button>
           </div>
         }
       </div>
 
-      <!-- Azioni Rapide -->
+      <!-- Quick Actions -->
       <div class="quick-actions-grid">
         <div class="action-tile">
           <span class="material-symbols-outlined tile-icon">download</span>
-          <span class="tile-text">Estratto Conto</span>
+          <span class="tile-text">Account Statement</span>
         </div>
         <div class="action-tile">
           <span class="material-symbols-outlined tile-icon">settings</span>
-          <span class="tile-text">Gestisci</span>
+          <span class="tile-text">Manage</span>
         </div>
         <div class="action-tile" (click)="openNewAccountModal()">
           <span class="material-symbols-outlined tile-icon">add_circle</span>
-          <span class="tile-text">Nuovo Conto</span>
+          <span class="tile-text">New Account</span>
         </div>
       </div>
 
-      <!-- Banner Sicurezza -->
+      <!-- Security Banner -->
       <div class="security-banner">
         <div class="banner-image"></div>
         <div class="banner-overlay">
-          <p class="banner-text">Protezione Nexus Secure attiva 24/7</p>
+          <p class="banner-text">Nexus Secure protection active 24/7</p>
         </div>
       </div>
     </aside>
@@ -195,12 +200,12 @@
   }
 </main>
 
-<!-- BOTTOM SHEET: Modale per cambiare conto -->
+<!-- BOTTOM SHEET: Modal to switch accounts -->
 @if (isModalOpen()) {
   <div class="bottom-sheet-backdrop" (click)="closeModal()">
     <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Seleziona Conto</h3>
+      <h3 class="sheet-title">Select Account</h3>
       
       <div class="sheet-list">
         @for (acc of accounts(); track acc.id) {
@@ -219,15 +224,15 @@
   </div>
 }
 
-<!-- BOTTOM SHEET: Modale per aprire un nuovo conto -->
+<!-- BOTTOM SHEET: Modal to open a new account -->
 @if (isNewAccountModalOpen()) {
   <div class="bottom-sheet-backdrop" (click)="closeNewAccountModal()">
     <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Nuovo Conto Corrente</h3>
+      <h3 class="sheet-title">New Checking Account</h3>
 
       <div class="form-group">
-        <label class="form-label" for="new-account-balance">Saldo iniziale (opzionale)</label>
+        <label class="form-label" for="new-account-balance">Initial balance (optional)</label>
         <input
           #balanceInput
           id="new-account-balance"
@@ -235,7 +240,7 @@
           type="number"
           min="0"
           step="0.01"
-          placeholder="0,00">
+          placeholder="0.00">
       </div>
 
       @if (openAccountError()) {
@@ -244,14 +249,14 @@
 
       <div class="sheet-actions">
         <button class="btn btn-secondary" type="button" (click)="closeNewAccountModal()">
-          Annulla
+          Cancel
         </button>
         <button
           class="btn btn-primary"
           type="button"
           [disabled]="isOpeningAccount()"
           (click)="confirmNewAccount(balanceInput.value)">
-          {{ isOpeningAccount() ? 'Richiesta in corso...' : 'Conferma' }}
+          {{ isOpeningAccount() ? 'Request in progress...' : 'Confirm' }}
         </button>
       </div>
     </div>

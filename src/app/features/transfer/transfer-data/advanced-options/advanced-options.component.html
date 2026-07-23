@@ -1,6 +1,6 @@
 <div class="advanced-options-wrapper" [class.disabled]="disabled()">
   
-  <!-- Pulsante di Toggle -->
+  <!-- Toggle button -->
   <button 
     type="button" 
     class="toggle-advanced-btn" 
@@ -10,22 +10,22 @@
     <span class="material-symbols-outlined icon-spin">
       {{ showAdvanced() ? 'settings_suggest' : 'settings' }}
     </span>
-    <span>Opzioni Avanzate</span>
-    
+    <span>Advanced Options</span>
+
     @if (disabled()) {
-      <span class="giroconto-badge">Non disponibili per giroconto</span>
+      <span class="giroconto-badge">Not available for internal transfers</span>
     }
   </button>
 
-  <!-- Corpo delle opzioni avanzate -->
+  <!-- Advanced options body -->
   @if (showAdvanced()) {
   <div class="advanced-card">
     <div class="form-field">
       <label>Transfer Type</label>
       <div class="input-container">
         <select class="form-control">
-          <option>Bonifico Ordinario (Standard)</option>
-          <option>Bonifico Istantaneo (+€0.50)</option>
+          <option>Ordinary Transfer (Standard)</option>
+          <option>Instant Transfer (+€0.50)</option>
         </select>
         <span class="material-symbols-outlined select-icon">expand_more</span>
       </div>

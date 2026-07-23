@@ -25,7 +25,7 @@ interface AccountData {
 export class AccountPage implements OnInit {
   private accountService = inject(AccountDetailsService);
 
-  // --- SIGNALS DI STATO ---
+  // --- STATE SIGNALS ---
   account = signal<AccountData>({
     name: '',
     iban: '',
@@ -38,9 +38,9 @@ export class AccountPage implements OnInit {
   recentTransactions = signal<Transaction[]>([]);
   isLoading = signal<boolean>(true);
 
-  // Percentuale di utilizzo del limite di prelievo giornaliero (unico dato di
-  // "utilizzo" che il backend espone: non esiste un cumulativo per il limite
-  // di singola transazione, che e' un tetto per-operazione, non un plafond).
+  // Usage percentage of the daily withdrawal limit (the only "usage" data
+  // the backend exposes: there's no cumulative for the single-transaction
+  // limit, which is a per-operation cap, not an allowance).
   dailyWithdrawalUsage = signal(0);
 
   ngOnInit(): void {
@@ -50,16 +50,16 @@ export class AccountPage implements OnInit {
           this.isLoading.set(false);
           return;
         }
-        const primo = conti[0];
+        const firstAccount = conti[0];
         this.account.set({
-          name: primo.tipoConto,
-          iban: primo.iban,
-          availableBalance: primo.saldoDisponibile,
-          accountingBalance: primo.saldoContabile,
-          interestEarned: primo.interessiMaturati
+          name: firstAccount.tipoConto,
+          iban: firstAccount.iban,
+          availableBalance: firstAccount.saldoDisponibile,
+          accountingBalance: firstAccount.saldoContabile,
+          interestEarned: firstAccount.interessiMaturati
         });
-        this.loadLimits(primo.id);
-        this.loadTransactions(primo.id, primo.iban);
+        this.loadLimits(firstAccount.id);
+        this.loadTransactions(firstAccount.id, firstAccount.iban);
       },
       error: () => this.isLoading.set(false)
     });
@@ -87,19 +87,19 @@ export class AccountPage implements OnInit {
     });
   }
 
-  // --- AZIONI ---
+  // --- ACTIONS ---
   onBack(): void {
     window.history.back();
   }
 
   editLimits(): void {
-    // Nessuna schermata self-service di modifica massimali esiste ancora
-    // lato cliente (employee-account-limits e' un tool per operatori/admin
-    // su un conto scelto da loro, non adatto a un redirect diretto qui).
-    console.log('Navigazione verso edit limiti non ancora implementata lato cliente...');
+    // No self-service limits-editing screen exists yet on the customer side
+    // (employee-account-limits is a tool for operators/admins on an account
+    // of their choosing, not suited for a direct redirect here).
+    console.log('Navigation to edit limits not yet implemented on the customer side...');
   }
 
   downloadStatement(): void {
-    console.log('Download estratto conto...');
+    console.log('Download account statement...');
   }
 }

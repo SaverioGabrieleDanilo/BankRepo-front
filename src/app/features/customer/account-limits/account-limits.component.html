@@ -1,0 +1,138 @@
+<main class="limits-main">
+  <section class="limits-header">
+    <h1 class="limits-header__title">Limiti del Conto</h1>
+    <p class="limits-header__subtitle">Gestisci i massimali di spesa e prelievo del tuo conto</p>
+  </section>
+
+  @if (errorMessage(); as error) {
+    <div class="error-banner">
+      <span class="material-symbols-outlined error-icon">error</span>
+      <p class="error-text">{{ error }}</p>
+    </div>
+  }
+
+  @if (isLoadingAccounts()) {
+    <p class="empty-text">Caricamento conti...</p>
+  } @else if (accounts().length === 0) {
+    <p class="empty-text">Nessun conto disponibile.</p>
+  } @else {
+    @if (accounts().length > 1) {
+      <div class="form-field account-select-field">
+        <label class="form-label" for="account-select">Conto</label>
+        <select
+          id="account-select"
+          class="form-input"
+          [ngModel]="selectedAccountId()"
+          (ngModelChange)="onSelectAccount($event)">
+          @for (acc of accounts(); track acc.id) {
+            <option [ngValue]="acc.id">{{ acc.tipoConto }} - {{ acc.iban }}</option>
+          }
+        </select>
+      </div>
+    } @else if (selectedAccount(); as acc) {
+      <p class="account-iban-hint">
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+        {{ acc.iban }}
+      </p>
+    }
+
+    @if (isLoadingLimits()) {
+      <p class="empty-text">Caricamento massimali...</p>
+    } @else {
+      <section class="limits-card">
+        <div class="limit-field">
+          <div class="limit-field-header">
+            <span class="limit-label">Singola Transazione</span>
+            <span class="limit-hint">Max {{ bounds.singleTransactionLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
+          </div>
+          <p class="limit-description">Tetto massimo per una singola operazione</p>
+          <div class="input-wrapper">
+            <span class="currency-symbol">&euro;</span>
+            <input
+              class="form-input"
+              id="single-limit"
+              type="number"
+              step="0.01"
+              [value]="singleTransactionLimit()"
+              (input)="onSingleLimitInput($event)" />
+          </div>
+        </div>
+
+        <div class="limit-field">
+          <div class="limit-field-header">
+            <span class="limit-label">Limite Giornaliero</span>
+            <span class="limit-hint">Max {{ bounds.dailyWithdrawalLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
+          </div>
+          <p class="limit-usage-text">
+            {{ dailyWithdrawalUsed() | currency:'EUR':'symbol':'1.0-0':'it-IT' }} utilizzati oggi ({{ dailyUsagePercent() }}%)
+          </p>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill primary-fill" [style.width.%]="dailyUsagePercent()"></div>
+          </div>
+          <div class="input-wrapper">
+            <span class="currency-symbol">&euro;</span>
+            <input
+              class="form-input"
+              id="daily-limit"
+              type="number"
+              step="0.01"
+              [value]="dailyWithdrawalLimit()"
+              (input)="onDailyLimitInput($event)" />
+          </div>
+        </div>
+
+        <div class="limit-field">
+          <div class="limit-field-header">
+            <span class="limit-label">Limite Mensile</span>
+            <span class="limit-hint">Max {{ bounds.monthlyTransferLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
+          </div>
+          <p class="limit-usage-text">
+            {{ monthlyTransferUsed() | currency:'EUR':'symbol':'1.0-0':'it-IT' }} utilizzati questo mese ({{ monthlyUsagePercent() }}%)
+          </p>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill secondary-fill" [style.width.%]="monthlyUsagePercent()"></div>
+          </div>
+          <div class="input-wrapper">
+            <span class="currency-symbol">&euro;</span>
+            <input
+              class="form-input"
+              id="monthly-limit"
+              type="number"
+              step="0.01"
+              [value]="monthlyTransferLimit()"
+              (input)="onMonthlyLimitInput($event)" />
+          </div>
+        </div>
+
+        @if (validationError(); as verr) {
+          <div class="error-banner">
+            <span class="material-symbols-outlined error-icon">error</span>
+            <p class="error-text">{{ verr }}</p>
+          </div>
+        }
+
+        @if (limitsUpdatedAt()) {
+          <p class="limits-updated-text">Ultimo aggiornamento: {{ limitsUpdatedAt() | date:'dd/MM/yyyy HH:mm' }}</p>
+        }
+
+        <div class="form-actions">
+          <button
+            class="action-btn action-btn-cancel"
+            type="button"
+            [disabled]="!hasUnsavedChanges() || isSaving()"
+            (click)="resetChanges()">
+            Annulla modifiche
+          </button>
+          <button
+            class="action-btn action-btn-primary"
+            type="button"
+            [disabled]="isSaving() || !hasUnsavedChanges() || !!validationError()"
+            (click)="saveChanges()">
+            <span class="material-symbols-outlined">{{ isSaved() ? 'check_circle' : 'save' }}</span>
+            {{ isSaving() ? 'Salvataggio...' : isSaved() ? 'Massimali aggiornati' : 'Salva massimali' }}
+          </button>
+        </div>
+      </section>
+    }
+  }
+</main>

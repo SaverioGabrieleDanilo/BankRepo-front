@@ -7,19 +7,19 @@ import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 
 type TypeFilter = 'ALL' | TransactionType;
 
-// Il backend non espone filtri/ordinamento per il monitoring: si carica un campione
-// ampio una sola volta e si filtra/pagina lato client (stesso pattern di admin-accounts).
+// The backend doesn't expose filters/sorting for monitoring: a large sample
+// is loaded once and filtered/paginated client-side (same pattern as admin-accounts).
 const SAMPLE_SIZE = 100;
 const ROWS_PER_PAGE = 10;
 
-const CSV_HEADER = ['ID', 'Data', 'Tipo', 'Importo', 'Mittente', 'IBAN Mittente', 'Destinatario', 'IBAN Destinatario', 'Causale'];
+const CSV_HEADER = ['ID', 'Date', 'Type', 'Amount', 'Sender', 'Sender IBAN', 'Recipient', 'Recipient IBAN', 'Reason'];
 
 @Component({
   selector: 'app-admin-txns',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
   templateUrl: './admin-txns.component.html',
-  styleUrl: './admin-txns.component.scss',
+  styleUrls: ['./admin-txns.component.scss'],
 })
 export class AdminTxnsPage implements OnInit {
   private readonly transactionService = inject(TransactionService);
@@ -38,11 +38,11 @@ export class AdminTxnsPage implements OnInit {
   selectedTransaction = signal<AdminTransaction | null>(null);
 
   readonly filters: { label: string; value: TypeFilter }[] = [
-    { label: 'Tutte', value: 'ALL' },
-    { label: 'Versamenti', value: 'DEPOSIT' },
-    { label: 'Prelievi', value: 'WITHDRAWAL' },
-    { label: 'Bonifici', value: 'BANK_TRANSFER' },
-    { label: 'Giroconti', value: 'INTERNAL_TRANSFER' },
+    { label: 'All', value: 'ALL' },
+    { label: 'Deposits', value: 'DEPOSIT' },
+    { label: 'Withdrawals', value: 'WITHDRAWAL' },
+    { label: 'Transfers', value: 'BANK_TRANSFER' },
+    { label: 'Internal Transfers', value: 'INTERNAL_TRANSFER' },
   ];
 
   filteredTransactions = computed(() => {
@@ -127,7 +127,7 @@ export class AdminTxnsPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Impossibile caricare le transazioni. Riprova più tardi.');
+        this.loadError.set('Unable to load transactions. Please try again later.');
         this.loading.set(false);
       },
     });
@@ -177,7 +177,7 @@ export class AdminTxnsPage implements OnInit {
   }
 
   typeLabel(type: TransactionType): string {
-    return { DEPOSIT: 'Versamento', WITHDRAWAL: 'Prelievo', BANK_TRANSFER: 'Bonifico', INTERNAL_TRANSFER: 'Giroconto' }[type];
+    return { DEPOSIT: 'Deposit', WITHDRAWAL: 'Withdrawal', BANK_TRANSFER: 'Transfer', INTERNAL_TRANSFER: 'Internal Transfer' }[type];
   }
 
   typeIcon(type: TransactionType): string {
@@ -215,12 +215,12 @@ export class AdminTxnsPage implements OnInit {
 
     const csv = [CSV_HEADER, ...lines].map((row) => row.map((value) => this.csvEscape(value)).join(',')).join('\r\n');
 
-    // BOM iniziale: fa aprire correttamente il CSV in Excel con caratteri accentati (UTF-8).
+    // Leading BOM: makes Excel open the CSV correctly with accented characters (UTF-8).
     const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `transazioni_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `transactions_${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   }

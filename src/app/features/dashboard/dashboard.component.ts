@@ -3,13 +3,13 @@ import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 
-// Sub-componenti UI
+// UI sub-components
 import { AccountCard } from './account-card/account-card.component';
 import { ActivityItem } from './activity-item/activity-item.component';
 import { DashboardSkeleton } from './dashboard-skeleton/dashboard-skeleton.component';
 import { ErrorState } from '../../shared/components/error-state/error-state.component';
 
-// Servizi Core e Modelli
+// Core services and models
 import { KeycloakService } from '../../core/auth/keycloak.service';
 import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
 import { TransferService } from '../../core/transfer/services/transfer.service';
@@ -49,30 +49,30 @@ interface QuickContact {
     RouterLink,
   ],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss',
+  styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent {
   protected keycloakService = inject(KeycloakService);
   private bankAccountService = inject(BankAccountService);
   private transferService = inject(TransferService);
 
-  // Risorsa conti (dati reali dal backend)
+  // Accounts resource (real data from the backend)
   accountsResource = rxResource({
     stream: () => this.bankAccountService.getUserAccountsReal(),
   });
 
-  // Risorsa transazioni (dati reali dal backend)
+  // Transactions resource (real data from the backend)
   transactionsResource = rxResource({
     stream: () => this.transferService.getUserGlobalTransfersReal(),
   });
 
-  // Primi 5 movimenti
+  // First 5 transactions
   recentTransactions = computed<Transaction[]>(() => {
     const allTransactions = this.transactionsResource.value() ?? [];
     return allTransactions.slice(0, 5);
   });
 
-  // Calcolo statistiche mensili
+  // Monthly statistics calculation
   data = computed<OverviewData>(() => {
     const transactions = this.transactionsResource.value() ?? [];
 
@@ -97,7 +97,7 @@ export class DashboardComponent {
     };
   });
 
-  // Mappatura conti per <app-account-card>
+  // Account mapping for <app-account-card>
   mappedAccounts = computed<Account[]>(() => {
     const rawAccounts = this.accountsResource.value() ?? [];
     return rawAccounts.map((acc: BankAccount) => ({
@@ -109,7 +109,7 @@ export class DashboardComponent {
     }));
   });
 
-  // Patrimonio totale
+  // Total net worth
   totalNetWorth = computed(() => {
     const rawAccounts = this.accountsResource.value() ?? [];
     return rawAccounts.reduce((sum, acc) => sum + acc.saldoDisponibile, 0);
@@ -118,7 +118,7 @@ export class DashboardComponent {
   isTrendPositive = computed(() => this.data().trendPercentage >= 0);
   absoluteTrendPercentage = computed(() => Math.abs(this.data().trendPercentage));
 
-  // --- Grafico "Portfolio Performance" (placeholder, in attesa di uno storico reale) ---
+  // --- "Portfolio Performance" chart (placeholder, pending real history data) ---
   private readonly chartDataByRange: Record<ChartRange, number[]> = {
     '1D': [40, 55, 45, 60, 50, 70, 65],
     '1W': [35, 50, 42, 68, 58, 90, 78],
@@ -133,7 +133,7 @@ export class DashboardComponent {
     this.selectedRange.set(range);
   }
 
-  // --- "Quick Send" (placeholder, rimanda al flusso di trasferimento reale) ---
+  // --- "Quick Send" (placeholder, links to the real transfer flow) ---
   quickContacts: QuickContact[] = [
     { name: 'Sara', initials: 'SA' },
     { name: 'Marco', initials: 'MA' },

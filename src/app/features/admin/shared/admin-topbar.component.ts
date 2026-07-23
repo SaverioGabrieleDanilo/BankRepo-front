@@ -6,7 +6,7 @@ import { LogoutButtonComponent } from '../../../shared/components/logout-button/
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LogoutButtonComponent],
   templateUrl: './admin-topbar.component.html',
-  styleUrl: './admin-topbar.component.scss',
+  styleUrls: ['./admin-topbar.component.scss'],
 })
 export class AdminTopbarComponent {
   title = input.required<string>();

@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TransactionService, TransactionDetail } from './services/transaction-details.service'; // Adatta il percorso
+import { TransactionDetailsService, TransactionDetail } from './services/transaction-details.service';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { TransactionDetailsSkeleton } from './transaction-details-skeleton/transaction-details-skeleton.component';
 import { ErrorState } from '../../shared/components/error-state/error-state.component';
@@ -13,7 +13,7 @@ import { ErrorState } from '../../shared/components/error-state/error-state.comp
 })
 export class TransactionDetailComponent implements OnInit {
   protected route = inject(ActivatedRoute);
-  private transactionService = inject(TransactionService);
+  private transactionService = inject(TransactionDetailsService);
 
   // Signals per lo stato
   transaction = signal<TransactionDetail | null>(null);

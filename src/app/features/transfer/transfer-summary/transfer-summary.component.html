@@ -2,40 +2,40 @@
 <div class="summary-page">
   <main class="main-content">
 
-    <!-- Intestazione Pagina -->
+    <!-- Page Heading -->
     <header class="page-header">
-      <h2>Riepilogo Bonifico</h2>
-      <p>Verifica i dettagli dell'operazione prima di procedere.</p>
+      <h2>Transfer Summary</h2>
+      <p>Review the details of the operation before proceeding.</p>
     </header>
 
     <div class="summary-layout">
 
-      <!-- Colonna Principale -->
+      <!-- Main Column -->
       <div class="summary-col-main">
         <div class="bento-grid">
 
           <!-- Amount Card -->
           <div class="bento-card amount-card">
-            <span class="card-label">Importo Totale</span>
+            <span class="card-label">Total Amount</span>
             <div class="amount-display">
               <span class="amount-value">{{ data.amount | currency:'EUR':'symbol':'1.2-2' }}</span>
               <span class="amount-currency">EUR</span>
             </div>
             <div class="status-badge">
               <span class="material-symbols-outlined icon-filled">check_circle</span>
-              <span>Fondi Disponibili</span>
+              <span>Funds Available</span>
             </div>
           </div>
 
           <!-- Transfer Type Side Card -->
           <div class="bento-card type-card">
             <div class="type-info">
-              <span class="card-label">Tipo di Trasferimento</span>
-              <h3>{{ data.isInternalTransfer ? 'Giroconto Interno' : 'Bonifico Istantaneo' }}</h3>
+              <span class="card-label">Transfer Type</span>
+              <h3>{{ data.isInternalTransfer ? 'Internal Transfer' : 'Instant Transfer' }}</h3>
             </div>
             <div class="fee-divider">
-              <span class="fee-label">Commissioni</span>
-              <span class="fee-value">{{ data.isInternalTransfer ? '€ 0,00' : '€ 1,50' }}</span>
+              <span class="fee-label">Fees</span>
+              <span class="fee-value">{{ data.isInternalTransfer ? '€ 0.00' : '€ 1.50' }}</span>
             </div>
           </div>
         </div>
@@ -48,20 +48,20 @@
                 <span class="material-symbols-outlined">person</span>
               </div>
               <div class="header-text">
-                <span class="card-label">Destinatario</span>
+                <span class="card-label">Recipient</span>
                 <h4>{{ data.recipientName }}</h4>
               </div>
             </div>
             <div class="details-list">
               <div class="detail-item">
                 <span class="detail-label">IBAN</span>
-                <p class="iban-text">{{ data.recipientIban || 'Conto Interno' }}</p>
+                <p class="iban-text">{{ data.recipientIban || 'Internal Account' }}</p>
               </div>
 
               @if (!data.isInternalTransfer) {
                 <div class="detail-item">
-                  <span class="detail-label">Banca Tesoriere</span>
-                  <p>Banca del Beneficiario</p>
+                  <span class="detail-label">Correspondent Bank</span>
+                  <p>Beneficiary Bank</p>
                 </div>
               }
             </div>
@@ -74,17 +74,17 @@
                 <span class="material-symbols-outlined">account_balance</span>
               </div>
               <div class="header-text">
-                <span class="card-label">Conto di Addebito</span>
+                <span class="card-label">Debit Account</span>
                 <h4>{{ data.sourceLabel }}</h4>
               </div>
             </div>
             <div class="details-grid">
               <div class="detail-item">
-                <span class="detail-label">Data di Esecuzione</span>
+                <span class="detail-label">Execution Date</span>
                 <p>{{ executionDate | date:'dd MMM yyyy' }}</p>
               </div>
               <div class="detail-item">
-                <span class="detail-label">Causale</span>
+                <span class="detail-label">Reason</span>
                 <p>{{ data.reason }}</p>
               </div>
             </div>
@@ -92,7 +92,7 @@
         </div>
       </div>
 
-      <!-- Colonna Laterale (solo desktop: si affianca alla principale) -->
+      <!-- Side Column (desktop only: sits alongside the main column) -->
       <aside class="summary-col-side">
 
         <!-- Security Notice -->
@@ -101,40 +101,40 @@
             <span class="material-symbols-outlined">verified_user</span>
           </div>
           <div class="notice-text">
-            <h5>Sicurezza Nexus Shield</h5>
-            <p>Controlla attentamente l'IBAN del destinatario. Una volta confermato, il bonifico istantaneo non può essere revocato. Stai autorizzando una transazione sicura verso un beneficiario verificato.</p>
+            <h5>Nexus Shield Security</h5>
+            <p>Carefully check the recipient's IBAN. Once confirmed, an instant transfer cannot be revoked. You are authorizing a secure transaction to a verified beneficiary.</p>
           </div>
         </div>
 
-        <!-- Post-Transfer Outlook (solo desktop) -->
+        <!-- Post-Transfer Outlook (desktop only) -->
         <div class="outlook-card">
           <span class="card-label">Post-Transfer Outlook</span>
           <div class="outlook-row">
-            <span>Saldo Attuale</span>
+            <span>Current Balance</span>
             <span>{{ data.sourceBalance | currency:'EUR':'symbol':'1.2-2' }}</span>
           </div>
           <div class="outlook-row outlook-row--negative">
-            <span>Importo Bonifico</span>
+            <span>Transfer Amount</span>
             <span>-{{ data.amount | currency:'EUR':'symbol':'1.2-2' }}</span>
           </div>
           <div class="outlook-row outlook-row--total">
-            <span>Saldo Previsto</span>
+            <span>Projected Balance</span>
             <span>{{ projectedBalance() | currency:'EUR':'symbol':'1.2-2' }}</span>
           </div>
         </div>
 
-        <!-- Feedback visivo in caso di errore server -->
+        <!-- Visual feedback in case of a server error -->
         @if (errorMessage()) {
           <div class="alert-box error" style="display: flex; gap: 12px; align-items: center; background: #fde8e8; border: 1px solid #f8b4b4; padding: 16px; border-radius: 12px; color: #9b1c1c;">
             <span class="material-symbols-outlined" style="color: #c81e1e;">error</span>
             <div>
-              <strong style="display: block; margin-bottom: 2px;">Errore Transazione</strong>
+              <strong style="display: block; margin-bottom: 2px;">Transaction Error</strong>
               <span style="font-size: 14px;">{{ errorMessage() }}</span>
             </div>
           </div>
         }
 
-        <!-- Pulsanti di Azione -->
+        <!-- Action Buttons -->
         <div class="actions-stack">
           <button
             class="btn btn-primary"
@@ -144,7 +144,7 @@
             <span class="material-symbols-outlined icon-filled">
               {{ isProcessing() ? 'hourglass_empty' : 'lock' }}
             </span>
-            {{ isProcessing() ? 'Elaborazione...' : 'Conferma e Invia' }}
+            {{ isProcessing() ? 'Processing...' : 'Confirm and Send' }}
           </button>
 
           <button
@@ -153,13 +153,13 @@
             (click)="goBack()"
             [disabled]="isProcessing()">
             <span class="material-symbols-outlined">edit</span>
-            Modifica Dati
+            Edit Details
           </button>
         </div>
 
-        <!-- Footer di Aiuto -->
+        <!-- Help Footer -->
         <div class="help-section">
-          <p>Hai bisogno di aiuto? <a href="#">Contatta l'assistenza</a></p>
+          <p>Need help? <a href="#">Contact support</a></p>
         </div>
       </aside>
 
@@ -168,10 +168,10 @@
   </main>
 </div>
 } @else {
-  <!-- Fallback se si ricarica la pagina senza state -->
+  <!-- Fallback if the page is reloaded without state -->
   <div class="empty-state-container" style="text-align: center; padding: 50px;">
-    <h2>Nessun dato del bonifico trovato</h2>
-    <p>Sembra che tu abbia ricaricato la pagina o saltato un passaggio.</p>
-    <button class="btn btn-primary" (click)="goBack()">Inizia un nuovo bonifico</button>
+    <h2>No transfer data found</h2>
+    <p>It looks like you reloaded the page or skipped a step.</p>
+    <button class="btn btn-primary" (click)="goBack()">Start a new transfer</button>
   </div>
 }

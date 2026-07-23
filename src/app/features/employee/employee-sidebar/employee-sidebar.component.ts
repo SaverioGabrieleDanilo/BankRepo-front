@@ -8,7 +8,7 @@ import { EMPLOYEE_NAV_TABS } from '../employee-nav';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './employee-sidebar.component.html',
-  styleUrl: './employee-sidebar.component.scss',
+  styleUrls: ['./employee-sidebar.component.scss'],
 })
 export class EmployeeSidebarComponent {
   navTabs = EMPLOYEE_NAV_TABS;

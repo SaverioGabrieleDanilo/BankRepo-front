@@ -49,7 +49,7 @@
     }
 
     @if (loading()) {
-      <p class="admin-list__hint">Caricamento utenti...</p>
+      <p class="admin-list__hint">Loading users...</p>
     } @else if (loadError()) {
       <p class="admin-list__hint admin-list__hint--error">{{ loadError() }}</p>
     } @else {
@@ -58,7 +58,7 @@
         <h2 class="admin-list__title">Recent Accounts</h2>
 
         @if (filteredUsers().length === 0) {
-          <p class="admin-list__hint">Nessun utente trovato.</p>
+          <p class="admin-list__hint">No users found.</p>
         } @else {
           @for (user of filteredUsers(); track user.id) {
             <div class="user-card">
@@ -78,12 +78,12 @@
               </div>
               <div class="user-card__actions">
                 @if (user.role === 'ADMIN') {
-                  <span class="user-card__protected" title="Gli utenti ADMIN non possono essere sospesi o bloccati da qui">Protetto</span>
+                  <span class="user-card__protected" title="ADMIN users cannot be suspended or blocked from here">Protected</span>
                 } @else {
                   <button
                     type="button"
                     class="user-card__menu-btn"
-                    [attr.aria-label]="'Cambia stato di ' + user.firstName + ' ' + user.lastName"
+                    [attr.aria-label]="'Change status of ' + user.firstName + ' ' + user.lastName"
                     aria-haspopup="menu"
                     [attr.aria-expanded]="openMenuId() === user.id"
                     (click)="toggleMenu(user.id)"
@@ -112,11 +112,11 @@
         }
 
         <div class="pagination pagination--mobile">
-          <button type="button" aria-label="Pagina precedente" [disabled]="currentPage() === 0" (click)="prevPage()">
+          <button type="button" aria-label="Previous page" [disabled]="currentPage() === 0" (click)="prevPage()">
             <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
           </button>
-          <span class="pagination__label">Pagina {{ currentPage() + 1 }} di {{ totalPages() || 1 }}</span>
-          <button type="button" aria-label="Pagina successiva" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
+          <span class="pagination__label">Page {{ currentPage() + 1 }} of {{ totalPages() || 1 }}</span>
+          <button type="button" aria-label="Next page" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
             <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
           </button>
         </div>
@@ -156,12 +156,12 @@
                 <td class="admin-table__actions-col">
                   <div class="admin-table__menu-wrap">
                     @if (user.role === 'ADMIN') {
-                      <span class="user-card__protected" title="Gli utenti ADMIN non possono essere sospesi o bloccati da qui">Protetto</span>
+                      <span class="user-card__protected" title="ADMIN users cannot be suspended or blocked from here">Protected</span>
                     } @else {
                       <button
                         type="button"
                         class="user-card__menu-btn"
-                        [attr.aria-label]="'Cambia stato di ' + user.firstName + ' ' + user.lastName"
+                        [attr.aria-label]="'Change status of ' + user.firstName + ' ' + user.lastName"
                         aria-haspopup="menu"
                         [attr.aria-expanded]="openMenuId() === user.id"
                         (click)="toggleMenu(user.id)"
@@ -189,7 +189,7 @@
               </tr>
             } @empty {
               <tr>
-                <td colspan="5" class="admin-list__hint">Nessun utente trovato.</td>
+                <td colspan="5" class="admin-list__hint">No users found.</td>
               </tr>
             }
           </tbody>
@@ -198,14 +198,14 @@
         <div class="pagination pagination--desktop">
           <p class="pagination__label">Showing {{ showingRange().start }}-{{ showingRange().end }} of {{ totalElements() | number }} users</p>
           <div class="pagination__controls">
-            <button type="button" aria-label="Pagina precedente" [disabled]="currentPage() === 0" (click)="prevPage()">
+            <button type="button" aria-label="Previous page" [disabled]="currentPage() === 0" (click)="prevPage()">
               <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
             </button>
             @for (page of visiblePages(); track page) {
               <button
                 type="button"
                 class="pagination__page"
-                [attr.aria-label]="'Vai a pagina ' + (page + 1)"
+                [attr.aria-label]="'Go to page ' + (page + 1)"
                 [attr.aria-current]="page === currentPage() ? 'page' : null"
                 [class.pagination__page--active]="page === currentPage()"
                 (click)="goToPage(page)"
@@ -213,7 +213,7 @@
                 {{ page + 1 }}
               </button>
             }
-            <button type="button" aria-label="Pagina successiva" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
+            <button type="button" aria-label="Next page" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
               <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
           </div>
@@ -223,7 +223,7 @@
   </main>
 
   <!-- FAB -->
-  <button type="button" class="admin-fab" aria-label="Aggiungi nuovo utente" (click)="onAddUser()">
+  <button type="button" class="admin-fab" aria-label="Add new user" (click)="onAddUser()">
     <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
   </button>
 </div>

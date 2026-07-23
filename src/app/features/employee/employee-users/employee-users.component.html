@@ -28,7 +28,7 @@
     </div>
   }
 
-  <!-- Ricerca (solo mobile: su desktop e' in header) -->
+  <!-- Search (mobile only: on desktop it's in the header) -->
   <section class="search-section mobile-only">
     <span class="material-symbols-outlined search-icon">search</span>
     <input
@@ -40,7 +40,7 @@
       (input)="onSearchInput($any($event.target).value)" />
   </section>
 
-  <!-- Statistiche: mobile (card totale + 2 righe) -->
+  <!-- Stats: mobile (total card + 2 rows) -->
   <section class="stats-section mobile-only">
     <div class="stat-card-total">
       <span class="stat-label">Total Users</span>
@@ -58,7 +58,7 @@
     </div>
   </section>
 
-  <!-- Statistiche: desktop (3 card affiancate) -->
+  <!-- Stats: desktop (3 side-by-side cards) -->
   <section class="stats-grid-desktop desktop-only">
     <div class="stat-card-desktop">
       <span class="stat-label">Total Users</span>
@@ -74,7 +74,7 @@
     </div>
   </section>
 
-  <!-- Header Lista -->
+  <!-- List Header -->
   <div class="list-header">
     <h2 class="list-title">Recent Users</h2>
     <div class="list-header-right">
@@ -103,7 +103,7 @@
     </div>
   </div>
 
-  <!-- Mobile: Lista Utenti -->
+  <!-- Mobile: User List -->
   <div class="customer-list mobile-only">
     @for (customer of filteredCustomers(); track customer.id) {
       <div class="customer-row" (click)="openActions(customer)">
@@ -128,17 +128,17 @@
     } @empty {
       <p class="empty-text">
         @if (isLoading()) {
-          Caricamento...
+          Loading...
         } @else if (statusFilter() !== 'all' || searchTerm()) {
-          Nessun utente corrisponde ai filtri.
+          No users match the filters.
         } @else {
-          Nessun utente trovato.
+          No users found.
         }
       </p>
     }
   </div>
 
-  <!-- Desktop: Tabella Utenti -->
+  <!-- Desktop: User Table -->
   <div class="customer-table desktop-only">
     <table>
       <thead>
@@ -182,11 +182,11 @@
           <tr>
             <td colspan="5" class="empty-text">
               @if (isLoading()) {
-                Caricamento...
+                Loading...
               } @else if (statusFilter() !== 'all' || searchTerm()) {
-                Nessun utente corrisponde ai filtri.
+                No users match the filters.
               } @else {
-                Nessun utente trovato.
+                No users found.
               }
             </td>
           </tr>
@@ -196,7 +196,7 @@
   </div>
 </main>
 
-<!-- Bottom Navigation (solo mobile) -->
+<!-- Bottom Navigation (mobile only) -->
 <nav class="bottom-nav mobile-only">
   @for (tab of navTabs; track tab.path) {
     <a
@@ -210,7 +210,7 @@
   }
 </nav>
 
-<!-- Foglio Azioni Rapide (condiviso mobile/desktop) -->
+<!-- Quick Action Sheet (shared mobile/desktop) -->
 @if (selectedCustomer(); as customer) {
   <div class="scrim" (click)="closeActions()"></div>
   <div class="action-sheet">
@@ -241,16 +241,16 @@
           <span class="profile-value">{{ customer.email }}</span>
         </div>
         <div class="profile-row">
-          <span class="profile-label">Data di nascita</span>
+          <span class="profile-label">Date of Birth</span>
           <span class="profile-value">{{ customer.dateOfBirth }}</span>
         </div>
         <div class="profile-row">
-          <span class="profile-label">Stato registrazione</span>
+          <span class="profile-label">Registration Status</span>
           <span class="profile-value">{{ customer.registrationStatus }}</span>
         </div>
       </div>
       <div class="action-sheet-actions">
-        <button class="action-btn action-btn-cancel" (click)="hideProfile()">Indietro</button>
+        <button class="action-btn action-btn-cancel" (click)="hideProfile()">Back</button>
       </div>
     } @else {
       <div class="action-sheet-actions">

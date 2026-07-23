@@ -3,65 +3,131 @@
 
 .feature-card {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 24px;
-  border-radius: 9999px; // Forma a pillola/capsula (Default per Mobile)
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 24px;
+  border-radius: 20px;
   background-color: t.$surface-container-low;
   border: 1px solid t.$outline-variant;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease, border-radius 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 
-  // Cambia geometria sui display più grandi per adattarsi alla griglia affiancata
   @include bp.respond-to('md') {
-    border-radius: 16px; // Diventa un rettangolo ad angoli smussati su desktop
+    padding: 40px;
   }
 
-  // Micro-interazione touch nativa (sostituisce il vecchio codice JavaScript)
-  &:active {
-    transform: scale(0.98);
+  &:hover {
+    box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
   }
 
   &__icon {
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0; // Impedisce all'icona di deformarsi se il testo è molto lungo
+    margin-bottom: 32px;
+    flex-shrink: 0;
 
-    // Varianti di colore mappate sui tuoi token globali
-    &.bg-primary { 
-      background-color: t.$primary-container; 
-      color: t.$on-primary; 
+    .material-symbols-outlined {
+      font-size: 32px;
+      font-variation-settings: 'FILL' 1;
     }
-    &.bg-secondary { 
-      background-color: t.$secondary-container; 
-      color: t.$on-secondary-container; 
-    }
-    &.bg-tertiary { 
-      background-color: t.$tertiary-fixed-dim; 
-      color: t.$on-tertiary-fixed; 
-    }
-  }
 
-  &__content {
-    display: flex;
-    flex-direction: column;
-    text-align: left; // Allinea il testo a sinistra anche se la sezione è centrata
+    &.bg-primary {
+      background-color: rgba(t.$primary-container, 0.1);
+      color: t.$primary;
+    }
+    &.bg-secondary {
+      background-color: rgba(t.$secondary-container, 0.15);
+      color: t.$secondary;
+    }
+    &.bg-tertiary {
+      background-color: rgba(t.$tertiary-fixed, 0.2);
+      color: t.$tertiary-container;
+    }
   }
 
   &__title {
-    font-size: t.$font-title-md;
-    font-weight: 500;
+    font-size: t.$font-title-lg;
     color: t.$on-surface;
-    margin: 0;
+    margin-bottom: 16px;
   }
 
   &__description {
     font-size: t.$font-body-md;
     color: t.$on-surface-variant;
-    margin: 4px 0 0 0;
+    margin-bottom: 24px;
+  }
+
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+    width: 100%;
+  }
+
+  &__list-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+  }
+
+  &__list-icon {
+    color: t.$primary;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  &__link {
+    margin-top: auto;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    color: t.$primary;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  // --- VARIANTE SCURA (usata nella sezione Corporate, su sfondo primary-container) ---
+  &--dark {
+    background-color: rgba(t.$on-primary, 0.1);
+    border-color: rgba(t.$on-primary, 0.15);
+    backdrop-filter: blur(4px);
+    height: 100%;
+
+    .feature-card__icon.bg-primary,
+    .feature-card__icon.bg-secondary,
+    .feature-card__icon.bg-tertiary {
+      background-color: rgba(t.$on-primary, 0.15);
+      color: t.$on-primary;
+    }
+
+    .feature-card__title,
+    .feature-card__link {
+      color: t.$on-primary-container;
+    }
+
+    .feature-card__description,
+    .feature-card__list-item {
+      color: rgba(t.$on-primary-container, 0.85);
+    }
+
+    .feature-card__list-icon {
+      color: t.$on-primary-container;
+    }
   }
 }

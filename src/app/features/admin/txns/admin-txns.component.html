@@ -8,7 +8,7 @@
         <span class="material-symbols-outlined">search</span>
         <input
           type="text"
-          placeholder="Cerca per nome, IBAN o ID transazione..."
+          placeholder="Search by name, IBAN or transaction ID..."
           [value]="searchTerm()"
           (input)="onSearchInput($event)"
         />
@@ -30,7 +30,7 @@
           </div>
 
           <div class="amount-range">
-            <span class="amount-range__label">Importo</span>
+            <span class="amount-range__label">Amount</span>
             <div class="amount-range__fields">
               <input type="number" placeholder="Min" min="0" (input)="onAmountMinInput($event)" />
               <span class="amount-range__separator">–</span>
@@ -46,13 +46,13 @@
           (click)="exportCsv()"
         >
           <span class="material-symbols-outlined">download</span>
-          Esporta CSV
+          Export CSV
         </button>
       </div>
     </div>
 
     @if (loading()) {
-      <p class="admin-hint">Caricamento transazioni...</p>
+      <p class="admin-hint">Loading transactions...</p>
     } @else if (loadError()) {
       <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
     } @else {
@@ -65,17 +65,17 @@
           <p class="kpi-card__label">Volume (24h)</p>
           <p class="kpi-card__value">{{ volumeLast24h() | currency: 'EUR' }}</p>
           @if (isSampleTruncated()) {
-            <p class="kpi-card__caveat">su campione di {{ sampledCount() }} transazioni</p>
+            <p class="kpi-card__caveat">on a sample of {{ sampledCount() }} transactions</p>
           }
         </div>
         <div class="kpi-card">
-          <p class="kpi-card__label">Transazioni Totali</p>
+          <p class="kpi-card__label">Total Transactions</p>
           <p class="kpi-card__value">{{ totalElements() | number }}</p>
         </div>
       </section>
 
       @if (filteredTransactions().length === 0) {
-        <p class="admin-hint">Nessuna transazione trovata.</p>
+        <p class="admin-hint">No transactions found.</p>
       } @else {
         <section class="txn-list mobile-only">
           @for (tx of pagedTransactions(); track tx.id) {
@@ -92,7 +92,7 @@
                   <span class="txn-card__amount">{{ tx.amount | currency: 'EUR' }}</span>
                   <span class="status-pill">
                     <span class="material-symbols-outlined">check_circle</span>
-                    Completata
+                    Completed
                   </span>
                 </div>
               </div>
@@ -117,7 +117,7 @@
             <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
               <span class="material-symbols-outlined">chevron_left</span>
             </button>
-            <span class="pagination__label">Pagina {{ currentPage() + 1 }} di {{ totalFilteredPages() }}</span>
+            <span class="pagination__label">Page {{ currentPage() + 1 }} of {{ totalFilteredPages() }}</span>
             <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
               <span class="material-symbols-outlined">chevron_right</span>
             </button>
@@ -128,14 +128,14 @@
           <table>
             <thead>
               <tr>
-                <th>Transazione</th>
-                <th>Data &amp; Ora</th>
-                <th>Mittente</th>
-                <th>Destinatario</th>
-                <th>Importo</th>
-                <th>Tipo</th>
-                <th>Stato</th>
-                <th class="admin-table__actions-col">Azioni</th>
+                <th>Transaction</th>
+                <th>Date &amp; Time</th>
+                <th>Sender</th>
+                <th>Recipient</th>
+                <th>Amount</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th class="admin-table__actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -154,7 +154,7 @@
                   </td>
                   <td>
                     @if (isSameAccount(tx)) {
-                      <span class="admin-table__role">— stesso conto —</span>
+                      <span class="admin-table__role">— same account —</span>
                     } @else {
                       <div>
                         <p class="admin-table__name">{{ tx.payeeFullName }}</p>
@@ -167,14 +167,14 @@
                   <td>
                     <span class="status-pill">
                       <span class="material-symbols-outlined">check_circle</span>
-                      Completata
+                      Completed
                     </span>
                   </td>
                   <td class="admin-table__actions-col">
                     <button
                       type="button"
                       class="admin-table__view-btn"
-                      aria-label="Vedi dettaglio transazione"
+                      aria-label="View transaction details"
                       (click)="openDetail(tx); $event.stopPropagation()"
                     >
                       <span class="material-symbols-outlined">chevron_right</span>
@@ -187,7 +187,7 @@
 
           <div class="pagination pagination--desktop">
             <p class="pagination__label">
-              Risultati {{ showingRange().start }}–{{ showingRange().end }} di {{ filteredTransactions().length | number }}
+              Results {{ showingRange().start }}–{{ showingRange().end }} of {{ filteredTransactions().length | number }}
             </p>
             <div class="pagination__controls">
               <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
@@ -217,11 +217,11 @@
 </app-admin-shell>
 
 @if (selectedTransaction(); as tx) {
-  <div class="txn-modal-backdrop" role="dialog" aria-modal="true" aria-label="Dettaglio transazione" (click)="closeDetail()">
+  <div class="txn-modal-backdrop" role="dialog" aria-modal="true" aria-label="Transaction Details" (click)="closeDetail()">
     <div class="txn-modal" (click)="$event.stopPropagation()">
       <header class="txn-modal__header">
-        <h3>Dettaglio Transazione <span class="admin-table__mono">#TXN-{{ tx.id }}</span></h3>
-        <button type="button" (click)="closeDetail()" aria-label="Chiudi">
+        <h3>Transaction Details <span class="admin-table__mono">#TXN-{{ tx.id }}</span></h3>
+        <button type="button" (click)="closeDetail()" aria-label="Close">
           <span class="material-symbols-outlined">close</span>
         </button>
       </header>
@@ -231,21 +231,21 @@
           <h4>{{ tx.amount | currency: 'EUR' }}</h4>
           <span class="status-pill">
             <span class="material-symbols-outlined">check_circle</span>
-            Completata
+            Completed
           </span>
         </div>
-        <p class="txn-modal__date">{{ tx.transactionDate | date: "dd/MM/yyyy 'alle' HH:mm" }}</p>
+        <p class="txn-modal__date">{{ tx.transactionDate | date: "dd/MM/yyyy 'at' HH:mm" }}</p>
 
         <div class="txn-modal__parties">
           <div>
-            <span class="txn-modal__field-label">Mittente</span>
+            <span class="txn-modal__field-label">Sender</span>
             <p class="txn-modal__field-value">{{ tx.payerFullName }}</p>
             <p class="admin-table__mono">{{ maskIban(tx.payerIban) }}</p>
           </div>
           <div>
-            <span class="txn-modal__field-label">Destinatario</span>
+            <span class="txn-modal__field-label">Recipient</span>
             @if (isSameAccount(tx)) {
-              <p class="txn-modal__field-value">— stesso conto —</p>
+              <p class="txn-modal__field-value">— same account —</p>
             } @else {
               <p class="txn-modal__field-value">{{ tx.payeeFullName }}</p>
               <p class="admin-table__mono">{{ maskIban(tx.payeeIban) }}</p>
@@ -255,12 +255,12 @@
 
         <div class="txn-modal__grid">
           <div>
-            <span class="txn-modal__field-label">Tipo</span>
+            <span class="txn-modal__field-label">Type</span>
             <p class="txn-modal__field-value">{{ typeLabel(tx.type) }}</p>
           </div>
           @if (tx.description) {
             <div>
-              <span class="txn-modal__field-label">Causale</span>
+              <span class="txn-modal__field-label">Description</span>
               <p class="txn-modal__field-value">{{ tx.description }}</p>
             </div>
           }
@@ -268,7 +268,7 @@
       </div>
 
       <footer class="txn-modal__footer">
-        <button type="button" class="txn-modal__close-btn" (click)="closeDetail()">Chiudi</button>
+        <button type="button" class="txn-modal__close-btn" (click)="closeDetail()">Close</button>
       </footer>
     </div>
   </div>

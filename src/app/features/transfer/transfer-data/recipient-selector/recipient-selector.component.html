@@ -1,7 +1,7 @@
-<!-- Giroconto Toggle: Allineato alla struttura bento del Source Account -->
+<!-- Internal Transfer Toggle: Aligned with the Source Account bento structure -->
 <section class="giroconto-card">
   <div class="card-text">
-    <h2>Giroconto</h2>
+    <h2>Internal Transfer</h2>
     <p>Internal account transfer</p>
   </div>
   <label class="toggle-switch">
@@ -13,7 +13,7 @@
 <!-- Recipient Information -->
 <div class="recipient-section">
 
-  <!-- Campo Nome Destinatario -->
+  <!-- Recipient Name Field -->
   <div class="form-field">
     <label for="recipient_name">Recipient Name</label>
     <div class="input-wrapper">
@@ -23,11 +23,11 @@
     </div>
 
     @if (nameCtrl.invalid && (nameCtrl.dirty || nameCtrl.touched)) {
-      <span class="error-text">Inserisci un nome valido (min 2 caratteri).</span>
+      <span class="error-text">Enter a valid name (min 2 characters).</span>
     }
   </div>
 
-  <!-- Campo IBAN con Bottone d'Azione Integrato inside il campo -->
+  <!-- IBAN Field with an Integrated Action Button inside the field -->
   <div class="form-field">
     <label for="recipient_iban">
       {{ isInternal() ? 'Destination Account / IBAN' : 'Recipient IBAN / Account Number' }}
@@ -39,9 +39,9 @@
          #ibanCtrl="ngModel"
         [class.is-invalid]="ibanCtrl.invalid && (ibanCtrl.dirty || ibanCtrl.touched)">
 
-      <!-- Bottone all'interno del campo di testo per un look pulitissimo -->
-      <button type="button" class="field-action-btn" (click)="openAccountModal()" 
-              [title]="isInternal() ? 'Seleziona conto interno' : 'Apri rubrica contatti'">
+      <!-- Button inside the text field for a clean look -->
+      <button type="button" class="field-action-btn" (click)="openAccountModal()"
+              [title]="isInternal() ? 'Select internal account' : 'Open contacts'">
         <span class="material-symbols-outlined">
           {{ isInternal() ? 'account_balance_wallet' : 'contacts' }}
         </span>
@@ -49,12 +49,12 @@
     </div>
 
     @if (ibanCtrl.invalid && (ibanCtrl.dirty || ibanCtrl.touched)) {
-      <span class="error-text">Inserisci un formato IBAN valido.</span>
+      <span class="error-text">Enter a valid IBAN format.</span>
     }
   </div>
 </div>
 
-<!-- BOTTOM SHEET / DIALOG DI SELEZIONE: Uniformato all'account-details -->
+<!-- BOTTOM SHEET / SELECTION DIALOG: Aligned with account-details -->
 @if (isModalOpen()) {
   <div class="modal-overlay" (click)="closeAccountModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
@@ -83,7 +83,7 @@
         } @empty {
           <div class="empty-state">
             <span class="material-symbols-outlined empty-icon">search_off</span>
-            <p>Nessun dato trovato.</p>
+            <p>No data found.</p>
           </div>
         }
       </div>

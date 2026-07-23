@@ -25,7 +25,7 @@ interface ApiConto {
 
 export interface Conto {
   id: number;
-  tipoConto: string;      // es. 'Conto Corrente Premium'
+  tipoConto: string;      // e.g. 'Conto Corrente Premium'
   iban: string;
   saldoDisponibile: number;
   saldoContabile: number;
@@ -48,7 +48,7 @@ export class TransferStateService {
         tipoConto: 'Conto Corrente ' + item.statusName,
         saldoDisponibile: item.balance,
         saldoContabile: item.contableBalance,
-        interessiMaturati: 0 // Se non arriva dall'API
+        interessiMaturati: 0 // If not provided by the API
       })))
     );
   }

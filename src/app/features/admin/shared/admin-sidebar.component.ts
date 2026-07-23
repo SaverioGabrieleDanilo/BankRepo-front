@@ -15,7 +15,7 @@ const BUSINESS_ROLES = ['ADMIN', 'EMPLOYEE', 'CUSTOMER'];
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, LogoutButtonComponent],
   templateUrl: './admin-sidebar.component.html',
-  styleUrl: './admin-sidebar.component.scss',
+  styleUrls: ['./admin-sidebar.component.scss'],
 })
 export class AdminSidebarComponent {
   private readonly keycloakService = inject(KeycloakService);

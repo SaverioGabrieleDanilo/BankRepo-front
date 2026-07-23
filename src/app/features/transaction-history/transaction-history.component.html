@@ -1,10 +1,10 @@
 <main class="history-container">
 
-  <!-- 1. HEADING + ACCOUNT PILLS (solo desktop) -->
+  <!-- 1. HEADING + ACCOUNT PILLS (desktop only) -->
   <header class="page-heading">
     <div>
-      <h1 class="page-heading__title">Cronologia Movimenti</h1>
-      <p class="page-heading__subtitle">Gestisci e controlla l'attività dei tuoi conti</p>
+      <h1 class="page-heading__title">Transaction History</h1>
+      <p class="page-heading__subtitle">Manage and monitor your accounts' activity</p>
     </div>
 
     <div class="account-pills">
@@ -24,63 +24,63 @@
     </div>
   </header>
 
-  <!-- 2. HERO SALDO (solo mobile) -->
+  <!-- 2. BALANCE HERO (mobile only) -->
   <section class="account-hero">
     <div class="account-hero__top">
       <div class="account-hero__info">
-        <p class="account-hero__name">{{ selectedAccount()?.tipoConto || 'Seleziona un conto' }}</p>
+        <p class="account-hero__name">{{ selectedAccount()?.tipoConto || 'Select an account' }}</p>
         <p class="account-hero__iban">{{ maskIban(selectedIban()) }}</p>
       </div>
       <span class="material-symbols-outlined account-hero__icon">account_balance_wallet</span>
     </div>
 
-    <p class="account-hero__label">Saldo Disponibile</p>
+    <p class="account-hero__label">Available Balance</p>
     <p class="account-hero__balance">{{ selectedAccount()?.saldoDisponibile | currency:'EUR':'symbol':'1.2-2' }}</p>
 
     <select
       class="account-hero__native-select"
-      aria-label="Seleziona conto"
+      aria-label="Select account"
       [ngModel]="selectedIban()"
       (ngModelChange)="selectedIban.set($event)">
       @for (acc of accounts(); track acc.id) {
         <option [value]="acc.iban">{{ acc.tipoConto }} — {{ acc.iban }}</option>
       } @empty {
-        <option value="" disabled>Nessun conto disponibile</option>
+        <option value="" disabled>No accounts available</option>
       }
     </select>
   </section>
 
-  <!-- 3. STATS GRID (solo desktop) -->
+  <!-- 3. STATS GRID (desktop only) -->
   <section class="stats-grid">
     <div class="stat-card stat-card--balance">
-      <p class="stat-card__label">Saldo Disponibile</p>
+      <p class="stat-card__label">Available Balance</p>
       <h3 class="stat-card__amount">{{ selectedAccount()?.saldoDisponibile | currency:'EUR':'symbol':'1.2-2' }}</h3>
-      <p class="stat-card__hint">Aggiornato in tempo reale</p>
+      <p class="stat-card__hint">Updated in real time</p>
     </div>
 
     <div class="stat-card">
-      <p class="stat-card__label">Entrate Totali</p>
+      <p class="stat-card__label">Total Income</p>
       <h3 class="stat-card__amount stat-card__amount--income">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
 
     <div class="stat-card">
-      <p class="stat-card__label">Uscite Totali</p>
+      <p class="stat-card__label">Total Expenses</p>
       <h3 class="stat-card__amount stat-card__amount--expense">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
 
     <div class="stat-card">
-      <p class="stat-card__label">Da Confermare</p>
-      <h3 class="stat-card__amount">{{ pendingTransactions().length }} Transazioni</h3>
-      <p class="stat-card__hint">Totale {{ pendingTotal() | currency:'EUR':'symbol':'1.2-2' }}</p>
+      <p class="stat-card__label">Pending</p>
+      <h3 class="stat-card__amount">{{ pendingTransactions().length }} Transactions</h3>
+      <p class="stat-card__hint">Total {{ pendingTotal() | currency:'EUR':'symbol':'1.2-2' }}</p>
     </div>
   </section>
 
-  <!-- 4. SUMMARY ENTRATE/USCITE (solo mobile, riepilogo rapido del periodo) -->
+  <!-- 4. INCOME/EXPENSE SUMMARY (mobile only, quick period summary) -->
   <section class="summary-grid">
     <div class="summary-card summary-card--income">
       <div class="summary-card__header">
         <span class="material-symbols-outlined">arrow_downward</span>
-        <p class="summary-card__label">Entrate</p>
+        <p class="summary-card__label">Income</p>
       </div>
       <h3 class="summary-card__amount">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
@@ -88,7 +88,7 @@
     <div class="summary-card summary-card--expense">
       <div class="summary-card__header">
         <span class="material-symbols-outlined">arrow_upward</span>
-        <p class="summary-card__label">Uscite</p>
+        <p class="summary-card__label">Expenses</p>
       </div>
       <h3 class="summary-card__amount">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
@@ -102,7 +102,7 @@
       <input
         type="text"
         class="filters-box__search-input"
-        placeholder="Cerca per causale o tipologia..."
+        placeholder="Search by reason or type..."
         [ngModel]="searchQuery()"
         (ngModelChange)="searchQuery.set($event)">
     </div>
@@ -110,42 +110,42 @@
     <div class="filters-box__row">
       <!-- Type Switcher (Tabs) -->
       <div class="filters-box__group">
-        <p class="filters-box__label">Tipo Transazione</p>
+        <p class="filters-box__label">Transaction Type</p>
         <div class="tab-switcher">
           <button
             type="button"
             class="tab-switcher__btn"
             [class.tab-switcher__btn--active]="selectedType() === 'all'"
             (click)="selectedType.set('all')">
-            Tutte
+            All
           </button>
           <button
             type="button"
             class="tab-switcher__btn"
             [class.tab-switcher__btn--active]="selectedType() === 'income'"
             (click)="selectedType.set('income')">
-            Entrate
+            Income
           </button>
           <button
             type="button"
             class="tab-switcher__btn"
             [class.tab-switcher__btn--active]="selectedType() === 'expense'"
             (click)="selectedType.set('expense')">
-            Uscite
+            Expenses
           </button>
         </div>
       </div>
 
       <!-- Date Range Switcher Chips -->
       <div class="filters-box__group filters-box__group--grow">
-        <p class="filters-box__label">Periodo</p>
+        <p class="filters-box__label">Period</p>
         <div class="chips-scroll hide-scrollbar">
           <button
             type="button"
             class="chip"
             [class.chip--active]="datePreset() === 'all'"
             (click)="setDatePreset('all')">
-            Tutti i movimenti
+            All transactions
           </button>
 
           <button
@@ -154,7 +154,7 @@
             [class.chip--active]="datePreset() === '30days'"
             (click)="setDatePreset('30days')">
             <span class="material-symbols-outlined">calendar_month</span>
-            Ultimi 30 Giorni
+            Last 30 Days
           </button>
 
           <button
@@ -162,7 +162,7 @@
             class="chip"
             [class.chip--active]="datePreset() === 'thisMonth'"
             (click)="setDatePreset('thisMonth')">
-            Mese Corrente
+            Current Month
           </button>
 
           <button
@@ -171,21 +171,21 @@
             [class.chip--active]="datePreset() === 'custom'"
             (click)="setDatePreset('custom')">
             <span class="material-symbols-outlined">date_range</span>
-            Personalizzato
+            Custom
           </button>
         </div>
       </div>
 
-      <button type="button" class="filters-box__export" (click)="exportCsv()" aria-label="Esporta movimenti in CSV">
+      <button type="button" class="filters-box__export" (click)="exportCsv()" aria-label="Export transactions to CSV">
         <span class="material-symbols-outlined">download</span>
       </button>
     </div>
 
-    <!-- Input Date Range (visibili se preset custom o se impostati) -->
+    <!-- Date Range Input (visible if custom preset or if set) -->
     @if (datePreset() === 'custom') {
       <div class="date-range-picker">
         <div class="date-range-picker__field">
-          <label class="date-range-picker__label">Da</label>
+          <label class="date-range-picker__label">From</label>
           <input
             type="date"
             class="date-range-picker__input"
@@ -193,7 +193,7 @@
             (ngModelChange)="startDate.set($event)">
         </div>
         <div class="date-range-picker__field">
-          <label class="date-range-picker__label">A</label>
+          <label class="date-range-picker__label">To</label>
           <input
             type="date"
             class="date-range-picker__input"
@@ -204,17 +204,17 @@
     }
   </section>
 
-  <!-- 6a. LISTA TRANSAZIONI RAGGRUPPATA PER GIORNO (solo mobile) -->
+  <!-- 6a. TRANSACTION LIST GROUPED BY DAY (mobile only) -->
   <div class="tx-groups">
     @if (isLoading()) {
       <app-transaction-history-skeleton />
     } @else if (loadError()) {
       <app-error-state
-        title="Errore nel caricamento"
-        message="Non è stato possibile recuperare le transazioni. Riprova più tardi."
+        title="Loading error"
+        message="Unable to retrieve transactions. Please try again later."
         (onRetry)="loadTransactions(selectedIban())" />
     } @else if (dayGroups().length === 0) {
-      <p class="tx-groups__status">Nessuna transazione trovata per i criteri selezionati.</p>
+      <p class="tx-groups__status">No transactions found for the selected criteria.</p>
     } @else {
       @for (group of dayGroups(); track group.label) {
         <p class="tx-groups__label">{{ group.label }}</p>
@@ -240,32 +240,32 @@
     }
   </div>
 
-  <!-- 6b. TABELLA TRANSAZIONI (solo desktop) -->
+  <!-- 6b. TRANSACTION TABLE (desktop only) -->
   <div class="tx-table">
     <div class="tx-table__scroll">
       <table class="tx-table__table">
         <thead>
           <tr>
-            <th>Data</th>
-            <th>Movimento</th>
-            <th>Categoria</th>
-            <th>Stato</th>
-            <th class="text-right">Importo</th>
+            <th>Date</th>
+            <th>Transaction</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th class="text-right">Amount</th>
           </tr>
         </thead>
         <tbody>
           @if (isLoading()) {
-            <tr><td colspan="5" class="tx-table__status">Caricamento movimenti in corso...</td></tr>
+            <tr><td colspan="5" class="tx-table__status">Loading transactions...</td></tr>
           } @else if (loadError()) {
             <tr><td colspan="5">
               <app-error-state
-                title="Errore nel caricamento"
-                message="Non è stato possibile recuperare le transazioni."
+                title="Loading error"
+                message="Unable to retrieve transactions."
                 [showRetry]="true"
                 (onRetry)="loadTransactions(selectedIban())" />
             </td></tr>
           } @else if (paginatedTransactions().length === 0) {
-            <tr><td colspan="5" class="tx-table__status">Nessuna transazione trovata per i criteri selezionati.</td></tr>
+            <tr><td colspan="5" class="tx-table__status">No transactions found for the selected criteria.</td></tr>
           } @else {
             @for (tx of paginatedTransactions(); track tx.id) {
               <tr class="tx-table__row" (click)="goToDetail(tx.id)">
@@ -306,8 +306,8 @@
     @if (!isLoading() && filteredTransactions().length > 0) {
       <div class="tx-table__pagination">
         <p class="tx-table__pagination-info">
-          Mostrando {{ (currentPage() - 1) * pageSize + 1 }}-{{ (currentPage() - 1) * pageSize + paginatedTransactions().length }}
-          di {{ filteredTransactions().length }} transazioni
+          Showing {{ (currentPage() - 1) * pageSize + 1 }}-{{ (currentPage() - 1) * pageSize + paginatedTransactions().length }}
+          of {{ filteredTransactions().length }} transactions
         </p>
 
         <div class="tx-table__pagination-controls">
@@ -337,22 +337,22 @@
     }
   </div>
 
-  <!-- 7. PROMO CARDS (solo desktop) -->
+  <!-- 7. PROMO CARDS (desktop only) -->
   <section class="promo-grid">
     <a class="promo-card promo-card--statement" routerLink="/accounts/history">
       <div class="promo-card__body">
-        <h4 class="promo-card__title">Estratto Conto Mensile</h4>
-        <p class="promo-card__text">Il riepilogo finanziario del mese corrente è pronto per la consultazione.</p>
-        <span class="promo-card__cta">Vai al Report <span class="material-symbols-outlined">arrow_forward</span></span>
+        <h4 class="promo-card__title">Monthly Account Statement</h4>
+        <p class="promo-card__text">The financial summary for the current month is ready to view.</p>
+        <span class="promo-card__cta">Go to Report <span class="material-symbols-outlined">arrow_forward</span></span>
       </div>
       <span class="promo-card__icon material-symbols-outlined">description</span>
     </a>
 
     <a class="promo-card promo-card--security" routerLink="/profile">
       <div class="promo-card__body">
-        <h4 class="promo-card__title">Centro Sicurezza</h4>
-        <p class="promo-card__text">Controlla i dispositivi collegati e l'attività recente sul tuo profilo.</p>
-        <span class="promo-card__cta">Verifica Account <span class="material-symbols-outlined">arrow_forward</span></span>
+        <h4 class="promo-card__title">Security Center</h4>
+        <p class="promo-card__text">Check connected devices and recent activity on your profile.</p>
+        <span class="promo-card__cta">Verify Account <span class="material-symbols-outlined">arrow_forward</span></span>
       </div>
       <span class="promo-card__icon material-symbols-outlined">shield</span>
     </a>

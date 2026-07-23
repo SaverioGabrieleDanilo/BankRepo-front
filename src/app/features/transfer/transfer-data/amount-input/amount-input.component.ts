@@ -18,8 +18,8 @@ export class AmountInputComponent {
   });
 
   constructor() {
-    // Sincronizzazione al caricamento: se l'amount iniziale ha già un valore (es. navigazione back),
-    // formattiamo il display text immediatamente per non mostrare il campo vuoto.
+    // Sync on load: if the initial amount already has a value (e.g. navigating back),
+    // format the display text right away so the field isn't shown empty.
     effect(() => {
       const initialAmount = this.amount();
       if (initialAmount !== null && !this.amountDisplay()) {

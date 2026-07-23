@@ -4,7 +4,7 @@ import { Component } from "@angular/core";
     selector: 'app-bento-grid',
     standalone: true,
     templateUrl: './bento-grid.component.html',
-    styleUrl: './bento-grid.component.scss'
+    styleUrls: ['./bento-grid.component.scss']
 })
 
 export class BentoGrid {}

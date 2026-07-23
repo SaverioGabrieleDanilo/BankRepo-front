@@ -5,7 +5,7 @@
   } @else if (errorMessage()) {
     <app-error-state
       title="Transazione non trovata"
-      [message]="errorMessage()"
+      [message]="errorMessage()!"
       (onRetry)="fetchTransactionDetails(route.snapshot.paramMap.get('id')!)" />
   } @else if (transaction(); as tx) {
     

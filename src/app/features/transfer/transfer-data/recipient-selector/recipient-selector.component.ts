@@ -15,23 +15,23 @@ export interface Contact {
   styleUrls: ['./recipient-selector.component.scss']
 })
 export class RecipientSelector {
-  // --- TWO-WAY BINDING CON IL PADRE ---
+  // --- TWO-WAY BINDING WITH THE PARENT ---
   isInternal = model<boolean>(false);
   recipientName = model<string>('');
   recipientIban = model<string>('');
   reason = model<string>('');
 
-  // --- DATI RICEVUTI DAL PADRE ---
+  // --- DATA RECEIVED FROM THE PARENT ---
   internalAccounts = input<Contact[]>([]);
   externalContacts = input<Contact[]>([]);
-  
-  // 1. Nuovo input per intercettare l'IBAN selezionato come sorgente
+
+  // 1. New input to capture the IBAN selected as the source
   sourceAccountIban = input<string | undefined>('');
 
-  // --- STATO LOCALE ---
+  // --- LOCAL STATE ---
   isModalOpen = signal<boolean>(false);
 
-  // 2. Filtriamo la lista se isInternal è attivo, escludendo il conto sorgente
+  // 2. Filter the list if isInternal is active, excluding the source account
   modalList = computed(() => {
     if (this.isInternal()) {
       const activeSourceIban = this.sourceAccountIban();
@@ -40,7 +40,7 @@ export class RecipientSelector {
     return this.externalContacts();
   });
 
-  // --- LOGICA LOCALE ---
+  // --- LOCAL LOGIC ---
   onInternalTransferChange(checked: boolean) {
     this.isInternal.set(checked);
 

@@ -1,18 +1,18 @@
 <div class="activity-item">
   <div class="activity-item__info">
-    <!-- Icona dinamica -->
+    <!-- Dynamic icon -->
     <div class="activity-item__icon">
       <span class="material-symbols-outlined">{{ icon() }}</span>
     </div>
     <div>
-      <!-- Titolo/Causale della transazione -->
-      <p class="activity-item__name">{{ transaction().title || 'Transazione' }}</p>
-      <!-- Data già formattata dal service -->
+      <!-- Transaction title/reason -->
+      <p class="activity-item__name">{{ transaction().title || 'Transaction' }}</p>
+      <!-- Date already formatted by the service -->
       <p class="activity-item__date">{{ transaction().date }}</p>
     </div>
   </div>
-  
-  <!-- Colore e segno condizionali (+ per entrate, - per uscite) -->
+
+  <!-- Conditional color and sign (+ for income, - for expenses) -->
   <p class="activity-item__amount" [class.activity-item__amount--incoming]="transaction().incoming">
     {{ transaction().incoming ? '+' : '-' }} {{ transaction().amount | currency:'EUR':'symbol':'1.2-2' }}
   </p>

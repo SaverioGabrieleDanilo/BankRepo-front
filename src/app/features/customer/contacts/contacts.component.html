@@ -1,0 +1,176 @@
+<main class="contacts-main">
+  <section class="contacts-header">
+    <div>
+      <h1 class="contacts-header__title">Recipient Address Book</h1>
+      <p class="contacts-header__subtitle">Manage your contacts for fast, secure transfers.</p>
+    </div>
+    <button class="btn-add" (click)="openForm()">
+      <span class="material-symbols-outlined">add</span>
+      New Recipient
+    </button>
+  </section>
+
+  @if (loadError(); as error) {
+    <div class="error-banner">
+      <span class="material-symbols-outlined error-icon">error</span>
+      <p class="error-text">{{ error }}</p>
+    </div>
+  }
+
+  <section class="search-section">
+    <span class="material-symbols-outlined search-icon">search</span>
+    <input
+      class="search-input"
+      type="text"
+      placeholder="Search by first name, last name, IBAN or email..."
+      aria-label="Search contacts"
+      [value]="searchTerm()"
+      (input)="onSearchInput($any($event.target).value)" />
+  </section>
+
+  <section class="list-section">
+    <div class="list-header">
+      <h2 class="list-title">
+        <span class="material-symbols-outlined list-title-icon">list_alt</span>
+        All Recipients
+      </h2>
+      <span class="results-count">{{ filteredContacts().length }} of {{ totalCount() }}</span>
+    </div>
+
+    @if (isLoading()) {
+      <p class="empty-text">Loading...</p>
+    } @else {
+      <div class="contact-list">
+        @for (contact of filteredContacts(); track contact.id) {
+          <div class="contact-row" (click)="openContact(contact)">
+            <div class="contact-main">
+              <div class="contact-avatar">{{ getInitials(contact) }}</div>
+              <div class="contact-info">
+                <p class="contact-name">{{ contact.name }} {{ contact.surname }}</p>
+                <p class="contact-iban">{{ contact.iban }}</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron">chevron_right</span>
+          </div>
+        } @empty {
+          <p class="empty-text">
+            @if (searchTerm()) {
+              No contacts match your search.
+            } @else {
+              No saved contacts. Tap "New Recipient" to create one.
+            }
+          </p>
+        }
+      </div>
+    }
+  </section>
+</main>
+
+<!-- Action Sheet: contact details -->
+@if (selectedContact(); as contact) {
+  <div class="scrim" (click)="closeContact()"></div>
+  <div class="action-sheet">
+    <div class="action-sheet-handle"></div>
+    <div class="action-sheet-header">
+      <div class="action-sheet-avatar">{{ getInitials(contact) }}</div>
+      <div>
+        <h3 class="action-sheet-name">{{ contact.name }} {{ contact.surname }}</h3>
+        <p class="action-sheet-code">{{ contact.iban }}</p>
+      </div>
+    </div>
+
+    @if (deleteError(); as error) {
+      <div class="error-banner">
+        <span class="material-symbols-outlined error-icon">error</span>
+        <p class="error-text">{{ error }}</p>
+      </div>
+    }
+
+    @if (confirmDelete()) {
+      <div class="confirm-delete">
+        <p class="confirm-delete__text">Delete this contact?</p>
+        <div class="confirm-delete__actions">
+          <button class="action-btn action-btn-danger" (click)="deleteContact()">
+            <span class="material-symbols-outlined">delete</span>
+            Delete
+          </button>
+          <button class="action-btn action-btn-cancel" (click)="cancelDelete()">Cancel</button>
+        </div>
+      </div>
+    } @else {
+      <div class="contact-details">
+        @if (contact.email) {
+          <div class="detail-row">
+            <span class="detail-label">Email</span>
+            <span class="detail-value">{{ contact.email }}</span>
+          </div>
+        }
+        @if (contact.note) {
+          <div class="detail-row">
+            <span class="detail-label">Note</span>
+            <span class="detail-value">{{ contact.note }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="action-sheet-actions">
+        <button class="action-btn action-btn-danger" (click)="promptDelete()">
+          <span class="material-symbols-outlined">delete</span>
+          Delete contact
+        </button>
+        <button class="action-btn action-btn-cancel" (click)="closeContact()">Close</button>
+      </div>
+    }
+  </div>
+}
+
+<!-- Form: add contact -->
+@if (showForm()) {
+  <div class="scrim" (click)="closeForm()"></div>
+  <div class="action-sheet">
+    <div class="action-sheet-handle"></div>
+    <h3 class="form-title">New contact</h3>
+
+    @if (formError(); as error) {
+      <div class="error-banner">
+        <span class="material-symbols-outlined error-icon">error</span>
+        <p class="error-text">{{ error }}</p>
+      </div>
+    }
+
+    <form class="contact-form" (submit)="$event.preventDefault(); saveContact()">
+      <div class="form-field">
+        <label class="form-label" for="form-name">First Name *</label>
+        <input class="form-input" id="form-name" type="text" [value]="formName()" (input)="formName.set($any($event.target).value)" required />
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="form-surname">Last Name *</label>
+        <input class="form-input" id="form-surname" type="text" [value]="formSurname()" (input)="formSurname.set($any($event.target).value)" required />
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="form-iban">IBAN *</label>
+        <input class="form-input form-input--mono" id="form-iban" type="text" placeholder="IT00 X000 0000 0000 0000 0000 000" [value]="formIban()" (input)="formIban.set($any($event.target).value)" required />
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="form-email">Email</label>
+        <input class="form-input" id="form-email" type="email" [value]="formEmail()" (input)="formEmail.set($any($event.target).value)" />
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="form-note">Note</label>
+        <textarea class="form-input form-input--textarea" id="form-note" rows="2" [value]="formNote()" (input)="formNote.set($any($event.target).value)"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="action-btn action-btn-cancel" type="button" (click)="closeForm()">Cancel</button>
+        <button class="action-btn action-btn-primary" type="submit" [disabled]="isSaving()">
+          <span class="material-symbols-outlined">{{ isSaving() ? 'hourglass_empty' : 'check' }}</span>
+          {{ isSaving() ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    </form>
+  </div>
+}

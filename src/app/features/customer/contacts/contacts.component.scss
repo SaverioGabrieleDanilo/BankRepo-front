@@ -1,0 +1,495 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+}
+
+// --- LAYOUT ---
+.contacts-main {
+  margin-top: 80px;
+  padding: 0 t.$margin-mobile 112px;
+  max-width: t.$container-max-width;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+
+  @include bp.respond-to('md') {
+    padding: (t.$base-space * 4) t.$margin-desktop 48px;
+  }
+}
+
+// --- HEADER ---
+.contacts-header {
+  display: flex;
+  flex-direction: column;
+  gap: t.$gutter;
+  margin-bottom: (t.$base-space * 4);
+
+  @include bp.respond-to('sm') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-size: t.$font-headline-md;
+    font-weight: 600;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-size: t.$font-body-lg;
+    color: t.$on-surface-variant;
+    margin: 8px 0 0 0;
+  }
+}
+
+// --- ERRORE ---
+.error-banner {
+  background-color: t.$error-container;
+  border-radius: 12px;
+  padding: t.$gutter;
+  display: flex;
+  gap: (t.$base-space * 1.5);
+  align-items: flex-start;
+  margin-bottom: (t.$base-space * 3);
+
+  .error-icon {
+    color: t.$error;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .error-text {
+    font-size: t.$font-body-md;
+    color: t.$on-error-container;
+    margin: 0;
+  }
+}
+
+// --- RICERCA ---
+.search-section {
+  position: relative;
+  margin-bottom: (t.$base-space * 4);
+
+  .search-icon {
+    position: absolute;
+    left: t.$gutter;
+    top: 50%;
+    transform: translateY(-50%);
+    color: t.$outline;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 56px;
+    padding: 0 t.$gutter 0 (t.$base-space * 6);
+    background-color: t.$surface;
+    border: 1px solid t.$outline-variant;
+    border-radius: 12px;
+    font-size: t.$font-body-lg;
+    color: t.$on-surface;
+    box-sizing: border-box;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border: 2px solid t.$primary-container;
+    }
+  }
+}
+
+// --- SEZIONE LISTA ---
+.list-section {
+  border-bottom: 1px solid t.$outline-variant;
+  padding-bottom: t.$base-space;
+  margin-bottom: (t.$base-space * 3);
+}
+
+.list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: t.$gutter;
+
+  .list-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: t.$font-title-lg;
+    font-weight: 500;
+    color: t.$on-surface;
+    margin: 0;
+  }
+
+  .list-title-icon {
+    color: t.$primary-container;
+  }
+}
+
+.results-count {
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+}
+
+.btn-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  background-color: t.$primary-container;
+  border: none;
+  color: t.$on-primary-container;
+  font-size: t.$font-label-lg;
+  font-weight: 500;
+  padding: (t.$base-space * 1.5) (t.$base-space * 3);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+// --- LISTA CONTATTI ---
+.contact-list {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: t.$gutter;
+  border-bottom: 1px solid t.$outline-variant;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: t.$surface-bright;
+  }
+
+  &:active {
+    background-color: t.$surface-variant;
+  }
+}
+
+.contact-main {
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+}
+
+.contact-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: t.$secondary-container;
+  color: t.$on-secondary-container;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: t.$font-label-lg;
+  flex-shrink: 0;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-name {
+  font-size: t.$font-title-md;
+  font-weight: 600;
+  color: t.$on-surface;
+  margin: 0;
+}
+
+.contact-iban {
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+  margin: 2px 0 0 0;
+  font-family: monospace;
+}
+
+.chevron {
+  color: t.$on-surface-variant;
+  opacity: 0.4;
+}
+
+.empty-text {
+  text-align: center;
+  padding: (t.$base-space * 4);
+  color: t.$on-surface-variant;
+}
+
+// --- BOTTOM NAV (nascondi su desktop) ---
+.bottom-nav {
+  @include bp.respond-to('md') {
+    display: none;
+  }
+}
+
+// --- SCRIM + ACTION SHEET ---
+.scrim {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 60;
+}
+
+.action-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 448px;
+  margin: 0 auto;
+  background-color: t.$surface;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15);
+  padding: (t.$base-space * 3) (t.$base-space * 3) (t.$base-space * 6) (t.$base-space * 3);
+  z-index: 70;
+}
+
+.action-sheet-handle {
+  width: 48px;
+  height: 4px;
+  background-color: t.$outline-variant;
+  border-radius: 9999px;
+  margin: 0 auto (t.$base-space * 4) auto;
+}
+
+.action-sheet-header {
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+  margin-bottom: (t.$base-space * 4);
+}
+
+.action-sheet-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: t.$secondary-container;
+  color: t.$on-secondary-container;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: t.$font-headline-sm;
+}
+
+.action-sheet-name {
+  font-size: t.$font-headline-md;
+  font-weight: 600;
+  color: t.$on-surface;
+  margin: 0;
+}
+
+.action-sheet-code {
+  font-size: t.$font-body-md;
+  color: t.$on-surface-variant;
+  margin: 4px 0 0 0;
+  font-family: monospace;
+}
+
+.action-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: (t.$base-space * 1.5);
+}
+
+// --- DETTAGLI CONTATTO ---
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: (t.$base-space * 1.5);
+  margin-bottom: (t.$base-space * 3);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: t.$base-space 0;
+  border-bottom: 1px solid t.$outline-variant;
+
+  .detail-label {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+
+  .detail-value {
+    font-size: t.$font-body-md;
+    font-weight: 500;
+    color: t.$on-surface;
+    text-align: right;
+  }
+}
+
+// --- BOTTONI ---
+.action-btn {
+  width: 100%;
+  height: 56px;
+  background-color: t.$surface-container-high;
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+  padding: 0 (t.$base-space * 3);
+  font-size: t.$font-title-md;
+  font-weight: 500;
+  color: t.$on-surface;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  .material-symbols-outlined {
+    color: t.$primary;
+  }
+
+  &:hover {
+    background-color: t.$surface-container-highest;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.action-btn-danger {
+  color: t.$error;
+
+  .material-symbols-outlined {
+    color: t.$error;
+  }
+}
+
+.action-btn-cancel {
+  background-color: transparent;
+  border: 1px solid t.$outline;
+  color: t.$on-surface-variant;
+  justify-content: center;
+  margin-top: t.$base-space;
+}
+
+// --- CONFIRM DELETE ---
+.confirm-delete {
+  text-align: center;
+  margin-bottom: (t.$base-space * 2);
+
+  &__text {
+    font-size: t.$font-body-lg;
+    font-weight: 500;
+    color: t.$on-surface;
+    margin: 0 0 (t.$base-space * 3) 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: (t.$base-space * 1.5);
+  }
+}
+
+// --- FORM AGGIUNGI ---
+.form-title {
+  font-size: t.$font-headline-sm;
+  font-weight: 600;
+  color: t.$on-surface;
+  margin: 0 0 (t.$base-space * 3) 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: (t.$base-space * 2);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-label {
+  font-size: t.$font-label-lg;
+  font-weight: 500;
+  color: t.$on-surface-variant;
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 t.$gutter;
+  background-color: t.$surface-container-low;
+  border: 1px solid t.$outline-variant;
+  border-radius: 8px;
+  font-size: t.$font-body-md;
+  color: t.$on-surface;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+
+  &:focus {
+    outline: none;
+    border: 2px solid t.$on-tertiary-container;
+  }
+
+  &--mono {
+    font-family: monospace;
+    letter-spacing: 0.5px;
+  }
+
+  &--textarea {
+    height: auto;
+    padding: t.$base-space t.$gutter;
+    resize: vertical;
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: (t.$base-space * 1.5);
+  margin-top: t.$base-space;
+}
+
+.action-btn-primary {
+  background-color: t.$primary-container;
+  color: t.$on-primary-container;
+  justify-content: center;
+
+  .material-symbols-outlined {
+    color: t.$on-primary-container;
+  }
+
+  &:hover {
+    background-color: t.$secondary-container;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

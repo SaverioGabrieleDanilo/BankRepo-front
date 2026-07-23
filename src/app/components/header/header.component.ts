@@ -42,12 +42,12 @@ export class Header {
   });
 
   notifications = signal<Notification[]>([
-    { id: 1, message: 'Bonifico ricevuto da Mario Rossi', time: '10 min fa', isRead: false },
-    { id: 2, message: 'Limite mensile raggiunto al 80%', time: '2 ore fa', isRead: false },
+    { id: 1, message: 'Transfer received from Mario Rossi', time: '10 min ago', isRead: false },
+    { id: 2, message: 'Monthly limit reached at 80%', time: '2 hours ago', isRead: false },
     {
       id: 3,
-      message: 'Nuovo accesso da dispositivo sconosciuto',
-      time: '1 giorno fa',
+      message: 'New sign-in from an unknown device',
+      time: '1 day ago',
       isRead: true,
     },
   ]);
@@ -57,41 +57,41 @@ export class Header {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: any) => {
         const url = event.urlAfterRedirects;
-        // Centralizziamo l'aggiornamento dello stato qui
+        // Centralize state updates here
         this.updateHeaderState(url);
       });
   }
 
   onBack(): void {
-    // Gestisce nativamente i due punti di ingresso diversi tornando alla pagina precedente
+    // Natively handles the two different entry points by going back to the previous page
     window.history.back();
   }
 
   private updateHeaderState(url: string) {
-    // 1. Mostra notifiche solo se siamo esattamente in dashboard
+    // 1. Show notifications only if we're exactly on the dashboard
     const isDashboard = url.includes('/dashboard');
     this.showNotifications.set(isDashboard);
     if (!isDashboard) {
-      this.isNotificationOpen.set(false); // Chiude la tendina se cambi pagina
+      this.isNotificationOpen.set(false); // Close the dropdown on page change
     }
 
-    // 2. Mostra il pulsante Back se siamo in transfer, account-detail o nei dettagli transazione
+    // 2. Show the Back button if we're in transfer, account-detail, or transaction details
     const isTransactionDetail = url.includes('/transactions') && url.includes('/details');
     this.showBackBtn.set(
       url.includes('/transfer') || url.includes('/accounts/history') || isTransactionDetail,
     );
 
-    // 3. Aggiornamento dinamico del titolo
+    // 3. Dynamic title update
     if (url.includes('/transfer')) {
       this.title.set('Transfer');
     } else if (url.includes('/accounts/history')) {
-      this.title.set('Movimenti');
+      this.title.set('Transactions');
     } else if (url.includes('/accounts')) {
-      this.title.set('Dettagli conto');
+      this.title.set('Account details');
     } else if (isTransactionDetail) {
-      this.title.set('Dettagli transazione');
+      this.title.set('Transaction details');
     } else {
-      this.title.set('Nexus Bank'); // Titolo di default (es. Dashboard)
+      this.title.set('Nexus Bank'); // Default title (e.g. Dashboard)
     }
   }
 }

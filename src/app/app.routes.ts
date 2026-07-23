@@ -114,7 +114,23 @@ export const routes: Routes = [
       import('./features/transaction-history/transaction-history.component').then(
         (m) => m.TransactionHistoryComponent,
       ),
-    title: 'Conti - Mia Applicazione', // Corretto
+    title: 'Conti - Mia Applicazione',
+  },
+  {
+    path: 'customer/contacts',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/customer/contacts/contacts.component').then((m) => m.ContactsPage),
+    title: 'Rubrica - Mia Applicazione',
+  },
+  {
+    path: 'customer/account-limits',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/customer/account-limits/account-limits.component').then(
+        (m) => m.AccountLimitsPage,
+      ),
+    title: 'Limiti Conto - Mia Applicazione',
   },
   {
     path: 'admin/kpis',
