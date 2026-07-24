@@ -11,6 +11,7 @@ export interface Conto {
   saldoDisponibile: number;
   saldoContabile: number;
   interessiMaturati: number;
+  status: string;
 }
 
 // The interface your component consumes
@@ -81,6 +82,16 @@ export interface UpdateAccountLimitsRequest {
   monthlyTransferLimit: number;
 }
 
+export type DepositType = 'CASH' | 'CHECK';
+
+export interface DepositRequest {
+  iban: string;
+  amount: number;
+  description?: string;
+  depositType: DepositType;
+  itemsCount: number;
+}
+
 // --- SERVICE ---
 @Injectable({
   providedIn: 'root'
@@ -97,7 +108,8 @@ export class AccountDetailsService {
         tipoConto: 'Conto Corrente ' + item.statusName,
         saldoDisponibile: item.balance,
         saldoContabile: item.contableBalance,
-        interessiMaturati: 0 // Se non arriva dall'API
+        interessiMaturati: 0, // Se non arriva dall'API
+        status: item.statusName
       })))
     );
   }
@@ -111,7 +123,8 @@ export class AccountDetailsService {
         iban: item.iban,
         saldoDisponibile: item.balance,
         saldoContabile: item.contableBalance,
-        interessiMaturati: 0
+        interessiMaturati: 0,
+        status: item.status
       }))
     );
   }
@@ -148,5 +161,10 @@ export class AccountDetailsService {
   // only for their own account (ownership check on the server side).
   updateLimits(accountId: number, request: UpdateAccountLimitsRequest): Observable<AccountLimits> {
     return this.http.put<AccountLimits>(`${this.baseUrl}/bank-accounts/${accountId}/limits`, request);
+  }
+
+  // Self-service deposit: the backend only accepts it if the account status is ACTIVE.
+  depositToAccount(request: DepositRequest): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/transactions/deposit`, request);
   }
 }

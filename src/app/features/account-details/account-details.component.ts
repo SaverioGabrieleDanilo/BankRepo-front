@@ -1,6 +1,6 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { DecimalPipe, CurrencyPipe } from '@angular/common';
-import { AccountDetailsService, AccountLimits, Conto, Transaction } from './services/account_details.service';
+import { AccountDetailsService, AccountLimits, Conto, DepositType, Transaction } from './services/account_details.service';
 import { Router, RouterLink } from '@angular/router';
 import { AccountDetailsSkeleton } from './account-details-skeleton/account-details-skeleton.component';
 
@@ -33,6 +33,10 @@ export class AccountDetailsPage implements OnInit {
 
   isOpeningAccount = signal<boolean>(false);
   openAccountError = signal<string | null>(null);
+
+  isDepositModalOpen = signal(false);
+  isDepositing = signal<boolean>(false);
+  depositError = signal<string | null>(null);
 
   dailyUsagePercent = computed(() =>
     this.usagePercent(this.limits()?.dailyWithdrawalUsed ?? 0, this.limits()?.dailyWithdrawalLimit ?? 0)
@@ -110,6 +114,60 @@ export class AccountDetailsPage implements OnInit {
       error: () => {
         this.isOpeningAccount.set(false);
         this.openAccountError.set('Unable to complete the request. Please try again later.');
+      }
+    });
+  }
+
+  openDepositModal(): void {
+    this.depositError.set(null);
+    this.isDepositModalOpen.set(true);
+  }
+
+  closeDepositModal(): void {
+    this.isDepositModalOpen.set(false);
+    this.depositError.set(null);
+  }
+
+  confirmDeposit(amountInput: string, depositTypeInput: string, itemsCountInput: string, description: string): void {
+    const acc = this.account();
+    if (!acc) return;
+
+    if (acc.status !== 'ACTIVE') {
+      this.depositError.set('This account is not yet active. You will be able to deposit once it is approved.');
+      return;
+    }
+
+    const depositType = depositTypeInput as DepositType;
+
+    const amount = parseFloat(amountInput?.replace(',', '.'));
+    if (isNaN(amount) || amount < 0.01) {
+      this.depositError.set('Enter a valid amount.');
+      return;
+    }
+
+    const itemsCount = parseInt(itemsCountInput, 10);
+    if (isNaN(itemsCount) || itemsCount < 1) {
+      this.depositError.set('Enter a valid number of banknotes/checks.');
+      return;
+    }
+
+    this.isDepositing.set(true);
+    this.depositError.set(null);
+    this.bankingService.depositToAccount({
+      iban: acc.iban,
+      amount,
+      depositType,
+      itemsCount,
+      description: description?.trim() || undefined
+    }).subscribe({
+      next: () => {
+        this.isDepositing.set(false);
+        this.isDepositModalOpen.set(false);
+        this.loadDashboardData();
+      },
+      error: () => {
+        this.isDepositing.set(false);
+        this.depositError.set('Unable to complete the deposit. Please try again later.');
       }
     });
   }
