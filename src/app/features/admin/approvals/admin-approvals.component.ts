@@ -198,6 +198,15 @@ export class AdminApprovalsPage implements OnInit {
     return iban.length <= 4 ? iban : `••••${iban.slice(-4)}`;
   }
 
+  initials(fullName: string): string {
+    return fullName
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join('');
+  }
+
   exportCsv(): void {
     const rows = this.filteredAccounts();
     if (rows.length === 0) return;

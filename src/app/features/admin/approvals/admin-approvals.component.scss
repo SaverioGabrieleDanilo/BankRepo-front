@@ -96,6 +96,22 @@
     gap: t.$base-space;
     margin-top: t.$base-space * 2;
   }
+
+  @include bp.respond-to('md') {
+    display: flex;
+    align-items: center;
+    gap: t.$margin-mobile;
+
+    &__field {
+      flex: 1;
+      max-width: 420px;
+    }
+
+    &__row {
+      flex-wrap: nowrap;
+      margin-top: 0;
+    }
+  }
 }
 
 .admin-batch-select {
@@ -160,11 +176,46 @@
 }
 
 .kpi-card {
-  background-color: t.$surface-container-low;
+  display: flex;
+  align-items: center;
+  gap: t.$base-space * 1.5;
+  background-color: t.$surface-container-lowest;
   border: 1px solid t.$outline-variant;
   border-radius: t.$base-space * 2;
   padding: t.$margin-mobile;
-  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: t.$base-space * 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+
+  &--primary &__icon {
+    background-color: t.$primary-container;
+    color: t.$on-primary-container;
+  }
+
+  &--secondary &__icon {
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+  }
+
+  &--tertiary &__icon {
+    background-color: t.$tertiary-container;
+    color: t.$on-tertiary-container;
+  }
 
   &__label {
     font-size: t.$font-label-md;
@@ -176,7 +227,7 @@
   &__value {
     font-size: 22px;
     font-weight: 700;
-    color: t.$primary;
+    color: t.$on-surface;
     margin-top: 4px;
   }
 
@@ -184,34 +235,6 @@
     font-size: 10px;
     color: t.$outline;
     margin-top: 6px;
-  }
-
-  &--highlight {
-    grid-column: 1 / -1;
-    background-color: t.$primary;
-    border-color: transparent;
-
-    @include bp.respond-to('md') {
-      grid-column: auto;
-    }
-
-    .kpi-card__label {
-      color: t.$on-primary;
-      opacity: 0.85;
-    }
-
-    .kpi-card__value {
-      color: t.$on-primary;
-    }
-
-    &__icon {
-      position: absolute;
-      top: t.$margin-mobile;
-      right: t.$margin-mobile;
-      color: t.$on-primary;
-      opacity: 0.5;
-      font-size: 28px;
-    }
   }
 }
 
@@ -243,9 +266,12 @@
   &__icon {
     width: 48px;
     height: 48px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background-color: t.$surface-container-highest;
-    color: t.$on-surface-variant;
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+    font-size: t.$font-title-md;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -410,8 +436,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: t.$surface-container-highest;
-    color: t.$on-surface-variant;
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+    font-size: t.$font-label-md;
+    font-weight: 700;
   }
 
   &__name {

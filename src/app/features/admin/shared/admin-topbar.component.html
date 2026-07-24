@@ -1,4 +1,7 @@
 <header class="admin-topbar">
   <h1 class="admin-topbar__title">{{ title() }}</h1>
-  <app-logout-button variant="admin-topbar__logout" />
+  <div class="admin-topbar__actions">
+    <ng-content />
+    <app-logout-button variant="admin-topbar__logout" />
+  </div>
 </header>

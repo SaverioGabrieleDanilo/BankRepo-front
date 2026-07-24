@@ -199,10 +199,46 @@
 }
 
 .kpi-card {
-  background-color: t.$surface-container-low;
+  display: flex;
+  align-items: center;
+  gap: t.$base-space * 1.5;
+  background-color: t.$surface-container-lowest;
   border: 1px solid t.$outline-variant;
   border-radius: t.$base-space * 2;
   padding: t.$margin-mobile;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: t.$base-space * 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+
+  &--primary &__icon {
+    background-color: t.$primary-container;
+    color: t.$on-primary-container;
+  }
+
+  &--secondary &__icon {
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+  }
+
+  &--tertiary &__icon {
+    background-color: t.$tertiary-container;
+    color: t.$on-tertiary-container;
+  }
 
   &__label {
     font-size: t.$font-label-md;
@@ -214,7 +250,7 @@
   &__value {
     font-size: 22px;
     font-weight: 700;
-    color: t.$primary;
+    color: t.$on-surface;
     margin-top: 4px;
   }
 
@@ -259,7 +295,19 @@
   }
 
   &__icon {
-    color: t.$secondary;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+
+    .material-symbols-outlined {
+      font-size: 22px;
+    }
   }
 
   &__type {
@@ -410,8 +458,19 @@
   }
 
   &__type-icon {
-    color: t.$secondary;
-    font-size: 20px;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
   }
 
   &__name {

@@ -24,6 +24,13 @@
     letter-spacing: -0.25px;
   }
 
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: t.$base-space * 2;
+    flex-shrink: 0;
+  }
+
   &__logout {
     flex-shrink: 0;
     color: t.$on-surface-variant;
