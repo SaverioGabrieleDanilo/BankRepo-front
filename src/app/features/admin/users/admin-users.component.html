@@ -1,6 +1,11 @@
 <app-admin-shell active="users">
 <div class="admin-page">
-  <app-admin-topbar title="User Management" />
+  <app-admin-topbar title="User Management">
+    <button type="button" class="admin-topbar__add-btn" (click)="onAddUser()">
+      <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+      Add New User
+    </button>
+  </app-admin-topbar>
 
   <main class="admin-content">
     <!-- Search & filters -->
@@ -30,9 +35,12 @@
 
     <!-- Stats -->
     <div class="admin-stats">
-      <div class="admin-stats__card">
-        <p class="admin-stats__label">Total Users</p>
-        <p class="admin-stats__value admin-stats__value--primary">{{ totalElements() | number }}</p>
+      <div class="admin-stats__card admin-stats__card--highlight">
+        <div>
+          <p class="admin-stats__label">Total Users</p>
+          <p class="admin-stats__value admin-stats__value--primary">{{ totalElements() | number }}</p>
+        </div>
+        <span class="material-symbols-outlined admin-stats__card-icon" aria-hidden="true">groups</span>
       </div>
       <div class="admin-stats__card">
         <p class="admin-stats__label">New Today</p>
@@ -68,7 +76,10 @@
               <div class="user-card__body">
                 <div class="user-card__row">
                   <h3 class="user-card__name">{{ user.firstName }} {{ user.lastName }}</h3>
-                  <span class="status-pill" [class]="statusPillClass(user.status)">{{ statusLabel(user.status) }}</span>
+                  <span class="status-pill" [class]="statusPillClass(user.status)">
+                  <span class="status-pill__dot"></span>
+                  {{ statusLabel(user.status) }}
+                </span>
                 </div>
                 <p class="user-card__email">{{ user.email }}</p>
                 <div class="user-card__meta">
@@ -128,7 +139,7 @@
           <thead>
             <tr>
               <th>User Name</th>
-              <th>ID</th>
+              <th>User ID</th>
               <th>Email</th>
               <th>Status</th>
               <th class="admin-table__actions-col">Actions</th>
@@ -151,7 +162,10 @@
                 <td>#{{ user.id }}</td>
                 <td>{{ user.email }}</td>
                 <td>
-                  <span class="status-pill" [class]="statusPillClass(user.status)">{{ statusLabel(user.status) }}</span>
+                  <span class="status-pill" [class]="statusPillClass(user.status)">
+                  <span class="status-pill__dot"></span>
+                  {{ statusLabel(user.status) }}
+                </span>
                 </td>
                 <td class="admin-table__actions-col">
                   <div class="admin-table__menu-wrap">
@@ -228,3 +242,158 @@
   </button>
 </div>
 </app-admin-shell>
+
+@if (showAddUserModal()) {
+  <div class="add-user-modal-backdrop" role="dialog" aria-modal="true" aria-label="Add new user" (click)="closeAddUserModal()">
+    <div class="add-user-modal" (click)="$event.stopPropagation()">
+      <header class="add-user-modal__header">
+        <h3>Add New User</h3>
+        <button type="button" (click)="closeAddUserModal()" aria-label="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+
+      <form class="add-user-modal__form" (submit)="submitNewUser($event)">
+        <div class="add-user-modal__body">
+          <div class="add-user-modal__row">
+            <div class="add-user-modal__field">
+              <label for="newUserFirstName">First Name</label>
+              <input
+                id="newUserFirstName"
+                type="text"
+                required
+                [value]="newUserForm().firstName"
+                (input)="onNewUserFieldInput('firstName', $event)"
+              />
+            </div>
+            <div class="add-user-modal__field">
+              <label for="newUserLastName">Last Name</label>
+              <input
+                id="newUserLastName"
+                type="text"
+                required
+                [value]="newUserForm().lastName"
+                (input)="onNewUserFieldInput('lastName', $event)"
+              />
+            </div>
+          </div>
+
+          <div class="add-user-modal__field">
+            <label for="newUserUsername">Username</label>
+            <input
+              id="newUserUsername"
+              type="text"
+              required
+              minlength="3"
+              maxlength="50"
+              [value]="newUserForm().username"
+              (input)="onNewUserFieldInput('username', $event)"
+            />
+          </div>
+
+          <div class="add-user-modal__field">
+            <label for="newUserEmail">Email</label>
+            <input
+              id="newUserEmail"
+              type="email"
+              required
+              [value]="newUserForm().email"
+              (input)="onNewUserFieldInput('email', $event)"
+            />
+          </div>
+
+          <div class="add-user-modal__row">
+            <div class="add-user-modal__field">
+              <label for="newUserDob">Date of Birth</label>
+              <input
+                id="newUserDob"
+                type="date"
+                required
+                [value]="newUserForm().dateOfBirth"
+                (input)="onNewUserFieldInput('dateOfBirth', $event)"
+              />
+            </div>
+            <div class="add-user-modal__field">
+              <label for="newUserRole">Role</label>
+              <select id="newUserRole" required [value]="newUserForm().role" (change)="onNewUserFieldInput('role', $event)">
+                @for (option of roleOptions; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          @if (newUserForm().role === 'CUSTOMER') {
+            <div class="add-user-modal__field add-user-modal__field--checkbox">
+              <label for="newUserOpenAccount">
+                <input
+                  id="newUserOpenAccount"
+                  type="checkbox"
+                  [checked]="newUserForm().openAccount"
+                  (change)="toggleOpenAccount($event)"
+                />
+                Open a checking account for this customer
+              </label>
+            </div>
+
+            @if (newUserForm().openAccount) {
+              <div class="add-user-modal__field">
+                <label for="newUserInitialBalance">Initial balance (optional)</label>
+                <input
+                  id="newUserInitialBalance"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                  [value]="newUserForm().initialBalance ?? ''"
+                  (input)="onInitialBalanceInput($event)"
+                />
+                <span class="add-user-modal__helper">
+                  The account will be created with PENDING status and will need approval.
+                </span>
+              </div>
+            }
+          }
+
+          <div class="add-user-modal__field">
+            <label for="newUserPassword">Password</label>
+            <div class="add-user-modal__password-wrap">
+              <input
+                id="newUserPassword"
+                [type]="isNewPasswordVisible() ? 'text' : 'password'"
+                required
+                minlength="8"
+                [value]="newUserForm().password"
+                (input)="onNewUserFieldInput('password', $event)"
+              />
+              <button
+                type="button"
+                class="add-user-modal__password-toggle"
+                [attr.aria-label]="isNewPasswordVisible() ? 'Hide password' : 'Show password'"
+                (click)="toggleNewPasswordVisibility()"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">
+                  {{ isNewPasswordVisible() ? 'visibility_off' : 'visibility' }}
+                </span>
+              </button>
+            </div>
+            <span class="add-user-modal__helper">
+              Min. 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.
+            </span>
+          </div>
+
+          @if (addUserError()) {
+            <p class="add-user-modal__error">{{ addUserError() }}</p>
+          }
+        </div>
+
+        <footer class="add-user-modal__footer">
+          <button type="button" class="add-user-modal__cancel-btn" (click)="closeAddUserModal()">Cancel</button>
+          <button type="submit" class="add-user-modal__submit-btn" [disabled]="addUserSubmitting()">
+            {{ addUserSubmitting() ? 'Creating...' : 'Create User' }}
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+}

@@ -1,12 +1,22 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UserService, UserResponse, UserStatus } from '../../../core/services/user.service';
+import { UserService, UserResponse, UserStatus, Role, AdminCreateUserRequest } from '../../../core/services/user.service';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 
 type StatusFilter = 'ALL' | UserStatus;
 
 const PAGE_SIZE = 10;
+
+const EMPTY_NEW_USER: AdminCreateUserRequest = {
+  username: '',
+  password: '',
+  firstName: '',
+  lastName: '',
+  email: '',
+  dateOfBirth: '',
+  role: 'CUSTOMER',
+};
 
 @Component({
   selector: 'app-admin-users',
@@ -30,6 +40,18 @@ export class AdminUsersPage implements OnInit {
   searchTerm = signal('');
   statusFilter = signal<StatusFilter>('ALL');
   openMenuId = signal<number | null>(null);
+
+  showAddUserModal = signal(false);
+  newUserForm = signal<AdminCreateUserRequest>({ ...EMPTY_NEW_USER });
+  addUserError = signal<string | null>(null);
+  addUserSubmitting = signal(false);
+  isNewPasswordVisible = signal(false);
+
+  readonly roleOptions: { label: string; value: Role }[] = [
+    { label: 'Customer', value: 'CUSTOMER' },
+    { label: 'Employee', value: 'EMPLOYEE' },
+    { label: 'Admin', value: 'ADMIN' },
+  ];
 
   // Status filter is applied server-side (see load()) so pagination
   // stays correct; we only filter by search term on the already-loaded page.
@@ -168,6 +190,52 @@ export class AdminUsersPage implements OnInit {
   }
 
   onAddUser(): void {
-    console.log('New user creation from admin: not yet implemented.');
+    this.newUserForm.set({ ...EMPTY_NEW_USER });
+    this.addUserError.set(null);
+    this.isNewPasswordVisible.set(false);
+    this.showAddUserModal.set(true);
+  }
+
+  closeAddUserModal(): void {
+    this.showAddUserModal.set(false);
+  }
+
+  onNewUserFieldInput(field: keyof AdminCreateUserRequest, event: Event): void {
+    const value = (event.target as HTMLInputElement | HTMLSelectElement).value;
+    this.newUserForm.update((form) => ({ ...form, [field]: value }));
+  }
+
+  toggleOpenAccount(event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.newUserForm.update((form) => ({ ...form, openAccount: checked, initialBalance: checked ? form.initialBalance : undefined }));
+  }
+
+  onInitialBalanceInput(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    const parsed = value.trim() ? parseFloat(value.replace(',', '.')) : undefined;
+    this.newUserForm.update((form) => ({ ...form, initialBalance: parsed !== undefined && !isNaN(parsed) ? parsed : undefined }));
+  }
+
+  toggleNewPasswordVisibility(): void {
+    this.isNewPasswordVisible.update((visible) => !visible);
+  }
+
+  submitNewUser(event: Event): void {
+    event.preventDefault();
+    this.addUserError.set(null);
+    this.addUserSubmitting.set(true);
+
+    this.userService.create(this.newUserForm()).subscribe({
+      next: () => {
+        this.addUserSubmitting.set(false);
+        this.showAddUserModal.set(false);
+        this.currentPage.set(0);
+        this.load();
+      },
+      error: (err) => {
+        this.addUserSubmitting.set(false);
+        this.addUserError.set(err?.error?.message ?? 'Unable to create the user. Check the information entered and try again.');
+      },
+    });
   }
 }

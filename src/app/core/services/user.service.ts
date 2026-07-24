@@ -34,6 +34,18 @@ export interface UserStats {
   activeUsers: number;
 }
 
+export interface AdminCreateUserRequest {
+  username: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  dateOfBirth: string;
+  role: Role;
+  openAccount?: boolean;
+  initialBalance?: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private http = inject(HttpClient);
@@ -66,5 +78,9 @@ export class UserService {
 
   getStats(): Observable<UserStats> {
     return this.http.get<UserStats>(`${this.baseUrl}/stats`);
+  }
+
+  create(request: AdminCreateUserRequest): Observable<UserResponse> {
+    return this.http.post<UserResponse>(`${this.baseUrl}/admin/create`, request);
   }
 }
