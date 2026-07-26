@@ -6,7 +6,7 @@ import { KeycloakService } from './keycloak.service';
 export const authGuard: CanActivateFn = (_route, state) => {
   const keycloakService = inject(KeycloakService);
 
-  if (true || keycloakService.authenticated) { // TEMP-QA-MOCK
+  if (keycloakService.authenticated) {
     return true;
   }
 

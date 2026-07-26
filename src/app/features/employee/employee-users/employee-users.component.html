@@ -1,9 +1,4 @@
-<!-- Top AppBar -->
-<header class="app-header">
-  <div class="header-left">
-    <app-employee-account-menu />
-    <h1 class="header-title">Nexus Employee</h1>
-  </div>
+<app-employee-topbar>
   <div class="header-search desktop-only">
     <span class="material-symbols-outlined search-icon">search</span>
     <input
@@ -14,8 +9,7 @@
       [value]="searchTerm()"
       (input)="onSearchInput($any($event.target).value)" />
   </div>
-  <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
-</header>
+</app-employee-topbar>
 
 <app-employee-sidebar />
 
@@ -196,19 +190,7 @@
   </div>
 </main>
 
-<!-- Bottom Navigation (mobile only) -->
-<nav class="bottom-nav mobile-only">
-  @for (tab of navTabs; track tab.path) {
-    <a
-      class="nav-item"
-      [routerLink]="tab.path"
-      routerLinkActive="active-nav-box"
-      [routerLinkActiveOptions]="{ exact: true }">
-      <span class="material-symbols-outlined">{{ tab.icon }}</span>
-      <span class="nav-label">{{ tab.label }}</span>
-    </a>
-  }
-</nav>
+<app-employee-bottom-nav />
 
 <!-- Quick Action Sheet (shared mobile/desktop) -->
 @if (selectedCustomer(); as customer) {
@@ -258,6 +240,38 @@
           <span class="material-symbols-outlined">visibility</span>
           View Profile
         </button>
+        @if (customer.registrationStatus === 'PENDING') {
+          <button
+            class="action-btn action-btn-success"
+            [disabled]="isActionLoading()"
+            (click)="approveRegistration(customer)">
+            <span class="material-symbols-outlined">check_circle</span>
+            Approve Registration
+          </button>
+          <button
+            class="action-btn action-btn-danger"
+            [disabled]="isActionLoading()"
+            (click)="rejectRegistration(customer)">
+            <span class="material-symbols-outlined">cancel</span>
+            Reject Registration
+          </button>
+        } @else if (customer.status === 'blocked') {
+          <button
+            class="action-btn action-btn-success"
+            [disabled]="isActionLoading()"
+            (click)="unblockUser(customer)">
+            <span class="material-symbols-outlined">lock_open</span>
+            Unblock User
+          </button>
+        } @else {
+          <button
+            class="action-btn action-btn-danger"
+            [disabled]="isActionLoading()"
+            (click)="blockUser(customer)">
+            <span class="material-symbols-outlined">lock</span>
+            Block User
+          </button>
+        }
         <button class="action-btn action-btn-cancel" (click)="closeActions()">Cancel</button>
       </div>
     }

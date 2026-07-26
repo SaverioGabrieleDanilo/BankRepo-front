@@ -55,10 +55,6 @@ export class UserService {
     return this.http.get<UserResponse>(`${this.baseUrl}/me`);
   }
 
-  getById(id: number): Observable<UserResponse> {
-    return this.http.get<UserResponse>(`${this.baseUrl}/${id}`);
-  }
-
   // Il filtro per stato e' applicato server-side quando fornito (vedi admin-users.component.ts).
   getPaginated(page = 0, size = 20, status?: UserStatus): Observable<Page<UserResponse>> {
     let params = new HttpParams().set('page', page).set('size', size);
