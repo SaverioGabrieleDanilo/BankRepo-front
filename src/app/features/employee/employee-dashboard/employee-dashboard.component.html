@@ -1,13 +1,4 @@
-<!-- Top AppBar -->
-<header class="app-header">
-  <div class="header-left">
-    <app-employee-account-menu />
-    <h1 class="header-title">Nexus Employee</h1>
-  </div>
-  <div class="header-right">
-    <div class="avatar avatar--initials">{{ operatorFirstName().charAt(0) }}</div>
-  </div>
-</header>
+<app-employee-topbar />
 
 <app-employee-sidebar />
 
@@ -164,16 +155,4 @@
   </div>
 </main>
 
-<!-- Bottom Navigation (solo mobile) -->
-<nav class="bottom-nav mobile-only">
-  @for (tab of navTabs; track tab.path) {
-    <a
-      class="nav-item"
-      [routerLink]="tab.path"
-      routerLinkActive="active-nav-box"
-      [routerLinkActiveOptions]="{ exact: true }">
-      <span class="material-symbols-outlined">{{ tab.icon }}</span>
-      <span class="nav-label">{{ tab.label }}</span>
-    </a>
-  }
-</nav>
+<app-employee-bottom-nav />

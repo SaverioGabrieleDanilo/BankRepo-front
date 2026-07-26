@@ -1,12 +1,12 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AccountAdminService } from '../../../core/services/account-admin.service';
 import { TransactionService } from '../../../core/services/transaction.service';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
-import { EMPLOYEE_NAV_TABS } from '../employee-nav';
 import { initialsOf } from '../employee.utils';
-import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
+import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
+import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bottom-nav.component';
 
 export interface RecentActivity {
   id: number;
@@ -30,7 +30,7 @@ function timeAgo(isoDate: string): string {
 @Component({
   selector: 'app-employee-dashboard',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent],
+  imports: [RouterLink, EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent],
   templateUrl: './employee-dashboard.component.html',
   styleUrls: ['./employee-dashboard.component.scss'],
 })
@@ -45,8 +45,6 @@ export class EmployeeDashboardPage implements OnInit {
   recentActivity = signal<RecentActivity[]>([]);
   isLoading = signal<boolean>(true);
   loadError = signal<string | null>(null);
-
-  navTabs = EMPLOYEE_NAV_TABS;
 
   ngOnInit(): void {
     // Nessun endpoint di risk-scoring/system-health esiste sul backend:

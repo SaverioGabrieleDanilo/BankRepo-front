@@ -1,11 +1,9 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { UserService, UserResponse } from '../../../core/services/user.service';
-import { KeycloakService } from '../../../core/auth/keycloak.service';
-import { EMPLOYEE_NAV_TABS } from '../employee-nav';
+import { UserService, UserResponse, UserStatus } from '../../../core/services/user.service';
 import { initialsOf } from '../employee.utils';
-import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
+import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
+import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bottom-nav.component';
 
 export type CustomerStatus = 'active' | 'blocked' | 'pending';
 export type CustomerStatusFilter = CustomerStatus | 'all';
@@ -16,9 +14,9 @@ export interface Customer {
   initials: string;
   customerCode: string;
   status: CustomerStatus;
-  // Additional data for "View Profile": already comes with GET /api/users, no
-  // dedicated call needed — GET /api/users/{id} currently returns 403 for an EMPLOYEE
-  // that isn't also the owner or an ADMIN, so a single fetch would fail.
+  // Additional data for "View Profile": already comes with GET /api/users, so
+  // no dedicated per-user call is needed. GET /api/users/{id} does allow
+  // EMPLOYEE now, but reusing the paginated list avoids an extra round trip.
   username: string;
   email: string;
   dateOfBirth: string;
@@ -41,19 +39,12 @@ function toCustomerStatus(user: UserResponse): CustomerStatus {
 @Component({
   selector: 'app-employee-users',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent],
+  imports: [EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent],
   templateUrl: './employee-users.component.html',
   styleUrls: ['./employee-users.component.scss'],
 })
 export class EmployeeUsersPage implements OnInit {
   private userService = inject(UserService);
-  private keycloakService = inject(KeycloakService);
-
-  operatorInitials = computed(() => {
-    const profile = this.keycloakService.userProfile();
-    if (!profile) return '';
-    return initialsOf(`${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim() || profile.username || '');
-  });
 
   // The backend doesn't expose an aggregate statistics endpoint: totalUsers
   // comes from the page's totalElements field (a real count across all
@@ -85,8 +76,7 @@ export class EmployeeUsersPage implements OnInit {
 
   selectedCustomer = signal<Customer | null>(null);
   viewingProfile = signal(false);
-
-  navTabs = EMPLOYEE_NAV_TABS;
+  isActionLoading = signal(false);
 
   ngOnInit(): void {
     this.loadUsers();
@@ -163,4 +153,55 @@ export class EmployeeUsersPage implements OnInit {
     this.viewingProfile.set(false);
   }
 
+  approveRegistration(customer: Customer): void {
+    this.updateRegistrationStatus(customer, 'APPROVED');
+  }
+
+  rejectRegistration(customer: Customer): void {
+    this.updateRegistrationStatus(customer, 'REJECTED');
+  }
+
+  blockUser(customer: Customer): void {
+    this.updateUserStatus(customer, 'SUSPENDED');
+  }
+
+  unblockUser(customer: Customer): void {
+    this.updateUserStatus(customer, 'ACTIVE');
+  }
+
+  private updateRegistrationStatus(customer: Customer, registrationStatus: 'APPROVED' | 'REJECTED'): void {
+    this.actionError.set(null);
+    this.isActionLoading.set(true);
+    this.userService.updateRegistrationStatus(customer.id, registrationStatus).subscribe({
+      next: (updated) => {
+        this.isActionLoading.set(false);
+        this.applyUpdatedCustomer(updated);
+        this.loadUsers();
+      },
+      error: () => {
+        this.isActionLoading.set(false);
+        this.actionError.set(`Unable to update registration status for ${customer.name}.`);
+      },
+    });
+  }
+
+  private updateUserStatus(customer: Customer, status: UserStatus): void {
+    this.actionError.set(null);
+    this.isActionLoading.set(true);
+    this.userService.updateStatus(customer.id, status).subscribe({
+      next: (updated) => {
+        this.isActionLoading.set(false);
+        this.applyUpdatedCustomer(updated);
+        this.loadUsers();
+      },
+      error: () => {
+        this.isActionLoading.set(false);
+        this.actionError.set(`Unable to update status for ${customer.name}.`);
+      },
+    });
+  }
+
+  private applyUpdatedCustomer(updated: UserResponse): void {
+    this.selectedCustomer.set(this.toCustomer(updated));
+  }
 }

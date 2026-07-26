@@ -1,12 +1,10 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
-import { KeycloakService } from '../../../core/auth/keycloak.service';
-import { EMPLOYEE_NAV_TABS } from '../employee-nav';
 import { initialsOf } from '../employee.utils';
-import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
+import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
+import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bottom-nav.component';
 
 export interface AccountApproval {
   id: number;
@@ -21,24 +19,15 @@ export interface AccountApproval {
 @Component({
   selector: 'app-employee-approvals',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent, CurrencyPipe, DatePipe],
+  imports: [EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent, CurrencyPipe, DatePipe],
   templateUrl: './employee-approvals.component.html',
   styleUrls: ['./employee-approvals.component.scss'],
 })
 export class EmployeeApprovalsPage implements OnInit {
   private accountAdminService = inject(AccountAdminService);
-  private keycloakService = inject(KeycloakService);
-
-  operatorInitials = computed(() => {
-    const profile = this.keycloakService.userProfile();
-    if (!profile) return '';
-    return initialsOf(`${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim() || profile.username || '');
-  });
 
   totalPending = signal(0);
   pendingToday = signal(0);
-
-  navTabs = EMPLOYEE_NAV_TABS;
 
   approvals = signal<AccountApproval[]>([]);
   isLoading = signal<boolean>(true);

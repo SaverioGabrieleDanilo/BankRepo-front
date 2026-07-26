@@ -1,35 +1,26 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   AccountAdminService,
   AccountStatus,
   BankAccountAdmin,
   AccountLimitsResponse,
 } from '../../../core/services/account-admin.service';
-import { KeycloakService } from '../../../core/auth/keycloak.service';
-import { EMPLOYEE_NAV_TABS } from '../employee-nav';
 import { initialsOf } from '../employee.utils';
-import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
+import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
+import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bottom-nav.component';
 
 @Component({
   selector: 'app-employee-account-limits',
   standalone: true,
-  imports: [FormsModule, RouterLink, RouterLinkActive, EmployeeAccountMenu, EmployeeSidebarComponent, CurrencyPipe, DatePipe],
+  imports: [FormsModule, EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent, CurrencyPipe, DatePipe],
   templateUrl: './employee-account-limits.component.html',
   styleUrls: ['./employee-account-limits.component.scss'],
 })
 export class EmployeeAccountLimitsPage implements OnInit {
   private accountAdminService = inject(AccountAdminService);
-  private keycloakService = inject(KeycloakService);
-
-  operatorInitials = computed(() => {
-    const profile = this.keycloakService.userProfile();
-    if (!profile) return '';
-    return initialsOf(`${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim() || profile.username || '');
-  });
 
   // Non esiste un endpoint di ricerca conti: si carica una pagina di conti
   // esistenti e l'operatore sceglie quello da configurare.
@@ -76,7 +67,21 @@ export class EmployeeAccountLimitsPage implements OnInit {
   isChangingStatus = signal(false);
   errorMessage = signal<string | null>(null);
 
-  navTabs = EMPLOYEE_NAV_TABS;
+  // Il banner "Security Protocol Required" richiede un'autorizzazione esplicita
+  // del supervisore per qualunque aumento oltre 10.000: la checkbox sotto
+  // materializza quella conferma in UI prima di procedere con il salvataggio.
+  private static readonly SUPERVISOR_AUTHORIZATION_THRESHOLD = 10000;
+  supervisorAuthorizationConfirmed = signal(false);
+
+  requiresSupervisorAuthorization = computed(() =>
+    this.singleTransactionLimit() > EmployeeAccountLimitsPage.SUPERVISOR_AUTHORIZATION_THRESHOLD ||
+    this.dailyWithdrawalLimit() > EmployeeAccountLimitsPage.SUPERVISOR_AUTHORIZATION_THRESHOLD ||
+    this.monthlyTransferLimit() > EmployeeAccountLimitsPage.SUPERVISOR_AUTHORIZATION_THRESHOLD
+  );
+
+  canSave = computed(() =>
+    this.isAccountEditable() && !this.isSaving() && (!this.requiresSupervisorAuthorization() || this.supervisorAuthorizationConfirmed())
+  );
 
   ngOnInit(): void {
     this.accountAdminService.getAccounts(0, 100).subscribe({
@@ -110,6 +115,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
         this.monthlyTransferUsed.set(limits.monthlyTransferUsed);
         this.limitsUpdatedAt.set(limits.updatedAt);
         this.isLoadingLimits.set(false);
+        this.supervisorAuthorizationConfirmed.set(false);
       },
       error: () => {
         this.errorMessage.set('Impossibile caricare i massimali per questo conto.');
@@ -122,6 +128,12 @@ export class EmployeeAccountLimitsPage implements OnInit {
     this.singleTransactionLimit.set(this.originalSingleTransactionLimit());
     this.dailyWithdrawalLimit.set(this.originalDailyWithdrawalLimit());
     this.monthlyTransferLimit.set(this.originalMonthlyTransferLimit());
+    this.supervisorAuthorizationConfirmed.set(false);
+  }
+
+  onSupervisorConfirmToggle(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.supervisorAuthorizationConfirmed.set(input.checked);
   }
 
   changeAccountStatus(status: AccountStatus): void {
@@ -167,6 +179,13 @@ export class EmployeeAccountLimitsPage implements OnInit {
     const accountId = this.selectedAccountId();
     if (accountId === null) return;
 
+    if (this.requiresSupervisorAuthorization() && !this.supervisorAuthorizationConfirmed()) {
+      this.errorMessage.set(
+        'Secondary Supervisor Authorization confirmation is required before saving limit increases above €10,000.'
+      );
+      return;
+    }
+
     this.isSaving.set(true);
     this.errorMessage.set(null);
 
@@ -183,6 +202,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
           this.originalMonthlyTransferLimit.set(this.monthlyTransferLimit());
           this.isSaving.set(false);
           this.isSaved.set(true);
+          this.supervisorAuthorizationConfirmed.set(false);
           setTimeout(() => this.isSaved.set(false), 2000);
         },
         error: (err) => {

@@ -27,7 +27,10 @@ export const appConfig: ApplicationConfig = {
     // Inizializza Keycloak
     provideAppInitializer(() => {
       const keycloakService = inject(KeycloakService);
-      return keycloakService.init().catch(() => false); // TEMP-QA-MOCK
+      return keycloakService.init().catch((err) => {
+        console.error('Errore durante l\'inizializzazione di Keycloak:', err);
+        throw err;
+      });
     }),
 
     // 2. Aggiungi il provider globale per la lingua italiana
