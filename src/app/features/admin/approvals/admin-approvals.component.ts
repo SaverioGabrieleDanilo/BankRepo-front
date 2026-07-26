@@ -63,6 +63,16 @@ export class AdminApprovalsPage implements OnInit {
 
   totalFilteredPages = computed(() => Math.max(1, Math.ceil(this.filteredAccounts().length / ROWS_PER_PAGE)));
 
+  visiblePages = computed(() => {
+    const total = this.totalFilteredPages();
+    const current = this.currentPage();
+    const windowSize = Math.min(5, total);
+    let start = Math.max(0, current - Math.floor(windowSize / 2));
+    const end = Math.min(total, start + windowSize);
+    start = Math.max(0, end - windowSize);
+    return Array.from({ length: end - start }, (_, i) => start + i);
+  });
+
   showingRange = computed(() => {
     const shown = this.pagedAccounts().length;
     if (shown === 0) return { start: 0, end: 0 };

@@ -8,6 +8,18 @@
       <p class="admin-overview__subtitle">Close or reactivate customer accounts</p>
     </section>
 
+    <div class="admin-search">
+      <div class="admin-search__field">
+        <span class="material-symbols-outlined">search</span>
+        <input
+          type="text"
+          placeholder="Search by name, username or IBAN..."
+          [value]="searchTerm()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+    </div>
+
     @if (actionError()) {
       <p class="admin-hint admin-hint--error">{{ actionError() }}</p>
     }
@@ -36,7 +48,7 @@
       } @else {
         <!-- Mobile: card list -->
         <section class="approvals-list mobile-only">
-          @for (account of manageableAccounts(); track account.id) {
+          @for (account of pagedAccounts(); track account.id) {
             <div class="approval-card">
               <div class="approval-card__row">
                 <div class="approval-card__owner">
@@ -62,6 +74,14 @@
 
               <div class="approval-card__actions">
                 @if (account.status === 'ACTIVE') {
+                  <div class="approval-card__money-row">
+                    <button type="button" class="approval-card__deposit" [disabled]="isBusy(account.id)" (click)="openDeposit(account)">
+                      Deposit
+                    </button>
+                    <button type="button" class="approval-card__withdraw" [disabled]="isBusy(account.id)" (click)="openWithdraw(account)">
+                      Withdraw
+                    </button>
+                  </div>
                   <button
                     type="button"
                     class="approval-card__reject"
@@ -83,6 +103,16 @@
               </div>
             </div>
           }
+
+          <div class="pagination pagination--mobile">
+            <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <span class="pagination__label">Page {{ currentPage() + 1 }} of {{ totalFilteredPages() }}</span>
+            <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
         </section>
 
         <!-- Desktop: data table -->
@@ -98,7 +128,7 @@
               </tr>
             </thead>
             <tbody>
-              @for (account of manageableAccounts(); track account.id) {
+              @for (account of pagedAccounts(); track account.id) {
                 <tr>
                   <td>
                     <div class="admin-table__user">
@@ -117,6 +147,12 @@
                   <td class="admin-table__actions-col">
                     <div class="admin-table__row-actions">
                       @if (account.status === 'ACTIVE') {
+                        <button type="button" class="admin-table__deposit" [disabled]="isBusy(account.id)" (click)="openDeposit(account)">
+                          Deposit
+                        </button>
+                        <button type="button" class="admin-table__withdraw" [disabled]="isBusy(account.id)" (click)="openWithdraw(account)">
+                          Withdraw
+                        </button>
                         <button
                           type="button"
                           class="admin-table__reject"
@@ -141,6 +177,30 @@
               }
             </tbody>
           </table>
+
+          <div class="pagination pagination--desktop">
+            <p class="pagination__label">
+              Results {{ showingRange().start }}–{{ showingRange().end }} of {{ filteredAccounts().length | number }}
+            </p>
+            <div class="pagination__controls">
+              <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              @for (page of visiblePages(); track page) {
+                <button
+                  type="button"
+                  class="pagination__page"
+                  [class.pagination__page--active]="page === currentPage()"
+                  (click)="goToPage(page)"
+                >
+                  {{ page + 1 }}
+                </button>
+              }
+              <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+          </div>
         </section>
       }
     }
@@ -154,3 +214,92 @@
   }
 </div>
 </app-admin-shell>
+
+@if (txnModalMode(); as mode) {
+  <div
+    class="txn-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="mode === 'deposit' ? 'Deposit funds' : 'Withdraw funds'"
+    (click)="closeTxnModal()"
+  >
+    <div class="txn-modal" (click)="$event.stopPropagation()">
+      <header class="txn-modal__header">
+        <h3>{{ mode === 'deposit' ? 'Deposit funds' : 'Withdraw funds' }}</h3>
+        <button type="button" (click)="closeTxnModal()" aria-label="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+
+      @if (mode === 'deposit') {
+        <form class="txn-modal__form" (submit)="confirmDeposit($event, amountInput.value, depositTypeInput.value, itemsCountInput.value, descriptionInput.value)">
+          <div class="txn-modal__body">
+            <p class="txn-modal__iban">{{ txnAccount()?.ownerFullName }} — {{ maskIban(txnAccount()?.iban ?? '') }}</p>
+
+            <div class="txn-modal__field">
+              <label for="txnDepositAmount">Amount (€)</label>
+              <input #amountInput id="txnDepositAmount" type="text" inputmode="decimal" placeholder="0.00" required />
+            </div>
+
+            <div class="txn-modal__row">
+              <div class="txn-modal__field">
+                <label for="txnDepositType">Deposit type</label>
+                <select #depositTypeInput id="txnDepositType" required>
+                  <option value="CASH">Cash</option>
+                  <option value="CHECK">Check</option>
+                </select>
+              </div>
+              <div class="txn-modal__field">
+                <label for="txnItemsCount">Banknotes/checks</label>
+                <input #itemsCountInput id="txnItemsCount" type="number" min="1" step="1" value="1" required />
+              </div>
+            </div>
+
+            <div class="txn-modal__field">
+              <label for="txnDepositDescription">Description (optional)</label>
+              <input #descriptionInput id="txnDepositDescription" type="text" />
+            </div>
+
+            @if (txnError()) {
+              <p class="txn-modal__error">{{ txnError() }}</p>
+            }
+          </div>
+
+          <footer class="txn-modal__footer">
+            <button type="button" class="txn-modal__cancel-btn" (click)="closeTxnModal()">Cancel</button>
+            <button type="submit" class="txn-modal__submit-btn" [disabled]="txnSubmitting()">
+              {{ txnSubmitting() ? 'Processing...' : 'Confirm deposit' }}
+            </button>
+          </footer>
+        </form>
+      } @else {
+        <form class="txn-modal__form" (submit)="confirmWithdraw($event, amountInput.value, descriptionInput.value)">
+          <div class="txn-modal__body">
+            <p class="txn-modal__iban">{{ txnAccount()?.ownerFullName }} — {{ maskIban(txnAccount()?.iban ?? '') }}</p>
+
+            <div class="txn-modal__field">
+              <label for="txnWithdrawAmount">Amount (€)</label>
+              <input #amountInput id="txnWithdrawAmount" type="text" inputmode="decimal" placeholder="0.00" required />
+            </div>
+
+            <div class="txn-modal__field">
+              <label for="txnWithdrawDescription">Description (optional)</label>
+              <input #descriptionInput id="txnWithdrawDescription" type="text" />
+            </div>
+
+            @if (txnError()) {
+              <p class="txn-modal__error">{{ txnError() }}</p>
+            }
+          </div>
+
+          <footer class="txn-modal__footer">
+            <button type="button" class="txn-modal__cancel-btn" (click)="closeTxnModal()">Cancel</button>
+            <button type="submit" class="txn-modal__submit-btn" [disabled]="txnSubmitting()">
+              {{ txnSubmitting() ? 'Processing...' : 'Confirm withdrawal' }}
+            </button>
+          </footer>
+        </form>
+      }
+    </div>
+  </div>
+}

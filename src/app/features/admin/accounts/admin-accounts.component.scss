@@ -8,6 +8,40 @@
   padding-bottom: 96px;
 }
 
+// --- Search ---
+.admin-search {
+  padding: 0 t.$margin-mobile t.$base-space * 2;
+
+  &__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      border-radius: t.$base-space * 2;
+      border: 1px solid t.$outline-variant;
+      background-color: t.$surface-container-low;
+      font-size: t.$font-body-md;
+      color: t.$on-surface;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:focus {
+        border-color: t.$secondary;
+        box-shadow: 0 0 0 2px rgba(43, 91, 181, 0.2);
+      }
+    }
+
+    .material-symbols-outlined {
+      position: absolute;
+      left: 12px;
+      color: t.$on-surface-variant;
+    }
+  }
+}
+
 .mobile-only {
   @include bp.respond-to('md') {
     display: none;
@@ -156,7 +190,57 @@
 
   &__actions {
     display: flex;
+    flex-direction: column;
     gap: t.$base-space;
+  }
+
+  &__money-row {
+    display: flex;
+    gap: t.$base-space;
+  }
+
+  &__deposit {
+    flex: 1;
+    background: none;
+    border: 1px solid t.$primary;
+    color: t.$primary;
+    padding: t.$base-space * 1.5;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__withdraw {
+    flex: 1;
+    background: none;
+    border: 1px solid t.$outline;
+    color: t.$on-surface-variant;
+    padding: t.$base-space * 1.5;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
   }
 
   &__approve {
@@ -292,8 +376,41 @@
 
   &__row-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: t.$base-space;
+  }
+
+  &__deposit {
+    background: none;
+    border: 1px solid t.$primary;
+    color: t.$primary;
+    padding: 6px 16px;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-md;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__withdraw {
+    background: none;
+    border: 1px solid t.$outline;
+    color: t.$on-surface-variant;
+    padding: 6px 16px;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-md;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
   }
 
   &__approve {
@@ -352,5 +469,232 @@
 
   p {
     font-size: t.$font-body-md;
+  }
+}
+
+// --- Pagination ---
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: t.$margin-mobile;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: none;
+    color: t.$on-surface-variant;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: t.$surface-container-low;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  &__label {
+    font-size: t.$font-label-lg;
+    color: t.$on-surface-variant;
+  }
+
+  &--mobile {
+    justify-content: center;
+    padding: t.$margin-mobile 0;
+  }
+
+  &--desktop {
+    justify-content: space-between;
+    padding: t.$margin-mobile;
+    border-top: 1px solid t.$outline-variant;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__page {
+    width: 32px;
+    height: 32px;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+
+    &--active {
+      background-color: t.$primary;
+      color: t.$on-primary;
+    }
+  }
+}
+
+// --- Deposit/Withdraw modal ---
+.txn-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: t.$margin-mobile;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.txn-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background-color: t.$surface-container-lowest;
+  border-radius: t.$base-space * 2;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: t.$margin-mobile t.$margin-desktop;
+    background-color: t.$surface;
+    border-bottom: 1px solid t.$outline-variant;
+
+    h3 {
+      font-size: t.$font-title-lg;
+      color: t.$primary;
+      margin: 0;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: t.$on-surface-variant;
+      cursor: pointer;
+      padding: t.$base-space;
+      border-radius: 50%;
+
+      &:hover {
+        background-color: t.$surface-container;
+      }
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  &__body {
+    padding: t.$margin-desktop;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: t.$margin-mobile;
+  }
+
+  &__iban {
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: t.$margin-mobile;
+
+    @include bp.respond-to('md') {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    label {
+      font-size: t.$font-label-md;
+      color: t.$on-surface-variant;
+      font-weight: 500;
+    }
+
+    input,
+    select {
+      padding: 10px 12px;
+      border-radius: t.$base-space;
+      border: 1px solid t.$outline-variant;
+      background-color: t.$surface-container-low;
+      font-size: t.$font-body-md;
+      color: t.$on-surface;
+      outline: none;
+
+      &:focus {
+        border-color: t.$secondary;
+        box-shadow: 0 0 0 2px rgba(43, 91, 181, 0.2);
+      }
+    }
+  }
+
+  &__error {
+    margin: 0;
+    color: t.$error;
+    background-color: t.$error-container;
+    border-radius: t.$base-space;
+    padding: t.$base-space t.$margin-mobile;
+    font-size: t.$font-body-md;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: t.$base-space;
+    padding: t.$margin-mobile t.$margin-desktop;
+    border-top: 1px solid t.$outline-variant;
+    background-color: t.$surface;
+  }
+
+  &__cancel-btn {
+    padding: t.$base-space * 1.25 t.$margin-desktop;
+    border-radius: t.$base-space;
+    border: 1px solid t.$outline-variant;
+    background: none;
+    color: t.$on-surface;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: t.$surface-container-low;
+    }
+  }
+
+  &__submit-btn {
+    padding: t.$base-space * 1.25 t.$margin-desktop;
+    border-radius: t.$base-space;
+    border: none;
+    background-color: t.$primary;
+    color: t.$on-primary;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
   }
 }

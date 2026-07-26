@@ -6,7 +6,11 @@ import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 
 type StatusFilter = 'ALL' | UserStatus;
 
-const PAGE_SIZE = 10;
+// Backend supports server-side filtering by status but not by free-text search:
+// a bounded sample is fetched per status filter and search/pagination happen
+// client-side on top of it (same pattern as admin-accounts/approvals/txns).
+const SAMPLE_SIZE = 200;
+const ROWS_PER_PAGE = 10;
 
 const EMPTY_NEW_USER: AdminCreateUserRequest = {
   username: '',
@@ -30,12 +34,12 @@ export class AdminUsersPage implements OnInit {
 
   users = signal<UserResponse[]>([]);
   totalElements = signal(0);
+  sampledCount = signal(0);
   loading = signal(true);
   loadError = signal<string | null>(null);
   actionError = signal<string | null>(null);
 
   currentPage = signal(0);
-  totalPages = signal(0);
 
   searchTerm = signal('');
   statusFilter = signal<StatusFilter>('ALL');
@@ -53,9 +57,9 @@ export class AdminUsersPage implements OnInit {
     { label: 'Admin', value: 'ADMIN' },
   ];
 
-  // Status filter is applied server-side (see load()) so pagination
-  // stays correct; we only filter by search term on the already-loaded page.
-  // Order (status then name) comes correct from backend.
+  // Status filter is applied server-side (see load()); search term is applied
+  // client-side on the full loaded sample so results aren't limited to whichever
+  // page happens to be on screen.
   filteredUsers = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     if (!term) return this.users();
@@ -68,6 +72,15 @@ export class AdminUsersPage implements OnInit {
     );
   });
 
+  pagedUsers = computed(() => {
+    const start = this.currentPage() * ROWS_PER_PAGE;
+    return this.filteredUsers().slice(start, start + ROWS_PER_PAGE);
+  });
+
+  totalFilteredPages = computed(() => Math.max(1, Math.ceil(this.filteredUsers().length / ROWS_PER_PAGE)));
+
+  isSampleTruncated = computed(() => this.sampledCount() < this.totalElements());
+
   newToday = computed(() => {
     const today = new Date().toDateString();
     return this.users().filter((user) => new Date(user.createdAt).toDateString() === today).length;
@@ -76,13 +89,14 @@ export class AdminUsersPage implements OnInit {
   pendingVerifications = computed(() => this.users().filter((user) => user.registrationStatus === 'PENDING').length);
 
   showingRange = computed(() => {
-    if (this.users().length === 0) return { start: 0, end: 0 };
-    const start = this.currentPage() * PAGE_SIZE + 1;
-    return { start, end: start + this.users().length - 1 };
+    const shown = this.pagedUsers().length;
+    if (shown === 0) return { start: 0, end: 0 };
+    const start = this.currentPage() * ROWS_PER_PAGE + 1;
+    return { start, end: start + shown - 1 };
   });
 
   visiblePages = computed(() => {
-    const total = this.totalPages();
+    const total = this.totalFilteredPages();
     const current = this.currentPage();
     const windowSize = Math.min(5, total);
     let start = Math.max(0, current - Math.floor(windowSize / 2));
@@ -115,11 +129,11 @@ export class AdminUsersPage implements OnInit {
     const status = this.statusFilter();
     const statusParam = status === 'ALL' ? undefined : status;
 
-    this.userService.getPaginated(this.currentPage(), PAGE_SIZE, statusParam).subscribe({
+    this.userService.getPaginated(0, SAMPLE_SIZE, statusParam).subscribe({
       next: (page) => {
         this.users.set(page.content);
         this.totalElements.set(page.totalElements);
-        this.totalPages.set(page.totalPages);
+        this.sampledCount.set(page.content.length);
         this.loading.set(false);
       },
       error: () => {
@@ -130,9 +144,8 @@ export class AdminUsersPage implements OnInit {
   }
 
   goToPage(page: number): void {
-    if (page < 0 || page >= this.totalPages() || page === this.currentPage()) return;
+    if (page < 0 || page >= this.totalFilteredPages() || page === this.currentPage()) return;
     this.currentPage.set(page);
-    this.load();
   }
 
   prevPage(): void {
@@ -145,6 +158,7 @@ export class AdminUsersPage implements OnInit {
 
   onSearchInput(event: Event): void {
     this.searchTerm.set((event.target as HTMLInputElement).value);
+    this.currentPage.set(0);
   }
 
   setFilter(filter: StatusFilter): void {

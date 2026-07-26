@@ -9,10 +9,10 @@
     </div>
 
     <div class="landing-nav__links">
-      <a class="landing-nav__link" href="#">Personal</a>
-      <a class="landing-nav__link" href="#">Business</a>
-      <a class="landing-nav__link" href="#">Wealth</a>
-      <a class="landing-nav__link" href="#">Corporate</a>
+      <a class="landing-nav__link" href="#features">Features</a>
+      <a class="landing-nav__link" href="#corporate">Business</a>
+      <a class="landing-nav__link" href="#borderless">Global</a>
+      <a class="landing-nav__link" href="#faq">FAQ</a>
     </div>
 
     <div class="landing-nav__actions">
@@ -23,10 +23,10 @@
 
   @if (isMobileNavOpen()) {
     <div class="landing-nav__mobile-menu">
-      <a class="landing-nav__link" href="#">Personal</a>
-      <a class="landing-nav__link" href="#">Business</a>
-      <a class="landing-nav__link" href="#">Wealth</a>
-      <a class="landing-nav__link" href="#">Corporate</a>
+      <a class="landing-nav__link" href="#features">Features</a>
+      <a class="landing-nav__link" href="#corporate">Business</a>
+      <a class="landing-nav__link" href="#borderless">Global</a>
+      <a class="landing-nav__link" href="#faq">FAQ</a>
       <a class="landing-nav__login" routerLink="/login">Sign In</a>
     </div>
   }
@@ -112,8 +112,7 @@
         title="Military-Grade Security"
         description="We protect your assets end-to-end, 24 hours a day."
         iconContainerClass="bg-primary"
-        [bullets]="['AI-based fraud monitoring', 'AES-256 encryption', 'Biometric authentication']"
-        linkText="Learn about security">
+        [bullets]="['AI-based fraud monitoring', 'AES-256 encryption', 'Biometric authentication']">
       </app-feature-card>
 
       <app-feature-card
@@ -121,8 +120,7 @@
         title="Nexus Speed"
         description="Our optimized routing network drastically reduces settlement times."
         iconContainerClass="bg-secondary"
-        [bullets]="['Instant SEPA transfers', 'Real-time FX settlement', 'High-frequency API']"
-        linkText="See the network">
+        [bullets]="['Instant SEPA transfers', 'Real-time FX settlement', 'High-frequency API']">
       </app-feature-card>
 
       <app-feature-card
@@ -130,8 +128,7 @@
         title="24/7 Professional Support"
         description="You're never alone: a dedicated team is always by your side."
         iconContainerClass="bg-tertiary"
-        [bullets]="['Dedicated assistance', 'Certified wealth managers', 'Chat, phone and email']"
-        linkText="Contact us">
+        [bullets]="['Dedicated assistance', 'Certified wealth managers', 'Chat, phone and email']">
       </app-feature-card>
     </div>
   </section>
@@ -149,15 +146,15 @@
     </div>
   </section>
 
-  <section class="corporate">
+  <section class="corporate" id="corporate">
     <div class="corporate__header">
       <div class="corporate__intro">
         <span class="corporate__eyebrow">For Your Business</span>
         <h2 class="corporate__title">Corporate Scale</h2>
         <p class="corporate__subtitle">Power your company's financial operations with enterprise-grade tools.</p>
       </div>
-      <a class="corporate__cta" href="#">
-        View all
+      <a class="corporate__cta" routerLink="/register">
+        Open a business account
         <span class="material-symbols-outlined">arrow_forward</span>
       </a>
     </div>
@@ -168,8 +165,7 @@
         iconName="payments"
         title="Mass Payments API"
         description="Automate payments to suppliers and employees in over 150 countries with a single click."
-        [bullets]="['Up to 100,000 payments per call', 'Automatic ERP reconciliation']"
-        linkText="API Documentation">
+        [bullets]="['Up to 100,000 payments per call', 'Automatic ERP reconciliation']">
       </app-feature-card>
 
       <app-feature-card
@@ -177,8 +173,7 @@
         iconName="credit_card"
         title="Corporate Cards"
         description="Manage business expenses with total flexibility and issue instant virtual cards."
-        [bullets]="['Dynamic spending controls', 'Real-time tracking']"
-        linkText="Explore cards">
+        [bullets]="['Dynamic spending controls', 'Real-time tracking']">
       </app-feature-card>
 
       <app-feature-card
@@ -186,8 +181,7 @@
         iconName="account_balance"
         title="Treasury Management"
         description="Optimize your company's liquidity across multiple currencies with advanced forecasting tools."
-        [bullets]="['Multi-entity cash pooling', 'Automated investments']"
-        linkText="Explore Treasury">
+        [bullets]="['Multi-entity cash pooling', 'Automated investments']">
       </app-feature-card>
     </div>
   </section>
@@ -198,8 +192,8 @@
         <h2 class="complete-anywhere__title">Available Everywhere</h2>
         <p class="complete-anywhere__subtitle">The real-time app gives you full control, wherever you are.</p>
       </div>
-      <a class="complete-anywhere__cta" href="#">
-        Download the app
+      <a class="complete-anywhere__cta" routerLink="/register">
+        Get started
         <span class="material-symbols-outlined">arrow_forward</span>
       </a>
     </div>
@@ -234,7 +228,7 @@
     </div>
   </section>
 
-  <section class="borderless">
+  <section class="borderless" id="borderless">
     <h2 class="borderless__title">Borderless Banking</h2>
     <p class="borderless__subtitle">Nexus's FX network connects you to global markets with no hidden costs.</p>
 
@@ -382,7 +376,7 @@
     </div>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <h2 class="faq__title">Frequently Asked Questions</h2>
 
     <div class="faq__list">
@@ -417,7 +411,7 @@
     <p class="final-cta__subtitle">Join over 120,000 people and businesses who have already elevated their financial management. Setup takes less than 5 minutes.</p>
     <div class="final-cta__actions">
       <a class="final-cta__primary" routerLink="/register">Open an Account</a>
-      <a class="final-cta__secondary" href="#">Contact Sales</a>
+      <a class="final-cta__secondary" routerLink="/login">Sign In</a>
     </div>
   </section>
 </main>
@@ -427,21 +421,15 @@
     <span class="material-symbols-outlined">account_balance</span>
     <span>Nexus Bank</span>
   </div>
-  <div class="landing-footer__links">
-    <a href="#">Privacy</a>
-    <a href="#">Terms</a>
-    <a href="#">Contact</a>
-    <a href="#">About Us</a>
-  </div>
   <p class="landing-footer__copy">© 2026 Nexus Bank. All rights reserved.</p>
 </footer>
 
 <nav class="bottom-navigation">
   <div class="bottom-navigation__cta">
-   <a href="/dashboard"> <span class="bottom-navigation__cta-text">Get Started</span></a>
+   <a routerLink="/register"> <span class="bottom-navigation__cta-text">Get Started</span></a>
   </div>
-  <div class="bottom-navigation__item">
+  <a class="bottom-navigation__item" href="#faq">
     <span class="material-symbols-outlined bottom-navigation__icon">help</span>
     <span class="bottom-navigation__text">Help</span>
-  </div>
+  </a>
 </nav>

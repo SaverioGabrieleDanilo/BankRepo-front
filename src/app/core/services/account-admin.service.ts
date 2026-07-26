@@ -35,10 +35,27 @@ export interface AccountStats {
   totalManagedAssets: number;
 }
 
+export type DepositType = 'CASH' | 'CHECK';
+
+export interface DepositRequest {
+  iban: string;
+  amount: number;
+  description?: string;
+  depositType: DepositType;
+  itemsCount: number;
+}
+
+export interface WithdrawRequest {
+  iban: string;
+  amount: number;
+  description?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AccountAdminService {
   private http = inject(HttpClient);
   private baseUrl = `${environment.apiUrl}/bank-accounts`;
+  private transactionsUrl = `${environment.apiUrl}/transactions`;
 
   // Il backend non espone un filtro per stato: si pagina e si filtra lato
   // client (vedi anche employee.component.ts).
@@ -65,5 +82,16 @@ export class AccountAdminService {
 
   updateLimits(accountId: number, payload: AccountLimitsPayload): Observable<AccountLimitsResponse> {
     return this.http.put<AccountLimitsResponse>(`${this.baseUrl}/${accountId}/limits`, payload);
+  }
+
+  // Admin-operated deposit/withdrawal: the backend records these as regular
+  // Transaction rows (same as customer self-service), it just allows staff to
+  // act on behalf of any account owner instead of only their own.
+  deposit(request: DepositRequest): Observable<unknown> {
+    return this.http.post(`${this.transactionsUrl}/deposit`, request);
+  }
+
+  withdraw(request: WithdrawRequest): Observable<unknown> {
+    return this.http.post(`${this.transactionsUrl}/withdraw`, request);
   }
 }

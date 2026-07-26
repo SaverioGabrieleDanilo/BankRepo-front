@@ -68,7 +68,7 @@
         @if (filteredUsers().length === 0) {
           <p class="admin-list__hint">No users found.</p>
         } @else {
-          @for (user of filteredUsers(); track user.id) {
+          @for (user of pagedUsers(); track user.id) {
             <div class="user-card">
               <div class="user-card__icon" [class]="'user-card__icon--' + statusPillClass(user.status)">
                 <span class="material-symbols-outlined">account_circle</span>
@@ -126,8 +126,8 @@
           <button type="button" aria-label="Previous page" [disabled]="currentPage() === 0" (click)="prevPage()">
             <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
           </button>
-          <span class="pagination__label">Page {{ currentPage() + 1 }} of {{ totalPages() || 1 }}</span>
-          <button type="button" aria-label="Next page" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
+          <span class="pagination__label">Page {{ currentPage() + 1 }} of {{ totalFilteredPages() }}</span>
+          <button type="button" aria-label="Next page" [disabled]="currentPage() >= totalFilteredPages() - 1" (click)="nextPage()">
             <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
           </button>
         </div>
@@ -146,7 +146,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (user of filteredUsers(); track user.id) {
+            @for (user of pagedUsers(); track user.id) {
               <tr>
                 <td>
                   <div class="admin-table__user">
@@ -210,7 +210,7 @@
         </table>
 
         <div class="pagination pagination--desktop">
-          <p class="pagination__label">Showing {{ showingRange().start }}-{{ showingRange().end }} of {{ totalElements() | number }} users</p>
+          <p class="pagination__label">Showing {{ showingRange().start }}-{{ showingRange().end }} of {{ filteredUsers().length | number }} users</p>
           <div class="pagination__controls">
             <button type="button" aria-label="Previous page" [disabled]="currentPage() === 0" (click)="prevPage()">
               <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
@@ -227,7 +227,7 @@
                 {{ page + 1 }}
               </button>
             }
-            <button type="button" aria-label="Next page" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
+            <button type="button" aria-label="Next page" [disabled]="currentPage() >= totalFilteredPages() - 1" (click)="nextPage()">
               <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
           </div>

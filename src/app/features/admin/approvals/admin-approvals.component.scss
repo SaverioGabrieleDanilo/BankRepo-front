@@ -540,6 +540,19 @@
     align-items: center;
     gap: 4px;
   }
+
+  &__page {
+    width: 32px;
+    height: 32px;
+    border-radius: t.$base-space;
+    font-size: t.$font-label-lg;
+    font-weight: 500;
+
+    &--active {
+      background-color: t.$primary;
+      color: t.$on-primary;
+    }
+  }
 }
 
 // --- Attività recenti ---

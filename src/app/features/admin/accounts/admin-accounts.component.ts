@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
+import { AccountAdminService, BankAccountAdmin, DepositType } from '../../../core/services/account-admin.service';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 
 const SAMPLE_SIZE = 200;
+const ROWS_PER_PAGE = 10;
 
 @Component({
   selector: 'app-admin-accounts',
@@ -23,6 +24,13 @@ export class AdminAccountsPage implements OnInit {
   pendingIds = signal<Set<number>>(new Set());
   private toastTimeout?: ReturnType<typeof setTimeout>;
 
+  searchTerm = signal('');
+
+  txnModalMode = signal<'deposit' | 'withdraw' | null>(null);
+  txnAccount = signal<BankAccountAdmin | null>(null);
+  txnSubmitting = signal(false);
+  txnError = signal<string | null>(null);
+
   accounts = signal<BankAccountAdmin[]>([]);
   totalElements = signal(0);
   sampledCount = signal(0);
@@ -31,6 +39,63 @@ export class AdminAccountsPage implements OnInit {
   manageableAccounts = computed(() => this.accounts().filter((a) => a.status !== 'PENDING'));
   totalManagedAssets = computed(() => this.activeAccounts().reduce((sum, a) => sum + a.balance, 0));
   isSampleTruncated = computed(() => this.sampledCount() < this.totalElements());
+
+  currentPage = signal(0);
+
+  // Search term applied client-side on top of the loaded sample (same pattern as admin-users).
+  filteredAccounts = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    if (!term) return this.manageableAccounts();
+
+    return this.manageableAccounts().filter(
+      (account) =>
+        account.ownerFullName.toLowerCase().includes(term) ||
+        account.ownerUsername.toLowerCase().includes(term) ||
+        account.iban.toLowerCase().includes(term)
+    );
+  });
+
+  pagedAccounts = computed(() => {
+    const start = this.currentPage() * ROWS_PER_PAGE;
+    return this.filteredAccounts().slice(start, start + ROWS_PER_PAGE);
+  });
+
+  totalFilteredPages = computed(() => Math.max(1, Math.ceil(this.filteredAccounts().length / ROWS_PER_PAGE)));
+
+  showingRange = computed(() => {
+    const shown = this.pagedAccounts().length;
+    if (shown === 0) return { start: 0, end: 0 };
+    const start = this.currentPage() * ROWS_PER_PAGE + 1;
+    return { start, end: start + shown - 1 };
+  });
+
+  visiblePages = computed(() => {
+    const total = this.totalFilteredPages();
+    const current = this.currentPage();
+    const windowSize = Math.min(5, total);
+    let start = Math.max(0, current - Math.floor(windowSize / 2));
+    const end = Math.min(total, start + windowSize);
+    start = Math.max(0, end - windowSize);
+    return Array.from({ length: end - start }, (_, i) => start + i);
+  });
+
+  onSearchInput(event: Event): void {
+    this.searchTerm.set((event.target as HTMLInputElement).value);
+    this.currentPage.set(0);
+  }
+
+  goToPage(page: number): void {
+    if (page < 0 || page >= this.totalFilteredPages() || page === this.currentPage()) return;
+    this.currentPage.set(page);
+  }
+
+  prevPage(): void {
+    this.goToPage(this.currentPage() - 1);
+  }
+
+  nextPage(): void {
+    this.goToPage(this.currentPage() + 1);
+  }
 
   ngOnInit(): void {
     this.load();
@@ -85,6 +150,98 @@ export class AdminAccountsPage implements OnInit {
 
   isBusy(id: number): boolean {
     return this.pendingIds().has(id);
+  }
+
+  openDeposit(account: BankAccountAdmin): void {
+    this.txnAccount.set(account);
+    this.txnModalMode.set('deposit');
+    this.txnError.set(null);
+  }
+
+  openWithdraw(account: BankAccountAdmin): void {
+    this.txnAccount.set(account);
+    this.txnModalMode.set('withdraw');
+    this.txnError.set(null);
+  }
+
+  closeTxnModal(): void {
+    this.txnModalMode.set(null);
+    this.txnAccount.set(null);
+    this.txnError.set(null);
+  }
+
+  confirmDeposit(event: Event, amountInput: string, depositTypeInput: string, itemsCountInput: string, description: string): void {
+    event.preventDefault();
+    const account = this.txnAccount();
+    if (!account) return;
+
+    const amount = parseFloat(amountInput?.replace(',', '.'));
+    if (isNaN(amount) || amount < 0.01) {
+      this.txnError.set('Enter a valid amount.');
+      return;
+    }
+
+    const itemsCount = parseInt(itemsCountInput, 10);
+    if (isNaN(itemsCount) || itemsCount < 1) {
+      this.txnError.set('Enter a valid number of banknotes/checks.');
+      return;
+    }
+
+    this.txnSubmitting.set(true);
+    this.txnError.set(null);
+    this.accountService
+      .deposit({
+        iban: account.iban,
+        amount,
+        depositType: depositTypeInput as DepositType,
+        itemsCount,
+        description: description?.trim() || undefined,
+      })
+      .subscribe({
+        next: () => {
+          this.txnSubmitting.set(false);
+          this.showToast(`Deposit registered for ${account.ownerFullName}.`);
+          this.closeTxnModal();
+          this.load();
+        },
+        error: (err) => {
+          this.txnSubmitting.set(false);
+          this.txnError.set(err?.error?.message ?? 'Unable to complete the deposit. Please try again later.');
+        },
+      });
+  }
+
+  confirmWithdraw(event: Event, amountInput: string, description: string): void {
+    event.preventDefault();
+    const account = this.txnAccount();
+    if (!account) return;
+
+    const amount = parseFloat(amountInput?.replace(',', '.'));
+    if (isNaN(amount) || amount < 0.01) {
+      this.txnError.set('Enter a valid amount.');
+      return;
+    }
+
+    this.txnSubmitting.set(true);
+    this.txnError.set(null);
+    this.accountService
+      .withdraw({
+        iban: account.iban,
+        amount,
+        description: description?.trim() || undefined,
+      })
+      .subscribe({
+        next: () => {
+          this.txnSubmitting.set(false);
+          this.showToast(`Withdrawal registered for ${account.ownerFullName}.`);
+          this.closeTxnModal();
+          this.load();
+        },
+        error: (err) => {
+          this.txnSubmitting.set(false);
+          this.txnError.set(err?.error?.message ?? 'Unable to complete the withdrawal. Please try again later.');
+        },
+      });
   }
 
   maskIban(iban: string): string {
