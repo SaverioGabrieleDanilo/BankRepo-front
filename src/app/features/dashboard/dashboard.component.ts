@@ -101,18 +101,18 @@ export class DashboardComponent {
   mappedAccounts = computed<Account[]>(() => {
     const rawAccounts = this.accountsResource.value() ?? [];
     return rawAccounts.map((acc: BankAccount) => ({
-      name: acc.tipoConto,
+      name: acc.bankAccountType,
       iban: acc.iban,
-      balanceContable: acc.saldoContabile,
-      balanceAvailable: acc.saldoDisponibile,
-      type: acc.saldoDisponibile > 50000 ? 'savings' : 'checking',
+      balanceContable: acc.contableBalance,
+      balanceAvailable: acc.balance,
+      type: acc.balance > 50000 ? 'savings' : 'checking',
     }));
   });
 
   // Total net worth
   totalNetWorth = computed(() => {
     const rawAccounts = this.accountsResource.value() ?? [];
-    return rawAccounts.reduce((sum, acc) => sum + acc.saldoDisponibile, 0);
+    return rawAccounts.reduce((sum, acc) => sum + acc.balance, 0);
   });
 
   isTrendPositive = computed(() => this.data().trendPercentage >= 0);

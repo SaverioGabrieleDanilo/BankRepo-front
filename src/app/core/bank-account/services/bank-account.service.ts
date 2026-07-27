@@ -2,50 +2,44 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { ApiBankAccount, BankAccount } from '../models/bank-account.model';
+import { ApiBankAccount, ApiOpenedBankAccount, BankAccount } from '../models/bank-account.model';
 import { AccountLimits, UpdateAccountLimitsRequest } from '../models/bank-account-admin.model';
 
-interface ApiOpenedConto {
-  id: number;
-  iban: string;
-  balance: number;
-  contableBalance: number;
-  status: string;
-}
-
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BankAccountService {
   private http = inject(HttpClient);
   private readonly baseUrl = `${environment.apiUrl}/bank-accounts`;
 
-  getUserAccountsReal(): Observable<BankAccount[]> {
-    return this.http.get<ApiBankAccount[]>(`${this.baseUrl}/user-accounts`).pipe(
-      map(data => data.map(item => ({
+  openBankAccount(initialBalance?: number): Observable<BankAccount> {
+    const body = initialBalance != null ? { initialBalance } : {};
+    return this.http.post<ApiOpenedBankAccount>(`${this.baseUrl}/opening`, body).pipe(
+      map((item): BankAccount => ({
         id: item.id,
+        bankAccountType: 'Conto Corrente ' + item.status,
         iban: item.iban,
-        tipoConto: 'Conto Corrente ' + item.statusName,
-        saldoDisponibile: item.balance,
-        saldoContabile: item.contableBalance,
+        balance: item.balance,
+        contableBalance: item.contableBalance,
         interessiMaturati: 0,
-        status: item.statusName
-      })))
+        status: item.status,
+      })),
     );
   }
 
-  openBankAccount(initialBalance?: number): Observable<BankAccount> {
-    const body = initialBalance != null ? { initialBalance } : {};
-    return this.http.post<ApiOpenedConto>(`${this.baseUrl}/opening`, body).pipe(
-      map(item => ({
-        id: item.id,
-        tipoConto: 'Conto Corrente ' + item.status,
-        iban: item.iban,
-        saldoDisponibile: item.balance,
-        saldoContabile: item.contableBalance,
-        interessiMaturati: 0,
-        status: item.status
-      }))
+  getUserAccountsReal(): Observable<BankAccount[]> {
+    return this.http.get<ApiBankAccount[]>(`${this.baseUrl}/user-accounts`).pipe(
+      map((data) =>
+        data.map((item): BankAccount => ({
+          id: item.id,
+          iban: item.iban,
+          bankAccountType: 'Conto Corrente ' + item.statusName,
+          balance: item.balance,
+          contableBalance: item.contableBalance,
+          interessiMaturati: 0,
+          status: item.statusName,
+        })),
+      ),
     );
   }
 

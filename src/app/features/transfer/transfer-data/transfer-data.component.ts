@@ -53,7 +53,7 @@ export class TransferDataPage implements OnInit {
   internalAccounts = computed<Contact[]>(() =>
     this.accounts()
       .filter((acc) => acc.id !== this.account()?.id)
-      .map((acc) => ({ name: acc.tipoConto, iban: acc.iban }))
+      .map((acc) => ({ name: acc.bankAccountType, iban: acc.iban }))
   );
 
   // User's beneficiary address book (see /customer/contacts), used as
@@ -83,7 +83,7 @@ export class TransferDataPage implements OnInit {
     const isNameValid = name.length >= 2;
     // Call our new full validation method
     const isIbanValid = this.validateItalianIban(iban);
-    const maxBalance = activeAccount ? activeAccount.saldoDisponibile : 0;
+    const maxBalance = activeAccount ? activeAccount.balance : 0;
     const isAmountValid = currentAmount !== null && currentAmount > 0 && currentAmount <= maxBalance;
 
     return !!activeAccount && isNameValid && isIbanValid && isAmountValid;
@@ -205,8 +205,8 @@ export class TransferDataPage implements OnInit {
     const payload: TransferFormData = {
       sourceAccountId: source.id,
       sourceIban: source.iban,
-      sourceLabel: source.tipoConto,
-      sourceBalance: source.saldoDisponibile,
+      sourceLabel: source.bankAccountType,
+      sourceBalance: source.balance,
       isInternalTransfer: this.isInternalTransfer(),
       recipientName: this.recipientName(),
       recipientIban: this.recipientIban(),

@@ -1,0 +1,15 @@
+@if (showHead()) {
+<app-header></app-header>
+}
+
+@if (showNav()) {
+<app-sidebar-nav></app-sidebar-nav>
+}
+
+<main [class.main--with-sidebar]="showNav()" [class.main--with-nav]="showNav()">
+    <router-outlet></router-outlet>
+</main>
+
+@if (showNav()) {
+<app-bottom-navbar></app-bottom-navbar>
+}

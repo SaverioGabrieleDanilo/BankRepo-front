@@ -16,7 +16,7 @@
           (click)="selectedIban.set(acc.iban)">
           <span class="material-symbols-outlined">account_balance_wallet</span>
           <span class="account-pill__text">
-            <span class="account-pill__name">{{ acc.tipoConto }}</span>
+            <span class="account-pill__name">{{ acc.bankAccountType }}</span>
             <span class="account-pill__iban">{{ maskIban(acc.iban) }}</span>
           </span>
         </button>
@@ -28,14 +28,14 @@
   <section class="account-hero">
     <div class="account-hero__top">
       <div class="account-hero__info">
-        <p class="account-hero__name">{{ selectedAccount()?.tipoConto || 'Select an account' }}</p>
+        <p class="account-hero__name">{{ selectedAccount()?.bankAccountType || 'Select an account' }}</p>
         <p class="account-hero__iban">{{ maskIban(selectedIban()) }}</p>
       </div>
       <span class="material-symbols-outlined account-hero__icon">account_balance_wallet</span>
     </div>
 
     <p class="account-hero__label">Available Balance</p>
-    <p class="account-hero__balance">{{ selectedAccount()?.saldoDisponibile | currency:'EUR':'symbol':'1.2-2' }}</p>
+    <p class="account-hero__balance">{{ selectedAccount()?.balance | currency:'EUR':'symbol':'1.2-2' }}</p>
 
     <select
       class="account-hero__native-select"
@@ -43,7 +43,7 @@
       [ngModel]="selectedIban()"
       (ngModelChange)="selectedIban.set($event)">
       @for (acc of accounts(); track acc.id) {
-        <option [value]="acc.iban">{{ acc.tipoConto }} — {{ acc.iban }}</option>
+        <option [value]="acc.iban">{{ acc.bankAccountType }} — {{ acc.iban }}</option>
       } @empty {
         <option value="" disabled>No accounts available</option>
       }
@@ -54,7 +54,7 @@
   <section class="stats-grid">
     <div class="stat-card stat-card--balance">
       <p class="stat-card__label">Available Balance</p>
-      <h3 class="stat-card__amount">{{ selectedAccount()?.saldoDisponibile | currency:'EUR':'symbol':'1.2-2' }}</h3>
+      <h3 class="stat-card__amount">{{ selectedAccount()?.balance | currency:'EUR':'symbol':'1.2-2' }}</h3>
       <p class="stat-card__hint">Updated in real time</p>
     </div>
 

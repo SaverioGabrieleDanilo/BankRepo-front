@@ -196,7 +196,7 @@ export class AccountDetailsPage implements OnInit {
     const acc = this.account();
     if (!acc) return;
 
-    if (acc.saldoDisponibile !== 0) {
+    if (acc.balance !== 0) {
       this.closeAccountError.set('Unable to close account: balance must be zero.');
       return;
     }

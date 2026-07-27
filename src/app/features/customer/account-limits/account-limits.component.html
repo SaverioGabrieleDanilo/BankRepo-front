@@ -25,7 +25,7 @@
           [ngModel]="selectedAccountId()"
           (ngModelChange)="onSelectAccount($event)">
           @for (acc of accounts(); track acc.id) {
-            <option [ngValue]="acc.id">{{ acc.tipoConto }} - {{ acc.iban }}</option>
+            <option [ngValue]="acc.id">{{ acc.bankAccountType }} - {{ acc.iban }}</option>
           }
         </select>
       </div>
