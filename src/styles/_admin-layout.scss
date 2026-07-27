@@ -1,0 +1,27 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+@mixin admin-page {
+  min-height: 100dvh;
+  background-color: t.$background;
+  color: t.$on-surface;
+  padding-bottom: 96px;
+}
+
+@mixin admin-content {
+  padding: t.$margin-mobile;
+}
+
+@mixin mobile-only {
+  @include bp.respond-to('md') {
+    display: none;
+  }
+}
+
+@mixin desktop-only {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: block;
+  }
+}

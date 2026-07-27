@@ -1,29 +1,21 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
+@use 'admin-layout' as admin;
 
 .admin-page {
-  min-height: 100dvh;
-  background-color: t.$background;
-  color: t.$on-surface;
-  padding-bottom: 96px;
+  @include admin.admin-page;
 }
 
 .admin-content {
-  padding: t.$margin-mobile;
+  @include admin.admin-content;
 }
 
 .mobile-only {
-  @include bp.respond-to('md') {
-    display: none;
-  }
+  @include admin.mobile-only;
 }
 
 .desktop-only {
-  display: none;
-
-  @include bp.respond-to('md') {
-    display: block;
-  }
+  @include admin.desktop-only;
 }
 
 .admin-hint {
@@ -369,8 +361,8 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  background-color: #e0f2f1;
-  color: #00695c;
+  background-color: t.$info-container;
+  color: t.$on-info-container;
 
   .material-symbols-outlined {
     font-size: 12px;

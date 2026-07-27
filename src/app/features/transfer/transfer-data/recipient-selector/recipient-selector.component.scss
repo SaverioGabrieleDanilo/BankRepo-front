@@ -132,10 +132,10 @@
     }
 
     &.is-invalid {
-      border-color: #ba1a1a; // Colore d'errore standard e visibile
-      
+      border-color: t.$error; // Colore d'errore standard e visibile
+
       &:focus {
-        box-shadow: 0 0 0 3px rgba(#ba1a1a, 0.12);
+        box-shadow: 0 0 0 3px rgba(t.$error, 0.12);
       }
     }
   }
@@ -176,7 +176,7 @@
 
 .error-text {
   font-size: t.$font-label-md;
-  color: #ba1a1a;
+  color: t.$error;
   padding-left: 4px;
 }
 

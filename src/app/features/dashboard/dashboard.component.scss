@@ -421,8 +421,8 @@
 }
 
 .balance-card__trend {
-    color: #10b981; // Verde di default
-    &--negative { color: #ba1a1a; } // Rosso se scende
+    color: t.$success; // Verde di default
+    &--negative { color: t.$error; } // Rosso se scende
 }
 
 // --- Activity error inline ---

@@ -1,15 +1,13 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
+@use 'admin-layout' as admin;
 
 .admin-page {
-  min-height: 100dvh;
-  background-color: t.$background;
-  color: t.$on-surface;
-  padding-bottom: 96px;
+  @include admin.admin-page;
 }
 
 .admin-content {
-  padding: t.$margin-mobile;
+  @include admin.admin-content;
 }
 
 .admin-overview {

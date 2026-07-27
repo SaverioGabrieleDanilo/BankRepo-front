@@ -1,19 +1,11 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.45; }
-}
-
-@mixin pulse {
-  animation: pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
+@use 'skeleton' as skel;
 
 .skel__bar {
   border-radius: 8px;
   background-color: t.$surface-container-high;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel {
@@ -97,7 +89,7 @@
   height: 36px;
   border-radius: 50%;
   background-color: rgba(255,255,255,0.2);
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel__balance-footer {
@@ -175,7 +167,7 @@
   border-radius: 50%;
   background-color: t.$surface-container-high;
   flex-shrink: 0;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel__tx-text {
@@ -210,7 +202,7 @@
   height: 24px;
   border-radius: 6px;
   background-color: t.$surface-container-high;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel__limit-group {
@@ -266,7 +258,7 @@
   height: 30px;
   border-radius: 50%;
   background-color: t.$surface-container-high;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel__bar--action-text { width: 60px; height: 10px; }
@@ -276,5 +268,5 @@
   height: 192px;
   border-radius: 12px;
   background-color: t.$surface-container-high;
-  @include pulse;
+  @include skel.pulse;
 }

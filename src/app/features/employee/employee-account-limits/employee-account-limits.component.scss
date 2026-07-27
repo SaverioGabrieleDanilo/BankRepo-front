@@ -280,8 +280,8 @@
   letter-spacing: 0.5px;
 
   &.status-active {
-    background-color: #d1fae5;
-    color: #065f46;
+    background-color: t.$success-container;
+    color: t.$on-success-container;
   }
 
   &.status-blocked {
@@ -319,8 +319,8 @@
   }
 
   &.action-btn-success {
-    background-color: #d1fae5;
-    color: #065f46;
+    background-color: t.$success-container;
+    color: t.$on-success-container;
   }
 }
 

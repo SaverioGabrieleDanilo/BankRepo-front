@@ -1,0 +1,40 @@
+<main class="skel">
+  <!-- Header -->
+  <section class="skel__header">
+    <div class="skel__header-text">
+      <div class="skel__bar skel__bar--title"></div>
+      <div class="skel__bar skel__bar--subtitle"></div>
+    </div>
+    <div class="skel__bar skel__bar--btn"></div>
+  </section>
+
+  <!-- Search -->
+  <section class="skel__search">
+    <div class="skel__bar skel__bar--search-icon"></div>
+    <div class="skel__bar skel__bar--search-input"></div>
+  </section>
+
+  <!-- List header -->
+  <section class="skel__list-section">
+    <div class="skel__list-header">
+      <div class="skel__bar skel__bar--list-title"></div>
+      <div class="skel__bar skel__bar--count"></div>
+    </div>
+
+    <!-- Contact rows -->
+    <div class="skel__contact-list">
+      @for (i of [1, 2, 3, 4, 5]; track i) {
+        <div class="skel__contact-row">
+          <div class="skel__contact-main">
+            <div class="skel__avatar"></div>
+            <div class="skel__contact-lines">
+              <div class="skel__bar skel__bar--name"></div>
+              <div class="skel__bar skel__bar--iban"></div>
+            </div>
+          </div>
+          <div class="skel__bar skel__bar--chevron"></div>
+        </div>
+      }
+    </div>
+  </section>
+</main>

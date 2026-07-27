@@ -1,19 +1,11 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.45; }
-}
-
-@mixin pulse {
-  animation: pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
+@use 'skeleton' as skel;
 
 .skel__bar {
   border-radius: 8px;
   background-color: t.$surface-container-high;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel {
@@ -60,7 +52,7 @@
   border-radius: 14px;
   border: 1px solid t.$outline-variant;
   background-color: t.$surface-container-lowest;
-  @include pulse;
+  @include skel.pulse;
 }
 
 // ---- Hero (mobile) ----
@@ -97,7 +89,7 @@
   height: 22px;
   border-radius: 50%;
   background-color: rgba(255,255,255,0.25);
-  @include pulse;
+  @include skel.pulse;
 }
 
 // ---- Stats grid (desktop) ----
@@ -170,7 +162,7 @@
   height: 20px;
   border-radius: 50%;
   background-color: t.$surface-container-highest;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel__bar--summary-label  { width: 60px;  height: 8px; }
@@ -291,7 +283,7 @@
   height: 44px;
   border-radius: 12px;
   background-color: t.$surface-container-high;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel__tx-text {
@@ -378,7 +370,7 @@
   height: 8px;
   border-radius: 50%;
   background-color: t.$surface-container-highest;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel__bar--table-status { width: 80px; height: 10px; }
