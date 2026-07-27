@@ -1,10 +1,10 @@
 <main class="main-content">
 
   <!-- Page heading (desktop only) -->
-  <header class="page-heading">
+  <!-- <header class="page-heading">
     <h1>Transfer Funds</h1>
     <p>Securely move money between your accounts or to a third party.</p>
-  </header>
+  </header> -->
 
   <div class="transfer-layout">
     <div class="transfer-form-col">
@@ -22,7 +22,7 @@
               <span class="material-symbols-outlined select-icon-left">account_balance_wallet</span>
               <div class="account-details-brief">
                 @if (account()) {
-                <span class="account-name">{{ account()?.tipoConto }}</span>
+                <span class="account-name">{{ account()?.bankAccountType }}</span>
                 <span class="account-iban">{{ account()?.iban }}</span>
                 } @else {
                 <span class="placeholder-text">Select a source account...</span>
@@ -37,7 +37,7 @@
           <!-- Balance moved to align right below the card -->
           @if (account()) {
           <div class="account-balance-helper">
-            Available: <span class="highlight-text">€ {{ account()?.saldoDisponibile | number:'1.2-2' }}</span>
+            Available: <span class="highlight-text">€ {{ account()?.balance | number:'1.2-2' }}</span>
           </div>
           }
         </div>
@@ -148,7 +148,7 @@
         (click)="isAccountSelectedAsDestination(acc) ? null : selectAccount(acc)">
 
         <div>
-          <span class="sheet-item-name">{{ acc.tipoConto }}</span>
+          <span class="sheet-item-name">{{ acc.bankAccountType }}</span>
           <span class="sheet-item-iban">{{ acc.iban }}</span>
 
           <!-- Info badge if the account is locked because it's already chosen as the recipient -->
@@ -158,7 +158,7 @@
         </div>
 
         <div class="sheet-item-right-block">
-          <span class="sheet-item-amount">€ {{ acc.saldoDisponibile | number:'1.2-2' }}</span>
+          <span class="sheet-item-amount">€ {{ acc.balance | number:'1.2-2' }}</span>
           @if (account()?.id === acc.id) {
           <span class="material-symbols-outlined filled-icon" style="color: var(--primary);">check_circle</span>
           }

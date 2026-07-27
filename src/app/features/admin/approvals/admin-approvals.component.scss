@@ -1,30 +1,22 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
+@use 'admin-layout' as admin;
 
 .admin-page {
-  min-height: 100dvh;
-  background-color: t.$background;
-  color: t.$on-surface;
-  padding-bottom: 96px;
+  @include admin.admin-page;
 }
 
 .mobile-only {
-  @include bp.respond-to('md') {
-    display: none !important;
-  }
+  @include admin.mobile-only;
 }
 
 .desktop-only {
-  display: none !important;
-
-  @include bp.respond-to('md') {
-    display: block !important;
-  }
+  @include admin.desktop-only;
 }
 
 
 .admin-content {
-  padding: t.$margin-mobile;
+  @include admin.admin-content;
 }
 
 .admin-overview {
@@ -367,8 +359,8 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  background-color: #fff3e0;
-  color: #ef6c00;
+  background-color: t.$warning-container;
+  color: t.$on-warning-container;
 }
 
 // --- Desktop data table ---
@@ -590,12 +582,12 @@
     letter-spacing: 0.5px;
     padding: 2px 8px;
     border-radius: 999px;
-    background-color: #ffdad6;
+    background-color: t.$error-container;
     color: t.$error;
 
     &--approved {
-      background-color: #e0f2f1;
-      color: #00695c;
+      background-color: t.$info-container;
+      color: t.$on-info-container;
     }
   }
 }

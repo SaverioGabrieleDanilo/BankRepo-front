@@ -1,7 +1,7 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { KeycloakService } from '../../core/auth/keycloak.service';
-import { UserService } from '../../core/services/user.service';
+import { UserService } from '../../core/user/services/user.service';
 
 // Interfaccia per i dati utente
 interface UserProfile {

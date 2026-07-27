@@ -1,9 +1,9 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
 
-// Colori badge di rischio: non presenti nella palette M3 dei token, aggiunti localmente
-$risk-low-bg: #d1fae5;
-$risk-low-text: #065f46;
+// Colori badge di rischio: livello medio non presente nella palette M3 dei token
+$risk-low-bg: t.$success-container;
+$risk-low-text: t.$on-success-container;
 $risk-medium-bg: #fef9c3;
 $risk-medium-text: #854d0e;
 

@@ -1,9 +1,6 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
 
-// Colore semantico locale addizionale per transazioni positive
-$success: #10b981;
-
 // Setup icone Material
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -375,7 +372,7 @@ $success: #10b981;
     margin: 0;
 
     &.positive {
-      color: $success;
+      color: t.$success;
     }
   }
 }

@@ -1,8 +1,18 @@
+@use 'tokens' as t;
 @use 'breakpoints' as bp;
 
 main.main--with-sidebar {
   @include bp.respond-to('md') {
     display: block;
     margin-left: 240px;
+  }
+}
+
+// Bottom padding when the bottom navbar is visible (mobile only)
+main.main--with-nav {
+  padding-bottom: t.$bottom-nav-height;
+
+  @include bp.respond-to('md') {
+    padding-bottom: 0;
   }
 }

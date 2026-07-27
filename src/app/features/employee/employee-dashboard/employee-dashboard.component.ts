@@ -1,7 +1,7 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AccountAdminService } from '../../../core/services/account-admin.service';
-import { TransactionService } from '../../../core/services/transaction.service';
+import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { initialsOf } from '../employee.utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';

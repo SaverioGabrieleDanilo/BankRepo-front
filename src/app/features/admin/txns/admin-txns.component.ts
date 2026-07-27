@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TransactionService } from './transaction.service';
-import { AdminTransaction, TransactionType } from './transaction.model';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
+import { AdminTransaction, TransactionType } from '../../../core/transaction/models/transaction.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 

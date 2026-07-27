@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
+import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
+import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 

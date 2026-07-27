@@ -1,20 +1,16 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { TransferStateService } from '../services/transfer-state.service';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
 
 export const transferDataGuard: CanActivateFn = () => {
-  // Inject the state service and the Router
-  const transferState = inject(TransferStateService);
+  const transactionService = inject(TransactionService);
   const router = inject(Router);
 
-  // Read the current value of the Signal
-  const data = transferState.transferData();
+  const data = transactionService.transferData();
 
-  // If data exists (user completed step 1), allow navigation
   if (data !== null) {
     return true;
   }
 
-  // If data is missing (user typed URL manually), redirect to step 1
   return router.createUrlTree(['/transfer/data']);
 };

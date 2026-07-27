@@ -4,10 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { BankAccountService } from '../../../core/bank-account/services/bank-account.service';
 import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
-import {
-  AccountDetailsService,
-  AccountLimits,
-} from '../../account-details/services/account_details.service';
+import { AccountLimits } from '../../../core/bank-account/models/bank-account-admin.model';
 
 // Must exactly mirror the AccountLimitsRequest constraints on the backend side
 // (@DecimalMin/@DecimalMax): a PUT out of range is still rejected with 400.
@@ -25,7 +22,7 @@ const LIMIT_BOUNDS = {
   styleUrls: ['./account-limits.component.scss'],
 })
 export class AccountLimitsPage implements OnInit {
-  private accountService = inject(AccountDetailsService);
+  private accountService = inject(BankAccountService);
   private bankAccountService = inject(BankAccountService);
   private route = inject(ActivatedRoute);
 

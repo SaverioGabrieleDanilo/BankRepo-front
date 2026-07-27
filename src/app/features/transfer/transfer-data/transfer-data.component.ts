@@ -2,8 +2,9 @@ import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { TransferStateService, TransferData } from '../services/transfer-state.service';
-import { ContactService } from '../../../core/services/contact.service';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
+import { TransferFormData } from '../../../core/transaction/models/transaction.model';
+import { ContactService } from '../../../core/contact/services/contact.service';
 import { BankAccountService } from '../../../core/bank-account/services/bank-account.service';
 import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
 
@@ -29,7 +30,7 @@ import { TransferSkeleton } from '../transfer-skeleton/transfer-skeleton.compone
   styleUrls: ['./transfer-data.component.scss'],
 })
 export class TransferDataPage implements OnInit {
-  private transferStateService = inject(TransferStateService);
+  private transactionService = inject(TransactionService);
   private contactService = inject(ContactService);
   private bankAccountService = inject(BankAccountService);
   private router = inject(Router);
@@ -52,7 +53,7 @@ export class TransferDataPage implements OnInit {
   internalAccounts = computed<Contact[]>(() =>
     this.accounts()
       .filter((acc) => acc.id !== this.account()?.id)
-      .map((acc) => ({ name: acc.tipoConto, iban: acc.iban }))
+      .map((acc) => ({ name: acc.bankAccountType, iban: acc.iban }))
   );
 
   // User's beneficiary address book (see /customer/contacts), used as
@@ -82,7 +83,7 @@ export class TransferDataPage implements OnInit {
     const isNameValid = name.length >= 2;
     // Call our new full validation method
     const isIbanValid = this.validateItalianIban(iban);
-    const maxBalance = activeAccount ? activeAccount.saldoDisponibile : 0;
+    const maxBalance = activeAccount ? activeAccount.balance : 0;
     const isAmountValid = currentAmount !== null && currentAmount > 0 && currentAmount <= maxBalance;
 
     return !!activeAccount && isNameValid && isIbanValid && isAmountValid;
@@ -171,7 +172,7 @@ export class TransferDataPage implements OnInit {
       next: (conti) => {
         this.accounts.set(conti);
 
-        const savedData = this.transferStateService.transferData();
+        const savedData = this.transactionService.transferData();
         if (savedData) {
           // Look up the saved account by IBAN (more reliable than id), fallback to the first available.
           const matchingAccount = conti.find((c) => savedData.sourceIban && c.iban === savedData.sourceIban)
@@ -201,11 +202,11 @@ export class TransferDataPage implements OnInit {
     const source = this.account();
     if (!source) return;
 
-    const payload: TransferData = {
+    const payload: TransferFormData = {
       sourceAccountId: source.id,
       sourceIban: source.iban,
-      sourceLabel: source.tipoConto,
-      sourceBalance: source.saldoDisponibile,
+      sourceLabel: source.bankAccountType,
+      sourceBalance: source.balance,
       isInternalTransfer: this.isInternalTransfer(),
       recipientName: this.recipientName(),
       recipientIban: this.recipientIban(),
@@ -213,7 +214,7 @@ export class TransferDataPage implements OnInit {
       reason: this.reason(),
     };
 
-    this.transferStateService.setTransferData(payload);
+    this.transactionService.setTransferData(payload);
     this.router.navigate(['/transfer/summary']);
   }
 }

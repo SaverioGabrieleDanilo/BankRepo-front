@@ -5,8 +5,8 @@ import { Router, RouterLink } from '@angular/router';
 
 // Services and Models
 import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
-import { TransferService } from '../../core/transfer/services/transfer.service';
-import { Transaction } from '../../core/transfer/models/transfer.model';
+import { TransactionService } from '../../core/transaction/services/transaction.service';
+import { Transaction } from '../../core/transaction/models/transaction.model';
 import { BankAccount } from '../../core/bank-account/models/bank-account.model';
 import { TransactionHistorySkeleton } from './transaction-history-skeleton/transaction-history-skeleton.component';
 import { ErrorState } from '../../shared/components/error-state/error-state.component';
@@ -39,7 +39,7 @@ const ICON_PALETTE = ['icon-blue', 'icon-teal', 'icon-purple', 'icon-orange'];
 })
 export class TransactionHistoryComponent implements OnInit {
   private bankAccountService = inject(BankAccountService);
-  private transferService = inject(TransferService);
+  private transactionService = inject(TransactionService);
   private router = inject(Router);
 
   // Reactive State
@@ -205,7 +205,7 @@ export class TransactionHistoryComponent implements OnInit {
   loadTransactions(iban: string): void {
     this.isLoading.set(true);
     this.loadError.set(false);
-    this.transferService.getTransfersByIban(iban).subscribe({
+    this.transactionService.getTransfersByIban(iban).subscribe({
       next: (data) => {
         this.rawTransactions.set(data);
         this.isLoading.set(false);

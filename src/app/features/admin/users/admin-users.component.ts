@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UserService, UserResponse, UserStatus, Role, AdminCreateUserRequest } from '../../../core/services/user.service';
+import { UserService } from '../../../core/user/services/user.service';
+import { UserResponse, UserStatus, Role, AdminCreateUserRequest } from '../../../core/user/models/user.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 

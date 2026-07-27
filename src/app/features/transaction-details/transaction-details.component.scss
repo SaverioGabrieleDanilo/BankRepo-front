@@ -2,9 +2,8 @@
 @use 'breakpoints' as bp;
 
 .transaction-container {
-  // Gestione Margini Mobile-First (Compatibile con Header e Bottom bar esterni)
+  // Gestione Margini Mobile-First (Compatibile con Header esterno)
   padding-top: calc(64px + (t.$base-space * 3)); 
-  padding-bottom: calc(64px + env(safe-area-inset-bottom) + (t.$base-space * 4));
   padding-left: t.$margin-mobile;
   padding-right: t.$margin-mobile;
   max-width: 512px;
@@ -33,8 +32,8 @@
   &__icon {
     width: 64px;
     height: 64px;
-    background-color: #d1fae5; // Verde semantico per transazione eseguita
-    color: #047857;
+    background-color: t.$success-container; // Verde semantico per transazione eseguita
+    color: t.$on-success-container;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -62,7 +61,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: #10b981;
+      background-color: t.$success;
     }
   }
 

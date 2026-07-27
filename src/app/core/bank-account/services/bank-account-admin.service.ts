@@ -1,55 +1,17 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { Page } from './user.service';
-
-export type AccountStatus = 'ACTIVE' | 'PENDING' | 'REJECTED' | 'CLOSED';
-
-export interface BankAccountAdmin {
-  id: number;
-  iban: string;
-  balance: number;
-  status: AccountStatus;
-  ownerId: number;
-  ownerUsername: string;
-  ownerFullName: string;
-  openingDate: string;
-}
-
-export interface AccountLimitsPayload {
-  dailyWithdrawalLimit: number;
-  singleTransactionLimit: number;
-  monthlyTransferLimit: number;
-}
-
-export interface AccountLimitsResponse extends AccountLimitsPayload {
-  accountId: number;
-  dailyWithdrawalUsed: number;
-  monthlyTransferUsed: number;
-  updatedAt: string;
-}
-
-export interface AccountStats {
-  pendingApprovals: number;
-  totalManagedAssets: number;
-}
-
-export type DepositType = 'CASH' | 'CHECK';
-
-export interface DepositRequest {
-  iban: string;
-  amount: number;
-  description?: string;
-  depositType: DepositType;
-  itemsCount: number;
-}
-
-export interface WithdrawRequest {
-  iban: string;
-  amount: number;
-  description?: string;
-}
+import { environment } from '../../../../environments/environment';
+import { Page } from '../../user/models/user.model';
+import {
+  AccountLimitsPayload,
+  AccountLimitsResponse,
+  AccountStats,
+  AccountStatus,
+  BankAccountAdmin,
+  DepositRequest,
+  WithdrawRequest,
+} from '../models/bank-account-admin.model';
 
 @Injectable({ providedIn: 'root' })
 export class AccountAdminService {
@@ -57,8 +19,6 @@ export class AccountAdminService {
   private baseUrl = `${environment.apiUrl}/bank-accounts`;
   private transactionsUrl = `${environment.apiUrl}/transactions`;
 
-  // Il backend non espone un filtro per stato: si pagina e si filtra lato
-  // client (vedi anche employee.component.ts).
   getAccounts(page = 0, size = 100): Observable<Page<BankAccountAdmin>> {
     const params = new HttpParams().set('page', page).set('size', size);
     return this.http.get<Page<BankAccountAdmin>>(this.baseUrl, { params });
@@ -84,9 +44,6 @@ export class AccountAdminService {
     return this.http.put<AccountLimitsResponse>(`${this.baseUrl}/${accountId}/limits`, payload);
   }
 
-  // Admin-operated deposit/withdrawal: the backend records these as regular
-  // Transaction rows (same as customer self-service), it just allows staff to
-  // act on behalf of any account owner instead of only their own.
   deposit(request: DepositRequest): Observable<unknown> {
     return this.http.post(`${this.transactionsUrl}/deposit`, request);
   }

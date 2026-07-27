@@ -9,12 +9,20 @@ export interface ApiBankAccount {
   createdAt?: string;
 }
 
+export interface ApiOpenedBankAccount {
+  id: number;
+  iban: string;
+  balance: number;
+  contableBalance: number;
+  status: string;
+}
+
 export interface BankAccount {
   id: number;
-  tipoConto: string;      // Es. 'Conto Corrente Active'
+  bankAccountType: string;      // Es. 'Conto Corrente Active'
   iban: string;
-  saldoDisponibile: number;
-  saldoContabile: number;
+  balance: number;
+  contableBalance: number;
   interessiMaturati: number;
   status: string;
 }

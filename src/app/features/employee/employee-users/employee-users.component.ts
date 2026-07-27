@@ -1,7 +1,8 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { forkJoin } from 'rxjs';
-import { UserService, UserResponse, UserStatus } from '../../../core/services/user.service';
-import { AccountAdminService } from '../../../core/services/account-admin.service';
+import { UserService } from '../../../core/user/services/user.service';
+import { UserResponse, UserStatus } from '../../../core/user/models/user.model';
+import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { initialsOf } from '../employee.utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';

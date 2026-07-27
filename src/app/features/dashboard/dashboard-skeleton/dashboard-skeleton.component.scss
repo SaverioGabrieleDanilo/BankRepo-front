@@ -1,20 +1,12 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.45; }
-}
-
-@mixin pulse {
-  animation: pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
+@use 'skeleton' as skel;
 
 // ---- Base shimmer bar ----
 .skel__bar {
   border-radius: 8px;
   background-color: t.$surface-container-high;
-  @include pulse;
+  @include skel.pulse;
 }
 
 // ---- Welcome ----
@@ -196,7 +188,7 @@
   flex: 1;
   border-radius: 6px 6px 0 0;
   background-color: t.$surface-container-high;
-  @include pulse;
+  @include skel.pulse;
 }
 
 // ---- Activity ----
@@ -228,7 +220,7 @@
   border-radius: 50%;
   background-color: t.$surface-container-high;
   flex-shrink: 0;
-  @include pulse;
+  @include skel.pulse;
 }
 
 .skel__activity-lines {

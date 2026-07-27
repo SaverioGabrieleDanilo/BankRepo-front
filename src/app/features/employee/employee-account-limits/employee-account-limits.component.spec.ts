@@ -5,11 +5,13 @@ import { Observable, of, throwError } from 'rxjs';
 import { EmployeeAccountLimitsPage } from './employee-account-limits.component';
 import {
   AccountAdminService,
+} from '../../../core/bank-account/services/bank-account-admin.service';
+import {
   BankAccountAdmin,
   AccountLimitsResponse,
-} from '../../../core/services/account-admin.service';
+} from '../../../core/bank-account/models/bank-account-admin.model';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
-import { Page } from '../../../core/services/user.service';
+import { Page } from '../../../core/user/models/user.model';
 
 function account(overrides: Partial<BankAccountAdmin> = {}): BankAccountAdmin {
   return {

@@ -1,6 +1,7 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
+import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
+import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
 import { initialsOf } from '../employee.utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';

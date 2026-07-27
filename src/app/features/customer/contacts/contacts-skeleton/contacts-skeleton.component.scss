@@ -1,0 +1,164 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+@use 'skeleton' as skel;
+
+// ---- Base shimmer bar ----
+.skel__bar {
+  border-radius: 8px;
+  background-color: t.$surface-container-high;
+  @include skel.pulse;
+}
+
+// ---- Main wrapper ----
+.skel {
+  margin-top: 80px;
+  padding: 0 t.$margin-mobile 112px;
+  max-width: t.$container-max-width;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+
+  @include bp.respond-to('md') {
+    padding: (t.$base-space * 4) t.$margin-desktop 48px;
+  }
+}
+
+// ---- Header ----
+.skel__header {
+  display: flex;
+  flex-direction: column;
+  gap: t.$gutter;
+  margin-bottom: (t.$base-space * 4);
+
+  @include bp.respond-to('sm') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.skel__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skel__bar--title {
+  width: 220px;
+  height: 28px;
+}
+
+.skel__bar--subtitle {
+  width: 280px;
+  height: 14px;
+}
+
+.skel__bar--btn {
+  width: 140px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+// ---- Search ----
+.skel__search {
+  position: relative;
+  margin-bottom: (t.$base-space * 4);
+}
+
+.skel__bar--search-icon {
+  position: absolute;
+  left: t.$gutter;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.skel__bar--search-input {
+  width: 100%;
+  height: 56px;
+  border-radius: 12px;
+}
+
+// ---- List section ----
+.skel__list-section {
+  border-bottom: 1px solid t.$outline-variant;
+  padding-bottom: t.$base-space;
+  margin-bottom: (t.$base-space * 3);
+}
+
+.skel__list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: t.$gutter;
+}
+
+.skel__bar--list-title {
+  width: 140px;
+  height: 20px;
+}
+
+.skel__bar--count {
+  width: 48px;
+  height: 12px;
+}
+
+// ---- Contact list ----
+.skel__contact-list {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.skel__contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: t.$gutter;
+  border-bottom: 1px solid t.$outline-variant;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.skel__contact-main {
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+}
+
+.skel__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: t.$surface-container-high;
+  flex-shrink: 0;
+  @include skel.pulse;
+}
+
+.skel__contact-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skel__bar--name {
+  width: 140px;
+  height: 14px;
+}
+
+.skel__bar--iban {
+  width: 100px;
+  height: 10px;
+}
+
+.skel__bar--chevron {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}

@@ -2,9 +2,9 @@ import { Component, computed, inject } from '@angular/core';
 import { Router, NavigationEnd, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
-import { BottomNavbar } from './components/navigation/bottom-navbar/bottom-navbar.component';
-import { SidebarNav } from './components/navigation/sidebar-nav/sidebar-nav.component';
-import { Header } from './components/header/header.component';
+import { BottomNavbar } from './shared/components/navigation/bottom-navbar/bottom-navbar.component';
+import { SidebarNav } from './shared/components/navigation/sidebar-nav/sidebar-nav.component';
+import { Header } from './shared/components/header/header.component';
 
 @Component({
   selector: 'app-root',
@@ -20,7 +20,7 @@ import { Header } from './components/header/header.component';
       <app-sidebar-nav></app-sidebar-nav>
     }
 
-    <main [class.main--with-sidebar]="showNav()">
+    <main [class.main--with-sidebar]="showNav()" [class.main--with-nav]="showNav()">
       <router-outlet></router-outlet>
     </main>
 

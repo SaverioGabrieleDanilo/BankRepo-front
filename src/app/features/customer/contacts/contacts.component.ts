@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ContactService, Contact, CreateContactRequest } from '../../../core/services/contact.service';
+import { ContactService } from '../../../core/contact/services/contact.service';
+import { Contact, CreateContactRequest } from '../../../core/contact/models/contact.model';
 
 @Component({
   selector: 'app-contacts',

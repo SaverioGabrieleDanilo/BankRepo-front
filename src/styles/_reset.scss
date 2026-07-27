@@ -1,5 +1,5 @@
-@import 'tokens';
-@import 'breakpoints';
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
 
 *,
 *::before,
@@ -16,8 +16,8 @@ body {
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: $background;
-  color: $on-surface;
+  background-color: t.$background;
+  color: t.$on-surface;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -60,12 +60,12 @@ a {
 
 .glass-panel {
   // Configurazione per Mobile (Risolve il problema del testo nero su blu)
-  background-color: $surface-container-lowest; // Bianco pieno (#ffffff) opaco
-  border: 1px solid $outline-variant;
+  background-color: t.$surface-container-lowest; // Bianco pieno (#ffffff) opaco
+  border: 1px solid t.$outline-variant;
 
   // Configurazione per Tablet e Desktop (Attiva l'effetto vetro dove non si sovrappone al blu)
-  @include respond-to('md') {
-    background-color: rgba($surface-container-lowest, 0.95); // Bianco semi-trasparente
+  @include bp.respond-to('md') {
+    background-color: rgba(t.$surface-container-lowest, 0.95); // Bianco semi-trasparente
     backdrop-filter: blur(8px); // Effetto sfocatura dello sfondo
   }
 }

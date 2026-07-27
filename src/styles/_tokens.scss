@@ -59,12 +59,25 @@ $on-error-container: #93000a;
 $outline: #767683;
 $outline-variant: #c6c5d4;
 
+// --- STATI SEMANTICI (successo, avviso, info) ---
+// Valori consolidati dai duplicati identici ripetuti nei vari componenti
+$success: #10b981;
+$success-container: #d1fae5;
+$on-success-container: #065f46;
+
+$warning-container: #fff3e0;
+$on-warning-container: #ef6c00;
+
+$info-container: #e0f2f1;
+$on-info-container: #00695c;
+
 // --- SPAZIATURE ---
 $margin-mobile: 16px;
 $margin-desktop: 24px;
 $gutter: 16px;
 $base-space: 8px;
 $container-max-width: 1200px;
+$bottom-nav-height: calc(56px + env(safe-area-inset-bottom));
 
 // --- FONTS (Mappatura classi tipografiche) ---
 $font-headline-lg: 32px;

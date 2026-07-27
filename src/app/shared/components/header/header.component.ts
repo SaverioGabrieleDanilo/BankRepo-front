@@ -2,8 +2,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
-import { LogoutButtonComponent } from '../../shared/components/logout-button/logout-button.component';
-import { KeycloakService } from '../../core/auth/keycloak.service';
+import { LogoutButtonComponent } from '../logout-button/logout-button.component';
+import { KeycloakService } from '../../../core/auth/keycloak.service';
 
 interface Notification {
   id: number;
@@ -26,6 +26,7 @@ export class Header {
   showNotifications = signal<boolean>(false);
   isNotificationOpen = signal<boolean>(false);
   showBackBtn = signal<boolean>(false);
+  showSearch = signal<boolean>(false);
 
   userDisplayName = computed(() => {
     const user = this.keycloakService.userProfile();
@@ -81,7 +82,10 @@ export class Header {
       url.includes('/transfer') || url.includes('/accounts/history') || isTransactionDetail,
     );
 
-    // 3. Dynamic title update
+    // 3. Show search only on the contacts page
+    this.showSearch.set(url.includes('/customer/contacts'));
+
+    // 4. Dynamic title update
     if (url.includes('/transfer')) {
       this.title.set('Transfer');
     } else if (url.includes('/accounts/history')) {

@@ -1,7 +1,7 @@
 import { Component, ElementRef, ViewChild, AfterViewInit, HostListener, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common'; // Includes DatePipe and DecimalPipe
 import { Router } from '@angular/router';
-import { TransferStateService } from '../services/transfer-state.service';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
 
 @Component({
   selector: 'app-transfer-success',
@@ -13,7 +13,7 @@ import { TransferStateService } from '../services/transfer-state.service';
 export class TransferSuccessPage implements AfterViewInit {
   // --- INJECTIONS ---
   private router = inject(Router);
-  private transferState = inject(TransferStateService); // Inject the shared service
+  private transactionService = inject(TransactionService);
 
   @ViewChild('confettiCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
   
@@ -23,7 +23,7 @@ export class TransferSuccessPage implements AfterViewInit {
   // --- DYNAMIC TRANSACTION DATA ---
   // Replace static data with a computed based on the service state
   transactionData = computed(() => {
-    const data = this.transferState.transferData();
+    const data = this.transactionService.transferData();
 
     // Fallback in case the data is missing
     if (!data) return null;
@@ -60,7 +60,7 @@ export class TransferSuccessPage implements AfterViewInit {
 
   goToDashboard() {
     // 1. Clear the transfer data for security and for future transfers
-    this.transferState.clearData();
+    this.transactionService.clearTransferData();
 
     // 2. Actually navigate to the dashboard
     this.router.navigate(['/dashboard']);

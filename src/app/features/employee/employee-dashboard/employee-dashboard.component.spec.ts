@@ -3,10 +3,12 @@ import { ActivatedRoute, provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { EmployeeDashboardPage } from './employee-dashboard.component';
-import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
-import { TransactionService, TransactionAdmin } from '../../../core/services/transaction.service';
+import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
+import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
+import { TransactionAdmin } from '../../../core/transaction/models/transaction.model';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
-import { Page } from '../../../core/services/user.service';
+import { Page } from '../../../core/user/models/user.model';
 
 function account(overrides: Partial<BankAccountAdmin> = {}): BankAccountAdmin {
   return {

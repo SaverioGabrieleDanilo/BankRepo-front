@@ -1,8 +1,7 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
-import { TransferStateService } from '../services/transfer-state.service';
-import { TransactionService } from '../../../core/services/transaction.service';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
 
 @Component({
   selector: 'app-transfer-summary',
@@ -14,12 +13,11 @@ import { TransactionService } from '../../../core/services/transaction.service';
 })
 export class TransferSummaryPage {
   // --- INJECTIONS ---
-  private transferState = inject(TransferStateService);
   private transactionService = inject(TransactionService);
   private router = inject(Router);
 
   // --- STATE ---
-  transferData = this.transferState.transferData;
+  transferData = this.transactionService.transferData;
   isProcessing = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
 

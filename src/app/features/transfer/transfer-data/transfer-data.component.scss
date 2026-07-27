@@ -26,6 +26,7 @@
   @include bp.respond-to('md') {
     max-width: t.$container-max-width;
     padding: calc(t.$base-space * 4) t.$margin-desktop;
+    margin: calc(t.$base-space * 5) auto 0 auto ;
   }
 }
 

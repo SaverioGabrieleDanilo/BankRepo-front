@@ -3,12 +3,6 @@
 
 .main-content {
   overflow-x: hidden;
-  padding-bottom: 96px; // Previene la sovrapposizione con la bottom nav fixed su mobile
-
-  // Reset per desktop: rimuoviamo lo spazio extra dato che la bottom nav viene nascosta
-  @include bp.respond-to('lg') {
-    padding-bottom: 0;
-  }
 }
 
 // --- TOP MARKETING NAV ---

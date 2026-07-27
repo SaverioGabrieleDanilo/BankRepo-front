@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TransactionDetailsService, TransactionDetail } from './services/transaction-details.service';
+import { TransactionService } from '../../core/transaction/services/transaction.service';
+import { TransactionDetail } from '../../core/transaction/models/transaction.model';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { TransactionDetailsSkeleton } from './transaction-details-skeleton/transaction-details-skeleton.component';
 import { ErrorState } from '../../shared/components/error-state/error-state.component';
@@ -13,7 +14,7 @@ import { ErrorState } from '../../shared/components/error-state/error-state.comp
 })
 export class TransactionDetailComponent implements OnInit {
   protected route = inject(ActivatedRoute);
-  private transactionService = inject(TransactionDetailsService);
+  private transactionDetailsService = inject(TransactionService);
 
   // Signals per lo stato
   transaction = signal<TransactionDetail | null>(null);
@@ -33,7 +34,7 @@ export class TransactionDetailComponent implements OnInit {
 
   fetchTransactionDetails(id: string): void {
     this.isLoading.set(true);
-    this.transactionService.getTransactionDetails(id).subscribe({
+    this.transactionDetailsService.getTransactionDetails(id).subscribe({
       next: (data) => {
         this.transaction.set(data);
         this.isLoading.set(false);

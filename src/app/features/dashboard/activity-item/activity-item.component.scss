@@ -22,7 +22,9 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        min-width: 0; // Indispensabile per far funzionare il text-overflow sui figli
+        min-width: 0;
+        overflow: hidden;
+        flex: 1;
     }
 
     // Contenitore per i testi (Titolo, Data, IBAN)
@@ -30,7 +32,8 @@
         display: flex;
         flex-direction: column;
         gap: 2px; 
-        min-width: 0; // Permette ai testi interni di essere troncati se superano lo spazio
+        min-width: 0;
+        overflow: hidden;
     }
 
     &__icon {
@@ -79,8 +82,7 @@
 
         // Modificatore per le entrate
         &--incoming {
-            // Se nel tuo file tokens hai una variabile per il verde (es: t.$success o t.$tertiary), usala qui!
-            color: #10b981; 
+            color: t.$success;
         }
     }
 }

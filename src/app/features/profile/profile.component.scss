@@ -95,7 +95,6 @@ button {
 // Layout Strutturale
 .profile-main { 
   padding-top: 96px; 
-  padding-bottom: 64px; 
   max-width: t.$container-max-width; 
   margin: 0 auto; 
   padding-left: t.$margin-mobile; 
@@ -190,7 +189,7 @@ button {
     right: 8px;
     width: 16px;
     height: 16px;
-    background-color: #10b981; // Verde attivo
+    background-color: t.$success; // Verde attivo
     border: 3px solid t.$surface;
     border-radius: 50%;
   }
