@@ -77,6 +77,7 @@ $margin-desktop: 24px;
 $gutter: 16px;
 $base-space: 8px;
 $container-max-width: 1200px;
+$bottom-nav-height: calc(56px + env(safe-area-inset-bottom));
 
 // --- FONTS (Mappatura classi tipografiche) ---
 $font-headline-lg: 32px;

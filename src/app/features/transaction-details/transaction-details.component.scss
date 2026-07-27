@@ -2,9 +2,8 @@
 @use 'breakpoints' as bp;
 
 .transaction-container {
-  // Gestione Margini Mobile-First (Compatibile con Header e Bottom bar esterni)
+  // Gestione Margini Mobile-First (Compatibile con Header esterno)
   padding-top: calc(64px + (t.$base-space * 3)); 
-  padding-bottom: calc(64px + env(safe-area-inset-bottom) + (t.$base-space * 4));
   padding-left: t.$margin-mobile;
   padding-right: t.$margin-mobile;
   max-width: 512px;

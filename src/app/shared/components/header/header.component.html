@@ -9,11 +9,13 @@
     <h1 class="app-header__title">{{ title() }}</h1>
   </div>
 
-  <!-- Center: Search (desktop only) -->
-  <div class="app-header__search">
-    <span class="material-symbols-outlined">search</span>
-    <input type="text" placeholder="Search accounts or transactions..." />
-  </div>
+  <!-- Center: Search (contacts page only, desktop) -->
+  @if (showSearch()) {
+    <div class="app-header__search">
+      <span class="material-symbols-outlined">search</span>
+      <input type="text" placeholder="Search accounts or transactions..." />
+    </div>
+  }
 
   <!-- Right side: Notifications + User -->
   <div class="app-header__right">

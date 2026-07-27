@@ -16,7 +16,7 @@
         background-color: t.$primary-container;
         border-color: t.$primary-container;
 
-        .account-card__name,
+        .account-card__name, .account-card__bal-val,
         .account-card__bal-val--main {
             color: t.$on-primary;
         }
