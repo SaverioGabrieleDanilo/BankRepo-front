@@ -122,15 +122,15 @@ $status-blocked-fg: #c62828;
 // --- Responsive visibility (stesso breakpoint della sidebar/bottom-nav admin) ---
 .mobile-only {
   @include bp.respond-to('md') {
-    display: none;
+    display: none !important;
   }
 }
 
 .desktop-only {
-  display: none;
+  display: none !important;
 
   @include bp.respond-to('md') {
-    display: block;
+    display: block !important;
   }
 }
 

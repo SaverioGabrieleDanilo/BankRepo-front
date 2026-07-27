@@ -15,15 +15,15 @@ $risk-medium-text: #854d0e;
 
 .mobile-only {
   @include bp.respond-to('md') {
-    display: none;
+    display: none !important;
   }
 }
 
 .desktop-only {
-  display: none;
+  display: none !important;
 
   @include bp.respond-to('md') {
-    display: block;
+    display: block !important;
   }
 }
 

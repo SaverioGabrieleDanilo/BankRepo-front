@@ -14,7 +14,15 @@ export interface RecentActivity {
   customerInitials: string;
   description: string;
   timeAgo: string;
+  type: string;
 }
+
+const TYPE_ICONS: Record<string, string> = {
+  DEPOSIT: 'add_circle',
+  WITHDRAWAL: 'remove_circle',
+  BANK_TRANSFER: 'send',
+  INTERNAL_TRANSFER: 'swap_horiz',
+};
 
 function timeAgo(isoDate: string): string {
   const diffMs = Date.now() - new Date(isoDate).getTime();
@@ -72,6 +80,7 @@ export class EmployeeDashboardPage implements OnInit {
               customerInitials: initialsOf(name),
               description: `${tx.type} - ${tx.amount.toFixed(2)} EUR`,
               timeAgo: timeAgo(tx.transactionDate),
+              type: tx.type,
             };
           })
         );
@@ -82,5 +91,9 @@ export class EmployeeDashboardPage implements OnInit {
         this.loadError.set('Impossibile caricare le transazioni recenti.');
       },
     });
+  }
+
+  typeIcon(type: string): string {
+    return TYPE_ICONS[type] ?? 'sync_alt';
   }
 }

@@ -1,5 +1,7 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
+import { forkJoin } from 'rxjs';
 import { UserService, UserResponse, UserStatus } from '../../../core/services/user.service';
+import { AccountAdminService } from '../../../core/services/account-admin.service';
 import { initialsOf } from '../employee.utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
@@ -21,6 +23,8 @@ export interface Customer {
   email: string;
   dateOfBirth: string;
   registrationStatus: UserResponse['registrationStatus'];
+  // id del conto bancario PENDING del cliente, se presente (null altrimenti).
+  pendingAccountId: number | null;
 }
 
 export const STATUS_FILTER_LABELS: Record<CustomerStatusFilter, string> = {
@@ -30,8 +34,12 @@ export const STATUS_FILTER_LABELS: Record<CustomerStatusFilter, string> = {
   blocked: 'Blocked',
 };
 
-function toCustomerStatus(user: UserResponse): CustomerStatus {
-  if (user.registrationStatus === 'PENDING') return 'pending';
+function toCustomerStatus(user: UserResponse, hasPendingAccount: boolean): CustomerStatus {
+  // PATCH /users/{id}/registration-status fallisce lato backend (502,
+  // dipendenza esterna non disponibile): "pending" riflette qui un conto
+  // bancario del cliente in attesa di approvazione, l'unica azione di
+  // approvazione realmente funzionante.
+  if (hasPendingAccount) return 'pending';
   if (user.status === 'SUSPENDED' || user.status === 'CLOSED') return 'blocked';
   return 'active';
 }
@@ -45,6 +53,7 @@ function toCustomerStatus(user: UserResponse): CustomerStatus {
 })
 export class EmployeeUsersPage implements OnInit {
   private userService = inject(UserService);
+  private accountAdminService = inject(AccountAdminService);
 
   // The backend doesn't expose an aggregate statistics endpoint: totalUsers
   // comes from the page's totalElements field (a real count across all
@@ -85,11 +94,22 @@ export class EmployeeUsersPage implements OnInit {
   private loadUsers(): void {
     this.isLoading.set(true);
     this.loadError.set(null);
-    this.userService.getPaginated(0, 100).subscribe({
-      next: (page) => {
-        const mapped = page.content.map((u) => this.toCustomer(u));
+    forkJoin({
+      users: this.userService.getPaginated(0, 100),
+      accounts: this.accountAdminService.getAccounts(0, 100),
+    }).subscribe({
+      next: ({ users, accounts }) => {
+        const pendingAccountByOwner = new Map<number, number>();
+        for (const acc of accounts.content) {
+          if (acc.status === 'PENDING' && !pendingAccountByOwner.has(acc.ownerId)) {
+            pendingAccountByOwner.set(acc.ownerId, acc.id);
+          }
+        }
+        const mapped = users.content.map((u) =>
+          this.toCustomer(u, pendingAccountByOwner.get(u.id) ?? null)
+        );
         this.customers.set(mapped);
-        this.totalUsers.set(page.totalElements);
+        this.totalUsers.set(users.totalElements);
         this.pendingCount.set(mapped.filter((c) => c.status === 'pending').length);
         this.blockedCount.set(mapped.filter((c) => c.status === 'blocked').length);
         this.isLoading.set(false);
@@ -101,18 +121,19 @@ export class EmployeeUsersPage implements OnInit {
     });
   }
 
-  private toCustomer(user: UserResponse): Customer {
+  private toCustomer(user: UserResponse, pendingAccountId: number | null): Customer {
     const name = `${user.firstName} ${user.lastName}`.trim();
     return {
       id: user.id,
       name,
       initials: initialsOf(name || user.username),
       customerCode: `ID: ${user.id}`,
-      status: toCustomerStatus(user),
+      status: toCustomerStatus(user, pendingAccountId !== null),
       username: user.username,
       email: user.email,
       dateOfBirth: user.dateOfBirth,
       registrationStatus: user.registrationStatus,
+      pendingAccountId,
     };
   }
 
@@ -153,12 +174,12 @@ export class EmployeeUsersPage implements OnInit {
     this.viewingProfile.set(false);
   }
 
-  approveRegistration(customer: Customer): void {
-    this.updateRegistrationStatus(customer, 'APPROVED');
+  approveAccount(customer: Customer): void {
+    this.reviewPendingAccount(customer, true);
   }
 
-  rejectRegistration(customer: Customer): void {
-    this.updateRegistrationStatus(customer, 'REJECTED');
+  rejectAccount(customer: Customer): void {
+    this.reviewPendingAccount(customer, false);
   }
 
   blockUser(customer: Customer): void {
@@ -169,18 +190,23 @@ export class EmployeeUsersPage implements OnInit {
     this.updateUserStatus(customer, 'ACTIVE');
   }
 
-  private updateRegistrationStatus(customer: Customer, registrationStatus: 'APPROVED' | 'REJECTED'): void {
+  // PATCH /users/{id}/registration-status non e' utilizzabile (502,
+  // dipendenza esterna non disponibile lato backend): l'approvazione qui
+  // agisce sul conto bancario in attesa del cliente, tramite lo stesso
+  // endpoint gia' funzionante usato dall'Approval Queue.
+  private reviewPendingAccount(customer: Customer, approved: boolean): void {
+    if (customer.pendingAccountId === null) return;
     this.actionError.set(null);
     this.isActionLoading.set(true);
-    this.userService.updateRegistrationStatus(customer.id, registrationStatus).subscribe({
-      next: (updated) => {
+    this.accountAdminService.approve(customer.pendingAccountId, approved).subscribe({
+      next: () => {
         this.isActionLoading.set(false);
-        this.applyUpdatedCustomer(updated);
+        this.closeActions();
         this.loadUsers();
       },
       error: () => {
         this.isActionLoading.set(false);
-        this.actionError.set(`Unable to update registration status for ${customer.name}.`);
+        this.actionError.set(`Unable to update the pending account for ${customer.name}.`);
       },
     });
   }
@@ -202,6 +228,7 @@ export class EmployeeUsersPage implements OnInit {
   }
 
   private applyUpdatedCustomer(updated: UserResponse): void {
-    this.selectedCustomer.set(this.toCustomer(updated));
+    const pendingAccountId = this.selectedCustomer()?.pendingAccountId ?? null;
+    this.selectedCustomer.set(this.toCustomer(updated, pendingAccountId));
   }
 }

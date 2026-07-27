@@ -9,15 +9,21 @@
 
 .mobile-only {
   @include bp.respond-to('md') {
-    display: none;
+    display: none !important;
   }
 }
 
 .desktop-only {
-  display: none;
+  display: none !important;
 
   @include bp.respond-to('md') {
-    display: block;
+    display: block !important;
+  }
+}
+
+@include bp.respond-to('md') {
+  .dashboard-bento.desktop-only {
+    display: grid !important;
   }
 }
 
@@ -54,6 +60,15 @@
 // Sezione di Saluto
 .welcome-section {
   margin-bottom: (t.$base-space * 4);
+
+  .welcome-eyebrow {
+    display: block;
+    font-size: t.$font-label-lg;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: t.$on-surface-variant;
+    margin-bottom: 4px;
+  }
 
   .welcome-title {
     font-size: t.$font-headline-md;
@@ -461,6 +476,32 @@
   .logs-time {
     color: t.$on-surface-variant;
     white-space: nowrap;
+  }
+
+  .logs-type-icon {
+    font-size: 16px;
+    color: t.$on-surface-variant;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: t.$tertiary-container;
+    color: t.$on-tertiary-container;
+    white-space: nowrap;
+
+    .material-symbols-outlined {
+      font-size: 12px;
+    }
   }
 
   .logs-empty {

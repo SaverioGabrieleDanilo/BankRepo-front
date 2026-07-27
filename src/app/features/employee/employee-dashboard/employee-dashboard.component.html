@@ -13,6 +13,7 @@
 
   <!-- Saluto -->
   <section class="welcome-section">
+    <span class="welcome-eyebrow">Operations Overview</span>
     <h2 class="welcome-title">Good morning, {{ operatorFirstName() }}</h2>
   </section>
 
@@ -110,6 +111,7 @@
             <tr>
               <th>Customer</th>
               <th>Description</th>
+              <th>Status</th>
               <th>When</th>
             </tr>
           </thead>
@@ -122,12 +124,21 @@
                     <span>{{ activity.customerName }}</span>
                   </div>
                 </td>
-                <td>{{ activity.description }}</td>
+                <td>
+                  <span class="material-symbols-outlined logs-type-icon">{{ typeIcon(activity.type) }}</span>
+                  {{ activity.description }}
+                </td>
+                <td>
+                  <span class="status-pill">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    Completed
+                  </span>
+                </td>
                 <td class="logs-time">{{ activity.timeAgo }}</td>
               </tr>
             } @empty {
               <tr>
-                <td colspan="3" class="logs-empty">{{ isLoading() ? 'Caricamento...' : 'Nessuna transazione recente.' }}</td>
+                <td colspan="4" class="logs-empty">{{ isLoading() ? 'Caricamento...' : 'Nessuna transazione recente.' }}</td>
               </tr>
             }
           </tbody>

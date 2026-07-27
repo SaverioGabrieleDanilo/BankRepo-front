@@ -240,20 +240,20 @@
           <span class="material-symbols-outlined">visibility</span>
           View Profile
         </button>
-        @if (customer.registrationStatus === 'PENDING') {
+        @if (customer.pendingAccountId !== null) {
           <button
             class="action-btn action-btn-success"
             [disabled]="isActionLoading()"
-            (click)="approveRegistration(customer)">
+            (click)="approveAccount(customer)">
             <span class="material-symbols-outlined">check_circle</span>
-            Approve Registration
+            Approve Bank Account
           </button>
           <button
             class="action-btn action-btn-danger"
             [disabled]="isActionLoading()"
-            (click)="rejectRegistration(customer)">
+            (click)="rejectAccount(customer)">
             <span class="material-symbols-outlined">cancel</span>
-            Reject Registration
+            Reject Bank Account
           </button>
         } @else if (customer.status === 'blocked') {
           <button
