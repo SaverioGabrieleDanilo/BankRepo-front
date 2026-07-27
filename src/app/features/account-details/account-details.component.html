@@ -177,10 +177,12 @@
           <span class="material-symbols-outlined tile-icon">download</span>
           <span class="tile-text">Account Statement</span>
         </div>
-        <div class="action-tile">
-          <span class="material-symbols-outlined tile-icon">settings</span>
-          <span class="tile-text">Manage</span>
-        </div>
+        @if (account()) {
+          <div class="action-tile" (click)="openManageModal()">
+            <span class="material-symbols-outlined tile-icon">settings</span>
+            <span class="tile-text">Manage</span>
+          </div>
+        }
         <div class="action-tile" (click)="openNewAccountModal()">
           <span class="material-symbols-outlined tile-icon">add_circle</span>
           <span class="tile-text">New Account</span>
@@ -343,6 +345,59 @@
           {{ isDepositing() ? 'Depositing...' : 'Confirm' }}
         </button>
       </div>
+    </div>
+  </div>
+}
+
+<!-- BOTTOM SHEET: Modal to manage the current account -->
+@if (isManageModalOpen()) {
+  <div class="bottom-sheet-backdrop" (click)="closeManageModal()">
+    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title">Manage Account</h3>
+
+      <div class="form-group">
+        <p class="card-label-secondary">{{ account()?.tipoConto }}</p>
+        <p class="card-iban">{{ account()?.iban }}</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Available Balance</label>
+        <p class="card-stat-value">
+          {{ (account()?.saldoDisponibile ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
+        </p>
+      </div>
+
+      @if (account()?.saldoDisponibile !== 0) {
+        <p class="error-text">
+          The balance must be zero before this account can be closed.
+        </p>
+      }
+
+      @if (closeAccountError()) {
+        <p class="error-text">{{ closeAccountError() }}</p>
+      }
+
+      <div class="sheet-actions">
+        <a
+          class="btn btn-secondary"
+          [routerLink]="['/customer/account-limits']"
+          [queryParams]="{ accountId: account()?.id }"
+          (click)="closeManageModal()">
+          Manage Limits
+        </a>
+        <button
+          class="btn btn-primary"
+          type="button"
+          [disabled]="isClosingAccount() || account()?.saldoDisponibile !== 0"
+          (click)="confirmCloseAccount()">
+          {{ isClosingAccount() ? 'Closing...' : 'Close Account' }}
+        </button>
+      </div>
+
+      <button class="btn-text" type="button" style="margin-top: 8px;" (click)="closeManageModal()">
+        Cancel
+      </button>
     </div>
   </div>
 }

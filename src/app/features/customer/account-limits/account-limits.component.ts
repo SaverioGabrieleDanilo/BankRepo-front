@@ -2,10 +2,11 @@ import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { BankAccountService } from '../../../core/bank-account/services/bank-account.service';
+import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
 import {
   AccountDetailsService,
   AccountLimits,
-  Conto,
 } from '../../account-details/services/account_details.service';
 
 // Must exactly mirror the AccountLimitsRequest constraints on the backend side
@@ -25,11 +26,12 @@ const LIMIT_BOUNDS = {
 })
 export class AccountLimitsPage implements OnInit {
   private accountService = inject(AccountDetailsService);
+  private bankAccountService = inject(BankAccountService);
   private route = inject(ActivatedRoute);
 
   bounds = LIMIT_BOUNDS;
 
-  accounts = signal<Conto[]>([]);
+  accounts = signal<BankAccount[]>([]);
   selectedAccountId = signal<number | null>(null);
   selectedAccount = computed(() => this.accounts().find((a) => a.id === this.selectedAccountId()) ?? null);
 
@@ -78,7 +80,7 @@ export class AccountLimitsPage implements OnInit {
   ngOnInit(): void {
     const requestedId = Number(this.route.snapshot.queryParamMap.get('accountId')) || null;
 
-    this.accountService.getUserAccounts().subscribe({
+    this.bankAccountService.getUserAccountsReal().subscribe({
       next: (accounts) => {
         this.accounts.set(accounts);
         this.isLoadingAccounts.set(false);

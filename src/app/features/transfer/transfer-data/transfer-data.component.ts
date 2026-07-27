@@ -2,8 +2,10 @@ import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { TransferStateService, TransferData, Conto } from '../services/transfer-state.service';
+import { TransferStateService, TransferData } from '../services/transfer-state.service';
 import { ContactService } from '../../../core/services/contact.service';
+import { BankAccountService } from '../../../core/bank-account/services/bank-account.service';
+import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
 
 // --- SUB-COMPONENT AND INTERFACE IMPORTS ---
 import { RecipientSelector, Contact } from './recipient-selector/recipient-selector.component';
@@ -29,11 +31,12 @@ import { TransferSkeleton } from '../transfer-skeleton/transfer-skeleton.compone
 export class TransferDataPage implements OnInit {
   private transferStateService = inject(TransferStateService);
   private contactService = inject(ContactService);
+  private bankAccountService = inject(BankAccountService);
   private router = inject(Router);
 
   // --- ACCOUNT STATE ---
-  accounts = signal<Conto[]>([]);
-  account = signal<Conto | null>(null); // The currently selected account
+  accounts = signal<BankAccount[]>([]);
+  account = signal<BankAccount | null>(null); // The currently selected account
   isLoading = signal<boolean>(true);
   isSelectorOpen = signal<boolean>(false);
 
@@ -140,7 +143,7 @@ export class TransferDataPage implements OnInit {
     return '**** ' + clean.slice(-4);
   }
 
-  isAccountSelectedAsDestination(acc: Conto): boolean {
+  isAccountSelectedAsDestination(acc: BankAccount): boolean {
     const destIban = this.recipientIban()?.replace(/\s+/g, '').toUpperCase();
     if (!this.isInternalTransfer() || !destIban) return false;
 
@@ -164,7 +167,7 @@ export class TransferDataPage implements OnInit {
 
   loadTransferData(): void {
     this.isLoading.set(true);
-    this.transferStateService.getUserAccounts().subscribe({
+    this.bankAccountService.getUserAccountsReal().subscribe({
       next: (conti) => {
         this.accounts.set(conti);
 
@@ -189,7 +192,7 @@ export class TransferDataPage implements OnInit {
     });
   }
 
-  selectAccount(acc: Conto): void {
+  selectAccount(acc: BankAccount): void {
     this.account.set(acc);
     this.isSelectorOpen.set(false);
   }

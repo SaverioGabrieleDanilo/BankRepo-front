@@ -20,7 +20,8 @@ export class BankAccountService {
         tipoConto: 'Conto Corrente ' + item.statusName,
         saldoDisponibile: item.balance,
         saldoContabile: item.contableBalance,
-        interessiMaturati: 0
+        interessiMaturati: 0,
+        status: item.statusName
       })))
     );
   }

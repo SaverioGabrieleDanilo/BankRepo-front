@@ -16,4 +16,5 @@ export interface BankAccount {
   saldoDisponibile: number;
   saldoContabile: number;
   interessiMaturati: number;
+  status: string;
 }

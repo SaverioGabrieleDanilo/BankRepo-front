@@ -1,6 +1,8 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { DecimalPipe, CurrencyPipe } from '@angular/common';
-import { AccountDetailsService, AccountLimits, Conto, DepositType, Transaction } from './services/account_details.service';
+import { AccountDetailsService, AccountLimits, DepositType, Transaction } from './services/account_details.service';
+import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
+import { BankAccount } from '../../core/bank-account/models/bank-account.model';
 import { Router, RouterLink } from '@angular/router';
 import { AccountDetailsSkeleton } from './account-details-skeleton/account-details-skeleton.component';
 
@@ -14,14 +16,15 @@ import { AccountDetailsSkeleton } from './account-details-skeleton/account-detai
 export class AccountDetailsPage implements OnInit {
   constructor(private router: Router) {}
   private bankingService = inject(AccountDetailsService);
+  private bankAccountService = inject(BankAccountService);
 
 
   // State
   filters = ['All', 'Income', 'Expenses', 'Investments'];
   selectedFilter = signal<string>('All');
 
-  accounts = signal<Conto[]>([]);
-  account = signal<Conto | null>(null);
+  accounts = signal<BankAccount[]>([]);
+  account = signal<BankAccount | null>(null);
   transactions = signal<Transaction[]>([]); // The transaction must now have the "incoming" prop
   isLoading = signal<boolean>(true);
   isSelectorOpen = signal<boolean>(false);
@@ -37,6 +40,10 @@ export class AccountDetailsPage implements OnInit {
   isDepositModalOpen = signal(false);
   isDepositing = signal<boolean>(false);
   depositError = signal<string | null>(null);
+
+  isManageModalOpen = signal(false);
+  isClosingAccount = signal<boolean>(false);
+  closeAccountError = signal<string | null>(null);
 
   dailyUsagePercent = computed(() =>
     this.usagePercent(this.limits()?.dailyWithdrawalUsed ?? 0, this.limits()?.dailyWithdrawalLimit ?? 0)
@@ -72,7 +79,7 @@ export class AccountDetailsPage implements OnInit {
 
   loadDashboardData(): void {
     this.isLoading.set(true);
-    this.bankingService.getUserAccounts().subscribe({
+    this.bankAccountService.getUserAccountsReal().subscribe({
       next: (conti) => {
         this.accounts.set(conti);
         if (conti.length > 0) this.selectAccount(conti[0]);
@@ -172,7 +179,41 @@ export class AccountDetailsPage implements OnInit {
     });
   }
 
-  selectAccount(acc: Conto): void {
+  openManageModal(): void {
+    this.closeAccountError.set(null);
+    this.isManageModalOpen.set(true);
+  }
+
+  closeManageModal(): void {
+    this.isManageModalOpen.set(false);
+    this.closeAccountError.set(null);
+  }
+
+  confirmCloseAccount(): void {
+    const acc = this.account();
+    if (!acc) return;
+
+    if (acc.saldoDisponibile !== 0) {
+      this.closeAccountError.set('Unable to close account: balance must be zero.');
+      return;
+    }
+
+    this.isClosingAccount.set(true);
+    this.closeAccountError.set(null);
+    this.bankingService.closeAccount(acc.id).subscribe({
+      next: () => {
+        this.isClosingAccount.set(false);
+        this.isManageModalOpen.set(false);
+        this.loadDashboardData();
+      },
+      error: () => {
+        this.isClosingAccount.set(false);
+        this.closeAccountError.set('Unable to complete the request. Please try again later.');
+      }
+    });
+  }
+
+  selectAccount(acc: BankAccount): void {
     this.account.set(acc);
     this.isSelectorOpen.set(false);
     this.isLoading.set(true);

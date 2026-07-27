@@ -12,7 +12,7 @@ export const employeeGuard: CanActivateFn = () => {
   const keycloakService = inject(KeycloakService);
   const router = inject(Router);
 
-  if (keycloakService.keycloak.hasRealmRole('EMPLOYEE') || keycloakService.keycloak.hasRealmRole('ADMIN')) {
+  if (keycloakService.hasRole('EMPLOYEE') || keycloakService.hasRole('ADMIN')) {
     return true;
   }
 

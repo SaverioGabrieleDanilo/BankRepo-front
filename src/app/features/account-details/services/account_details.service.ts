@@ -2,17 +2,9 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
 
 // --- INTERFACES ---
-export interface Conto {
-  id: number;
-  tipoConto: string;      // es. 'Conto Corrente Premium'
-  iban: string;
-  saldoDisponibile: number;
-  saldoContabile: number;
-  interessiMaturati: number;
-  status: string;
-}
 
 // The interface your component consumes
 export interface Transaction {
@@ -24,14 +16,6 @@ export interface Transaction {
   amount: number;
   icon: string;
   incoming: boolean; // <--- ADDED: Required by the HTML template
-}
-
-interface ApiConto {
-  id: number;
-  iban: string;
-  balance: number;
-  contableBalance: number;
-  statusName: string;
 }
 
 // POST /api/bank-accounts/opening returns a BankAccountResponse ("status" field, not "statusName")
@@ -100,21 +84,7 @@ export class AccountDetailsService {
   private http = inject(HttpClient);
   private baseUrl = environment.apiUrl;
 
-  getUserAccounts(): Observable<Conto[]> {
-    return this.http.get<ApiConto[]>(`${this.baseUrl}/bank-accounts/user-accounts`).pipe(
-      map(data => data.map(item => ({
-        id: item.id,
-        iban: item.iban,
-        tipoConto: 'Conto Corrente ' + item.statusName,
-        saldoDisponibile: item.balance,
-        saldoContabile: item.contableBalance,
-        interessiMaturati: 0, // Se non arriva dall'API
-        status: item.statusName
-      })))
-    );
-  }
-
-  openBankAccount(initialBalance?: number): Observable<Conto> {
+  openBankAccount(initialBalance?: number): Observable<BankAccount> {
     const body = initialBalance != null ? { initialBalance } : {};
     return this.http.post<ApiOpenedConto>(`${this.baseUrl}/bank-accounts/opening`, body).pipe(
       map(item => ({
@@ -166,5 +136,10 @@ export class AccountDetailsService {
   // Self-service deposit: the backend only accepts it if the account status is ACTIVE.
   depositToAccount(request: DepositRequest): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/transactions/deposit`, request);
+  }
+
+  // Self-service closure: the backend only accepts it if the balance is exactly zero.
+  closeAccount(accountId: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/bank-accounts/${accountId}/closure`, {});
   }
 }
