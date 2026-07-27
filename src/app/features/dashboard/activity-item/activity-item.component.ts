@@ -2,7 +2,7 @@ import { Component, input, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 
 // Import the unified Transaction interface
-import { Transaction } from '../../../core/transfer/models/transfer.model'; // Adjust the path if different
+import { Transaction } from '../../../core/transaction/models/transaction.model';
 
 @Component({
   selector: 'app-activity-item',

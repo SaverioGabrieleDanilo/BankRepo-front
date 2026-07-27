@@ -1,7 +1,10 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { DecimalPipe, CurrencyPipe } from '@angular/common';
-import { AccountDetailsService, AccountLimits, DepositType, Transaction } from './services/account_details.service';
 import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
+import { AccountLimits } from '../../core/bank-account/models/bank-account-admin.model';
+import { DepositType } from '../../core/bank-account/models/bank-account-admin.model';
+import { TransactionService } from '../../core/transaction/services/transaction.service';
+import { Transaction } from '../../core/transaction/models/transaction.model';
 import { BankAccount } from '../../core/bank-account/models/bank-account.model';
 import { Router, RouterLink } from '@angular/router';
 import { AccountDetailsSkeleton } from './account-details-skeleton/account-details-skeleton.component';
@@ -15,7 +18,7 @@ import { AccountDetailsSkeleton } from './account-details-skeleton/account-detai
 })
 export class AccountDetailsPage implements OnInit {
   constructor(private router: Router) {}
-  private bankingService = inject(AccountDetailsService);
+  private transactionService = inject(TransactionService);
   private bankAccountService = inject(BankAccountService);
 
 
@@ -112,7 +115,7 @@ export class AccountDetailsPage implements OnInit {
 
     this.isOpeningAccount.set(true);
     this.openAccountError.set(null);
-    this.bankingService.openBankAccount(initialBalance).subscribe({
+    this.bankAccountService.openBankAccount(initialBalance).subscribe({
       next: () => {
         this.isOpeningAccount.set(false);
         this.isNewAccountModalOpen.set(false);
@@ -160,7 +163,7 @@ export class AccountDetailsPage implements OnInit {
 
     this.isDepositing.set(true);
     this.depositError.set(null);
-    this.bankingService.depositToAccount({
+    this.transactionService.depositToAccount({
       iban: acc.iban,
       amount,
       depositType,
@@ -200,7 +203,7 @@ export class AccountDetailsPage implements OnInit {
 
     this.isClosingAccount.set(true);
     this.closeAccountError.set(null);
-    this.bankingService.closeAccount(acc.id).subscribe({
+    this.bankAccountService.closeAccount(acc.id).subscribe({
       next: () => {
         this.isClosingAccount.set(false);
         this.isManageModalOpen.set(false);
@@ -226,7 +229,7 @@ export class AccountDetailsPage implements OnInit {
   }
 
   private loadTransfers(accountId: number, iban: string): void {
-    this.bankingService.getUserTransfers(accountId, iban).subscribe({
+    this.transactionService.getUserTransfers(accountId, iban).subscribe({
       next: (transfers) => {
         this.transactions.set(transfers);
         this.isLoading.set(false);
@@ -237,7 +240,7 @@ export class AccountDetailsPage implements OnInit {
 
   loadLimits(accountId: number): void {
     this.isLoadingLimits.set(true);
-    this.bankingService.getLimits(accountId).subscribe({
+    this.bankAccountService.getLimits(accountId).subscribe({
       next: (limits) => {
         this.limits.set(limits);
         this.isLoadingLimits.set(false);

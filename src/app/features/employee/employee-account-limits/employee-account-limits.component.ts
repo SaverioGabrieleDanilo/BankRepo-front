@@ -3,10 +3,12 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   AccountAdminService,
+} from '../../../core/bank-account/services/bank-account-admin.service';
+import {
   AccountStatus,
   BankAccountAdmin,
   AccountLimitsResponse,
-} from '../../../core/services/account-admin.service';
+} from '../../../core/bank-account/models/bank-account-admin.model';
 import { initialsOf } from '../employee.utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';

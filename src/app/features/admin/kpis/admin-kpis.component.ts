@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
-import { UserService } from '../../../core/services/user.service';
-import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
-import { TransactionService } from '../txns/transaction.service';
-import { AdminTransaction } from '../txns/transaction.model';
+import { UserService } from '../../../core/user/services/user.service';
+import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
+import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
+import { AdminTransaction } from '../../../core/transaction/models/transaction.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 

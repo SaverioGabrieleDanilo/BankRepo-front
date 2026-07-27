@@ -4,9 +4,10 @@ import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { EmployeeApprovalsPage } from './employee-approvals.component';
-import { AccountAdminService, BankAccountAdmin } from '../../../core/services/account-admin.service';
+import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
+import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
-import { Page } from '../../../core/services/user.service';
+import { Page } from '../../../core/user/models/user.model';
 
 function account(overrides: Partial<BankAccountAdmin> = {}): BankAccountAdmin {
   return {

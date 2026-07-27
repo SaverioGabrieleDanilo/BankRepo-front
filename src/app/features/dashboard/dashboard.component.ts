@@ -12,8 +12,8 @@ import { ErrorState } from '../../shared/components/error-state/error-state.comp
 // Core services and models
 import { KeycloakService } from '../../core/auth/keycloak.service';
 import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
-import { TransferService } from '../../core/transfer/services/transfer.service';
-import { Transaction } from '../../core/transfer/models/transfer.model';
+import { TransactionService } from '../../core/transaction/services/transaction.service';
+import { Transaction } from '../../core/transaction/models/transaction.model';
 import { BankAccount } from '../../core/bank-account/models/bank-account.model';
 
 interface OverviewData {
@@ -54,7 +54,7 @@ interface QuickContact {
 export class DashboardComponent {
   protected keycloakService = inject(KeycloakService);
   private bankAccountService = inject(BankAccountService);
-  private transferService = inject(TransferService);
+  private transactionService = inject(TransactionService);
 
   // Accounts resource (real data from the backend)
   accountsResource = rxResource({
@@ -63,7 +63,7 @@ export class DashboardComponent {
 
   // Transactions resource (real data from the backend)
   transactionsResource = rxResource({
-    stream: () => this.transferService.getUserGlobalTransfersReal(),
+    stream: () => this.transactionService.getUserGlobalTransfersReal(),
   });
 
   // First 5 transactions

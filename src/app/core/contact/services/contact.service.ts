@@ -1,25 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
-
-export interface Contact {
-  id: number;
-  name: string;
-  surname: string;
-  iban: string;
-  email: string | null;
-  note: string | null;
-  createdAt: string;
-}
-
-export interface CreateContactRequest {
-  name: string;
-  surname: string;
-  iban: string;
-  email?: string;
-  note?: string;
-}
+import { environment } from '../../../../environments/environment';
+import { Contact, CreateContactRequest } from '../models/contact.model';
 
 @Injectable({ providedIn: 'root' })
 export class ContactService {

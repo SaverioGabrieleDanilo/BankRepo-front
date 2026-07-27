@@ -1,50 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
-
-export type UserStatus = 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
-export type RegistrationStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
-export type Role = 'ADMIN' | 'EMPLOYEE' | 'CUSTOMER';
-
-export interface UserResponse {
-  id: number;
-  username: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-  dateOfBirth: string;
-  role: Role;
-  status: UserStatus;
-  registrationStatus: RegistrationStatus;
-  createdAt: string;
-}
-
-export interface Page<T> {
-  content: T[];
-  totalElements: number;
-  totalPages: number;
-  number: number;
-  size: number;
-  first: boolean;
-  last: boolean;
-}
-
-export interface UserStats {
-  activeUsers: number;
-}
-
-export interface AdminCreateUserRequest {
-  username: string;
-  password: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  dateOfBirth: string;
-  role: Role;
-  openAccount?: boolean;
-  initialBalance?: number;
-}
+import { environment } from '../../../../environments/environment';
+import { AdminCreateUserRequest, Page, UserResponse, UserStats, UserStatus, RegistrationStatus } from '../models/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -55,7 +13,6 @@ export class UserService {
     return this.http.get<UserResponse>(`${this.baseUrl}/me`);
   }
 
-  // Il filtro per stato e' applicato server-side quando fornito (vedi admin-users.component.ts).
   getPaginated(page = 0, size = 20, status?: UserStatus): Observable<Page<UserResponse>> {
     let params = new HttpParams().set('page', page).set('size', size);
     if (status) {

@@ -3,9 +3,9 @@ import { ActivatedRoute, provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { EmployeeUsersPage } from './employee-users.component';
-import { UserService, UserResponse } from '../../../core/services/user.service';
+import { UserService } from '../../../core/user/services/user.service';
+import { UserResponse, Page } from '../../../core/user/models/user.model';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
-import { Page } from '../../../core/services/user.service';
 
 function user(overrides: Partial<UserResponse> = {}): UserResponse {
   return {

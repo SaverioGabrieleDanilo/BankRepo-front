@@ -1,5 +1,6 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
-import { UserService, UserResponse, UserStatus } from '../../../core/services/user.service';
+import { UserService } from '../../../core/user/services/user.service';
+import { UserResponse, UserStatus } from '../../../core/user/models/user.model';
 import { initialsOf } from '../employee.utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
