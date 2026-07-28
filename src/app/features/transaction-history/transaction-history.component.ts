@@ -2,6 +2,8 @@ import { Component, OnInit, signal, computed, effect, inject } from '@angular/co
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 // Services and Models
 import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
@@ -317,10 +319,46 @@ export class TransactionHistoryComponent implements OnInit {
 
     const csv = '﻿' + lines.join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    this.triggerDownload(blob, `transactions-${this.selectedIban() || 'account'}.csv`);
+  }
+
+  // Exports the currently filtered transactions in PDF format
+  exportPdf(): void {
+    const rows = this.filteredTransactions();
+    if (rows.length === 0) return;
+
+    const doc = new jsPDF();
+    const account = this.selectedAccount();
+
+    doc.setFontSize(16);
+    doc.text('Transaction History', 14, 18);
+    doc.setFontSize(10);
+    doc.setTextColor(120);
+    doc.text(`Account: ${account?.bankAccountType ?? ''} — ${this.selectedIban()}`, 14, 25);
+    doc.text(`Generated on ${new Date().toLocaleDateString('en-GB')}`, 14, 30);
+
+    autoTable(doc, {
+      startY: 36,
+      head: [['Date', 'Description', 'Category', 'Status', 'Amount']],
+      body: rows.map((tx) => [
+        tx.date,
+        tx.title,
+        tx.category,
+        this.statusInfo(tx).label,
+        `${tx.incoming ? '+' : '-'}${tx.amount.toFixed(2)} EUR`,
+      ]),
+      styles: { fontSize: 9 },
+      headStyles: { fillColor: [30, 64, 175] },
+    });
+
+    doc.save(`transactions-${this.selectedIban() || 'account'}.pdf`);
+  }
+
+  private triggerDownload(blob: Blob, filename: string): void {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `transactions-${this.selectedIban() || 'account'}.csv`;
+    link.download = filename;
     link.click();
     URL.revokeObjectURL(url);
   }

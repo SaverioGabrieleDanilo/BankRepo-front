@@ -37,6 +37,13 @@ export class AdminTxnsPage implements OnInit {
   currentPage = signal(0);
   selectedTransaction = signal<AdminTransaction | null>(null);
 
+  approvingIds = signal<Set<number>>(new Set());
+  approveError = signal<string | null>(null);
+
+  pendingDeposits = computed(() =>
+    this.transactions().filter((tx) => tx.status === 'PENDING' && tx.type === 'DEPOSIT')
+  );
+
   readonly filters: { label: string; value: TypeFilter }[] = [
     { label: 'All', value: 'ALL' },
     { label: 'Deposits', value: 'DEPOSIT' },
@@ -191,6 +198,47 @@ export class AdminTxnsPage implements OnInit {
 
   isSameAccount(tx: AdminTransaction): boolean {
     return tx.payerIban === tx.payeeIban;
+  }
+
+  isApproving(id: number): boolean {
+    return this.approvingIds().has(id);
+  }
+
+  approveDeposit(id: number, approved: boolean): void {
+    this.approvingIds.update((ids) => new Set(ids).add(id));
+    this.approveError.set(null);
+    this.transactionService.approveTransaction(id, approved).subscribe({
+      next: () => {
+        this.stopApproving(id);
+        this.load();
+      },
+      error: () => {
+        this.stopApproving(id);
+        this.approveError.set(
+          approved ? 'Unable to approve the deposit. Please try again.' : 'Unable to reject the deposit. Please try again.'
+        );
+      },
+    });
+  }
+
+  private stopApproving(id: number): void {
+    this.approvingIds.update((ids) => {
+      const next = new Set(ids);
+      next.delete(id);
+      return next;
+    });
+  }
+
+  statusLabel(status: AdminTransaction['status']): string {
+    return { EXECUTED: 'Completed', PENDING: 'Pending', REJECTED: 'Rejected' }[status];
+  }
+
+  statusIcon(status: AdminTransaction['status']): string {
+    return { EXECUTED: 'check_circle', PENDING: 'hourglass_top', REJECTED: 'cancel' }[status];
+  }
+
+  statusPillClass(status: AdminTransaction['status']): string {
+    return `status-pill status-pill--${status.toLowerCase()}`;
   }
 
   maskIban(iban: string): string {

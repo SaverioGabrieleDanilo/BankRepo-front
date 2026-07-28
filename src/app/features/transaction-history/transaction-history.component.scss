@@ -337,6 +337,16 @@
     font-weight: 600;
   }
 
+  &__export-group {
+    display: none;
+    flex-shrink: 0;
+    gap: calc(t.$base-space * 1);
+
+    @include bp.respond-to('md') {
+      display: flex;
+    }
+  }
+
   &__export {
     display: none;
     flex-shrink: 0;

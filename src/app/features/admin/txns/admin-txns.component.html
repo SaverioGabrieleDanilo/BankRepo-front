@@ -83,6 +83,39 @@
         </div>
       </section>
 
+      @if (pendingDeposits().length > 0) {
+        <section class="deposit-approvals">
+          <div class="deposit-approvals__header">
+            <h2 class="deposit-approvals__title">
+              <span class="material-symbols-outlined">hourglass_top</span>
+              Pending Deposits
+              <span class="deposit-approvals__count">{{ pendingDeposits().length }}</span>
+            </h2>
+          </div>
+          @if (approveError()) {
+            <p class="admin-hint admin-hint--error">{{ approveError() }}</p>
+          }
+          <div class="deposit-approvals__list">
+            @for (tx of pendingDeposits(); track tx.id) {
+              <div class="deposit-card">
+                <div class="deposit-card__info">
+                  <span class="material-symbols-outlined deposit-card__icon">savings</span>
+                  <div>
+                    <p class="deposit-card__name">{{ tx.payeeFullName }}</p>
+                    <p class="deposit-card__meta">{{ maskIban(tx.payeeIban) }} • {{ tx.transactionDate | date: 'dd/MM/yyyy HH:mm' }}</p>
+                  </div>
+                </div>
+                <div class="deposit-card__amount">{{ tx.amount | currency: 'EUR' }}</div>
+                <div class="deposit-card__actions">
+                  <button type="button" class="btn-approve" [disabled]="isApproving(tx.id)" (click)="approveDeposit(tx.id, true)">Approve</button>
+                  <button type="button" class="btn-reject" [disabled]="isApproving(tx.id)" (click)="approveDeposit(tx.id, false)">Reject</button>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
       @if (filteredTransactions().length === 0) {
         <p class="admin-hint">No transactions found.</p>
       } @else {
@@ -101,9 +134,9 @@
                 </div>
                 <div class="txn-card__amount-col">
                   <span class="txn-card__amount">{{ tx.amount | currency: 'EUR' }}</span>
-                  <span class="status-pill">
-                    <span class="material-symbols-outlined">check_circle</span>
-                    Completed
+                  <span [class]="statusPillClass(tx.status)">
+                    <span class="material-symbols-outlined">{{ statusIcon(tx.status) }}</span>
+                    {{ statusLabel(tx.status) }}
                   </span>
                 </div>
               </div>
@@ -178,9 +211,9 @@
                   <td class="admin-table__amount">{{ tx.amount | currency: 'EUR' }}</td>
                   <td><span class="type-pill">{{ typeLabel(tx.type) }}</span></td>
                   <td>
-                    <span class="status-pill">
-                      <span class="material-symbols-outlined">check_circle</span>
-                      Completed
+                    <span [class]="statusPillClass(tx.status)">
+                      <span class="material-symbols-outlined">{{ statusIcon(tx.status) }}</span>
+                      {{ statusLabel(tx.status) }}
                     </span>
                   </td>
                   <td class="admin-table__actions-col">
@@ -242,9 +275,9 @@
       <div class="txn-modal__body">
         <div class="txn-modal__amount-row">
           <h4>{{ tx.amount | currency: 'EUR' }}</h4>
-          <span class="status-pill">
-            <span class="material-symbols-outlined">check_circle</span>
-            Completed
+          <span [class]="statusPillClass(tx.status)">
+            <span class="material-symbols-outlined">{{ statusIcon(tx.status) }}</span>
+            {{ statusLabel(tx.status) }}
           </span>
         </div>
         <p class="txn-modal__date">{{ tx.transactionDate | date: "dd/MM/yyyy 'at' HH:mm" }}</p>

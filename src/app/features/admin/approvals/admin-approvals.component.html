@@ -64,6 +64,9 @@
           <div>
             <p class="kpi-card__label">Total Deposits</p>
             <p class="kpi-card__value">{{ totalDeposits() | currency: 'EUR' }}</p>
+            @if (isTxnSampleTruncated()) {
+              <p class="kpi-card__caveat">on a sample of {{ transactionsSample().length }} transactions</p>
+            }
           </div>
         </div>
         <div class="kpi-card kpi-card--tertiary">

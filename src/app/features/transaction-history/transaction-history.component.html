@@ -176,9 +176,14 @@
         </div>
       </div>
 
-      <button type="button" class="filters-box__export" (click)="exportCsv()" aria-label="Export transactions to CSV">
-        <span class="material-symbols-outlined">download</span>
-      </button>
+      <div class="filters-box__export-group">
+        <button type="button" class="filters-box__export" (click)="exportCsv()" aria-label="Export transactions to CSV" title="Export CSV">
+          <span class="material-symbols-outlined">download</span>
+        </button>
+        <button type="button" class="filters-box__export" (click)="exportPdf()" aria-label="Download transactions as PDF" title="Download PDF">
+          <span class="material-symbols-outlined">picture_as_pdf</span>
+        </button>
+      </div>
     </div>
 
     <!-- Date Range Input (visible if custom preset or if set) -->

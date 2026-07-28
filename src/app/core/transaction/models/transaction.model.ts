@@ -24,7 +24,7 @@ export interface ApiAccountTransaction {
 // --- Admin types ---
 
 export type TransactionType = 'DEPOSIT' | 'WITHDRAWAL' | 'BANK_TRANSFER' | 'INTERNAL_TRANSFER';
-export type TransactionStatus = 'EXECUTED';
+export type TransactionStatus = 'EXECUTED' | 'PENDING' | 'REJECTED';
 
 export interface TransactionAdmin {
   id: number;

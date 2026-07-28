@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { forkJoin } from 'rxjs';
+import { forkJoin, interval } from 'rxjs';
 import { UserService } from '../../../core/user/services/user.service';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
@@ -13,6 +14,7 @@ const ACCOUNT_SAMPLE_SIZE = 100;
 const TXN_SAMPLE_SIZE = 100;
 const BUCKET_COUNT = 6;
 const BUCKET_SPAN_MS = 4 * 60 * 60 * 1000; // 4h per bucket, covers the last 24h
+const REFRESH_INTERVAL_MS = 15000; // keep pending requests/deposits current without a manual reload
 
 @Component({
   selector: 'app-admin-kpis',
@@ -25,6 +27,7 @@ export class AdminKpisPage implements OnInit {
   private readonly userService = inject(UserService);
   private readonly accountService = inject(AccountAdminService);
   private readonly transactionService = inject(TransactionService);
+  private readonly destroyRef = inject(DestroyRef);
 
   loading = signal(true);
   loadError = signal<string | null>(null);
@@ -89,12 +92,21 @@ export class AdminKpisPage implements OnInit {
 
   ngOnInit(): void {
     this.load();
+
+    // Refresh in the background so newly opened requests and deposits (e.g. a
+    // customer's first deposit) appear without requiring a manual reload.
+    interval(REFRESH_INTERVAL_MS)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refresh());
   }
 
   load(): void {
     this.loading.set(true);
     this.loadError.set(null);
+    this.refresh(() => this.loading.set(false));
+  }
 
+  private refresh(onComplete?: () => void): void {
     forkJoin({
       userStats: this.userService.getStats(),
       accountStats: this.accountService.getStats(),
@@ -108,11 +120,11 @@ export class AdminKpisPage implements OnInit {
         this.accountsSample.set(accountsPage.content);
         this.accountsTotalElements.set(accountsPage.totalElements);
         this.transactionsSample.set(transactionsPage.content);
-        this.loading.set(false);
+        onComplete?.();
       },
       error: () => {
         this.loadError.set('Unable to load metrics. Please try again later.');
-        this.loading.set(false);
+        onComplete?.();
       },
     });
   }

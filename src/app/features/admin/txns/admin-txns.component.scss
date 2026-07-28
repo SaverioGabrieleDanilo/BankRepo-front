@@ -361,11 +361,150 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  background-color: t.$info-container;
-  color: t.$on-info-container;
 
   .material-symbols-outlined {
     font-size: 12px;
+  }
+
+  &--executed {
+    background-color: t.$success-container;
+    color: t.$on-success-container;
+  }
+
+  &--pending {
+    background-color: t.$warning-container;
+    color: t.$on-warning-container;
+  }
+
+  &--rejected {
+    background-color: t.$error-container;
+    color: t.$on-error-container;
+  }
+}
+
+// --- Coda approvazione depositi ---
+
+.deposit-approvals {
+  margin-bottom: t.$margin-mobile * 1.5;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: t.$base-space * 1.5;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: t.$base-space;
+    font-size: t.$font-title-md;
+    font-weight: 600;
+    color: t.$on-surface;
+    margin: 0;
+
+    .material-symbols-outlined {
+      color: t.$on-warning-container;
+    }
+  }
+
+  &__count {
+    background-color: t.$warning-container;
+    color: t.$on-warning-container;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: t.$font-label-md;
+    font-weight: 700;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: t.$base-space * 1.5;
+  }
+}
+
+.deposit-card {
+  display: flex;
+  align-items: center;
+  gap: t.$margin-mobile;
+  flex-wrap: wrap;
+  background-color: t.$surface-container-low;
+  border: 1px solid t.$warning-container;
+  border-radius: t.$base-space * 2;
+  padding: t.$margin-mobile;
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: t.$base-space * 1.5;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: t.$warning-container;
+    color: t.$on-warning-container;
+  }
+
+  &__name {
+    font-size: t.$font-title-md;
+    font-weight: 500;
+    color: t.$on-surface;
+    margin: 0;
+  }
+
+  &__meta {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+    margin: 2px 0 0;
+  }
+
+  &__amount {
+    font-size: 18px;
+    font-weight: 700;
+    color: t.$on-background;
+  }
+
+  &__actions {
+    display: flex;
+    gap: t.$base-space;
+
+    button {
+      padding: (t.$base-space * 0.75) t.$margin-mobile;
+      border-radius: t.$base-space;
+      font-size: t.$font-label-md;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+    }
+
+    .btn-approve {
+      background-color: t.$primary;
+      color: t.$on-primary;
+      border: none;
+    }
+
+    .btn-reject {
+      background: transparent;
+      color: t.$error;
+      border: 1px solid t.$error;
+
+      &:hover:not(:disabled) {
+        background-color: rgba(t.$error-container, 0.2);
+      }
+    }
   }
 }
 

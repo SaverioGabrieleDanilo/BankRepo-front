@@ -35,8 +35,20 @@ export class ProfilePage implements OnInit {
   });
 
   isLoading = signal<boolean>(true);
+  passwordChangeStatus = signal<'success' | 'cancelled' | 'error' | null>(null);
 
   ngOnInit(): void {
+    // Al ritorno dal redirect di cambio password (kc_action=UPDATE_PASSWORD),
+    // Keycloak aggiunge ?kc_action_status=... alla redirectUri originale.
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('kc_action_status');
+    if (status === 'success' || status === 'cancelled' || status === 'error') {
+      this.passwordChangeStatus.set(status);
+      params.delete('kc_action_status');
+      const query = params.toString();
+      window.history.replaceState({}, '', window.location.pathname + (query ? `?${query}` : ''));
+    }
+
     // 1. Leggiamo subito il valore corrente dal Signal di Keycloak, cosi'
     // il nome/email compaiono senza attendere la risposta del backend.
     const profile = this.keycloakService.userProfile();
@@ -98,6 +110,10 @@ export class ProfilePage implements OnInit {
   }
 
   navigateToSecurity(section: string): void {
+    if (section === 'password') {
+      this.keycloakService.changePassword();
+      return;
+    }
     console.log(`Navigazione verso la sezione: ${section}`);
   }
 }

@@ -12,6 +12,7 @@ import { initialsOf } from '../employee.utils';
 @Component({
   selector: 'app-employee-account-menu',
   standalone: true,
+  imports: [],
   templateUrl: './employee-account-menu.component.html',
   styleUrls: ['./employee-account-menu.component.scss'],
 })
@@ -38,5 +39,10 @@ export class EmployeeAccountMenu {
 
   logout(): void {
     this.keycloakService.logout();
+  }
+
+  changePassword(): void {
+    this.close();
+    this.keycloakService.changePassword();
   }
 }

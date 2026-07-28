@@ -173,10 +173,12 @@
 
       <!-- Quick Actions -->
       <div class="quick-actions-grid">
-        <div class="action-tile">
-          <span class="material-symbols-outlined tile-icon">download</span>
-          <span class="tile-text">Account Statement</span>
-        </div>
+        @if (account()) {
+          <div class="action-tile" (click)="downloadAccountStatement()">
+            <span class="material-symbols-outlined tile-icon">download</span>
+            <span class="tile-text">Account Statement</span>
+          </div>
+        }
         @if (account()) {
           <div class="action-tile" (click)="openManageModal()">
             <span class="material-symbols-outlined tile-icon">settings</span>
@@ -369,9 +371,23 @@
       </div>
 
       @if (account()?.balance !== 0) {
-        <p class="error-text">
-          The balance must be zero before this account can be closed.
-        </p>
+        <div class="form-group">
+          <label class="form-label" for="close-target-account">Transfer remaining balance to</label>
+          <select
+            id="close-target-account"
+            class="form-input"
+            (change)="onCloseTargetChange($event)">
+            <option value="" selected disabled>Select an account</option>
+            @for (acc of otherActiveAccounts(); track acc.id) {
+              <option [value]="acc.iban">{{ acc.bankAccountType }} — {{ acc.iban }}</option>
+            } @empty {
+              <option value="" disabled>No other active accounts available</option>
+            }
+          </select>
+          <p class="form-hint">
+            The full balance ({{ (account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}) will be transferred here before the account is closed.
+          </p>
+        </div>
       }
 
       @if (closeAccountError()) {
@@ -389,9 +405,9 @@
         <button
           class="btn btn-primary"
           type="button"
-          [disabled]="isClosingAccount() || account()?.balance !== 0"
+          [disabled]="isClosingAccount() || (account()?.balance !== 0 && (!closeTargetIban() || otherActiveAccounts().length === 0))"
           (click)="confirmCloseAccount()">
-          {{ isClosingAccount() ? 'Closing...' : 'Close Account' }}
+          {{ isClosingAccount() ? 'Processing...' : (account()?.balance !== 0 ? 'Transfer & Close' : 'Close Account') }}
         </button>
       </div>
 

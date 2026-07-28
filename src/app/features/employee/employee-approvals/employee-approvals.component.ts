@@ -2,6 +2,8 @@ import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
+import { AdminTransaction } from '../../../core/transaction/models/transaction.model';
 import { initialsOf } from '../employee.utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
@@ -26,6 +28,7 @@ export interface AccountApproval {
 })
 export class EmployeeApprovalsPage implements OnInit {
   private accountAdminService = inject(AccountAdminService);
+  private transactionService = inject(TransactionService);
 
   totalPending = signal(0);
   pendingToday = signal(0);
@@ -35,6 +38,12 @@ export class EmployeeApprovalsPage implements OnInit {
   removingIds = signal<Set<number>>(new Set());
   loadError = signal<string | null>(null);
   actionError = signal<string | null>(null);
+
+  pendingDeposits = signal<AdminTransaction[]>([]);
+  isLoadingDeposits = signal<boolean>(true);
+  depositRemovingIds = signal<Set<number>>(new Set());
+  depositLoadError = signal<string | null>(null);
+  depositActionError = signal<string | null>(null);
 
   showTodayOnly = signal(false);
   filteredApprovals = computed(() =>
@@ -47,6 +56,67 @@ export class EmployeeApprovalsPage implements OnInit {
 
   ngOnInit(): void {
     this.loadPendingApprovals();
+    this.loadPendingDeposits();
+  }
+
+  private loadPendingDeposits(): void {
+    this.isLoadingDeposits.set(true);
+    this.depositLoadError.set(null);
+    this.transactionService.getTransactions(0, 100).subscribe({
+      next: (page) => {
+        this.pendingDeposits.set(
+          page.content.filter((tx) => tx.status === 'PENDING' && tx.type === 'DEPOSIT')
+        );
+        this.isLoadingDeposits.set(false);
+      },
+      error: () => {
+        this.isLoadingDeposits.set(false);
+        this.depositLoadError.set('Impossibile caricare i depositi in attesa di approvazione.');
+      },
+    });
+  }
+
+  isRemovingDeposit(id: number): boolean {
+    return this.depositRemovingIds().has(id);
+  }
+
+  approveDeposit(id: number): void {
+    this.resolveDeposit(id, true);
+  }
+
+  rejectDeposit(id: number): void {
+    this.resolveDeposit(id, false);
+  }
+
+  private resolveDeposit(id: number, approved: boolean): void {
+    this.depositRemovingIds.update((ids) => new Set(ids).add(id));
+    this.depositActionError.set(null);
+    this.transactionService.approveTransaction(id, approved).subscribe({
+      next: () => {
+        this.stopRemovingDeposit(id);
+        this.loadPendingDeposits();
+      },
+      error: () => {
+        this.stopRemovingDeposit(id);
+        this.depositActionError.set(
+          approved
+            ? 'Impossibile approvare il deposito. Riprova.'
+            : 'Impossibile rifiutare il deposito. Riprova.'
+        );
+      },
+    });
+  }
+
+  private stopRemovingDeposit(id: number): void {
+    this.depositRemovingIds.update((ids) => {
+      const next = new Set(ids);
+      next.delete(id);
+      return next;
+    });
+  }
+
+  maskIban(iban: string): string {
+    return iban.length <= 4 ? iban : `••••${iban.slice(-4)}`;
   }
 
   private loadPendingApprovals(): void {

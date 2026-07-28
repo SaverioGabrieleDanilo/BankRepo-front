@@ -685,6 +685,12 @@
   }
 }
 
+.form-hint {
+  font-size: t.$font-label-md;
+  color: t.$on-surface-variant;
+  margin: 0;
+}
+
 .sheet-actions {
   display: flex;
   gap: t.$base-space * 2;

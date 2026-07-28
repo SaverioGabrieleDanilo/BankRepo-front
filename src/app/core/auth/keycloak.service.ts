@@ -58,6 +58,18 @@ export class KeycloakService {
     return this.keycloak.logout({ redirectUri });
   }
 
+  /**
+   * Cambio password self-service: Keycloak non espone piu' un endpoint REST per
+   * questo (rimosso in KEYCLOAK-15395, rischio sicurezza esporre modifica credenziali
+   * via API). L'alternativa ufficiale e' la Application Initiated Action: redirect
+   * all'auth endpoint con kc_action=UPDATE_PASSWORD, sessione gia' attiva -> Keycloak
+   * mostra solo il form di cambio password (tema banca-theme), poi torna su redirectUri
+   * con ?kc_action_status=success|cancelled|error.
+   */
+  changePassword(redirectUri: string = window.location.href): Promise<void> {
+    return this.keycloak.login({ redirectUri, action: 'UPDATE_PASSWORD' });
+  }
+
   get authenticated(): boolean {
     return !!this.keycloak.authenticated;
   }

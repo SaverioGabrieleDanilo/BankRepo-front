@@ -112,6 +112,10 @@ export class TransactionService {
     return this.http.get<Page<AdminTransaction>>(this.baseUrl, { params });
   }
 
+  approveTransaction(id: number, approved: boolean): Observable<TransactionResult> {
+    return this.http.patch<TransactionResult>(`${this.baseUrl}/${id}/approve`, { approved });
+  }
+
   // --- Private helpers ---
 
   private isIncoming(item: ApiTransaction): boolean {

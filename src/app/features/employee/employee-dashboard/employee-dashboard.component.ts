@@ -1,4 +1,6 @@
-import { Component, signal, inject, OnInit, computed } from '@angular/core';
+import { Component, signal, inject, OnInit, computed, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { interval } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
@@ -24,6 +26,8 @@ const TYPE_ICONS: Record<string, string> = {
   INTERNAL_TRANSFER: 'swap_horiz',
 };
 
+const REFRESH_INTERVAL_MS = 15000; // keep recent activity current without a manual reload
+
 function timeAgo(isoDate: string): string {
   const diffMs = Date.now() - new Date(isoDate).getTime();
   const minutes = Math.floor(diffMs / 60000);
@@ -46,6 +50,7 @@ export class EmployeeDashboardPage implements OnInit {
   private accountAdminService = inject(AccountAdminService);
   private transactionService = inject(TransactionService);
   private keycloakService = inject(KeycloakService);
+  private destroyRef = inject(DestroyRef);
 
   operatorFirstName = computed(() => this.keycloakService.userProfile()?.firstName ?? 'Admin');
 
@@ -60,6 +65,16 @@ export class EmployeeDashboardPage implements OnInit {
     // approvazione, transazioni recenti). Le card "High Risk" e "System
     // Status" del mockup originale non hanno alcun equivalente lato server
     // e sono state rimosse invece di essere popolate con dati finti.
+    this.refresh();
+
+    // Refresh in background so a customer's deposit or new account request
+    // shows up here without needing a manual reload.
+    interval(REFRESH_INTERVAL_MS)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refresh());
+  }
+
+  private refresh(): void {
     this.accountAdminService.getAccounts(0, 100).subscribe({
       next: (page) => {
         this.pendingApprovalsCount.set(

@@ -1,13 +1,17 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { forkJoin } from 'rxjs';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
+import { TransactionService } from '../../../core/transaction/services/transaction.service';
+import { AdminTransaction } from '../../../core/transaction/models/transaction.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 
 type BatchAction = '' | 'approve' | 'reject';
 
 const SAMPLE_SIZE = 200;
+const TXN_SAMPLE_SIZE = 200;
 const ROWS_PER_PAGE = 10;
 const CSV_HEADER = ['ID', 'Requester', 'Username', 'IBAN', 'Balance', 'Request Date'];
 
@@ -25,6 +29,7 @@ interface RecentAction {
 })
 export class AdminApprovalsPage implements OnInit {
   private readonly accountService = inject(AccountAdminService);
+  private readonly transactionService = inject(TransactionService);
 
   loading = signal(true);
   loadError = signal<string | null>(null);
@@ -36,6 +41,8 @@ export class AdminApprovalsPage implements OnInit {
   accounts = signal<BankAccountAdmin[]>([]);
   totalElements = signal(0);
   sampledCount = signal(0);
+  transactionsSample = signal<AdminTransaction[]>([]);
+  private transactionsTotalElements = signal(0);
 
   searchTerm = signal('');
   selectedIds = signal<Set<number>>(new Set());
@@ -81,7 +88,12 @@ export class AdminApprovalsPage implements OnInit {
     return { start, end: start + shown - 1 };
   });
 
-  totalDeposits = computed(() => this.pendingAccounts().reduce((sum, a) => sum + a.balance, 0));
+  totalDeposits = computed(() =>
+    this.transactionsSample()
+      .filter((tx) => tx.type === 'DEPOSIT' && tx.status === 'EXECUTED')
+      .reduce((sum, tx) => sum + tx.amount, 0)
+  );
+  isTxnSampleTruncated = computed(() => this.transactionsSample().length < this.transactionsTotalElements());
   isSampleTruncated = computed(() => this.sampledCount() < this.totalElements());
 
   allOnPageSelected = computed(() => {
@@ -97,11 +109,16 @@ export class AdminApprovalsPage implements OnInit {
     this.loading.set(true);
     this.loadError.set(null);
 
-    this.accountService.getAccounts(0, SAMPLE_SIZE).subscribe({
-      next: (page) => {
-        this.accounts.set(page.content);
-        this.totalElements.set(page.totalElements);
-        this.sampledCount.set(page.content.length);
+    forkJoin({
+      accountsPage: this.accountService.getAccounts(0, SAMPLE_SIZE),
+      transactionsPage: this.transactionService.getTransactions(0, TXN_SAMPLE_SIZE),
+    }).subscribe({
+      next: ({ accountsPage, transactionsPage }) => {
+        this.accounts.set(accountsPage.content);
+        this.totalElements.set(accountsPage.totalElements);
+        this.sampledCount.set(accountsPage.content.length);
+        this.transactionsSample.set(transactionsPage.content);
+        this.transactionsTotalElements.set(transactionsPage.totalElements);
         this.loading.set(false);
       },
       error: () => {

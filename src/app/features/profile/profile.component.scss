@@ -9,6 +9,24 @@ button {
   outline: none;
 }
 
+.password-status-banner {
+  border-radius: 12px;
+  padding: t.$base-space * 2 t.$gutter;
+  margin-bottom: t.$gutter;
+  font-size: t.$font-body-md;
+  font-weight: 500;
+
+  &--success {
+    background-color: rgba(46, 160, 67, 0.15);
+    color: #2ea043;
+  }
+
+  &--error {
+    background-color: rgba(220, 38, 38, 0.15);
+    color: t.$error;
+  }
+}
+
 // Header
 .profile-header {
   position: fixed; 

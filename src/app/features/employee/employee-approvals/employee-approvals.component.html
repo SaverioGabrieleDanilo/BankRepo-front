@@ -26,6 +26,12 @@
         <span class="summary-delta">+{{ pendingToday() }} today</span>
       </div>
     </div>
+    <div class="summary-card">
+      <span class="summary-label">Pending Deposits</span>
+      <div class="summary-value-block">
+        <span class="summary-value">{{ pendingDeposits().length }}</span>
+      </div>
+    </div>
   </section>
 
   <!-- Header Coda -->
@@ -118,6 +124,114 @@
                   Nessuna richiesta aperta oggi.
                 } @else {
                   Nessuna richiesta in attesa di approvazione.
+                }
+              </p>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Header Coda Depositi -->
+  <div class="queue-header">
+    <h2 class="queue-title">Pending Deposits</h2>
+  </div>
+
+  @if (depositLoadError(); as error) {
+    <div class="error-banner">
+      <span class="material-symbols-outlined error-icon">error</span>
+      <p class="error-text">{{ error }}</p>
+    </div>
+  }
+  @if (depositActionError(); as error) {
+    <div class="error-banner">
+      <span class="material-symbols-outlined error-icon">error</span>
+      <p class="error-text">{{ error }}</p>
+    </div>
+  }
+
+  <!-- Mobile: Lista Card Depositi -->
+  <div class="approval-list mobile-only">
+    @for (tx of pendingDeposits(); track tx.id; let i = $index) {
+      <div
+        class="approval-card"
+        [class.removing]="isRemovingDeposit(tx.id)"
+        [style.animation-delay.ms]="i * 100">
+        <div class="approval-main">
+          <div class="approval-avatar approval-avatar--initials">
+            <span class="material-symbols-outlined">savings</span>
+          </div>
+          <div class="approval-info">
+            <div class="approval-header-row">
+              <div>
+                <h3 class="approval-name">{{ tx.payeeFullName }}</h3>
+                <p class="approval-type">{{ maskIban(tx.payeeIban) }} · {{ tx.amount | currency:'EUR' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="approval-actions">
+          <button class="btn-approve" [disabled]="isRemovingDeposit(tx.id)" (click)="approveDeposit(tx.id)">Approve</button>
+          <button class="btn-reject" [disabled]="isRemovingDeposit(tx.id)" (click)="rejectDeposit(tx.id)">Reject</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <span class="material-symbols-outlined empty-icon">task_alt</span>
+        <p class="empty-text">
+          @if (isLoadingDeposits()) {
+            Caricamento...
+          } @else {
+            Nessun deposito in attesa di approvazione.
+          }
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- Desktop: Tabella Depositi -->
+  <div class="approval-table desktop-only">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>IBAN</th>
+          <th>Amount</th>
+          <th>Requested</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tx of pendingDeposits(); track tx.id) {
+          <tr [class.removing]="isRemovingDeposit(tx.id)">
+            <td>
+              <div class="table-applicant">
+                <div class="approval-avatar approval-avatar--initials table-avatar">
+                  <span class="material-symbols-outlined">savings</span>
+                </div>
+                <span class="approval-name">{{ tx.payeeFullName }}</span>
+              </div>
+            </td>
+            <td class="table-iban">{{ maskIban(tx.payeeIban) }}</td>
+            <td>{{ tx.amount | currency:'EUR' }}</td>
+            <td>{{ tx.transactionDate | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td class="actions-col">
+              <div class="table-actions">
+                <button class="btn-approve" [disabled]="isRemovingDeposit(tx.id)" (click)="approveDeposit(tx.id)">Approve</button>
+                <button class="btn-reject" [disabled]="isRemovingDeposit(tx.id)" (click)="rejectDeposit(tx.id)">Reject</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty-state">
+              <span class="material-symbols-outlined empty-icon">task_alt</span>
+              <p class="empty-text">
+                @if (isLoadingDeposits()) {
+                  Caricamento...
+                } @else {
+                  Nessun deposito in attesa di approvazione.
                 }
               </p>
             </td>

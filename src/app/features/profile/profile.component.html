@@ -17,6 +17,11 @@
 </header>
 
 <main class="profile-main">
+  @if (passwordChangeStatus() === 'success') {
+    <div class="password-status-banner password-status-banner--success">Password aggiornata con successo.</div>
+  } @else if (passwordChangeStatus() === 'error') {
+    <div class="password-status-banner password-status-banner--error">Impossibile aggiornare la password. Riprova.</div>
+  }
   <div class="profile-grid">
     
     <!-- Colonna Sinistra: Identità -->
@@ -98,3 +103,4 @@
     </div>
   </div>
 </main>
+

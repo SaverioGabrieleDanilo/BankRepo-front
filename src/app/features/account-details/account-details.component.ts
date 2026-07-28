@@ -1,5 +1,6 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { DecimalPipe, CurrencyPipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
 import { AccountLimits } from '../../core/bank-account/models/bank-account-admin.model';
 import { DepositType } from '../../core/bank-account/models/bank-account-admin.model';
@@ -8,6 +9,9 @@ import { Transaction } from '../../core/transaction/models/transaction.model';
 import { BankAccount } from '../../core/bank-account/models/bank-account.model';
 import { Router, RouterLink } from '@angular/router';
 import { AccountDetailsSkeleton } from './account-details-skeleton/account-details-skeleton.component';
+import { KeycloakService } from '../../core/auth/keycloak.service';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 @Component({
   selector: 'app-account-detail',
@@ -20,6 +24,7 @@ export class AccountDetailsPage implements OnInit {
   constructor(private router: Router) {}
   private transactionService = inject(TransactionService);
   private bankAccountService = inject(BankAccountService);
+  private keycloakService = inject(KeycloakService);
 
 
   // State
@@ -47,6 +52,11 @@ export class AccountDetailsPage implements OnInit {
   isManageModalOpen = signal(false);
   isClosingAccount = signal<boolean>(false);
   closeAccountError = signal<string | null>(null);
+  closeTargetIban = signal<string>('');
+
+  otherActiveAccounts = computed(() =>
+    this.accounts().filter(acc => acc.id !== this.account()?.id && acc.status === 'ACTIVE')
+  );
 
   dailyUsagePercent = computed(() =>
     this.usagePercent(this.limits()?.dailyWithdrawalUsed ?? 0, this.limits()?.dailyWithdrawalLimit ?? 0)
@@ -184,6 +194,7 @@ export class AccountDetailsPage implements OnInit {
 
   openManageModal(): void {
     this.closeAccountError.set(null);
+    this.closeTargetIban.set('');
     this.isManageModalOpen.set(true);
   }
 
@@ -192,12 +203,35 @@ export class AccountDetailsPage implements OnInit {
     this.closeAccountError.set(null);
   }
 
+  onCloseTargetChange(event: Event): void {
+    this.closeTargetIban.set((event.target as HTMLSelectElement).value);
+  }
+
   confirmCloseAccount(): void {
     const acc = this.account();
     if (!acc) return;
 
     if (acc.balance !== 0) {
-      this.closeAccountError.set('Unable to close account: balance must be zero.');
+      const targetIban = this.closeTargetIban();
+      if (!targetIban) {
+        this.closeAccountError.set('Select an account to transfer the remaining balance to.');
+        return;
+      }
+
+      this.isClosingAccount.set(true);
+      this.closeAccountError.set(null);
+      this.transactionService.giroconto({
+        sourceIban: acc.iban,
+        targetIban,
+        amount: acc.balance,
+        description: 'Account closure balance transfer',
+      }).subscribe({
+        next: () => this.closeAccountAfterTransfer(acc.id),
+        error: (err: HttpErrorResponse) => {
+          this.isClosingAccount.set(false);
+          this.closeAccountError.set(this.extractErrorMessage(err, 'Unable to transfer the remaining balance. Please try again later.'));
+        }
+      });
       return;
     }
 
@@ -209,11 +243,29 @@ export class AccountDetailsPage implements OnInit {
         this.isManageModalOpen.set(false);
         this.loadDashboardData();
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
         this.isClosingAccount.set(false);
-        this.closeAccountError.set('Unable to complete the request. Please try again later.');
+        this.closeAccountError.set(this.extractErrorMessage(err, 'Unable to complete the request. Please try again later.'));
       }
     });
+  }
+
+  private closeAccountAfterTransfer(accountId: number): void {
+    this.bankAccountService.closeAccount(accountId).subscribe({
+      next: () => {
+        this.isClosingAccount.set(false);
+        this.isManageModalOpen.set(false);
+        this.loadDashboardData();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isClosingAccount.set(false);
+        this.closeAccountError.set(`Balance transferred, but closing the account failed: ${this.extractErrorMessage(err, 'please try again.')}`);
+      }
+    });
+  }
+
+  private extractErrorMessage(err: HttpErrorResponse, fallback: string): string {
+    return err.error?.message || fallback;
   }
 
   selectAccount(acc: BankAccount): void {
@@ -268,5 +320,52 @@ export class AccountDetailsPage implements OnInit {
   goToDetail(transactionId: string) {
     // Navigate to /transactions/TXN-7721-0092-B882
     this.router.navigate(['/transactions', transactionId, 'details']);
+  }
+
+  downloadAccountStatement(): void {
+    const acc = this.account();
+    if (!acc) return;
+
+    const user = this.keycloakService.userProfile();
+    const holderName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.username || '';
+    const rows = this.transactions();
+
+    const doc = new jsPDF();
+
+    doc.setFontSize(18);
+    doc.text('Account Statement', 14, 20);
+
+    doc.setFontSize(10);
+    doc.setTextColor(120);
+    doc.text(`Generated on ${new Date().toLocaleDateString('en-GB')}`, 14, 27);
+
+    doc.setDrawColor(220);
+    doc.line(14, 32, 196, 32);
+
+    doc.setFontSize(10);
+    doc.setTextColor(20);
+    doc.text(`Account Holder: ${holderName}`, 14, 40);
+    doc.text(`Account Type: ${acc.bankAccountType}`, 14, 46);
+    doc.text(`IBAN: ${acc.iban}`, 14, 52);
+    doc.text(`Status: ${acc.status}`, 14, 58);
+
+    doc.setFontSize(12);
+    doc.text(`Current Balance: ${acc.balance.toLocaleString('en-GB', { style: 'currency', currency: 'EUR' })}`, 120, 46);
+
+    autoTable(doc, {
+      startY: 66,
+      head: [['Date', 'Description', 'Category', 'Status', 'Amount']],
+      body: rows.map((tx) => [
+        tx.date,
+        tx.title,
+        tx.category,
+        tx.status ?? 'Completed',
+        `${tx.incoming ? '+' : '-'}${tx.amount.toFixed(2)} EUR`,
+      ]),
+      styles: { fontSize: 9 },
+      headStyles: { fillColor: [30, 64, 175] },
+    });
+
+    doc.save(`statement-${acc.iban}.pdf`);
   }
 }
