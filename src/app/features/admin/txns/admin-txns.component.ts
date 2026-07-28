@@ -4,11 +4,10 @@ import { TransactionService } from '../../../core/transaction/services/transacti
 import { AdminTransaction, TransactionType } from '../../../core/transaction/models/transaction.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
+import { maskIban, downloadCsv, createPaginationState } from '../../../shared/utils';
 
 type TypeFilter = 'ALL' | TransactionType;
 
-// The backend doesn't expose filters/sorting for monitoring: a large sample
-// is loaded once and filtered/paginated client-side (same pattern as admin-accounts).
 const SAMPLE_SIZE = 100;
 const ROWS_PER_PAGE = 10;
 
@@ -24,6 +23,8 @@ const CSV_HEADER = ['ID', 'Date', 'Type', 'Amount', 'Sender', 'Sender IBAN', 'Re
 export class AdminTxnsPage implements OnInit {
   private readonly transactionService = inject(TransactionService);
 
+  maskIban = maskIban;
+
   transactions = signal<AdminTransaction[]>([]);
   totalElements = signal(0);
   loading = signal(true);
@@ -34,7 +35,6 @@ export class AdminTxnsPage implements OnInit {
   amountMax = signal<number | null>(null);
   searchTerm = signal('');
 
-  currentPage = signal(0);
   selectedTransaction = signal<AdminTransaction | null>(null);
 
   readonly filters: { label: string; value: TypeFilter }[] = [
@@ -66,29 +66,15 @@ export class AdminTxnsPage implements OnInit {
     });
   });
 
-  pagedTransactions = computed(() => {
-    const start = this.currentPage() * ROWS_PER_PAGE;
-    return this.filteredTransactions().slice(start, start + ROWS_PER_PAGE);
-  });
-
-  totalFilteredPages = computed(() => Math.max(1, Math.ceil(this.filteredTransactions().length / ROWS_PER_PAGE)));
-
-  showingRange = computed(() => {
-    const shown = this.pagedTransactions().length;
-    if (shown === 0) return { start: 0, end: 0 };
-    const start = this.currentPage() * ROWS_PER_PAGE + 1;
-    return { start, end: start + shown - 1 };
-  });
-
-  visiblePages = computed(() => {
-    const total = this.totalFilteredPages();
-    const current = this.currentPage();
-    const windowSize = Math.min(5, total);
-    let start = Math.max(0, current - Math.floor(windowSize / 2));
-    const end = Math.min(total, start + windowSize);
-    start = Math.max(0, end - windowSize);
-    return Array.from({ length: end - start }, (_, i) => start + i);
-  });
+  private pagination = createPaginationState(() => this.filteredTransactions(), ROWS_PER_PAGE);
+  currentPage = this.pagination.currentPage;
+  pagedTransactions = this.pagination.pagedItems;
+  totalFilteredPages = this.pagination.totalFilteredPages;
+  showingRange = this.pagination.showingRange;
+  visiblePages = this.pagination.visiblePages;
+  goToPage = this.pagination.goToPage;
+  prevPage = this.pagination.prevPage;
+  nextPage = this.pagination.nextPage;
 
   volumeLast24h = computed(() => {
     const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
@@ -135,37 +121,24 @@ export class AdminTxnsPage implements OnInit {
 
   setFilter(filter: TypeFilter): void {
     this.typeFilter.set(filter);
-    this.currentPage.set(0);
+    this.pagination.resetPage();
   }
 
   onAmountMinInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.amountMin.set(value === '' ? null : Number(value));
-    this.currentPage.set(0);
+    this.pagination.resetPage();
   }
 
   onAmountMaxInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.amountMax.set(value === '' ? null : Number(value));
-    this.currentPage.set(0);
+    this.pagination.resetPage();
   }
 
   onSearchInput(event: Event): void {
     this.searchTerm.set((event.target as HTMLInputElement).value);
-    this.currentPage.set(0);
-  }
-
-  goToPage(page: number): void {
-    if (page < 0 || page >= this.totalFilteredPages() || page === this.currentPage()) return;
-    this.currentPage.set(page);
-  }
-
-  prevPage(): void {
-    this.goToPage(this.currentPage() - 1);
-  }
-
-  nextPage(): void {
-    this.goToPage(this.currentPage() + 1);
+    this.pagination.resetPage();
   }
 
   openDetail(tx: AdminTransaction): void {
@@ -193,15 +166,8 @@ export class AdminTxnsPage implements OnInit {
     return tx.payerIban === tx.payeeIban;
   }
 
-  maskIban(iban: string): string {
-    return iban.length <= 4 ? iban : `••••${iban.slice(-4)}`;
-  }
-
   exportCsv(): void {
-    const rows = this.filteredTransactions();
-    if (rows.length === 0) return;
-
-    const lines = rows.map((tx) => [
+    const rows = this.filteredTransactions().map((tx) => [
       String(tx.id),
       tx.transactionDate,
       this.typeLabel(tx.type),
@@ -212,23 +178,6 @@ export class AdminTxnsPage implements OnInit {
       this.isSameAccount(tx) ? '' : tx.payeeIban,
       tx.description ?? '',
     ]);
-
-    const csv = [CSV_HEADER, ...lines].map((row) => row.map((value) => this.csvEscape(value)).join(',')).join('\r\n');
-
-    // Leading BOM: makes Excel open the CSV correctly with accented characters (UTF-8).
-    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `transactions_${new Date().toISOString().slice(0, 10)}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
-  }
-
-  private csvEscape(value: string): string {
-    if (value.includes(',') || value.includes('"') || value.includes('\n')) {
-      return `"${value.replace(/"/g, '""')}"`;
-    }
-    return value;
+    downloadCsv(CSV_HEADER, rows, `transactions_${new Date().toISOString().slice(0, 10)}.csv`);
   }
 }

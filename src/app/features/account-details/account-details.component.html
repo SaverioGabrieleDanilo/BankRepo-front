@@ -3,175 +3,25 @@
     <app-account-details-skeleton />
   } @else {
   <div class="bento-grid">
-
-    <!-- Main Section: Balance and Transactions -->
     <section class="main-content">
+      <app-balance-card
+        [account]="account()"
+        [hasAccounts]="accounts().length > 0"
+        (openSelector)="isModalOpen.set(true)"
+        (openNewAccount)="openNewAccountModal()" />
 
-      <!-- Dynamic Balance Card (clickable to open the modal) -->
-      @if (accounts().length === 0) {
-        <div class="balance-card no-account-card">
-          <div class="card-bg-pattern"></div>
-          <div class="card-body">
-            <p class="card-label-secondary">No active account</p>
-            <h2 class="card-amount">Request the opening of your first checking account</h2>
-            <button
-              class="btn btn-primary"
-              type="button"
-              (click)="openNewAccountModal()">
-              Request Account Opening
-            </button>
-          </div>
-        </div>
-      } @else {
-        <div class="balance-card" (click)="isModalOpen.set(true)">
-          <div class="card-bg-pattern"></div>
-          <div class="card-body">
-            <p class="card-label-secondary">{{ account()?.bankAccountType }}</p>
-            <p class="card-iban">{{ account()?.iban }}</p>
-
-            <div class="card-row">
-              <div class="card-balance-section">
-                <p class="card-label-secondary">Available Balance</p>
-                <h2 class="card-amount">
-                  {{ (account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
-                </h2>
-              </div>
-              <span class="material-symbols-outlined card-icon">account_balance</span>
-            </div>
-            <div class="card-footer-stats">
-              <div>
-                <p class="card-label-secondary">Accounting Balance</p>
-                <p class="card-stat-value">
-                  {{ (account()?.contableBalance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
-                </p>
-              </div>
-              <div>
-                <p class="card-label-secondary">Accrued Interest</p>
-                <p class="card-stat-value">
-                  {{ (account()?.interessiMaturati ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      }
-
-      <!-- Transactions Panel -->
-      <div class="transactions-panel">
-        <div class="panel-header">
-          <div class="panel-title-container">
-            <h3 class="panel-title">Last 10 Transactions</h3>
-            <a class="btn-text" routerLink="/accounts/history">
-              View all <span class="material-symbols-outlined text-sm">chevron_right</span>
-            </a>
-          </div>
-
-          <div class="filter-scroll-wrapper">
-            @for (filter of filters; track filter) {
-              <button (click)="setFilter(filter)" [class.active]="selectedFilter() === filter" class="filter-chip">
-                {{ filter }}
-              </button>
-            }
-          </div>
-        </div>
-
-        <div class="transaction-list">
-          @for (tx of filteredTransactions(); track tx.id) {
-            <div class="transaction-item" (click)="goToDetail((tx.id).toString())">
-              <div class="tx-info-block">
-                <div class="tx-icon-frame" [class.incoming]="tx.incoming">
-                  <span class="material-symbols-outlined">{{ tx.icon }}</span>
-                </div>
-                <div>
-                  <p class="tx-title">{{ tx.title }}</p>
-                  <p class="tx-meta">{{ tx.date }} • {{ tx.tags }}</p>
-                </div>
-              </div>
-              <p class="tx-amount" [class.positive]="tx.incoming">
-                {{ tx.incoming ? '+' : '-' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
-              </p>
-            </div>
-          } @empty {
-            <div class="empty-state">
-              <span class="material-symbols-outlined empty-icon">info</span>
-              <p class="empty-text">No transactions found.</p>
-            </div>
-          }
-        </div>
-      </div>
+      <app-account-transaction-list
+        [transactions]="transactions()"
+        (selectTransaction)="goToDetail($event)" />
     </section>
 
-    <!-- Sidebar: Limits and Actions -->
     <aside class="sidebar-content">
+      <app-account-limits-card
+        [limits]="limits()"
+        [isLoading]="isLoadingLimits()"
+        [accountId]="account()?.id ?? null"
+        (retry)="loadLimits(account()!.id)" />
 
-      <!-- Account Limits Card -->
-      <div class="limits-card">
-        <div class="limits-header">
-          <span class="material-symbols-outlined limit-icon-title">speed</span>
-          <h3 class="panel-title">Account Limits</h3>
-        </div>
-
-        @if (isLoadingLimits()) {
-          <div class="limits-loading">
-            <span class="material-symbols-outlined" style="font-size:20px; color: t.$outline">hourglass_empty</span>
-            <p class="empty-text">Loading limits...</p>
-          </div>
-        } @else if (limits(); as lim) {
-          <div class="limits-body">
-            <div class="limit-progress-group">
-              <div class="limit-info-row">
-                <span class="limit-label">Single Transaction</span>
-                <span class="limit-values">
-                  {{ lim.singleTransactionLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
-                </span>
-              </div>
-            </div>
-
-            <div class="limit-progress-group">
-              <div class="limit-info-row">
-                <span class="limit-label">Daily Limit</span>
-                <span class="limit-values">
-                  {{ lim.dailyWithdrawalUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
-                  {{ lim.dailyWithdrawalLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
-                </span>
-              </div>
-              <div class="progress-bar-container">
-                <div class="progress-bar-fill primary-fill" [style.width.%]="dailyUsagePercent()"></div>
-              </div>
-            </div>
-
-            <div class="limit-progress-group">
-              <div class="limit-info-row">
-                <span class="limit-label">Monthly Limit</span>
-                <span class="limit-values">
-                  {{ lim.monthlyTransferUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
-                  {{ lim.monthlyTransferLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
-                </span>
-              </div>
-              <div class="progress-bar-container">
-                <div class="progress-bar-fill secondary-fill" [style.width.%]="monthlyUsagePercent()"></div>
-              </div>
-            </div>
-          </div>
-
-          <button
-            class="btn-outline"
-            [routerLink]="['/customer/account-limits']"
-            [queryParams]="{ accountId: account()?.id }">
-            Edit Limits
-          </button>
-        } @else {
-          <div class="limits-error">
-            <span class="material-symbols-outlined">cloud_off</span>
-            <p class="empty-text">Unable to load limits.</p>
-            <button class="limits-error__retry" (click)="loadLimits(account()!.id)">
-              <span class="material-symbols-outlined">refresh</span> Retry
-            </button>
-          </div>
-        }
-      </div>
-
-      <!-- Quick Actions -->
       <div class="quick-actions-grid">
         <div class="action-tile">
           <span class="material-symbols-outlined tile-icon">download</span>
@@ -195,7 +45,6 @@
         }
       </div>
 
-      <!-- Security Banner -->
       <div class="security-banner">
         <div class="banner-image"></div>
         <div class="banner-overlay">
@@ -203,201 +52,36 @@
         </div>
       </div>
     </aside>
-
   </div>
   }
 </main>
 
-<!-- BOTTOM SHEET: Modal to switch accounts -->
-@if (isModalOpen()) {
-  <div class="bottom-sheet-backdrop" (click)="closeModal()">
-    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Select Account</h3>
-      
-      <div class="sheet-list">
-        @for (acc of accounts(); track acc.id) {
-          <div class="sheet-item" (click)="selectAccount(acc)">
-            <div>
-              <div style="font-weight: 600;">{{ acc.bankAccountType }}</div>
-              <div style="font-size: 0.85em; opacity: 0.7;">{{ acc.iban }}</div>
-            </div>
-            @if (account()?.id === acc.id) {
-              <span class="material-symbols-outlined filled-icon" style="color: var(--primary);">check_circle</span>
-            }
-          </div>
-        }
-      </div>
-    </div>
-  </div>
-}
+<app-account-selector-modal
+  [accounts]="accounts()"
+  [selectedAccountId]="account()?.id ?? null"
+  [isOpen]="isModalOpen()"
+  (closed)="isModalOpen.set(false)"
+  (accountSelected)="selectAccount($event)" />
 
-<!-- BOTTOM SHEET: Modal to open a new account -->
-@if (isNewAccountModalOpen()) {
-  <div class="bottom-sheet-backdrop" (click)="closeNewAccountModal()">
-    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <h3 class="sheet-title">New Checking Account</h3>
+<app-new-account-modal
+  [isOpen]="isNewAccountModalOpen()"
+  [isLoading]="isOpeningAccount()"
+  [error]="openAccountError()"
+  (closed)="closeNewAccountModal()"
+  (confirmed)="confirmNewAccount($event)" />
 
-      <div class="form-group">
-        <label class="form-label" for="new-account-balance">Initial balance (optional)</label>
-        <input
-          #balanceInput
-          id="new-account-balance"
-          class="form-input"
-          type="number"
-          min="0"
-          step="0.01"
-          placeholder="0.00">
-      </div>
+<app-deposit-modal
+  [isOpen]="isDepositModalOpen()"
+  [accountStatus]="account()?.status ?? null"
+  [isLoading]="isDepositing()"
+  [error]="depositError()"
+  (closed)="closeDepositModal()"
+  (confirmed)="confirmDeposit($event)" />
 
-      @if (openAccountError()) {
-        <p class="error-text">{{ openAccountError() }}</p>
-      }
-
-      <div class="sheet-actions">
-        <button class="btn btn-secondary" type="button" (click)="closeNewAccountModal()">
-          Cancel
-        </button>
-        <button
-          class="btn btn-primary"
-          type="button"
-          [disabled]="isOpeningAccount()"
-          (click)="confirmNewAccount(balanceInput.value)">
-          {{ isOpeningAccount() ? 'Request in progress...' : 'Confirm' }}
-        </button>
-      </div>
-    </div>
-  </div>
-}
-
-<!-- BOTTOM SHEET: Modal to deposit funds into the current account -->
-@if (isDepositModalOpen()) {
-  <div class="bottom-sheet-backdrop" (click)="closeDepositModal()">
-    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Deposit Funds</h3>
-
-      @if (account()?.status !== 'ACTIVE') {
-        <p class="error-text">
-          This account is pending approval. You will be able to deposit once it is approved.
-        </p>
-      }
-
-      <div class="form-group">
-        <label class="form-label" for="deposit-amount">Amount</label>
-        <input
-          #amountInput
-          id="deposit-amount"
-          class="form-input"
-          type="number"
-          min="0.01"
-          step="0.01"
-          placeholder="0.00"
-          [disabled]="account()?.status !== 'ACTIVE'">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="deposit-type">Deposit type</label>
-        <select #depositTypeInput id="deposit-type" class="form-input" [disabled]="account()?.status !== 'ACTIVE'">
-          <option value="CASH">Cash</option>
-          <option value="CHECK">Check</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="deposit-items-count">Number of banknotes/checks</label>
-        <input
-          #itemsCountInput
-          id="deposit-items-count"
-          class="form-input"
-          type="number"
-          min="1"
-          step="1"
-          placeholder="1"
-          [disabled]="account()?.status !== 'ACTIVE'">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="deposit-description">Description (optional)</label>
-        <input
-          #descriptionInput
-          id="deposit-description"
-          class="form-input"
-          type="text"
-          placeholder="e.g. Salary"
-          [disabled]="account()?.status !== 'ACTIVE'">
-      </div>
-
-      @if (depositError()) {
-        <p class="error-text">{{ depositError() }}</p>
-      }
-
-      <div class="sheet-actions">
-        <button class="btn btn-secondary" type="button" (click)="closeDepositModal()">
-          Cancel
-        </button>
-        <button
-          class="btn btn-primary"
-          type="button"
-          [disabled]="isDepositing() || account()?.status !== 'ACTIVE'"
-          (click)="confirmDeposit(amountInput.value, depositTypeInput.value, itemsCountInput.value, descriptionInput.value)">
-          {{ isDepositing() ? 'Depositing...' : 'Confirm' }}
-        </button>
-      </div>
-    </div>
-  </div>
-}
-
-<!-- BOTTOM SHEET: Modal to manage the current account -->
-@if (isManageModalOpen()) {
-  <div class="bottom-sheet-backdrop" (click)="closeManageModal()">
-    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Manage Account</h3>
-
-      <div class="form-group">
-        <p class="card-label-secondary">{{ account()?.bankAccountType }}</p>
-        <p class="card-iban">{{ account()?.iban }}</p>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Available Balance</label>
-        <p class="card-stat-value">
-          {{ (account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
-        </p>
-      </div>
-
-      @if (account()?.balance !== 0) {
-        <p class="error-text">
-          The balance must be zero before this account can be closed.
-        </p>
-      }
-
-      @if (closeAccountError()) {
-        <p class="error-text">{{ closeAccountError() }}</p>
-      }
-
-      <div class="sheet-actions">
-        <a
-          class="btn btn-secondary"
-          [routerLink]="['/customer/account-limits']"
-          [queryParams]="{ accountId: account()?.id }"
-          (click)="closeManageModal()">
-          Manage Limits
-        </a>
-        <button
-          class="btn btn-primary"
-          type="button"
-          [disabled]="isClosingAccount() || account()?.balance !== 0"
-          (click)="confirmCloseAccount()">
-          {{ isClosingAccount() ? 'Closing...' : 'Close Account' }}
-        </button>
-      </div>
-
-      <button class="btn-text" type="button" style="margin-top: 8px;" (click)="closeManageModal()">
-        Cancel
-      </button>
-    </div>
-  </div>
-}
+<app-manage-account-modal
+  [isOpen]="isManageModalOpen()"
+  [account]="account()"
+  [isClosing]="isClosingAccount()"
+  [error]="closeAccountError()"
+  (closed)="closeManageModal()"
+  (closeConfirmed)="confirmCloseAccount()" />

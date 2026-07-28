@@ -84,7 +84,7 @@
             <div class="approval-card">
               <div class="approval-card__row">
                 <div class="approval-card__owner">
-                  <div class="approval-card__icon">{{ initials(account.ownerFullName) }}</div>
+                  <div class="approval-card__icon">{{ initialsOf(account.ownerFullName) }}</div>
                   <div>
                     <h3 class="approval-card__name">{{ account.ownerFullName }}</h3>
                     <p class="approval-card__username">&#64;{{ account.ownerUsername }}</p>
@@ -159,7 +159,7 @@
                   </td>
                   <td>
                     <div class="admin-table__user">
-                      <div class="admin-table__avatar">{{ initials(account.ownerFullName) }}</div>
+                      <div class="admin-table__avatar">{{ initialsOf(account.ownerFullName) }}</div>
                       <div>
                         <p class="admin-table__name">{{ account.ownerFullName }}</p>
                         <p class="admin-table__role">&#64;{{ account.ownerUsername }}</p>

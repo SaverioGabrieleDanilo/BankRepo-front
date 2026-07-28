@@ -4,6 +4,7 @@ import { AccountAdminService } from '../../../core/bank-account/services/bank-ac
 import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
+import { maskIban, downloadCsv, initialsOf, createPaginationState } from '../../../shared/utils';
 
 type BatchAction = '' | 'approve' | 'reject';
 
@@ -26,6 +27,9 @@ interface RecentAction {
 export class AdminApprovalsPage implements OnInit {
   private readonly accountService = inject(AccountAdminService);
 
+  maskIban = maskIban;
+  initialsOf = initialsOf;
+
   loading = signal(true);
   loadError = signal<string | null>(null);
   actionError = signal<string | null>(null);
@@ -40,7 +44,6 @@ export class AdminApprovalsPage implements OnInit {
   searchTerm = signal('');
   selectedIds = signal<Set<number>>(new Set());
   batchAction = signal<BatchAction>('');
-  currentPage = signal(0);
   recentActions = signal<RecentAction[]>([]);
 
   pendingAccounts = computed(() => this.accounts().filter((a) => a.status === 'PENDING'));
@@ -57,29 +60,15 @@ export class AdminApprovalsPage implements OnInit {
     );
   });
 
-  pagedAccounts = computed(() => {
-    const start = this.currentPage() * ROWS_PER_PAGE;
-    return this.filteredAccounts().slice(start, start + ROWS_PER_PAGE);
-  });
-
-  totalFilteredPages = computed(() => Math.max(1, Math.ceil(this.filteredAccounts().length / ROWS_PER_PAGE)));
-
-  visiblePages = computed(() => {
-    const total = this.totalFilteredPages();
-    const current = this.currentPage();
-    const windowSize = Math.min(5, total);
-    let start = Math.max(0, current - Math.floor(windowSize / 2));
-    const end = Math.min(total, start + windowSize);
-    start = Math.max(0, end - windowSize);
-    return Array.from({ length: end - start }, (_, i) => start + i);
-  });
-
-  showingRange = computed(() => {
-    const shown = this.pagedAccounts().length;
-    if (shown === 0) return { start: 0, end: 0 };
-    const start = this.currentPage() * ROWS_PER_PAGE + 1;
-    return { start, end: start + shown - 1 };
-  });
+  private pagination = createPaginationState(() => this.filteredAccounts(), ROWS_PER_PAGE);
+  currentPage = this.pagination.currentPage;
+  pagedAccounts = this.pagination.pagedItems;
+  totalFilteredPages = this.pagination.totalFilteredPages;
+  showingRange = this.pagination.showingRange;
+  visiblePages = this.pagination.visiblePages;
+  goToPage = this.pagination.goToPage;
+  prevPage = this.pagination.prevPage;
+  nextPage = this.pagination.nextPage;
 
   totalDeposits = computed(() => this.pendingAccounts().reduce((sum, a) => sum + a.balance, 0));
   isSampleTruncated = computed(() => this.sampledCount() < this.totalElements());
@@ -113,20 +102,7 @@ export class AdminApprovalsPage implements OnInit {
 
   onSearchInput(event: Event): void {
     this.searchTerm.set((event.target as HTMLInputElement).value);
-    this.currentPage.set(0);
-  }
-
-  goToPage(page: number): void {
-    if (page < 0 || page >= this.totalFilteredPages() || page === this.currentPage()) return;
-    this.currentPage.set(page);
-  }
-
-  prevPage(): void {
-    this.goToPage(this.currentPage() - 1);
-  }
-
-  nextPage(): void {
-    this.goToPage(this.currentPage() + 1);
+    this.pagination.resetPage();
   }
 
   toggleSelect(id: number): void {
@@ -205,24 +181,8 @@ export class AdminApprovalsPage implements OnInit {
     return this.pendingIds().has(id);
   }
 
-  maskIban(iban: string): string {
-    return iban.length <= 4 ? iban : `••••${iban.slice(-4)}`;
-  }
-
-  initials(fullName: string): string {
-    return fullName
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part.charAt(0).toUpperCase())
-      .join('');
-  }
-
   exportCsv(): void {
-    const rows = this.filteredAccounts();
-    if (rows.length === 0) return;
-
-    const lines = rows.map((a) => [
+    const rows = this.filteredAccounts().map((a) => [
       String(a.id),
       a.ownerFullName,
       a.ownerUsername,
@@ -230,23 +190,7 @@ export class AdminApprovalsPage implements OnInit {
       String(a.balance),
       a.openingDate,
     ]);
-
-    const csv = [CSV_HEADER, ...lines].map((row) => row.map((value) => this.csvEscape(value)).join(',')).join('\r\n');
-
-    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `account_opening_requests_${new Date().toISOString().slice(0, 10)}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
-  }
-
-  private csvEscape(value: string): string {
-    if (value.includes(',') || value.includes('"') || value.includes('\n')) {
-      return `"${value.replace(/"/g, '""')}"`;
-    }
-    return value;
+    downloadCsv(CSV_HEADER, rows, `account_opening_requests_${new Date().toISOString().slice(0, 10)}.csv`);
   }
 
   private showToast(message: string): void {

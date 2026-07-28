@@ -1,0 +1,37 @@
+@if (isOpen()) {
+  <div class="bottom-sheet-backdrop" (click)="close()">
+    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title">New Checking Account</h3>
+
+      <div class="form-group">
+        <label class="form-label" for="new-account-balance">Initial balance (optional)</label>
+        <input
+          #balanceInput
+          id="new-account-balance"
+          class="form-input"
+          type="number"
+          min="0"
+          step="0.01"
+          placeholder="0.00">
+      </div>
+
+      @if (error()) {
+        <p class="error-text">{{ error() }}</p>
+      }
+
+      <div class="sheet-actions">
+        <button class="btn btn-secondary" type="button" (click)="close()">
+          Cancel
+        </button>
+        <button
+          class="btn btn-primary"
+          type="button"
+          [disabled]="isLoading()"
+          (click)="confirm(balanceInput.value)">
+          {{ isLoading() ? 'Request in progress...' : 'Confirm' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

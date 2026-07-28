@@ -3,15 +3,15 @@ import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
-// Services and Models
 import { BankAccountService } from '../../core/bank-account/services/bank-account.service';
 import { TransactionService } from '../../core/transaction/services/transaction.service';
 import { Transaction } from '../../core/transaction/models/transaction.model';
 import { BankAccount } from '../../core/bank-account/models/bank-account.model';
 import { TransactionHistorySkeleton } from './transaction-history-skeleton/transaction-history-skeleton.component';
 import { ErrorState } from '../../shared/components/error-state/error-state.component';
-
-export type DatePreset = 'all' | '30days' | 'thisMonth' | 'custom';
+import { TxHistoryFiltersComponent, DatePreset } from './tx-history-filters/tx-history-filters.component';
+import { TxHistoryStatsComponent } from './tx-history-stats/tx-history-stats.component';
+import { maskIban as maskIbanUtil, dateLabel as dateLabelUtil, parseTxDate } from '../../shared/utils';
 
 interface TransactionGroup {
   label: string;
@@ -24,16 +24,12 @@ interface TransactionStatus {
 }
 
 const PAGE_SIZE = 5;
-const MONTH_NAMES_IT = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
-];
 const ICON_PALETTE = ['icon-blue', 'icon-teal', 'icon-purple', 'icon-orange'];
 
 @Component({
   selector: 'app-transaction-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, CurrencyPipe, RouterLink, TransactionHistorySkeleton, ErrorState],
+  imports: [CommonModule, FormsModule, CurrencyPipe, RouterLink, TransactionHistorySkeleton, ErrorState, TxHistoryFiltersComponent, TxHistoryStatsComponent],
   templateUrl: './transaction-history.component.html',
   styleUrls: ['./transaction-history.component.scss']
 })
@@ -90,7 +86,7 @@ export class TransactionHistoryComponent implements OnInit {
     if (start) {
       const startTime = new Date(start).setHours(0, 0, 0, 0);
       list = list.filter(tx => {
-        const txTime = this.parseTxDate(tx.date).getTime();
+        const txTime = parseTxDate(tx.date).getTime();
         return txTime >= startTime;
       });
     }
@@ -99,7 +95,7 @@ export class TransactionHistoryComponent implements OnInit {
     if (end) {
       const endTime = new Date(end).setHours(23, 59, 59, 999);
       list = list.filter(tx => {
-        const txTime = this.parseTxDate(tx.date).getTime();
+        const txTime = parseTxDate(tx.date).getTime();
         return txTime <= endTime;
       });
     }
@@ -134,7 +130,7 @@ export class TransactionHistoryComponent implements OnInit {
   dayGroups = computed<TransactionGroup[]>(() => {
     const groups: TransactionGroup[] = [];
     for (const tx of this.filteredTransactions()) {
-      const label = this.dateLabel(tx);
+      const label = dateLabelUtil(tx.date);
       let group = groups.find(g => g.label === label);
       if (!group) {
         group = { label, items: [] };
@@ -255,24 +251,6 @@ export class TransactionHistoryComponent implements OnInit {
     this.goToPage(this.currentPage() + 1);
   }
 
-  // Readable date label ("Today", "Yesterday" or "12 September")
-  dateLabel(tx: Transaction): string {
-    const d = this.parseTxDate(tx.date);
-    const dCompare = new Date(d);
-    dCompare.setHours(0, 0, 0, 0);
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const yesterday = new Date(today);
-    yesterday.setDate(today.getDate() - 1);
-
-    if (dCompare.getTime() === today.getTime()) return 'Today';
-    if (dCompare.getTime() === yesterday.getTime()) return 'Yesterday';
-    return `${d.getDate()} ${MONTH_NAMES_IT[d.getMonth()]}`;
-  }
-
-  // Readable transaction status, derived from the actual field returned by the backend
   statusInfo(tx: Transaction): TransactionStatus {
     const raw = (tx.status || '').toUpperCase();
     if (raw.includes('PEND') || raw.includes('PROCESS')) {
@@ -296,14 +274,14 @@ export class TransactionHistoryComponent implements OnInit {
     return ICON_PALETTE[hash];
   }
 
-  // Masks the IBAN showing only the last 4 digits
-  maskIban(iban: string | undefined): string {
-    if (!iban) return '';
-    const clean = iban.replace(/\s+/g, '');
-    return '**** ' + clean.slice(-4);
+  maskIban(iban: string): string {
+    return maskIbanUtil(iban);
   }
 
-  // Exports the currently filtered transactions in CSV format
+  dateLabel(dateStr: string): string {
+    return dateLabelUtil(dateStr);
+  }
+
   exportCsv(): void {
     const rows = this.filteredTransactions();
     const header = ['Date', 'Description', 'Category', 'Status', 'Amount'];
@@ -325,12 +303,4 @@ export class TransactionHistoryComponent implements OnInit {
     URL.revokeObjectURL(url);
   }
 
-  // Internal helper to convert a 'DD/MM/YYYY' date string into a Date
-  private parseTxDate(dateStr: string): Date {
-    const parts = dateStr.split('/');
-    if (parts.length === 3) {
-      return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
-    }
-    return new Date(dateStr);
-  }
 }

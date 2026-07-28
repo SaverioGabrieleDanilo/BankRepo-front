@@ -4,6 +4,8 @@ import { AccountAdminService } from '../../../core/bank-account/services/bank-ac
 import { BankAccountAdmin, DepositType } from '../../../core/bank-account/models/bank-account-admin.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
+import { maskIban, createPaginationState } from '../../../shared/utils';
+import { AdminTxnModalComponent } from './admin-txn-modal/admin-txn-modal.component';
 
 const SAMPLE_SIZE = 200;
 const ROWS_PER_PAGE = 10;
@@ -11,12 +13,14 @@ const ROWS_PER_PAGE = 10;
 @Component({
   selector: 'app-admin-accounts',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
+  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent, AdminTxnModalComponent],
   templateUrl: './admin-accounts.component.html',
   styleUrls: ['./admin-accounts.component.scss'],
 })
 export class AdminAccountsPage implements OnInit {
   private readonly accountService = inject(AccountAdminService);
+
+  maskIban = maskIban;
 
   loading = signal(true);
   loadError = signal<string | null>(null);
@@ -41,9 +45,6 @@ export class AdminAccountsPage implements OnInit {
   totalManagedAssets = computed(() => this.activeAccounts().reduce((sum, a) => sum + a.balance, 0));
   isSampleTruncated = computed(() => this.sampledCount() < this.totalElements());
 
-  currentPage = signal(0);
-
-  // Search term applied client-side on top of the loaded sample (same pattern as admin-users).
   filteredAccounts = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     if (!term) return this.manageableAccounts();
@@ -56,46 +57,19 @@ export class AdminAccountsPage implements OnInit {
     );
   });
 
-  pagedAccounts = computed(() => {
-    const start = this.currentPage() * ROWS_PER_PAGE;
-    return this.filteredAccounts().slice(start, start + ROWS_PER_PAGE);
-  });
-
-  totalFilteredPages = computed(() => Math.max(1, Math.ceil(this.filteredAccounts().length / ROWS_PER_PAGE)));
-
-  showingRange = computed(() => {
-    const shown = this.pagedAccounts().length;
-    if (shown === 0) return { start: 0, end: 0 };
-    const start = this.currentPage() * ROWS_PER_PAGE + 1;
-    return { start, end: start + shown - 1 };
-  });
-
-  visiblePages = computed(() => {
-    const total = this.totalFilteredPages();
-    const current = this.currentPage();
-    const windowSize = Math.min(5, total);
-    let start = Math.max(0, current - Math.floor(windowSize / 2));
-    const end = Math.min(total, start + windowSize);
-    start = Math.max(0, end - windowSize);
-    return Array.from({ length: end - start }, (_, i) => start + i);
-  });
+  private pagination = createPaginationState(() => this.filteredAccounts(), ROWS_PER_PAGE);
+  currentPage = this.pagination.currentPage;
+  pagedAccounts = this.pagination.pagedItems;
+  totalFilteredPages = this.pagination.totalFilteredPages;
+  showingRange = this.pagination.showingRange;
+  visiblePages = this.pagination.visiblePages;
+  goToPage = this.pagination.goToPage;
+  prevPage = this.pagination.prevPage;
+  nextPage = this.pagination.nextPage;
 
   onSearchInput(event: Event): void {
     this.searchTerm.set((event.target as HTMLInputElement).value);
-    this.currentPage.set(0);
-  }
-
-  goToPage(page: number): void {
-    if (page < 0 || page >= this.totalFilteredPages() || page === this.currentPage()) return;
-    this.currentPage.set(page);
-  }
-
-  prevPage(): void {
-    this.goToPage(this.currentPage() - 1);
-  }
-
-  nextPage(): void {
-    this.goToPage(this.currentPage() + 1);
+    this.pagination.resetPage();
   }
 
   ngOnInit(): void {
@@ -171,32 +145,16 @@ export class AdminAccountsPage implements OnInit {
     this.txnError.set(null);
   }
 
-  confirmDeposit(event: Event, amountInput: string, depositTypeInput: string, itemsCountInput: string, description: string): void {
-    event.preventDefault();
+  onDepositConfirmed(event: { amount: number; depositType: DepositType; itemsCount: number; description?: string }): void {
     const account = this.txnAccount();
     if (!account) return;
-
-    const amount = parseFloat(amountInput?.replace(',', '.'));
-    if (isNaN(amount) || amount < 0.01) {
-      this.txnError.set('Enter a valid amount.');
-      return;
-    }
-
-    const itemsCount = parseInt(itemsCountInput, 10);
-    if (isNaN(itemsCount) || itemsCount < 1) {
-      this.txnError.set('Enter a valid number of banknotes/checks.');
-      return;
-    }
 
     this.txnSubmitting.set(true);
     this.txnError.set(null);
     this.accountService
       .deposit({
         iban: account.iban,
-        amount,
-        depositType: depositTypeInput as DepositType,
-        itemsCount,
-        description: description?.trim() || undefined,
+        ...event,
       })
       .subscribe({
         next: () => {
@@ -212,24 +170,16 @@ export class AdminAccountsPage implements OnInit {
       });
   }
 
-  confirmWithdraw(event: Event, amountInput: string, description: string): void {
-    event.preventDefault();
+  onWithdrawConfirmed(event: { amount: number; description?: string }): void {
     const account = this.txnAccount();
     if (!account) return;
-
-    const amount = parseFloat(amountInput?.replace(',', '.'));
-    if (isNaN(amount) || amount < 0.01) {
-      this.txnError.set('Enter a valid amount.');
-      return;
-    }
 
     this.txnSubmitting.set(true);
     this.txnError.set(null);
     this.accountService
       .withdraw({
         iban: account.iban,
-        amount,
-        description: description?.trim() || undefined,
+        ...event,
       })
       .subscribe({
         next: () => {
@@ -243,10 +193,6 @@ export class AdminAccountsPage implements OnInit {
           this.txnError.set(err?.error?.message ?? 'Unable to complete the withdrawal. Please try again later.');
         },
       });
-  }
-
-  maskIban(iban: string): string {
-    return iban.length <= 4 ? iban : `••••${iban.slice(-4)}`;
   }
 
   private showToast(message: string): void {

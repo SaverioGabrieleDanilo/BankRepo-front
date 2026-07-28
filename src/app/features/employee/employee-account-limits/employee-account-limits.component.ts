@@ -9,7 +9,7 @@ import {
   BankAccountAdmin,
   AccountLimitsResponse,
 } from '../../../core/bank-account/models/bank-account-admin.model';
-import { initialsOf } from '../employee.utils';
+import { initialsOf, usagePercent } from '../../../shared/utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
 import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bottom-nav.component';
@@ -24,8 +24,6 @@ import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bott
 export class EmployeeAccountLimitsPage implements OnInit {
   private accountAdminService = inject(AccountAdminService);
 
-  // Non esiste un endpoint di ricerca conti: si carica una pagina di conti
-  // esistenti e l'operatore sceglie quello da configurare.
   accounts = signal<BankAccountAdmin[]>([]);
   selectedAccountId = signal<number | null>(null);
   isLoadingAccounts = signal<boolean>(true);
@@ -37,26 +35,22 @@ export class EmployeeAccountLimitsPage implements OnInit {
 
   customerInitials = computed(() => initialsOf(this.selectedAccount()?.ownerFullName ?? ''));
 
-  // Un conto CLOSED/REJECTED/PENDING non puo' operare: i limiti non hanno senso da modificare.
   isAccountEditable = computed(() => this.selectedAccount()?.status === 'ACTIVE');
 
   singleTransactionLimit = signal(0);
   dailyWithdrawalLimit = signal(0);
   monthlyTransferLimit = signal(0);
 
-  // Valori cosi' come caricati dal server, non toccati dall'input: servono per il
-  // confronto "Current Value" in UI e per "Reset Changes" senza dover ricontattare il backend.
   originalSingleTransactionLimit = signal(0);
   originalDailyWithdrawalLimit = signal(0);
   originalMonthlyTransferLimit = signal(0);
 
-  // Utilizzo reale gia' calcolato dal backend (nessuna media/storico finto).
   dailyWithdrawalUsed = signal(0);
   monthlyTransferUsed = signal(0);
   limitsUpdatedAt = signal<string | null>(null);
 
-  dailyUsagePercent = computed(() => this.usagePercent(this.dailyWithdrawalUsed(), this.dailyWithdrawalLimit()));
-  monthlyUsagePercent = computed(() => this.usagePercent(this.monthlyTransferUsed(), this.monthlyTransferLimit()));
+  dailyUsagePercent = computed(() => usagePercent(this.dailyWithdrawalUsed(), this.dailyWithdrawalLimit()));
+  monthlyUsagePercent = computed(() => usagePercent(this.monthlyTransferUsed(), this.monthlyTransferLimit()));
 
   hasUnsavedChanges = computed(() =>
     this.singleTransactionLimit() !== this.originalSingleTransactionLimit() ||
@@ -69,9 +63,6 @@ export class EmployeeAccountLimitsPage implements OnInit {
   isChangingStatus = signal(false);
   errorMessage = signal<string | null>(null);
 
-  // Il banner "Security Protocol Required" richiede un'autorizzazione esplicita
-  // del supervisore per qualunque aumento oltre 10.000: la checkbox sotto
-  // materializza quella conferma in UI prima di procedere con il salvataggio.
   private static readonly SUPERVISOR_AUTHORIZATION_THRESHOLD = 10000;
   supervisorAuthorizationConfirmed = signal(false);
 
@@ -96,7 +87,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
       },
       error: () => {
         this.isLoadingAccounts.set(false);
-        this.errorMessage.set('Impossibile caricare l\'elenco conti. Riprova più tardi.');
+        this.errorMessage.set('Unable to load account list. Please try again later.');
       },
     });
   }
@@ -120,7 +111,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
         this.supervisorAuthorizationConfirmed.set(false);
       },
       error: () => {
-        this.errorMessage.set('Impossibile caricare i massimali per questo conto.');
+        this.errorMessage.set('Unable to load limits for this account.');
         this.isLoadingLimits.set(false);
       },
     });
@@ -152,14 +143,9 @@ export class EmployeeAccountLimitsPage implements OnInit {
       },
       error: (err) => {
         this.isChangingStatus.set(false);
-        this.errorMessage.set(err?.error?.message ?? 'Impossibile aggiornare lo stato del conto. Riprova.');
+        this.errorMessage.set(err?.error?.message ?? 'Unable to update account status. Please try again.');
       },
     });
-  }
-
-  private usagePercent(used: number, limit: number): number {
-    if (limit <= 0) return 0;
-    return Math.min(100, Math.round((used / limit) * 100));
   }
 
   onSingleLimitInput(event: Event): void {
@@ -209,7 +195,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
         },
         error: (err) => {
           this.isSaving.set(false);
-          this.errorMessage.set(err?.error?.message ?? 'Impossibile salvare i massimali. Riprova.');
+          this.errorMessage.set(err?.error?.message ?? 'Unable to save limits. Please try again.');
         },
       });
   }

@@ -1,0 +1,154 @@
+@if (isOpen) {
+<div class="add-user-modal-backdrop" role="dialog" aria-modal="true" aria-label="Add new user" (click)="onClose()">
+  <div class="add-user-modal" (click)="$event.stopPropagation()">
+    <header class="add-user-modal__header">
+      <h3>Add New User</h3>
+      <button type="button" (click)="onClose()" aria-label="Close">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    <form class="add-user-modal__form" (submit)="onSubmit($event)">
+      <div class="add-user-modal__body">
+        <div class="add-user-modal__row">
+          <div class="add-user-modal__field">
+            <label for="newUserFirstName">First Name</label>
+            <input
+              id="newUserFirstName"
+              type="text"
+              required
+              [value]="newUserForm().firstName"
+              (input)="onFieldInput('firstName', $event)"
+            />
+          </div>
+          <div class="add-user-modal__field">
+            <label for="newUserLastName">Last Name</label>
+            <input
+              id="newUserLastName"
+              type="text"
+              required
+              [value]="newUserForm().lastName"
+              (input)="onFieldInput('lastName', $event)"
+            />
+          </div>
+        </div>
+
+        <div class="add-user-modal__field">
+          <label for="newUserUsername">Username</label>
+          <input
+            id="newUserUsername"
+            type="text"
+            required
+            minlength="3"
+            maxlength="50"
+            [value]="newUserForm().username"
+            (input)="onFieldInput('username', $event)"
+          />
+        </div>
+
+        <div class="add-user-modal__field">
+          <label for="newUserEmail">Email</label>
+          <input
+            id="newUserEmail"
+            type="email"
+            required
+            [value]="newUserForm().email"
+            (input)="onFieldInput('email', $event)"
+          />
+        </div>
+
+        <div class="add-user-modal__row">
+          <div class="add-user-modal__field">
+            <label for="newUserDob">Date of Birth</label>
+            <input
+              id="newUserDob"
+              type="date"
+              required
+              [value]="newUserForm().dateOfBirth"
+              (input)="onFieldInput('dateOfBirth', $event)"
+            />
+          </div>
+          <div class="add-user-modal__field">
+            <label for="newUserRole">Role</label>
+            <select id="newUserRole" required [value]="newUserForm().role" (change)="onFieldInput('role', $event)">
+              @for (option of roleOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        @if (newUserForm().role === 'CUSTOMER') {
+          <div class="add-user-modal__field add-user-modal__field--checkbox">
+            <label for="newUserOpenAccount">
+              <input
+                id="newUserOpenAccount"
+                type="checkbox"
+                [checked]="newUserForm().openAccount"
+                (change)="toggleOpenAccount($event)"
+              />
+              Open a checking account for this customer
+            </label>
+          </div>
+
+          @if (newUserForm().openAccount) {
+            <div class="add-user-modal__field">
+              <label for="newUserInitialBalance">Initial balance (optional)</label>
+              <input
+                id="newUserInitialBalance"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                [value]="newUserForm().initialBalance ?? ''"
+                (input)="onInitialBalanceInput($event)"
+              />
+              <span class="add-user-modal__helper">
+                The account will be created with PENDING status and will need approval.
+              </span>
+            </div>
+          }
+        }
+
+        <div class="add-user-modal__field">
+          <label for="newUserPassword">Password</label>
+          <div class="add-user-modal__password-wrap">
+            <input
+              id="newUserPassword"
+              [type]="isNewPasswordVisible() ? 'text' : 'password'"
+              required
+              minlength="8"
+              [value]="newUserForm().password"
+              (input)="onFieldInput('password', $event)"
+            />
+            <button
+              type="button"
+              class="add-user-modal__password-toggle"
+              [attr.aria-label]="isNewPasswordVisible() ? 'Hide password' : 'Show password'"
+              (click)="togglePasswordVisibility()"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">
+                {{ isNewPasswordVisible() ? 'visibility_off' : 'visibility' }}
+              </span>
+            </button>
+          </div>
+          <span class="add-user-modal__helper">
+            Min. 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.
+          </span>
+        </div>
+
+        @if (error) {
+          <p class="add-user-modal__error">{{ error }}</p>
+        }
+      </div>
+
+      <footer class="add-user-modal__footer">
+        <button type="button" class="add-user-modal__cancel-btn" (click)="onClose()">Cancel</button>
+        <button type="submit" class="add-user-modal__submit-btn" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Creating...' : 'Create User' }}
+        </button>
+      </footer>
+    </form>
+  </div>
+</div>
+}
