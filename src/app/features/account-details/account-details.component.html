@@ -12,13 +12,13 @@
         <div class="balance-card no-account-card">
           <div class="card-bg-pattern"></div>
           <div class="card-body">
-            <p class="card-label-secondary">No active account</p>
-            <h2 class="card-amount">Request the opening of your first checking account</h2>
+            <p class="card-label-secondary">{{ 'accountDetails.noActiveAccount' | translate }}</p>
+            <h2 class="card-amount">{{ 'accountDetails.requestFirstAccount' | translate }}</h2>
             <button
               class="btn btn-primary"
               type="button"
               (click)="openNewAccountModal()">
-              Request Account Opening
+              {{ 'accountDetails.requestAccountOpening' | translate }}
             </button>
           </div>
         </div>
@@ -31,7 +31,7 @@
 
             <div class="card-row">
               <div class="card-balance-section">
-                <p class="card-label-secondary">Available Balance</p>
+                <p class="card-label-secondary">{{ 'accountDetails.availableBalance' | translate }}</p>
                 <h2 class="card-amount">
                   {{ (account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
                 </h2>
@@ -40,13 +40,13 @@
             </div>
             <div class="card-footer-stats">
               <div>
-                <p class="card-label-secondary">Accounting Balance</p>
+                <p class="card-label-secondary">{{ 'accountDetails.accountingBalance' | translate }}</p>
                 <p class="card-stat-value">
                   {{ (account()?.contableBalance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
                 </p>
               </div>
               <div>
-                <p class="card-label-secondary">Accrued Interest</p>
+                <p class="card-label-secondary">{{ 'accountDetails.accruedInterest' | translate }}</p>
                 <p class="card-stat-value">
                   {{ (account()?.interessiMaturati ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
                 </p>
@@ -60,16 +60,16 @@
       <div class="transactions-panel">
         <div class="panel-header">
           <div class="panel-title-container">
-            <h3 class="panel-title">Last 10 Transactions</h3>
+            <h3 class="panel-title">{{ 'accountDetails.last10Transactions' | translate }}</h3>
             <a class="btn-text" routerLink="/accounts/history">
-              View all <span class="material-symbols-outlined text-sm">chevron_right</span>
+              {{ 'accountDetails.viewAll' | translate }} <span class="material-symbols-outlined text-sm">chevron_right</span>
             </a>
           </div>
 
           <div class="filter-scroll-wrapper">
             @for (filter of filters; track filter) {
               <button (click)="setFilter(filter)" [class.active]="selectedFilter() === filter" class="filter-chip">
-                {{ filter }}
+                {{ filterLabelKey(filter) | translate }}
               </button>
             }
           </div>
@@ -94,7 +94,7 @@
           } @empty {
             <div class="empty-state">
               <span class="material-symbols-outlined empty-icon">info</span>
-              <p class="empty-text">No transactions found.</p>
+              <p class="empty-text">{{ 'accountDetails.noTransactionsFound' | translate }}</p>
             </div>
           }
         </div>
@@ -108,19 +108,19 @@
       <div class="limits-card">
         <div class="limits-header">
           <span class="material-symbols-outlined limit-icon-title">speed</span>
-          <h3 class="panel-title">Account Limits</h3>
+          <h3 class="panel-title">{{ 'accountDetails.accountLimits' | translate }}</h3>
         </div>
 
         @if (isLoadingLimits()) {
           <div class="limits-loading">
             <span class="material-symbols-outlined" style="font-size:20px; color: t.$outline">hourglass_empty</span>
-            <p class="empty-text">Loading limits...</p>
+            <p class="empty-text">{{ 'accountDetails.loadingLimits' | translate }}</p>
           </div>
         } @else if (limits(); as lim) {
           <div class="limits-body">
             <div class="limit-progress-group">
               <div class="limit-info-row">
-                <span class="limit-label">Single Transaction</span>
+                <span class="limit-label">{{ 'accountDetails.singleTransaction' | translate }}</span>
                 <span class="limit-values">
                   {{ lim.singleTransactionLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
                 </span>
@@ -129,7 +129,7 @@
 
             <div class="limit-progress-group">
               <div class="limit-info-row">
-                <span class="limit-label">Daily Limit</span>
+                <span class="limit-label">{{ 'accountDetails.dailyLimit' | translate }}</span>
                 <span class="limit-values">
                   {{ lim.dailyWithdrawalUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
                   {{ lim.dailyWithdrawalLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
@@ -142,7 +142,7 @@
 
             <div class="limit-progress-group">
               <div class="limit-info-row">
-                <span class="limit-label">Monthly Limit</span>
+                <span class="limit-label">{{ 'accountDetails.monthlyLimit' | translate }}</span>
                 <span class="limit-values">
                   {{ lim.monthlyTransferUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
                   {{ lim.monthlyTransferLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
@@ -158,14 +158,14 @@
             class="btn-outline"
             [routerLink]="['/customer/account-limits']"
             [queryParams]="{ accountId: account()?.id }">
-            Edit Limits
+            {{ 'accountDetails.editLimits' | translate }}
           </button>
         } @else {
           <div class="limits-error">
             <span class="material-symbols-outlined">cloud_off</span>
-            <p class="empty-text">Unable to load limits.</p>
+            <p class="empty-text">{{ 'accountDetails.unableToLoadLimits' | translate }}</p>
             <button class="limits-error__retry" (click)="loadLimits(account()!.id)">
-              <span class="material-symbols-outlined">refresh</span> Retry
+              <span class="material-symbols-outlined">refresh</span> {{ 'accountDetails.retry' | translate }}
             </button>
           </div>
         }
@@ -176,23 +176,23 @@
         @if (account()) {
           <div class="action-tile" (click)="downloadAccountStatement()">
             <span class="material-symbols-outlined tile-icon">download</span>
-            <span class="tile-text">Account Statement</span>
+            <span class="tile-text">{{ 'accountDetails.accountStatement' | translate }}</span>
           </div>
         }
         @if (account()) {
           <div class="action-tile" (click)="openManageModal()">
             <span class="material-symbols-outlined tile-icon">settings</span>
-            <span class="tile-text">Manage</span>
+            <span class="tile-text">{{ 'accountDetails.manage' | translate }}</span>
           </div>
         }
         <div class="action-tile" (click)="openNewAccountModal()">
           <span class="material-symbols-outlined tile-icon">add_circle</span>
-          <span class="tile-text">New Account</span>
+          <span class="tile-text">{{ 'accountDetails.newAccount' | translate }}</span>
         </div>
         @if (account()) {
           <div class="action-tile" (click)="openDepositModal()">
             <span class="material-symbols-outlined tile-icon">savings</span>
-            <span class="tile-text">Deposit</span>
+            <span class="tile-text">{{ 'accountDetails.deposit' | translate }}</span>
           </div>
         }
       </div>
@@ -201,7 +201,7 @@
       <div class="security-banner">
         <div class="banner-image"></div>
         <div class="banner-overlay">
-          <p class="banner-text">Nexus Secure protection active 24/7</p>
+          <p class="banner-text">{{ 'accountDetails.secureBanner' | translate }}</p>
         </div>
       </div>
     </aside>
@@ -215,7 +215,7 @@
   <div class="bottom-sheet-backdrop" (click)="closeModal()">
     <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Select Account</h3>
+      <h3 class="sheet-title">{{ 'accountDetails.selectAccount' | translate }}</h3>
       
       <div class="sheet-list">
         @for (acc of accounts(); track acc.id) {
@@ -239,10 +239,10 @@
   <div class="bottom-sheet-backdrop" (click)="closeNewAccountModal()">
     <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">New Checking Account</h3>
+      <h3 class="sheet-title">{{ 'accountDetails.newCheckingAccount' | translate }}</h3>
 
       <div class="form-group">
-        <label class="form-label" for="new-account-balance">Initial balance (optional)</label>
+        <label class="form-label" for="new-account-balance">{{ 'accountDetails.initialBalanceOptional' | translate }}</label>
         <input
           #balanceInput
           id="new-account-balance"
@@ -259,14 +259,14 @@
 
       <div class="sheet-actions">
         <button class="btn btn-secondary" type="button" (click)="closeNewAccountModal()">
-          Cancel
+          {{ 'accountDetails.cancel' | translate }}
         </button>
         <button
           class="btn btn-primary"
           type="button"
           [disabled]="isOpeningAccount()"
           (click)="confirmNewAccount(balanceInput.value)">
-          {{ isOpeningAccount() ? 'Request in progress...' : 'Confirm' }}
+          {{ (isOpeningAccount() ? 'accountDetails.requestInProgress' : 'accountDetails.confirm') | translate }}
         </button>
       </div>
     </div>
@@ -278,16 +278,16 @@
   <div class="bottom-sheet-backdrop" (click)="closeDepositModal()">
     <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Deposit Funds</h3>
+      <h3 class="sheet-title">{{ 'accountDetails.depositFunds' | translate }}</h3>
 
       @if (account()?.status !== 'ACTIVE') {
         <p class="error-text">
-          This account is pending approval. You will be able to deposit once it is approved.
+          {{ 'accountDetails.pendingApprovalMessage' | translate }}
         </p>
       }
 
       <div class="form-group">
-        <label class="form-label" for="deposit-amount">Amount</label>
+        <label class="form-label" for="deposit-amount">{{ 'accountDetails.amount' | translate }}</label>
         <input
           #amountInput
           id="deposit-amount"
@@ -300,15 +300,15 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="deposit-type">Deposit type</label>
+        <label class="form-label" for="deposit-type">{{ 'accountDetails.depositType' | translate }}</label>
         <select #depositTypeInput id="deposit-type" class="form-input" [disabled]="account()?.status !== 'ACTIVE'">
-          <option value="CASH">Cash</option>
-          <option value="CHECK">Check</option>
+          <option value="CASH">{{ 'accountDetails.cash' | translate }}</option>
+          <option value="CHECK">{{ 'accountDetails.check' | translate }}</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="deposit-items-count">Number of banknotes/checks</label>
+        <label class="form-label" for="deposit-items-count">{{ 'accountDetails.numberOfItems' | translate }}</label>
         <input
           #itemsCountInput
           id="deposit-items-count"
@@ -321,13 +321,13 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="deposit-description">Description (optional)</label>
+        <label class="form-label" for="deposit-description">{{ 'accountDetails.descriptionOptional' | translate }}</label>
         <input
           #descriptionInput
           id="deposit-description"
           class="form-input"
           type="text"
-          placeholder="e.g. Salary"
+          [placeholder]="'accountDetails.descriptionPlaceholder' | translate"
           [disabled]="account()?.status !== 'ACTIVE'">
       </div>
 
@@ -337,14 +337,14 @@
 
       <div class="sheet-actions">
         <button class="btn btn-secondary" type="button" (click)="closeDepositModal()">
-          Cancel
+          {{ 'accountDetails.cancel' | translate }}
         </button>
         <button
           class="btn btn-primary"
           type="button"
           [disabled]="isDepositing() || account()?.status !== 'ACTIVE'"
           (click)="confirmDeposit(amountInput.value, depositTypeInput.value, itemsCountInput.value, descriptionInput.value)">
-          {{ isDepositing() ? 'Depositing...' : 'Confirm' }}
+          {{ (isDepositing() ? 'accountDetails.depositing' : 'accountDetails.confirm') | translate }}
         </button>
       </div>
     </div>
@@ -354,9 +354,17 @@
 <!-- BOTTOM SHEET: Modal to manage the current account -->
 @if (isManageModalOpen()) {
   <div class="bottom-sheet-backdrop" (click)="closeManageModal()">
-    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+    <div
+      class="bottom-sheet-content"
+      #manageDialog
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manage-account-title"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="closeManageModal()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Manage Account</h3>
+      <h3 class="sheet-title" id="manage-account-title">{{ 'accountDetails.manageAccount' | translate }}</h3>
 
       <div class="form-group">
         <p class="card-label-secondary">{{ account()?.bankAccountType }}</p>
@@ -364,7 +372,7 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Available Balance</label>
+        <label class="form-label">{{ 'accountDetails.availableBalance' | translate }}</label>
         <p class="card-stat-value">
           {{ (account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
         </p>
@@ -372,20 +380,20 @@
 
       @if (account()?.balance !== 0) {
         <div class="form-group">
-          <label class="form-label" for="close-target-account">Transfer remaining balance to</label>
+          <label class="form-label" for="close-target-account">{{ 'accountDetails.transferBalanceTo' | translate }}</label>
           <select
             id="close-target-account"
             class="form-input"
             (change)="onCloseTargetChange($event)">
-            <option value="" selected disabled>Select an account</option>
+            <option value="" selected disabled>{{ 'accountDetails.selectAnAccount' | translate }}</option>
             @for (acc of otherActiveAccounts(); track acc.id) {
               <option [value]="acc.iban">{{ acc.bankAccountType }} — {{ acc.iban }}</option>
             } @empty {
-              <option value="" disabled>No other active accounts available</option>
+              <option value="" disabled>{{ 'accountDetails.noOtherActiveAccounts' | translate }}</option>
             }
           </select>
           <p class="form-hint">
-            The full balance ({{ (account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}) will be transferred here before the account is closed.
+            {{ 'accountDetails.fullBalanceTransferHint' | translate: { amount: ((account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT') } }}
           </p>
         </div>
       }
@@ -400,19 +408,19 @@
           [routerLink]="['/customer/account-limits']"
           [queryParams]="{ accountId: account()?.id }"
           (click)="closeManageModal()">
-          Manage Limits
+          {{ 'accountDetails.manageLimits' | translate }}
         </a>
         <button
           class="btn btn-primary"
           type="button"
           [disabled]="isClosingAccount() || (account()?.balance !== 0 && (!closeTargetIban() || otherActiveAccounts().length === 0))"
           (click)="confirmCloseAccount()">
-          {{ isClosingAccount() ? 'Processing...' : (account()?.balance !== 0 ? 'Transfer & Close' : 'Close Account') }}
+          {{ (isClosingAccount() ? 'accountDetails.processing' : (account()?.balance !== 0 ? 'accountDetails.transferAndClose' : 'accountDetails.closeAccount')) | translate }}
         </button>
       </div>
 
       <button class="btn-text" type="button" style="margin-top: 8px;" (click)="closeManageModal()">
-        Cancel
+        {{ 'accountDetails.cancel' | translate }}
       </button>
     </div>
   </div>

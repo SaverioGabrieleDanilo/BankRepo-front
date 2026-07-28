@@ -1,5 +1,6 @@
 import { Component, input, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 // Import the unified Transaction interface
 import { Transaction } from '../../../core/transaction/models/transaction.model';
@@ -7,7 +8,7 @@ import { Transaction } from '../../../core/transaction/models/transaction.model'
 @Component({
   selector: 'app-activity-item',
   standalone: true,
-  imports: [CommonModule, CurrencyPipe],
+  imports: [CommonModule, CurrencyPipe, TranslatePipe],
   templateUrl: './activity-item.component.html',
   styleUrls: ['./activity-item.component.scss'],
 })

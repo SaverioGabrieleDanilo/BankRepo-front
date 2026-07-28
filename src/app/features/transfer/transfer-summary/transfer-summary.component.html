@@ -4,8 +4,8 @@
 
     <!-- Page Heading -->
     <header class="page-header">
-      <h2>Transfer Summary</h2>
-      <p>Review the details of the operation before proceeding.</p>
+      <h2>{{ 'transfer.summary.pageTitle' | translate }}</h2>
+      <p>{{ 'transfer.summary.pageSubtitle' | translate }}</p>
     </header>
 
     <div class="summary-layout">
@@ -16,25 +16,25 @@
 
           <!-- Amount Card -->
           <div class="bento-card amount-card">
-            <span class="card-label">Total Amount</span>
+            <span class="card-label">{{ 'transfer.summary.totalAmount' | translate }}</span>
             <div class="amount-display">
               <span class="amount-value">{{ data.amount | currency:'EUR':'symbol':'1.2-2' }}</span>
               <span class="amount-currency">EUR</span>
             </div>
             <div class="status-badge">
               <span class="material-symbols-outlined icon-filled">check_circle</span>
-              <span>Funds Available</span>
+              <span>{{ 'transfer.summary.fundsAvailable' | translate }}</span>
             </div>
           </div>
 
           <!-- Transfer Type Side Card -->
           <div class="bento-card type-card">
             <div class="type-info">
-              <span class="card-label">Transfer Type</span>
-              <h3>{{ data.isInternalTransfer ? 'Internal Transfer' : 'Instant Transfer' }}</h3>
+              <span class="card-label">{{ 'transfer.summary.transferType' | translate }}</span>
+              <h3>{{ (data.isInternalTransfer ? 'transfer.types.internal' : 'transfer.types.instant') | translate }}</h3>
             </div>
             <div class="fee-divider">
-              <span class="fee-label">Fees</span>
+              <span class="fee-label">{{ 'transfer.summary.fees' | translate }}</span>
               <span class="fee-value">{{ data.isInternalTransfer ? '€ 0.00' : '€ 1.50' }}</span>
             </div>
           </div>
@@ -48,20 +48,20 @@
                 <span class="material-symbols-outlined">person</span>
               </div>
               <div class="header-text">
-                <span class="card-label">Recipient</span>
+                <span class="card-label">{{ 'transfer.summary.recipient' | translate }}</span>
                 <h4>{{ data.recipientName }}</h4>
               </div>
             </div>
             <div class="details-list">
               <div class="detail-item">
-                <span class="detail-label">IBAN</span>
-                <p class="iban-text">{{ data.recipientIban || 'Internal Account' }}</p>
+                <span class="detail-label">{{ 'transfer.summary.iban' | translate }}</span>
+                <p class="iban-text">{{ data.recipientIban || ('transfer.summary.internalAccount' | translate) }}</p>
               </div>
 
               @if (!data.isInternalTransfer) {
                 <div class="detail-item">
-                  <span class="detail-label">Correspondent Bank</span>
-                  <p>Beneficiary Bank</p>
+                  <span class="detail-label">{{ 'transfer.summary.correspondentBank' | translate }}</span>
+                  <p>{{ 'transfer.summary.beneficiaryBank' | translate }}</p>
                 </div>
               }
             </div>
@@ -74,17 +74,17 @@
                 <span class="material-symbols-outlined">account_balance</span>
               </div>
               <div class="header-text">
-                <span class="card-label">Debit Account</span>
+                <span class="card-label">{{ 'transfer.summary.debitAccount' | translate }}</span>
                 <h4>{{ data.sourceLabel }}</h4>
               </div>
             </div>
             <div class="details-grid">
               <div class="detail-item">
-                <span class="detail-label">Execution Date</span>
+                <span class="detail-label">{{ 'transfer.summary.executionDate' | translate }}</span>
                 <p>{{ executionDate | date:'dd MMM yyyy' }}</p>
               </div>
               <div class="detail-item">
-                <span class="detail-label">Reason</span>
+                <span class="detail-label">{{ 'transfer.summary.reason' | translate }}</span>
                 <p>{{ data.reason }}</p>
               </div>
             </div>
@@ -101,24 +101,24 @@
             <span class="material-symbols-outlined">verified_user</span>
           </div>
           <div class="notice-text">
-            <h5>Nexus Shield Security</h5>
-            <p>Carefully check the recipient's IBAN. Once confirmed, an instant transfer cannot be revoked. You are authorizing a secure transaction to a verified beneficiary.</p>
+            <h5>{{ 'transfer.summary.nexusShieldSecurity' | translate }}</h5>
+            <p>{{ 'transfer.summary.nexusShieldText' | translate }}</p>
           </div>
         </div>
 
         <!-- Post-Transfer Outlook (desktop only) -->
         <div class="outlook-card">
-          <span class="card-label">Post-Transfer Outlook</span>
+          <span class="card-label">{{ 'transfer.summary.postTransferOutlook' | translate }}</span>
           <div class="outlook-row">
-            <span>Current Balance</span>
+            <span>{{ 'transfer.summary.currentBalance' | translate }}</span>
             <span>{{ data.sourceBalance | currency:'EUR':'symbol':'1.2-2' }}</span>
           </div>
           <div class="outlook-row outlook-row--negative">
-            <span>Transfer Amount</span>
+            <span>{{ 'transfer.summary.transferAmount' | translate }}</span>
             <span>-{{ data.amount | currency:'EUR':'symbol':'1.2-2' }}</span>
           </div>
           <div class="outlook-row outlook-row--total">
-            <span>Projected Balance</span>
+            <span>{{ 'transfer.summary.projectedBalance' | translate }}</span>
             <span>{{ projectedBalance() | currency:'EUR':'symbol':'1.2-2' }}</span>
           </div>
         </div>
@@ -128,7 +128,7 @@
           <div class="alert-box error" style="display: flex; gap: 12px; align-items: center; background: #fde8e8; border: 1px solid #f8b4b4; padding: 16px; border-radius: 12px; color: #9b1c1c;">
             <span class="material-symbols-outlined" style="color: #c81e1e;">error</span>
             <div>
-              <strong style="display: block; margin-bottom: 2px;">Transaction Error</strong>
+              <strong style="display: block; margin-bottom: 2px;">{{ 'transfer.summary.transactionError' | translate }}</strong>
               <span style="font-size: 14px;">{{ errorMessage() }}</span>
             </div>
           </div>
@@ -144,7 +144,7 @@
             <span class="material-symbols-outlined icon-filled">
               {{ isProcessing() ? 'hourglass_empty' : 'lock' }}
             </span>
-            {{ isProcessing() ? 'Processing...' : 'Confirm and Send' }}
+            {{ (isProcessing() ? 'transfer.summary.processing' : 'transfer.summary.confirmAndSend') | translate }}
           </button>
 
           <button
@@ -153,13 +153,13 @@
             (click)="goBack()"
             [disabled]="isProcessing()">
             <span class="material-symbols-outlined">edit</span>
-            Edit Details
+            {{ 'transfer.summary.editDetails' | translate }}
           </button>
         </div>
 
         <!-- Help Footer -->
         <div class="help-section">
-          <p>Need help? <a href="#">Contact support</a></p>
+          <p>{{ 'transfer.summary.needHelp' | translate }} <a href="#">{{ 'transfer.summary.contactSupport' | translate }}</a></p>
         </div>
       </aside>
 
@@ -170,8 +170,8 @@
 } @else {
   <!-- Fallback if the page is reloaded without state -->
   <div class="empty-state-container" style="text-align: center; padding: 50px;">
-    <h2>No transfer data found</h2>
-    <p>It looks like you reloaded the page or skipped a step.</p>
-    <button class="btn btn-primary" (click)="goBack()">Start a new transfer</button>
+    <h2>{{ 'transfer.summary.noTransferDataFound' | translate }}</h2>
+    <p>{{ 'transfer.summary.reloadedMessage' | translate }}</p>
+    <button class="btn btn-primary" (click)="goBack()">{{ 'transfer.summary.startNewTransfer' | translate }}</button>
   </div>
 }

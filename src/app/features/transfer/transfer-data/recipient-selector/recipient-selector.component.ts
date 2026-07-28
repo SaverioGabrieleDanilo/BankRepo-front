@@ -1,6 +1,7 @@
-import { Component, model, input, signal, computed } from '@angular/core';
+import { Component, model, input, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export interface Contact {
   name: string;
@@ -10,11 +11,13 @@ export interface Contact {
 @Component({
   selector: 'app-recipient-selector',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './recipient-selector.component.html',
   styleUrls: ['./recipient-selector.component.scss']
 })
 export class RecipientSelector {
+  private translate = inject(TranslateService);
+
   // --- TWO-WAY BINDING WITH THE PARENT ---
   isInternal = model<boolean>(false);
   recipientName = model<string>('');
@@ -45,9 +48,9 @@ export class RecipientSelector {
     this.isInternal.set(checked);
 
     if (checked) {
-      this.recipientName.set('Self-Transfer');
+      this.recipientName.set(this.translate.instant('transfer.recipientSelector.selfTransfer'));
       this.recipientIban.set('');
-      this.reason.set('Internal transfer');
+      this.reason.set(this.translate.instant('transfer.recipientSelector.internalTransferReason'));
     } else {
       this.recipientName.set('');
       this.recipientIban.set('');

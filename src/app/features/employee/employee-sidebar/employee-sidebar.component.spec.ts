@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import axe from 'axe-core';
 import { EmployeeSidebarComponent } from './employee-sidebar.component';
 import { EMPLOYEE_NAV_TABS } from '../employee-nav';
 
@@ -46,5 +47,21 @@ describe('EmployeeSidebarComponent', () => {
     const expectedPaths = EMPLOYEE_NAV_TABS.map((tab) => tab.path);
 
     expect(hrefs).toEqual(expectedPaths);
+  });
+
+  it('espone la nav con un accessible name e nasconde le icone decorative', async () => {
+    const fixture = await createComponent();
+    const nav: HTMLElement = fixture.nativeElement.querySelector('nav.sidebar-nav');
+
+    expect(nav.getAttribute('aria-label')).toBe('Employee navigation');
+
+    const icons: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.material-symbols-outlined'));
+    icons.forEach((icon) => expect(icon.getAttribute('aria-hidden')).toBe('true'));
+  });
+
+  it('non produce violazioni axe-core', async () => {
+    const fixture = await createComponent();
+    const results = await axe.run(fixture.nativeElement);
+    expect(results.violations).toEqual([]);
   });
 });

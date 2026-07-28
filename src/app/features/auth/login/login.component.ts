@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 
 /**
@@ -9,7 +10,7 @@ import { KeycloakService } from '../../../core/auth/keycloak.service';
  */
 @Component({
   selector: 'app-login',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })

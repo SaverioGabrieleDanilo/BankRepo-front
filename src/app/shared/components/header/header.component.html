@@ -6,19 +6,20 @@
         <span class="material-symbols-outlined">arrow_back</span>
       </button>
     }
-    <h1 class="app-header__title">{{ title() }}</h1>
+    <h1 class="app-header__title">{{ title() | translate }}</h1>
   </div>
 
   <!-- Center: Search (contacts page only, desktop) -->
   @if (showSearch()) {
     <div class="app-header__search">
       <span class="material-symbols-outlined">search</span>
-      <input type="text" placeholder="Search accounts or transactions..." />
+      <input type="text" [placeholder]="'header.searchPlaceholder' | translate" />
     </div>
   }
 
   <!-- Right side: Notifications + User -->
   <div class="app-header__right">
+    <app-language-switcher class="app-header__lang" />
     @if (showNotifications()) {
       <button class="app-header__notif-btn" (click)="isNotificationOpen.set(!isNotificationOpen())">
         <span class="material-symbols-outlined">notifications</span>
@@ -27,14 +28,14 @@
       <!-- Notifications dropdown -->
       @if (isNotificationOpen()) {
         <div class="notif-dropdown">
-          <div class="notif-dropdown__header">Notifications</div>
+          <div class="notif-dropdown__header">{{ 'header.notifications.title' | translate }}</div>
           @for (notif of notifications(); track notif.id) {
             <div class="notif-item" [class.notif-item--unread]="!notif.isRead">
-              <p class="notif-item__text">{{ notif.message }}</p>
-              <span class="notif-item__time">{{ notif.time }}</span>
+              <p class="notif-item__text">{{ notif.messageKey | translate: notif.messageParams }}</p>
+              <span class="notif-item__time">{{ notif.timeKey | translate: notif.timeParams }}</span>
             </div>
           } @empty {
-            <div class="notif-dropdown__empty">No notifications</div>
+            <div class="notif-dropdown__empty">{{ 'header.notifications.empty' | translate }}</div>
           }
         </div>
       }

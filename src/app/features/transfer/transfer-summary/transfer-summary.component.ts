@@ -2,12 +2,13 @@ import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-transfer-summary',
   standalone: true,
   // Import DatePipe and CurrencyPipe to format dates and currency in the HTML
-  imports: [CommonModule, CurrencyPipe, DatePipe],
+  imports: [CommonModule, CurrencyPipe, DatePipe, TranslatePipe],
   templateUrl: './transfer-summary.component.html',
   styleUrls: ['./transfer-summary.component.scss']
 })
@@ -15,6 +16,7 @@ export class TransferSummaryPage {
   // --- INJECTIONS ---
   private transactionService = inject(TransactionService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   // --- STATE ---
   transferData = this.transactionService.transferData;
@@ -64,7 +66,7 @@ export class TransferSummaryPage {
       },
       error: (err) => {
         this.isProcessing.set(false);
-        this.errorMessage.set(err?.error?.message ?? 'The operation failed. Please try again.');
+        this.errorMessage.set(err?.error?.message ?? this.translate.instant('transfer.summary.genericError'));
       },
     });
   }

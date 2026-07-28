@@ -3,8 +3,8 @@
   <!-- 1. HEADING + ACCOUNT PILLS (desktop only) -->
   <header class="page-heading">
     <div>
-      <h1 class="page-heading__title">Transaction History</h1>
-      <p class="page-heading__subtitle">Manage and monitor your accounts' activity</p>
+      <h1 class="page-heading__title">{{ 'transactionHistory.title' | translate }}</h1>
+      <p class="page-heading__subtitle">{{ 'transactionHistory.subtitle' | translate }}</p>
     </div>
 
     <div class="account-pills">
@@ -28,24 +28,24 @@
   <section class="account-hero">
     <div class="account-hero__top">
       <div class="account-hero__info">
-        <p class="account-hero__name">{{ selectedAccount()?.bankAccountType || 'Select an account' }}</p>
+        <p class="account-hero__name">{{ selectedAccount()?.bankAccountType || ('transactionHistory.selectAnAccount' | translate) }}</p>
         <p class="account-hero__iban">{{ maskIban(selectedIban()) }}</p>
       </div>
       <span class="material-symbols-outlined account-hero__icon">account_balance_wallet</span>
     </div>
 
-    <p class="account-hero__label">Available Balance</p>
+    <p class="account-hero__label">{{ 'accountCard.availableBalance' | translate }}</p>
     <p class="account-hero__balance">{{ selectedAccount()?.balance | currency:'EUR':'symbol':'1.2-2' }}</p>
 
     <select
       class="account-hero__native-select"
-      aria-label="Select account"
+      [attr.aria-label]="'transactionHistory.selectAnAccount' | translate"
       [ngModel]="selectedIban()"
       (ngModelChange)="selectedIban.set($event)">
       @for (acc of accounts(); track acc.id) {
         <option [value]="acc.iban">{{ acc.bankAccountType }} — {{ acc.iban }}</option>
       } @empty {
-        <option value="" disabled>No accounts available</option>
+        <option value="" disabled>{{ 'transactionHistory.noAccountsAvailable' | translate }}</option>
       }
     </select>
   </section>
@@ -53,25 +53,25 @@
   <!-- 3. STATS GRID (desktop only) -->
   <section class="stats-grid">
     <div class="stat-card stat-card--balance">
-      <p class="stat-card__label">Available Balance</p>
+      <p class="stat-card__label">{{ 'accountCard.availableBalance' | translate }}</p>
       <h3 class="stat-card__amount">{{ selectedAccount()?.balance | currency:'EUR':'symbol':'1.2-2' }}</h3>
-      <p class="stat-card__hint">Updated in real time</p>
+      <p class="stat-card__hint">{{ 'transactionHistory.updatedRealTime' | translate }}</p>
     </div>
 
     <div class="stat-card">
-      <p class="stat-card__label">Total Income</p>
+      <p class="stat-card__label">{{ 'transactionHistory.totalIncome' | translate }}</p>
       <h3 class="stat-card__amount stat-card__amount--income">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
 
     <div class="stat-card">
-      <p class="stat-card__label">Total Expenses</p>
+      <p class="stat-card__label">{{ 'transactionHistory.totalExpenses' | translate }}</p>
       <h3 class="stat-card__amount stat-card__amount--expense">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
 
     <div class="stat-card">
-      <p class="stat-card__label">Pending</p>
-      <h3 class="stat-card__amount">{{ pendingTransactions().length }} Transactions</h3>
-      <p class="stat-card__hint">Total {{ pendingTotal() | currency:'EUR':'symbol':'1.2-2' }}</p>
+      <p class="stat-card__label">{{ 'transactionHistory.pending' | translate }}</p>
+      <h3 class="stat-card__amount">{{ 'transactionHistory.transactionsCount' | translate: { count: pendingTransactions().length } }}</h3>
+      <p class="stat-card__hint">{{ 'transactionHistory.total' | translate: { amount: (pendingTotal() | currency:'EUR':'symbol':'1.2-2') } }}</p>
     </div>
   </section>
 
@@ -80,7 +80,7 @@
     <div class="summary-card summary-card--income">
       <div class="summary-card__header">
         <span class="material-symbols-outlined">arrow_downward</span>
-        <p class="summary-card__label">Income</p>
+        <p class="summary-card__label">{{ 'transactionHistory.income' | translate }}</p>
       </div>
       <h3 class="summary-card__amount">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
@@ -88,7 +88,7 @@
     <div class="summary-card summary-card--expense">
       <div class="summary-card__header">
         <span class="material-symbols-outlined">arrow_upward</span>
-        <p class="summary-card__label">Expenses</p>
+        <p class="summary-card__label">{{ 'transactionHistory.expenses' | translate }}</p>
       </div>
       <h3 class="summary-card__amount">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
     </div>
@@ -102,7 +102,7 @@
       <input
         type="text"
         class="filters-box__search-input"
-        placeholder="Search by reason or type..."
+        [placeholder]="'transactionHistory.searchPlaceholder' | translate"
         [ngModel]="searchQuery()"
         (ngModelChange)="searchQuery.set($event)">
     </div>
@@ -110,42 +110,42 @@
     <div class="filters-box__row">
       <!-- Type Switcher (Tabs) -->
       <div class="filters-box__group">
-        <p class="filters-box__label">Transaction Type</p>
+        <p class="filters-box__label">{{ 'transactionHistory.transactionType' | translate }}</p>
         <div class="tab-switcher">
           <button
             type="button"
             class="tab-switcher__btn"
             [class.tab-switcher__btn--active]="selectedType() === 'all'"
             (click)="selectedType.set('all')">
-            All
+            {{ 'transactionHistory.all' | translate }}
           </button>
           <button
             type="button"
             class="tab-switcher__btn"
             [class.tab-switcher__btn--active]="selectedType() === 'income'"
             (click)="selectedType.set('income')">
-            Income
+            {{ 'transactionHistory.income' | translate }}
           </button>
           <button
             type="button"
             class="tab-switcher__btn"
             [class.tab-switcher__btn--active]="selectedType() === 'expense'"
             (click)="selectedType.set('expense')">
-            Expenses
+            {{ 'transactionHistory.expenses' | translate }}
           </button>
         </div>
       </div>
 
       <!-- Date Range Switcher Chips -->
       <div class="filters-box__group filters-box__group--grow">
-        <p class="filters-box__label">Period</p>
+        <p class="filters-box__label">{{ 'transactionHistory.period' | translate }}</p>
         <div class="chips-scroll hide-scrollbar">
           <button
             type="button"
             class="chip"
             [class.chip--active]="datePreset() === 'all'"
             (click)="setDatePreset('all')">
-            All transactions
+            {{ 'transactionHistory.allTransactions' | translate }}
           </button>
 
           <button
@@ -154,7 +154,7 @@
             [class.chip--active]="datePreset() === '30days'"
             (click)="setDatePreset('30days')">
             <span class="material-symbols-outlined">calendar_month</span>
-            Last 30 Days
+            {{ 'transactionHistory.last30Days' | translate }}
           </button>
 
           <button
@@ -162,7 +162,7 @@
             class="chip"
             [class.chip--active]="datePreset() === 'thisMonth'"
             (click)="setDatePreset('thisMonth')">
-            Current Month
+            {{ 'transactionHistory.currentMonth' | translate }}
           </button>
 
           <button
@@ -171,16 +171,16 @@
             [class.chip--active]="datePreset() === 'custom'"
             (click)="setDatePreset('custom')">
             <span class="material-symbols-outlined">date_range</span>
-            Custom
+            {{ 'transactionHistory.custom' | translate }}
           </button>
         </div>
       </div>
 
       <div class="filters-box__export-group">
-        <button type="button" class="filters-box__export" (click)="exportCsv()" aria-label="Export transactions to CSV" title="Export CSV">
+        <button type="button" class="filters-box__export" (click)="exportCsv()" [attr.aria-label]="'transactionHistory.exportCsvAria' | translate" [title]="'transactionHistory.exportCsvTitle' | translate">
           <span class="material-symbols-outlined">download</span>
         </button>
-        <button type="button" class="filters-box__export" (click)="exportPdf()" aria-label="Download transactions as PDF" title="Download PDF">
+        <button type="button" class="filters-box__export" (click)="exportPdf()" [attr.aria-label]="'transactionHistory.exportPdfAria' | translate" [title]="'transactionHistory.exportPdfTitle' | translate">
           <span class="material-symbols-outlined">picture_as_pdf</span>
         </button>
       </div>
@@ -190,7 +190,7 @@
     @if (datePreset() === 'custom') {
       <div class="date-range-picker">
         <div class="date-range-picker__field">
-          <label class="date-range-picker__label">From</label>
+          <label class="date-range-picker__label">{{ 'transactionHistory.from' | translate }}</label>
           <input
             type="date"
             class="date-range-picker__input"
@@ -198,7 +198,7 @@
             (ngModelChange)="startDate.set($event)">
         </div>
         <div class="date-range-picker__field">
-          <label class="date-range-picker__label">To</label>
+          <label class="date-range-picker__label">{{ 'transactionHistory.to' | translate }}</label>
           <input
             type="date"
             class="date-range-picker__input"
@@ -215,11 +215,11 @@
       <app-transaction-history-skeleton />
     } @else if (loadError()) {
       <app-error-state
-        title="Loading error"
-        message="Unable to retrieve transactions. Please try again later."
+        [title]="'transactionHistory.loadingError' | translate"
+        [message]="'transactionHistory.loadErrorMessage' | translate"
         (onRetry)="loadTransactions(selectedIban())" />
     } @else if (dayGroups().length === 0) {
-      <p class="tx-groups__status">No transactions found for the selected criteria.</p>
+      <p class="tx-groups__status">{{ 'transactionHistory.noTransactionsFound' | translate }}</p>
     } @else {
       @for (group of dayGroups(); track group.label) {
         <p class="tx-groups__label">{{ group.label }}</p>
@@ -251,26 +251,26 @@
       <table class="tx-table__table">
         <thead>
           <tr>
-            <th>Date</th>
-            <th>Transaction</th>
-            <th>Category</th>
-            <th>Status</th>
-            <th class="text-right">Amount</th>
+            <th>{{ 'transactionHistory.table.date' | translate }}</th>
+            <th>{{ 'transactionHistory.table.transaction' | translate }}</th>
+            <th>{{ 'transactionHistory.table.category' | translate }}</th>
+            <th>{{ 'transactionHistory.table.status' | translate }}</th>
+            <th class="text-right">{{ 'transactionHistory.table.amount' | translate }}</th>
           </tr>
         </thead>
         <tbody>
           @if (isLoading()) {
-            <tr><td colspan="5" class="tx-table__status">Loading transactions...</td></tr>
+            <tr><td colspan="5" class="tx-table__status">{{ 'transactionHistory.loadingTransactions' | translate }}</td></tr>
           } @else if (loadError()) {
             <tr><td colspan="5">
               <app-error-state
-                title="Loading error"
-                message="Unable to retrieve transactions."
+                [title]="'transactionHistory.loadingError' | translate"
+                [message]="'transactionHistory.loadErrorMessageShort' | translate"
                 [showRetry]="true"
                 (onRetry)="loadTransactions(selectedIban())" />
             </td></tr>
           } @else if (paginatedTransactions().length === 0) {
-            <tr><td colspan="5" class="tx-table__status">No transactions found for the selected criteria.</td></tr>
+            <tr><td colspan="5" class="tx-table__status">{{ 'transactionHistory.noTransactionsFound' | translate }}</td></tr>
           } @else {
             @for (tx of paginatedTransactions(); track tx.id) {
               <tr class="tx-table__row" (click)="goToDetail(tx.id)">
@@ -311,8 +311,11 @@
     @if (!isLoading() && filteredTransactions().length > 0) {
       <div class="tx-table__pagination">
         <p class="tx-table__pagination-info">
-          Showing {{ (currentPage() - 1) * pageSize + 1 }}-{{ (currentPage() - 1) * pageSize + paginatedTransactions().length }}
-          of {{ filteredTransactions().length }} transactions
+          {{ 'transactionHistory.showing' | translate: {
+            from: (currentPage() - 1) * pageSize + 1,
+            to: (currentPage() - 1) * pageSize + paginatedTransactions().length,
+            total: filteredTransactions().length
+          } }}
         </p>
 
         <div class="tx-table__pagination-controls">
@@ -346,18 +349,18 @@
   <section class="promo-grid">
     <a class="promo-card promo-card--statement" routerLink="/accounts/history">
       <div class="promo-card__body">
-        <h4 class="promo-card__title">Monthly Account Statement</h4>
-        <p class="promo-card__text">The financial summary for the current month is ready to view.</p>
-        <span class="promo-card__cta">Go to Report <span class="material-symbols-outlined">arrow_forward</span></span>
+        <h4 class="promo-card__title">{{ 'transactionHistory.promo.statementTitle' | translate }}</h4>
+        <p class="promo-card__text">{{ 'transactionHistory.promo.statementText' | translate }}</p>
+        <span class="promo-card__cta">{{ 'transactionHistory.promo.goToReport' | translate }} <span class="material-symbols-outlined">arrow_forward</span></span>
       </div>
       <span class="promo-card__icon material-symbols-outlined">description</span>
     </a>
 
     <a class="promo-card promo-card--security" routerLink="/profile">
       <div class="promo-card__body">
-        <h4 class="promo-card__title">Security Center</h4>
-        <p class="promo-card__text">Check connected devices and recent activity on your profile.</p>
-        <span class="promo-card__cta">Verify Account <span class="material-symbols-outlined">arrow_forward</span></span>
+        <h4 class="promo-card__title">{{ 'transactionHistory.promo.securityTitle' | translate }}</h4>
+        <p class="promo-card__text">{{ 'transactionHistory.promo.securityText' | translate }}</p>
+        <span class="promo-card__cta">{{ 'transactionHistory.promo.verifyAccount' | translate }} <span class="material-symbols-outlined">arrow_forward</span></span>
       </div>
       <span class="promo-card__icon material-symbols-outlined">shield</span>
     </a>

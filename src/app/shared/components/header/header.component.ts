@@ -2,27 +2,31 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
+import { TranslatePipe } from '@ngx-translate/core';
 import { LogoutButtonComponent } from '../logout-button/logout-button.component';
+import { LanguageSwitcherComponent } from '../language-switcher/language-switcher.component';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 
 interface Notification {
   id: number;
-  message: string;
-  time: string;
+  messageKey: string;
+  messageParams?: Record<string, string | number>;
+  timeKey: string;
+  timeParams?: Record<string, string | number>;
   isRead: boolean;
 }
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, LogoutButtonComponent],
+  imports: [CommonModule, LogoutButtonComponent, LanguageSwitcherComponent, TranslatePipe],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
 })
 export class Header {
   protected keycloakService = inject(KeycloakService);
 
-  title = signal<string>('Nexus Bank');
+  title = signal<string>('header.titles.default');
   showNotifications = signal<boolean>(false);
   isNotificationOpen = signal<boolean>(false);
   showBackBtn = signal<boolean>(false);
@@ -43,12 +47,27 @@ export class Header {
   });
 
   notifications = signal<Notification[]>([
-    { id: 1, message: 'Transfer received from Mario Rossi', time: '10 min ago', isRead: false },
-    { id: 2, message: 'Monthly limit reached at 80%', time: '2 hours ago', isRead: false },
+    {
+      id: 1,
+      messageKey: 'header.notifications.items.transferReceived',
+      messageParams: { name: 'Mario Rossi' },
+      timeKey: 'header.notifications.time.minutesAgo',
+      timeParams: { count: 10 },
+      isRead: false,
+    },
+    {
+      id: 2,
+      messageKey: 'header.notifications.items.limitReached',
+      messageParams: { percent: 80 },
+      timeKey: 'header.notifications.time.hoursAgo',
+      timeParams: { count: 2 },
+      isRead: false,
+    },
     {
       id: 3,
-      message: 'New sign-in from an unknown device',
-      time: '1 day ago',
+      messageKey: 'header.notifications.items.newSignIn',
+      timeKey: 'header.notifications.time.daysAgo',
+      timeParams: { count: 1 },
       isRead: true,
     },
   ]);
@@ -87,15 +106,15 @@ export class Header {
 
     // 4. Dynamic title update
     if (url.includes('/transfer')) {
-      this.title.set('Transfer');
+      this.title.set('header.titles.transfer');
     } else if (url.includes('/accounts/history')) {
-      this.title.set('Transactions');
+      this.title.set('header.titles.transactions');
     } else if (url.includes('/accounts')) {
-      this.title.set('Account details');
+      this.title.set('header.titles.accountDetails');
     } else if (isTransactionDetail) {
-      this.title.set('Transaction details');
+      this.title.set('header.titles.transactionDetails');
     } else {
-      this.title.set('Nexus Bank'); // Default title (e.g. Dashboard)
+      this.title.set('header.titles.default'); // Default title (e.g. Dashboard)
     }
   }
 }

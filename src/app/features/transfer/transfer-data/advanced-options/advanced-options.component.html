@@ -10,10 +10,10 @@
     <span class="material-symbols-outlined icon-spin">
       {{ showAdvanced() ? 'settings_suggest' : 'settings' }}
     </span>
-    <span>Advanced Options</span>
+    <span>{{ 'transfer.advancedOptions.toggle' | translate }}</span>
 
     @if (disabled()) {
-      <span class="giroconto-badge">Not available for internal transfers</span>
+      <span class="giroconto-badge">{{ 'transfer.advancedOptions.notAvailableInternal' | translate }}</span>
     }
   </button>
 
@@ -21,33 +21,33 @@
   @if (showAdvanced()) {
   <div class="advanced-card">
     <div class="form-field">
-      <label>Transfer Type</label>
+      <label>{{ 'transfer.advancedOptions.transferType' | translate }}</label>
       <div class="input-container">
         <select class="form-control">
-          <option>Ordinary Transfer (Standard)</option>
-          <option>Instant Transfer (+€0.50)</option>
+          <option>{{ 'transfer.advancedOptions.ordinaryTransfer' | translate }}</option>
+          <option>{{ 'transfer.advancedOptions.instantTransferFee' | translate }}</option>
         </select>
         <span class="material-symbols-outlined select-icon">expand_more</span>
       </div>
     </div>
 
     <div class="form-field">
-      <label>Execution Date</label>
+      <label>{{ 'transfer.advancedOptions.executionDate' | translate }}</label>
       <input type="date" class="form-control" value="2026-07-16">
     </div>
 
     <div class="form-row">
       <div class="form-field">
-        <label>BIC/SWIFT</label>
-        <input type="text" class="form-control uppercase" placeholder="Optional">
+        <label>{{ 'transfer.advancedOptions.bicSwift' | translate }}</label>
+        <input type="text" class="form-control uppercase" [placeholder]="'transfer.advancedOptions.optional' | translate">
       </div>
       <div class="form-field">
-        <label>Country</label>
+        <label>{{ 'transfer.advancedOptions.country' | translate }}</label>
         <div class="input-container">
           <select class="form-control">
-            <option>Italy</option>
-            <option>Germany</option>
-            <option>France</option>
+            <option>{{ 'transfer.advancedOptions.italy' | translate }}</option>
+            <option>{{ 'transfer.advancedOptions.germany' | translate }}</option>
+            <option>{{ 'transfer.advancedOptions.france' | translate }}</option>
           </select>
           <span class="material-symbols-outlined select-icon">expand_more</span>
         </div>
@@ -56,7 +56,7 @@
 
     <label class="checkbox-label mt-2">
       <input type="checkbox" class="custom-checkbox">
-      <span>Save to Address Book</span>
+      <span>{{ 'transfer.advancedOptions.saveToAddressBook' | translate }}</span>
     </label>
   </div>
   }

@@ -1,12 +1,12 @@
 <main class="contacts-main">
   <section class="contacts-header">
     <div>
-      <h1 class="contacts-header__title">Recipient Address Book</h1>
-      <p class="contacts-header__subtitle">Manage your contacts for fast, secure transfers.</p>
+      <h1 class="contacts-header__title">{{ 'customer.contacts.title' | translate }}</h1>
+      <p class="contacts-header__subtitle">{{ 'customer.contacts.subtitle' | translate }}</p>
     </div>
     <button class="btn-add" (click)="openForm()">
       <span class="material-symbols-outlined">add</span>
-      New Recipient
+      {{ 'customer.contacts.newRecipient' | translate }}
     </button>
   </section>
 
@@ -22,8 +22,8 @@
     <input
       class="search-input"
       type="text"
-      placeholder="Search by first name, last name, IBAN or email..."
-      aria-label="Search contacts"
+      [placeholder]="'customer.contacts.searchPlaceholder' | translate"
+      [attr.aria-label]="'customer.contacts.searchAriaLabel' | translate"
       [value]="searchTerm()"
       (input)="onSearchInput($any($event.target).value)" />
   </section>
@@ -32,13 +32,13 @@
     <div class="list-header">
       <h2 class="list-title">
         <span class="material-symbols-outlined list-title-icon">list_alt</span>
-        All Recipients
+        {{ 'customer.contacts.allRecipients' | translate }}
       </h2>
-      <span class="results-count">{{ filteredContacts().length }} of {{ totalCount() }}</span>
+      <span class="results-count">{{ 'customer.contacts.resultsCount' | translate: { filtered: filteredContacts().length, total: totalCount() } }}</span>
     </div>
 
     @if (isLoading()) {
-      <p class="empty-text">Loading...</p>
+      <p class="empty-text">{{ 'customer.contacts.loading' | translate }}</p>
     } @else {
       <div class="contact-list">
         @for (contact of filteredContacts(); track contact.id) {
@@ -55,9 +55,9 @@
         } @empty {
           <p class="empty-text">
             @if (searchTerm()) {
-              No contacts match your search.
+              {{ 'customer.contacts.noMatchSearch' | translate }}
             } @else {
-              No saved contacts. Tap "New Recipient" to create one.
+              {{ 'customer.contacts.noSavedContacts' | translate }}
             }
           </p>
         }
@@ -88,26 +88,26 @@
 
     @if (confirmDelete()) {
       <div class="confirm-delete">
-        <p class="confirm-delete__text">Delete this contact?</p>
+        <p class="confirm-delete__text">{{ 'customer.contacts.deleteThisContact' | translate }}</p>
         <div class="confirm-delete__actions">
           <button class="action-btn action-btn-danger" (click)="deleteContact()">
             <span class="material-symbols-outlined">delete</span>
-            Delete
+            {{ 'customer.contacts.delete' | translate }}
           </button>
-          <button class="action-btn action-btn-cancel" (click)="cancelDelete()">Cancel</button>
+          <button class="action-btn action-btn-cancel" (click)="cancelDelete()">{{ 'customer.contacts.cancel' | translate }}</button>
         </div>
       </div>
     } @else {
       <div class="contact-details">
         @if (contact.email) {
           <div class="detail-row">
-            <span class="detail-label">Email</span>
+            <span class="detail-label">{{ 'customer.contacts.email' | translate }}</span>
             <span class="detail-value">{{ contact.email }}</span>
           </div>
         }
         @if (contact.note) {
           <div class="detail-row">
-            <span class="detail-label">Note</span>
+            <span class="detail-label">{{ 'customer.contacts.note' | translate }}</span>
             <span class="detail-value">{{ contact.note }}</span>
           </div>
         }
@@ -116,9 +116,9 @@
       <div class="action-sheet-actions">
         <button class="action-btn action-btn-danger" (click)="promptDelete()">
           <span class="material-symbols-outlined">delete</span>
-          Delete contact
+          {{ 'customer.contacts.deleteContact' | translate }}
         </button>
-        <button class="action-btn action-btn-cancel" (click)="closeContact()">Close</button>
+        <button class="action-btn action-btn-cancel" (click)="closeContact()">{{ 'customer.contacts.close' | translate }}</button>
       </div>
     }
   </div>
@@ -129,7 +129,7 @@
   <div class="scrim" (click)="closeForm()"></div>
   <div class="action-sheet">
     <div class="action-sheet-handle"></div>
-    <h3 class="form-title">New contact</h3>
+    <h3 class="form-title">{{ 'customer.contacts.newContact' | translate }}</h3>
 
     @if (formError(); as error) {
       <div class="error-banner">
@@ -140,35 +140,35 @@
 
     <form class="contact-form" (submit)="$event.preventDefault(); saveContact()">
       <div class="form-field">
-        <label class="form-label" for="form-name">First Name *</label>
+        <label class="form-label" for="form-name">{{ 'customer.contacts.firstName' | translate }}</label>
         <input class="form-input" id="form-name" type="text" [value]="formName()" (input)="formName.set($any($event.target).value)" required />
       </div>
 
       <div class="form-field">
-        <label class="form-label" for="form-surname">Last Name *</label>
+        <label class="form-label" for="form-surname">{{ 'customer.contacts.lastName' | translate }}</label>
         <input class="form-input" id="form-surname" type="text" [value]="formSurname()" (input)="formSurname.set($any($event.target).value)" required />
       </div>
 
       <div class="form-field">
-        <label class="form-label" for="form-iban">IBAN *</label>
-        <input class="form-input form-input--mono" id="form-iban" type="text" placeholder="IT00 X000 0000 0000 0000 0000 000" [value]="formIban()" (input)="formIban.set($any($event.target).value)" required />
+        <label class="form-label" for="form-iban">{{ 'customer.contacts.iban' | translate }}</label>
+        <input class="form-input form-input--mono" id="form-iban" type="text" [placeholder]="'customer.contacts.ibanPlaceholder' | translate" [value]="formIban()" (input)="formIban.set($any($event.target).value)" required />
       </div>
 
       <div class="form-field">
-        <label class="form-label" for="form-email">Email</label>
+        <label class="form-label" for="form-email">{{ 'customer.contacts.email' | translate }}</label>
         <input class="form-input" id="form-email" type="email" [value]="formEmail()" (input)="formEmail.set($any($event.target).value)" />
       </div>
 
       <div class="form-field">
-        <label class="form-label" for="form-note">Note</label>
+        <label class="form-label" for="form-note">{{ 'customer.contacts.note' | translate }}</label>
         <textarea class="form-input form-input--textarea" id="form-note" rows="2" [value]="formNote()" (input)="formNote.set($any($event.target).value)"></textarea>
       </div>
 
       <div class="form-actions">
-        <button class="action-btn action-btn-cancel" type="button" (click)="closeForm()">Cancel</button>
+        <button class="action-btn action-btn-cancel" type="button" (click)="closeForm()">{{ 'customer.contacts.cancel' | translate }}</button>
         <button class="action-btn action-btn-primary" type="submit" [disabled]="isSaving()">
           <span class="material-symbols-outlined">{{ isSaving() ? 'hourglass_empty' : 'check' }}</span>
-          {{ isSaving() ? 'Saving...' : 'Save' }}
+          {{ (isSaving() ? 'customer.contacts.saving' : 'customer.contacts.save') | translate }}
         </button>
       </div>
     </form>

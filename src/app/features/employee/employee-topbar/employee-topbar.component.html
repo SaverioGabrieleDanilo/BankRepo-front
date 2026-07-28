@@ -3,6 +3,9 @@
     <app-employee-account-menu />
     <h1 class="header-title">Nexus Employee</h1>
   </div>
-  <ng-content></ng-content>
-  <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
+  <div class="header-right">
+    <ng-content></ng-content>
+    <app-language-switcher />
+    <div class="avatar avatar--initials">{{ operatorInitials() }}</div>
+  </div>
 </header>

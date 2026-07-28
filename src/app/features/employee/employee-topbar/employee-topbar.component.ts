@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { initialsOf } from '../employee.utils';
 import { EmployeeAccountMenu } from '../employee-account-menu/employee-account-menu.component';
+import { LanguageSwitcherComponent } from '../../../shared/components/language-switcher/language-switcher.component';
 
 @Component({
   selector: 'app-employee-topbar',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [EmployeeAccountMenu],
+  imports: [EmployeeAccountMenu, LanguageSwitcherComponent],
   templateUrl: './employee-topbar.component.html',
   styleUrls: ['./employee-topbar.component.scss'],
 })

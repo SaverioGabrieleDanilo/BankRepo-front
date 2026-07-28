@@ -1,5 +1,6 @@
 import { Component, input, computed } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 // Define the exact interface this visual component needs
 export interface Account {
@@ -13,7 +14,7 @@ export interface Account {
 @Component({
   selector: 'app-account-card',
   standalone: true,
-  imports: [CurrencyPipe], // We only use CurrencyPipe
+  imports: [CurrencyPipe, TranslatePipe],
   templateUrl: './account-card.component.html',
   styleUrls: ['./account-card.component.scss'],
 })

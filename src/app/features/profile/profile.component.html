@@ -2,15 +2,15 @@
 <header class="profile-header">
   <div class="profile-header__brand" (click)="onHome()">
     <span class="material-symbols-outlined">menu</span>
-    <h1 class="profile-header__title">Nexus Bank</h1>
+    <h1 class="profile-header__title">{{ 'common.appName' | translate }}</h1>
   </div>
   <div class="profile-header__actions">
     <nav class="profile-header__nav">
-      <a class="nav-link" href="/dashboard">Dashboard</a>
-      <a class="nav-link" href="/transfer">Transfer</a>
-      <a class="nav-link nav-link--active" href="/profile">Profile</a>
+      <a class="nav-link" href="/dashboard">{{ 'nav.dashboard' | translate }}</a>
+      <a class="nav-link" href="/transfer">{{ 'nav.transfer' | translate }}</a>
+      <a class="nav-link nav-link--active" href="/profile">{{ 'nav.profile' | translate }}</a>
     </nav>
-    <button class="profile-header__notif" aria-label="Notifiche">
+    <button class="profile-header__notif" [attr.aria-label]="'profile.notificationsAria' | translate">
       <span class="material-symbols-outlined">notifications</span>
     </button>
   </div>
@@ -18,9 +18,9 @@
 
 <main class="profile-main">
   @if (passwordChangeStatus() === 'success') {
-    <div class="password-status-banner password-status-banner--success">Password aggiornata con successo.</div>
+    <div class="password-status-banner password-status-banner--success">{{ 'profile.passwordUpdated' | translate }}</div>
   } @else if (passwordChangeStatus() === 'error') {
-    <div class="password-status-banner password-status-banner--error">Impossibile aggiornare la password. Riprova.</div>
+    <div class="password-status-banner password-status-banner--error">{{ 'profile.passwordUpdateError' | translate }}</div>
   }
   <div class="profile-grid">
     
@@ -29,7 +29,7 @@
       <div class="glass-card identity-card">
         <div class="identity-card__avatar-wrapper">
           <div class="identity-card__avatar"></div>
-          <div class="identity-card__status" title="Online"></div>
+          <div class="identity-card__status" [title]="'profile.online' | translate"></div>
         </div>
         <!-- CORRETTO: Inserito surname al posto di username duplicato -->
         <h2 class="identity-card__name">{{ user().name }} {{ user().surname }}</h2>
@@ -37,17 +37,17 @@
         <span class="identity-card__badge">{{ user().status }}</span>
         
         <div class="identity-card__meta">
-          <p class="identity-card__meta-label">Creato il</p>
+          <p class="identity-card__meta-label">{{ 'profile.createdOn' | translate }}</p>
           <p class="identity-card__meta-value">{{ user().joinedDate }}</p>
         </div>
       </div>
 
       <div class="glass-card actions-card">
         <button class="action-btn" (click)="editProfile()">
-          <span class="material-symbols-outlined">edit</span> Modifica Profilo
+          <span class="material-symbols-outlined">edit</span> {{ 'profile.editProfile' | translate }}
         </button>
         <button class="action-btn action-btn--secondary" (click)="viewDocuments()">
-          <span class="material-symbols-outlined">description</span> Documenti Identità
+          <span class="material-symbols-outlined">description</span> {{ 'profile.identityDocuments' | translate }}
         </button>
       </div>
     </div>
@@ -56,19 +56,19 @@
     <div class="profile-grid__col-right">
       <section class="glass-card info-section">
         <h3 class="section-title">
-          <span class="material-symbols-outlined">person_pin</span> Informazioni Anagrafiche
+          <span class="material-symbols-outlined">person_pin</span> {{ 'profile.personalInfo' | translate }}
         </h3>
         <div class="info-grid">
-          <div class="info-field"><label class="info-field__label">Nome</label><p class="info-field__value">{{ user().name }}</p></div>
-          <div class="info-field"><label class="info-field__label">Cognome</label><p class="info-field__value">{{ user().surname }}</p></div>
-          <div class="info-field info-field--fullwidth"><label class="info-field__label">Email</label><p class="info-field__value">{{ user().email }}</p></div>
-          <div class="info-field"><label class="info-field__label">Username</label><p class="info-field__value">{{ user().username }}</p></div>
+          <div class="info-field"><label class="info-field__label">{{ 'profile.firstName' | translate }}</label><p class="info-field__value">{{ user().name }}</p></div>
+          <div class="info-field"><label class="info-field__label">{{ 'profile.lastName' | translate }}</label><p class="info-field__value">{{ user().surname }}</p></div>
+          <div class="info-field info-field--fullwidth"><label class="info-field__label">{{ 'profile.email' | translate }}</label><p class="info-field__value">{{ user().email }}</p></div>
+          <div class="info-field"><label class="info-field__label">{{ 'profile.username' | translate }}</label><p class="info-field__value">{{ user().username }}</p></div>
         </div>
       </section>
 
       <section class="glass-card security-section">
         <h3 class="section-title">
-          <span class="material-symbols-outlined">shield</span> Sicurezza e Privacy
+          <span class="material-symbols-outlined">shield</span> {{ 'profile.securityPrivacy' | translate }}
         </h3>
         <div class="security-list">
           <div class="security-item" (click)="navigateToSecurity('password')">
@@ -76,8 +76,8 @@
               <span class="material-symbols-outlined">lock_reset</span>
             </div>
             <div class="security-item__text">
-              <h4 class="security-item__title">Cambio Password</h4>
-              <p class="security-item__description">Aggiorna credenziali</p>
+              <h4 class="security-item__title">{{ 'profile.changePassword' | translate }}</h4>
+              <p class="security-item__description">{{ 'profile.updateCredentials' | translate }}</p>
             </div>
             <span class="material-symbols-outlined security-item__arrow">chevron_right</span>
           </div>
@@ -87,8 +87,8 @@
               <span class="material-symbols-outlined">visibility_off</span>
             </div>
             <div class="security-item__text">
-              <h4 class="security-item__title">Impostazioni Privacy</h4>
-              <p class="security-item__description">Gestisci consensi dati</p>
+              <h4 class="security-item__title">{{ 'profile.privacySettings' | translate }}</h4>
+              <p class="security-item__description">{{ 'profile.manageConsents' | translate }}</p>
             </div>
             <span class="material-symbols-outlined security-item__arrow">chevron_right</span>
           </div>
@@ -96,7 +96,7 @@
         
         <div class="logout-wrapper">
           <button class="logout-btn" (click)="handleLogout()">
-            <span class="material-symbols-outlined">logout</span> Logout Sessione
+            <span class="material-symbols-outlined">logout</span> {{ 'profile.logoutSession' | translate }}
           </button>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
 import { TransferFormData } from '../../../core/transaction/models/transaction.model';
 import { ContactService } from '../../../core/contact/services/contact.service';
@@ -25,6 +26,7 @@ import { TransferSkeleton } from '../transfer-skeleton/transfer-skeleton.compone
     AmountInputComponent,
     AdvancedOptionsComponent,
     TransferSkeleton,
+    TranslatePipe,
   ],
   templateUrl: './transfer-data.component.html',
   styleUrls: ['./transfer-data.component.scss'],

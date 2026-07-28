@@ -1,11 +1,11 @@
 <app-admin-shell active="accounts">
 <div class="admin-page">
-  <app-admin-topbar title="Account Management" />
+  <app-admin-topbar [title]="'admin.accounts.pageTitle' | translate" />
 
   <main class="admin-content">
     <section class="admin-overview">
-      <h2 class="admin-overview__title">Account Management</h2>
-      <p class="admin-overview__subtitle">Close or reactivate customer accounts</p>
+      <h2 class="admin-overview__title">{{ 'admin.accounts.pageTitle' | translate }}</h2>
+      <p class="admin-overview__subtitle">{{ 'admin.accounts.subtitle' | translate }}</p>
     </section>
 
     <div class="admin-search">
@@ -13,7 +13,7 @@
         <span class="material-symbols-outlined">search</span>
         <input
           type="text"
-          placeholder="Search by name, username or IBAN..."
+          [placeholder]="'admin.accounts.searchPlaceholder' | translate"
           [value]="searchTerm()"
           (input)="onSearchInput($event)"
         />
@@ -25,26 +25,26 @@
     }
 
     @if (loading()) {
-      <p class="admin-hint">Loading accounts...</p>
+      <p class="admin-hint">{{ 'admin.accounts.loadingAccounts' | translate }}</p>
     } @else if (loadError()) {
       <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
     } @else {
       <section class="kpi-grid">
         <div class="kpi-card">
-          <p class="kpi-card__label">Active Accounts</p>
+          <p class="kpi-card__label">{{ 'admin.accounts.kpi.activeAccounts' | translate }}</p>
           <p class="kpi-card__value">{{ activeAccounts().length }}</p>
           @if (isSampleTruncated()) {
-            <p class="kpi-card__caveat">on a sample of {{ sampledCount() }} accounts</p>
+            <p class="kpi-card__caveat">{{ 'admin.accounts.kpi.sampleCaveat' | translate: { count: sampledCount() } }}</p>
           }
         </div>
         <div class="kpi-card">
-          <p class="kpi-card__label">Managed Assets</p>
+          <p class="kpi-card__label">{{ 'admin.accounts.kpi.managedAssets' | translate }}</p>
           <p class="kpi-card__value">{{ totalManagedAssets() | currency: 'EUR' }}</p>
         </div>
       </section>
 
       @if (manageableAccounts().length === 0) {
-        <p class="admin-hint">No accounts to manage.</p>
+        <p class="admin-hint">{{ 'admin.accounts.noAccountsToManage' | translate }}</p>
       } @else {
         <!-- Mobile: card list -->
         <section class="approvals-list mobile-only">
@@ -76,10 +76,10 @@
                 @if (account.status === 'ACTIVE') {
                   <div class="approval-card__money-row">
                     <button type="button" class="approval-card__deposit" [disabled]="isBusy(account.id)" (click)="openDeposit(account)">
-                      Deposit
+                      {{ 'admin.accounts.actions.deposit' | translate }}
                     </button>
                     <button type="button" class="approval-card__withdraw" [disabled]="isBusy(account.id)" (click)="openWithdraw(account)">
-                      Withdraw
+                      {{ 'admin.accounts.actions.withdraw' | translate }}
                     </button>
                   </div>
                   <button
@@ -88,7 +88,7 @@
                     [disabled]="isBusy(account.id)"
                     (click)="changeStatus(account, 'CLOSED')"
                   >
-                    Close account
+                    {{ 'admin.accounts.actions.closeAccount' | translate }}
                   </button>
                 } @else if (account.status === 'CLOSED' || account.status === 'REJECTED') {
                   <button
@@ -97,7 +97,7 @@
                     [disabled]="isBusy(account.id)"
                     (click)="changeStatus(account, 'ACTIVE')"
                   >
-                    Reactivate
+                    {{ 'admin.accounts.actions.reactivate' | translate }}
                   </button>
                 }
               </div>
@@ -108,7 +108,7 @@
             <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
               <span class="material-symbols-outlined">chevron_left</span>
             </button>
-            <span class="pagination__label">Page {{ currentPage() + 1 }} of {{ totalFilteredPages() }}</span>
+            <span class="pagination__label">{{ 'admin.accounts.pagination.page' | translate: { current: currentPage() + 1, total: totalFilteredPages() } }}</span>
             <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
               <span class="material-symbols-outlined">chevron_right</span>
             </button>
@@ -120,11 +120,11 @@
           <table>
             <thead>
               <tr>
-                <th>Account Holder</th>
-                <th>IBAN</th>
-                <th>Status</th>
-                <th>Balance</th>
-                <th class="admin-table__actions-col">Actions</th>
+                <th>{{ 'admin.accounts.table.accountHolder' | translate }}</th>
+                <th>{{ 'admin.accounts.table.iban' | translate }}</th>
+                <th>{{ 'admin.accounts.table.status' | translate }}</th>
+                <th>{{ 'admin.accounts.table.balance' | translate }}</th>
+                <th class="admin-table__actions-col">{{ 'admin.accounts.table.actions' | translate }}</th>
               </tr>
             </thead>
             <tbody>
@@ -148,10 +148,10 @@
                     <div class="admin-table__row-actions">
                       @if (account.status === 'ACTIVE') {
                         <button type="button" class="admin-table__deposit" [disabled]="isBusy(account.id)" (click)="openDeposit(account)">
-                          Deposit
+                          {{ 'admin.accounts.actions.deposit' | translate }}
                         </button>
                         <button type="button" class="admin-table__withdraw" [disabled]="isBusy(account.id)" (click)="openWithdraw(account)">
-                          Withdraw
+                          {{ 'admin.accounts.actions.withdraw' | translate }}
                         </button>
                         <button
                           type="button"
@@ -159,7 +159,7 @@
                           [disabled]="isBusy(account.id)"
                           (click)="changeStatus(account, 'CLOSED')"
                         >
-                          Close account
+                          {{ 'admin.accounts.actions.closeAccount' | translate }}
                         </button>
                       } @else if (account.status === 'CLOSED' || account.status === 'REJECTED') {
                         <button
@@ -168,7 +168,7 @@
                           [disabled]="isBusy(account.id)"
                           (click)="changeStatus(account, 'ACTIVE')"
                         >
-                          Reactivate
+                          {{ 'admin.accounts.actions.reactivate' | translate }}
                         </button>
                       }
                     </div>
@@ -180,7 +180,7 @@
 
           <div class="pagination pagination--desktop">
             <p class="pagination__label">
-              Results {{ showingRange().start }}–{{ showingRange().end }} of {{ filteredAccounts().length | number }}
+              {{ 'admin.accounts.pagination.results' | translate: { start: showingRange().start, end: showingRange().end, total: (filteredAccounts().length | number) } }}
             </p>
             <div class="pagination__controls">
               <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
@@ -220,13 +220,13 @@
     class="txn-modal-backdrop"
     role="dialog"
     aria-modal="true"
-    [attr.aria-label]="mode === 'deposit' ? 'Deposit funds' : 'Withdraw funds'"
+    [attr.aria-label]="(mode === 'deposit' ? 'admin.accounts.modal.depositFunds' : 'admin.accounts.modal.withdrawFunds') | translate"
     (click)="closeTxnModal()"
   >
     <div class="txn-modal" (click)="$event.stopPropagation()">
       <header class="txn-modal__header">
-        <h3>{{ mode === 'deposit' ? 'Deposit funds' : 'Withdraw funds' }}</h3>
-        <button type="button" (click)="closeTxnModal()" aria-label="Close">
+        <h3>{{ (mode === 'deposit' ? 'admin.accounts.modal.depositFunds' : 'admin.accounts.modal.withdrawFunds') | translate }}</h3>
+        <button type="button" (click)="closeTxnModal()" [attr.aria-label]="'admin.accounts.modal.close' | translate">
           <span class="material-symbols-outlined">close</span>
         </button>
       </header>
@@ -237,26 +237,26 @@
             <p class="txn-modal__iban">{{ txnAccount()?.ownerFullName }} — {{ maskIban(txnAccount()?.iban ?? '') }}</p>
 
             <div class="txn-modal__field">
-              <label for="txnDepositAmount">Amount (€)</label>
+              <label for="txnDepositAmount">{{ 'admin.accounts.modal.amount' | translate }}</label>
               <input #amountInput id="txnDepositAmount" type="text" inputmode="decimal" placeholder="0.00" required />
             </div>
 
             <div class="txn-modal__row">
               <div class="txn-modal__field">
-                <label for="txnDepositType">Deposit type</label>
+                <label for="txnDepositType">{{ 'admin.accounts.modal.depositType' | translate }}</label>
                 <select #depositTypeInput id="txnDepositType" required>
-                  <option value="CASH">Cash</option>
-                  <option value="CHECK">Check</option>
+                  <option value="CASH">{{ 'admin.accounts.modal.cash' | translate }}</option>
+                  <option value="CHECK">{{ 'admin.accounts.modal.check' | translate }}</option>
                 </select>
               </div>
               <div class="txn-modal__field">
-                <label for="txnItemsCount">Banknotes/checks</label>
+                <label for="txnItemsCount">{{ 'admin.accounts.modal.banknotesChecks' | translate }}</label>
                 <input #itemsCountInput id="txnItemsCount" type="number" min="1" step="1" value="1" required />
               </div>
             </div>
 
             <div class="txn-modal__field">
-              <label for="txnDepositDescription">Description (optional)</label>
+              <label for="txnDepositDescription">{{ 'admin.accounts.modal.descriptionOptional' | translate }}</label>
               <input #descriptionInput id="txnDepositDescription" type="text" />
             </div>
 
@@ -266,9 +266,9 @@
           </div>
 
           <footer class="txn-modal__footer">
-            <button type="button" class="txn-modal__cancel-btn" (click)="closeTxnModal()">Cancel</button>
+            <button type="button" class="txn-modal__cancel-btn" (click)="closeTxnModal()">{{ 'admin.accounts.modal.cancel' | translate }}</button>
             <button type="submit" class="txn-modal__submit-btn" [disabled]="txnSubmitting()">
-              {{ txnSubmitting() ? 'Processing...' : 'Confirm deposit' }}
+              {{ (txnSubmitting() ? 'admin.accounts.modal.processing' : 'admin.accounts.modal.confirmDeposit') | translate }}
             </button>
           </footer>
         </form>
@@ -278,12 +278,12 @@
             <p class="txn-modal__iban">{{ txnAccount()?.ownerFullName }} — {{ maskIban(txnAccount()?.iban ?? '') }}</p>
 
             <div class="txn-modal__field">
-              <label for="txnWithdrawAmount">Amount (€)</label>
+              <label for="txnWithdrawAmount">{{ 'admin.accounts.modal.amount' | translate }}</label>
               <input #amountInput id="txnWithdrawAmount" type="text" inputmode="decimal" placeholder="0.00" required />
             </div>
 
             <div class="txn-modal__field">
-              <label for="txnWithdrawDescription">Description (optional)</label>
+              <label for="txnWithdrawDescription">{{ 'admin.accounts.modal.descriptionOptional' | translate }}</label>
               <input #descriptionInput id="txnWithdrawDescription" type="text" />
             </div>
 
@@ -293,9 +293,9 @@
           </div>
 
           <footer class="txn-modal__footer">
-            <button type="button" class="txn-modal__cancel-btn" (click)="closeTxnModal()">Cancel</button>
+            <button type="button" class="txn-modal__cancel-btn" (click)="closeTxnModal()">{{ 'admin.accounts.modal.cancel' | translate }}</button>
             <button type="submit" class="txn-modal__submit-btn" [disabled]="txnSubmitting()">
-              {{ txnSubmitting() ? 'Processing...' : 'Confirm withdrawal' }}
+              {{ (txnSubmitting() ? 'admin.accounts.modal.processing' : 'admin.accounts.modal.confirmWithdrawal') | translate }}
             </button>
           </footer>
         </form>

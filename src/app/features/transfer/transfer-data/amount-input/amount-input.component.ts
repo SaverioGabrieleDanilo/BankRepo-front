@@ -1,10 +1,11 @@
 import { Component, model, computed, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-amount-input',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './amount-input.component.html',
   styleUrls: ['./amount-input.component.scss'],
 })

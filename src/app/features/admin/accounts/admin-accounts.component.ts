@@ -4,6 +4,7 @@ import { AccountAdminService } from '../../../core/bank-account/services/bank-ac
 import { BankAccountAdmin, DepositType } from '../../../core/bank-account/models/bank-account-admin.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 const SAMPLE_SIZE = 200;
 const ROWS_PER_PAGE = 10;
@@ -11,12 +12,13 @@ const ROWS_PER_PAGE = 10;
 @Component({
   selector: 'app-admin-accounts',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
+  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent, TranslatePipe],
   templateUrl: './admin-accounts.component.html',
   styleUrls: ['./admin-accounts.component.scss'],
 })
 export class AdminAccountsPage implements OnInit {
   private readonly accountService = inject(AccountAdminService);
+  private readonly translate = inject(TranslateService);
 
   loading = signal(true);
   loadError = signal<string | null>(null);
@@ -114,7 +116,7 @@ export class AdminAccountsPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Unable to load accounts. Please try again later.');
+        this.loadError.set(this.translate.instant('admin.accounts.errors.loadFailed'));
         this.loading.set(false);
       },
     });
@@ -132,14 +134,15 @@ export class AdminAccountsPage implements OnInit {
           return next;
         });
         this.showToast(
-          status === 'ACTIVE'
-            ? `Account for ${account.ownerFullName} reactivated.`
-            : `Account for ${account.ownerFullName} closed.`
+          this.translate.instant(
+            status === 'ACTIVE' ? 'admin.accounts.toast.reactivated' : 'admin.accounts.toast.closed',
+            { name: account.ownerFullName }
+          )
         );
         this.load();
       },
       error: () => {
-        this.actionError.set(`Unable to update the status of ${account.ownerFullName}'s account.`);
+        this.actionError.set(this.translate.instant('admin.accounts.errors.updateStatusFailed', { name: account.ownerFullName }));
         this.pendingIds.update((ids) => {
           const next = new Set(ids);
           next.delete(account.id);
@@ -178,13 +181,13 @@ export class AdminAccountsPage implements OnInit {
 
     const amount = parseFloat(amountInput?.replace(',', '.'));
     if (isNaN(amount) || amount < 0.01) {
-      this.txnError.set('Enter a valid amount.');
+      this.txnError.set(this.translate.instant('admin.accounts.errors.invalidAmount'));
       return;
     }
 
     const itemsCount = parseInt(itemsCountInput, 10);
     if (isNaN(itemsCount) || itemsCount < 1) {
-      this.txnError.set('Enter a valid number of banknotes/checks.');
+      this.txnError.set(this.translate.instant('admin.accounts.errors.invalidItemsCount'));
       return;
     }
 
@@ -201,13 +204,13 @@ export class AdminAccountsPage implements OnInit {
       .subscribe({
         next: () => {
           this.txnSubmitting.set(false);
-          this.showToast(`Deposit registered for ${account.ownerFullName}.`);
+          this.showToast(this.translate.instant('admin.accounts.toast.depositRegistered', { name: account.ownerFullName }));
           this.closeTxnModal();
           this.load();
         },
         error: (err) => {
           this.txnSubmitting.set(false);
-          this.txnError.set(err?.error?.message ?? 'Unable to complete the deposit. Please try again later.');
+          this.txnError.set(err?.error?.message ?? this.translate.instant('admin.accounts.errors.depositFailed'));
         },
       });
   }
@@ -219,7 +222,7 @@ export class AdminAccountsPage implements OnInit {
 
     const amount = parseFloat(amountInput?.replace(',', '.'));
     if (isNaN(amount) || amount < 0.01) {
-      this.txnError.set('Enter a valid amount.');
+      this.txnError.set(this.translate.instant('admin.accounts.errors.invalidAmount'));
       return;
     }
 
@@ -234,13 +237,13 @@ export class AdminAccountsPage implements OnInit {
       .subscribe({
         next: () => {
           this.txnSubmitting.set(false);
-          this.showToast(`Withdrawal registered for ${account.ownerFullName}.`);
+          this.showToast(this.translate.instant('admin.accounts.toast.withdrawalRegistered', { name: account.ownerFullName }));
           this.closeTxnModal();
           this.load();
         },
         error: (err) => {
           this.txnSubmitting.set(false);
-          this.txnError.set(err?.error?.message ?? 'Unable to complete the withdrawal. Please try again later.');
+          this.txnError.set(err?.error?.message ?? this.translate.instant('admin.accounts.errors.withdrawFailed'));
         },
       });
   }

@@ -1,7 +1,7 @@
 <main class="limits-main">
   <section class="limits-header">
-    <h1 class="limits-header__title">Limiti del Conto</h1>
-    <p class="limits-header__subtitle">Gestisci i massimali di spesa e prelievo del tuo conto</p>
+    <h1 class="limits-header__title">{{ 'customer.accountLimits.title' | translate }}</h1>
+    <p class="limits-header__subtitle">{{ 'customer.accountLimits.subtitle' | translate }}</p>
   </section>
 
   @if (errorMessage(); as error) {
@@ -12,13 +12,13 @@
   }
 
   @if (isLoadingAccounts()) {
-    <p class="empty-text">Caricamento conti...</p>
+    <p class="empty-text">{{ 'customer.accountLimits.loadingAccounts' | translate }}</p>
   } @else if (accounts().length === 0) {
-    <p class="empty-text">Nessun conto disponibile.</p>
+    <p class="empty-text">{{ 'customer.accountLimits.noAccountsAvailable' | translate }}</p>
   } @else {
     @if (accounts().length > 1) {
       <div class="form-field account-select-field">
-        <label class="form-label" for="account-select">Conto</label>
+        <label class="form-label" for="account-select">{{ 'customer.accountLimits.account' | translate }}</label>
         <select
           id="account-select"
           class="form-input"
@@ -37,15 +37,15 @@
     }
 
     @if (isLoadingLimits()) {
-      <p class="empty-text">Caricamento massimali...</p>
+      <p class="empty-text">{{ 'customer.accountLimits.loadingLimits' | translate }}</p>
     } @else {
       <section class="limits-card">
         <div class="limit-field">
           <div class="limit-field-header">
-            <span class="limit-label">Singola Transazione</span>
-            <span class="limit-hint">Max {{ bounds.singleTransactionLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
+            <span class="limit-label">{{ 'customer.accountLimits.singleTransaction' | translate }}</span>
+            <span class="limit-hint">{{ 'customer.accountLimits.max' | translate }} {{ bounds.singleTransactionLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
           </div>
-          <p class="limit-description">Tetto massimo per una singola operazione</p>
+          <p class="limit-description">{{ 'customer.accountLimits.singleTransactionDescription' | translate }}</p>
           <div class="input-wrapper">
             <span class="currency-symbol">&euro;</span>
             <input
@@ -60,11 +60,11 @@
 
         <div class="limit-field">
           <div class="limit-field-header">
-            <span class="limit-label">Limite Giornaliero</span>
-            <span class="limit-hint">Max {{ bounds.dailyWithdrawalLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
+            <span class="limit-label">{{ 'customer.accountLimits.dailyLimit' | translate }}</span>
+            <span class="limit-hint">{{ 'customer.accountLimits.max' | translate }} {{ bounds.dailyWithdrawalLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
           </div>
           <p class="limit-usage-text">
-            {{ dailyWithdrawalUsed() | currency:'EUR':'symbol':'1.0-0':'it-IT' }} utilizzati oggi ({{ dailyUsagePercent() }}%)
+            {{ 'customer.accountLimits.usedTodayText' | translate: { amount: (dailyWithdrawalUsed() | currency:'EUR':'symbol':'1.0-0':'it-IT'), percent: dailyUsagePercent() } }}
           </p>
           <div class="progress-bar-container">
             <div class="progress-bar-fill primary-fill" [style.width.%]="dailyUsagePercent()"></div>
@@ -83,11 +83,11 @@
 
         <div class="limit-field">
           <div class="limit-field-header">
-            <span class="limit-label">Limite Mensile</span>
-            <span class="limit-hint">Max {{ bounds.monthlyTransferLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
+            <span class="limit-label">{{ 'customer.accountLimits.monthlyLimit' | translate }}</span>
+            <span class="limit-hint">{{ 'customer.accountLimits.max' | translate }} {{ bounds.monthlyTransferLimit.max | currency:'EUR':'symbol':'1.0-0':'it-IT' }}</span>
           </div>
           <p class="limit-usage-text">
-            {{ monthlyTransferUsed() | currency:'EUR':'symbol':'1.0-0':'it-IT' }} utilizzati questo mese ({{ monthlyUsagePercent() }}%)
+            {{ 'customer.accountLimits.usedMonthText' | translate: { amount: (monthlyTransferUsed() | currency:'EUR':'symbol':'1.0-0':'it-IT'), percent: monthlyUsagePercent() } }}
           </p>
           <div class="progress-bar-container">
             <div class="progress-bar-fill secondary-fill" [style.width.%]="monthlyUsagePercent()"></div>
@@ -112,7 +112,7 @@
         }
 
         @if (limitsUpdatedAt()) {
-          <p class="limits-updated-text">Ultimo aggiornamento: {{ limitsUpdatedAt() | date:'dd/MM/yyyy HH:mm' }}</p>
+          <p class="limits-updated-text">{{ 'customer.accountLimits.lastUpdated' | translate: { date: (limitsUpdatedAt() | date:'dd/MM/yyyy HH:mm') } }}</p>
         }
 
         <div class="form-actions">
@@ -121,7 +121,7 @@
             type="button"
             [disabled]="!hasUnsavedChanges() || isSaving()"
             (click)="resetChanges()">
-            Annulla modifiche
+            {{ 'customer.accountLimits.discardChanges' | translate }}
           </button>
           <button
             class="action-btn action-btn-primary"
@@ -129,7 +129,7 @@
             [disabled]="isSaving() || !hasUnsavedChanges() || !!validationError()"
             (click)="saveChanges()">
             <span class="material-symbols-outlined">{{ isSaved() ? 'check_circle' : 'save' }}</span>
-            {{ isSaving() ? 'Salvataggio...' : isSaved() ? 'Massimali aggiornati' : 'Salva massimali' }}
+            {{ (isSaving() ? 'customer.accountLimits.saving' : isSaved() ? 'customer.accountLimits.limitsUpdated' : 'customer.accountLimits.saveLimits') | translate }}
           </button>
         </div>
       </section>

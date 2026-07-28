@@ -6,7 +6,7 @@ import { KeycloakService } from '../../../core/auth/keycloak.service';
   standalone: true,
   template: `
     <button type="button" class="logout-icon-btn" [class]="variant()" (click)="handleLogout()" aria-label="Logout" title="Logout">
-      <span class="material-symbols-outlined">logout</span>
+      <span class="material-symbols-outlined" aria-hidden="true">logout</span>
     </button>
   `,
   styles: [`

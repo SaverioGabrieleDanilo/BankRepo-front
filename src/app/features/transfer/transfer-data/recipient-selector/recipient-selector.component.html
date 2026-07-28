@@ -1,8 +1,8 @@
 <!-- Internal Transfer Toggle: Aligned with the Source Account bento structure -->
 <section class="giroconto-card">
   <div class="card-text">
-    <h2>Internal Transfer</h2>
-    <p>Internal account transfer</p>
+    <h2>{{ 'transfer.recipientSelector.internalTransfer' | translate }}</h2>
+    <p>{{ 'transfer.recipientSelector.internalTransferSubtitle' | translate }}</p>
   </div>
   <label class="toggle-switch">
     <input type="checkbox" [ngModel]="isInternal()" (ngModelChange)="onInternalTransferChange($event)" name="internalTransfer">
@@ -15,33 +15,33 @@
 
   <!-- Recipient Name Field -->
   <div class="form-field">
-    <label for="recipient_name">Recipient Name</label>
+    <label for="recipient_name">{{ 'transfer.recipientSelector.recipientName' | translate }}</label>
     <div class="input-wrapper">
       <input type="text" id="recipient_name" class="form-control" [ngModel]="recipientName()"
-        (ngModelChange)="recipientName.set($event)" name="recipientName" placeholder="Legal name or business" required
+        (ngModelChange)="recipientName.set($event)" name="recipientName" [placeholder]="'transfer.recipientSelector.recipientNamePlaceholder' | translate" required
         minlength="2" #nameCtrl="ngModel" [class.is-invalid]="nameCtrl.invalid && (nameCtrl.dirty || nameCtrl.touched)">
     </div>
 
     @if (nameCtrl.invalid && (nameCtrl.dirty || nameCtrl.touched)) {
-      <span class="error-text">Enter a valid name (min 2 characters).</span>
+      <span class="error-text">{{ 'transfer.recipientSelector.nameError' | translate }}</span>
     }
   </div>
 
   <!-- IBAN Field with an Integrated Action Button inside the field -->
   <div class="form-field">
     <label for="recipient_iban">
-      {{ isInternal() ? 'Destination Account / IBAN' : 'Recipient IBAN / Account Number' }}
+      {{ (isInternal() ? 'transfer.recipientSelector.destinationAccountIban' : 'transfer.recipientSelector.recipientIban') | translate }}
     </label>
-    
+
     <div class="input-wrapper action-input-wrapper">
       <input type="text" id="recipient_iban" class="form-control uppercase" [ngModel]="recipientIban()"
-        (ngModelChange)="recipientIban.set($event)" name="recipientIban" placeholder="IT00 X 0000 00000 000000000000"
+        (ngModelChange)="recipientIban.set($event)" name="recipientIban" [placeholder]="'transfer.recipientSelector.ibanPlaceholder' | translate"
          #ibanCtrl="ngModel"
         [class.is-invalid]="ibanCtrl.invalid && (ibanCtrl.dirty || ibanCtrl.touched)">
 
       <!-- Button inside the text field for a clean look -->
       <button type="button" class="field-action-btn" (click)="openAccountModal()"
-              [title]="isInternal() ? 'Select internal account' : 'Open contacts'">
+              [attr.title]="(isInternal() ? 'transfer.recipientSelector.selectInternalAccount' : 'transfer.recipientSelector.openContacts') | translate">
         <span class="material-symbols-outlined">
           {{ isInternal() ? 'account_balance_wallet' : 'contacts' }}
         </span>
@@ -49,7 +49,7 @@
     </div>
 
     @if (ibanCtrl.invalid && (ibanCtrl.dirty || ibanCtrl.touched)) {
-      <span class="error-text">Enter a valid IBAN format.</span>
+      <span class="error-text">{{ 'transfer.recipientSelector.ibanError' | translate }}</span>
     }
   </div>
 </div>
@@ -61,7 +61,7 @@
       <div class="sheet-handle"></div>
       
       <div class="modal-header">
-        <h3>{{ isInternal() ? 'Select Internal Account' : 'Select Contact' }}</h3>
+        <h3>{{ (isInternal() ? 'transfer.recipientSelector.selectInternalAccountTitle' : 'transfer.recipientSelector.selectContactTitle') | translate }}</h3>
         <button class="close-btn" (click)="closeAccountModal()">
           <span class="material-symbols-outlined">close</span>
         </button>
@@ -83,7 +83,7 @@
         } @empty {
           <div class="empty-state">
             <span class="material-symbols-outlined empty-icon">search_off</span>
-            <p>No data found.</p>
+            <p>{{ 'transfer.recipientSelector.noDataFound' | translate }}</p>
           </div>
         }
       </div>

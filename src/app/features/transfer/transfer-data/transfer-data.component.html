@@ -15,7 +15,7 @@
 
         <!-- Source Account: Selector consistent with the Bento Box style -->
         <div class="form-field">
-          <label>Source Account</label>
+          <label>{{ 'transfer.data.sourceAccount' | translate }}</label>
 
           <div class="custom-select-trigger" (click)="isSelectorOpen.set(true)">
             <div class="trigger-left">
@@ -25,7 +25,7 @@
                 <span class="account-name">{{ account()?.bankAccountType }}</span>
                 <span class="account-iban">{{ account()?.iban }}</span>
                 } @else {
-                <span class="placeholder-text">Select a source account...</span>
+                <span class="placeholder-text">{{ 'transfer.data.selectSourceAccount' | translate }}</span>
                 }
               </div>
             </div>
@@ -37,7 +37,7 @@
           <!-- Balance moved to align right below the card -->
           @if (account()) {
           <div class="account-balance-helper">
-            Available: <span class="highlight-text">€ {{ account()?.balance | number:'1.2-2' }}</span>
+            {{ 'transfer.data.available' | translate }}: <span class="highlight-text">€ {{ account()?.balance | number:'1.2-2' }}</span>
           </div>
           }
         </div>
@@ -53,9 +53,9 @@
 
         <!-- Reason (Causale) -->
         <div class="form-field">
-          <label for="reason">Reason (Causal)</label>
+          <label for="reason">{{ 'transfer.data.reasonLabel' | translate }}</label>
           <textarea id="reason" class="form-control textarea-control" [(ngModel)]="reason" name="reason"
-            placeholder="e.g. Invoice #2024-05 Rent" rows="2"></textarea>
+            [placeholder]="'transfer.data.reasonPlaceholder' | translate" rows="2"></textarea>
         </div>
 
         <!-- 3. Advanced Options Component -->
@@ -65,7 +65,7 @@
         <!-- Action -->
         <div class="actions-stack">
           <button type="button" class="btn btn-primary" (click)="proceedToSummary()" [disabled]="!isFormValid()">
-            Continue to Summary
+            {{ 'transfer.data.continueToSummary' | translate }}
           </button>
         </div>
 
@@ -74,8 +74,7 @@
 
       <!-- Disclaimer Footer -->
       <div class="transfer-disclaimer">
-        <p>Transactions are processed according to SEPA regulations. Processing times may vary between 1-3 business days
-          depending on the recipient bank.</p>
+        <p>{{ 'transfer.data.disclaimer' | translate }}</p>
         <div class="security-icons">
           <span class="material-symbols-outlined">lock_person</span>
           <span class="material-symbols-outlined">verified</span>
@@ -89,8 +88,8 @@
     <aside class="transfer-sidebar">
       <div class="sidebar-card">
         <div class="sidebar-card__header">
-          <h3 class="sidebar-card__title">Recent Recipients</h3>
-          <a class="sidebar-card__link" routerLink="/customer/contacts">Address Book</a>
+          <h3 class="sidebar-card__title">{{ 'transfer.data.recentRecipients' | translate }}</h3>
+          <a class="sidebar-card__link" routerLink="/customer/contacts">{{ 'transfer.data.addressBook' | translate }}</a>
         </div>
         <div class="recent-recipients-list">
           @for (contact of externalContacts(); track contact.iban) {
@@ -103,7 +102,7 @@
           </button>
           } @empty {
           <p class="recent-recipients-empty">
-            No saved recipients. <a routerLink="/customer/contacts">Add one</a>.
+            {{ 'transfer.data.noSavedRecipients' | translate }} <a routerLink="/customer/contacts">{{ 'transfer.data.addOne' | translate }}</a>.
           </p>
           }
         </div>
@@ -111,20 +110,20 @@
 
       <div class="sidebar-card sidebar-card--accent">
         <span class="material-symbols-outlined sidebar-card__icon">shield</span>
-        <h3 class="sidebar-card__title">Secure Transactions</h3>
-        <p>Every transfer is encrypted and verified through Nexus Secure ID multi-factor authentication.</p>
+        <h3 class="sidebar-card__title">{{ 'transfer.data.secureTransactions' | translate }}</h3>
+        <p>{{ 'transfer.data.secureTransactionsText' | translate }}</p>
       </div>
 
       <div class="sidebar-card">
-        <h3 class="sidebar-card__title">Helpful Tips</h3>
+        <h3 class="sidebar-card__title">{{ 'transfer.data.helpfulTips' | translate }}</h3>
         <ul class="tips-list">
           <li>
             <span class="material-symbols-outlined">info</span>
-            Transfers within Nexus Bank accounts are processed instantly.
+            {{ 'transfer.data.tipInstant' | translate }}
           </li>
           <li>
             <span class="material-symbols-outlined">schedule</span>
-            Cut-off time for same-day SEPA processing is 16:30 CET.
+            {{ 'transfer.data.tipCutoff' | translate }}
           </li>
         </ul>
       </div>
@@ -139,7 +138,7 @@
 <div class="bottom-sheet-backdrop" (click)="isSelectorOpen.set(false)">
   <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <h3 class="sheet-title">Select Account</h3>
+    <h3 class="sheet-title">{{ 'transfer.data.selectAccount' | translate }}</h3>
 
     <div class="sheet-list">
       @for (acc of accounts(); track acc.id) {
@@ -153,7 +152,7 @@
 
           <!-- Info badge if the account is locked because it's already chosen as the recipient -->
           @if (isAccountSelectedAsDestination(acc)) {
-          <span class="sheet-item-badge">Recipient selected</span>
+          <span class="sheet-item-badge">{{ 'transfer.data.recipientSelected' | translate }}</span>
           }
         </div>
 

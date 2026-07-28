@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { TransactionService } from '../../core/transaction/services/transaction.service';
 import { TransactionDetail } from '../../core/transaction/models/transaction.model';
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TransactionDetailsSkeleton } from './transaction-details-skeleton/transaction-details-skeleton.component';
 import { ErrorState } from '../../shared/components/error-state/error-state.component';
 import jsPDF from 'jspdf';
@@ -10,13 +11,14 @@ import autoTable from 'jspdf-autotable';
 
 @Component({
   selector: 'app-transaction-detail',
-  imports: [CurrencyPipe, DatePipe, TransactionDetailsSkeleton, ErrorState],
+  imports: [CurrencyPipe, DatePipe, TransactionDetailsSkeleton, ErrorState, TranslatePipe],
   templateUrl: './transaction-details.component.html',
   styleUrls: ['./transaction-details.component.scss']
 })
 export class TransactionDetailComponent implements OnInit {
   protected route = inject(ActivatedRoute);
   private transactionDetailsService = inject(TransactionService);
+  private translate = inject(TranslateService);
 
   // Signals per lo stato
   transaction = signal<TransactionDetail | null>(null);
@@ -30,7 +32,7 @@ export class TransactionDetailComponent implements OnInit {
       this.fetchTransactionDetails(id);
     } else {
       this.isLoading.set(false);
-      this.errorMessage.set('ID transazione non valido.');
+      this.errorMessage.set(this.translate.instant('transactionDetails.invalidId'));
     }
   }
 
@@ -43,7 +45,7 @@ export class TransactionDetailComponent implements OnInit {
       },
       error: (err) => {
         console.error('Errore nel recupero della transazione', err);
-        this.errorMessage.set('Impossibile caricare i dettagli della transazione.');
+        this.errorMessage.set(this.translate.instant('transactionDetails.loadError'));
         this.isLoading.set(false);
       }
     });
@@ -64,12 +66,13 @@ export class TransactionDetailComponent implements OnInit {
     if (!tx) return;
 
     const doc = new jsPDF();
+    const t = (key: string) => this.translate.instant('transactionDetails.receipt.' + key);
 
     doc.setFontSize(18);
-    doc.text('Payment Receipt', 14, 20);
+    doc.text(t('title'), 14, 20);
     doc.setFontSize(10);
     doc.setTextColor(120);
-    doc.text(`Transaction ID: ${tx.id}`, 14, 28);
+    doc.text(`${t('transactionId')}: ${tx.id}`, 14, 28);
 
     doc.setDrawColor(220);
     doc.line(14, 33, 196, 33);
@@ -88,11 +91,11 @@ export class TransactionDetailComponent implements OnInit {
       styles: { fontSize: 10, cellPadding: 2 },
       columnStyles: { 0: { fontStyle: 'bold', cellWidth: 45 } },
       body: [
-        ['Sender', `${tx.sender.firstName} ${tx.sender.lastName}`],
-        ['Sender IBAN', tx.sender.iban],
-        ['Recipient', `${tx.recipient.firstName} ${tx.recipient.lastName}`],
-        ['Recipient IBAN', tx.recipient.iban],
-        ['Reason', tx.cause || 'No reason specified'],
+        [t('sender'), `${tx.sender.firstName} ${tx.sender.lastName}`],
+        [t('senderIban'), tx.sender.iban],
+        [t('recipient'), `${tx.recipient.firstName} ${tx.recipient.lastName}`],
+        [t('recipientIban'), tx.recipient.iban],
+        [t('reason'), tx.cause || t('noReasonSpecified')],
       ],
     });
 

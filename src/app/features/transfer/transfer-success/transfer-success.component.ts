@@ -1,12 +1,13 @@
 import { Component, ElementRef, ViewChild, AfterViewInit, HostListener, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common'; // Includes DatePipe and DecimalPipe
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
 
 @Component({
   selector: 'app-transfer-success',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './transfer-success.component.html',
   styleUrls: ['./transfer-success.component.scss']
 })
@@ -14,6 +15,7 @@ export class TransferSuccessPage implements AfterViewInit {
   // --- INJECTIONS ---
   private router = inject(Router);
   private transactionService = inject(TransactionService);
+  private translate = inject(TranslateService);
 
   @ViewChild('confettiCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
   
@@ -33,9 +35,9 @@ export class TransferSuccessPage implements AfterViewInit {
       date: new Date(), // Current execution date
       reference: 'TRX-' + Math.random().toString(36).substring(2, 10).toUpperCase(),
       recipientName: data.recipientName,
-      recipientIban: data.recipientIban || 'Internal Account',
+      recipientIban: data.recipientIban || this.translate.instant('transfer.summary.internalAccount'),
       sourceAccount: data.sourceLabel,
-      type: data.isInternalTransfer ? 'Internal Transfer' : 'Instant Transfer',
+      type: this.translate.instant(data.isInternalTransfer ? 'transfer.types.internal' : 'transfer.types.instant'),
       reason: data.reason
     };
   });

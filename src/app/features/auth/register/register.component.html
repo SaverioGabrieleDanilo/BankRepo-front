@@ -5,18 +5,17 @@
 
         <div class="reg-visual__content">
             <div>
-                <h1 class="reg-visual__brand">Nexus Bank</h1>
-                <p class="reg-visual__tagline">Secure, borderless banking, built for the modern professional.</p>
+                <h1 class="reg-visual__brand">{{ 'common.appName' | translate }}</h1>
+                <p class="reg-visual__tagline">{{ 'auth.register.tagline' | translate }}</p>
             </div>
 
             <div>
                 <div class="reg-visual__security">
                     <span class="material-symbols-outlined">shield</span>
-                    <span>256-bit encryption</span>
+                    <span>{{ 'auth.register.encryption' | translate }}</span>
                 </div>
                 <p class="reg-visual__security-text">
-                    Your data is protected by the industry's most advanced security protocols: institutional-grade
-                    protection for your assets.
+                    {{ 'auth.register.securityText' | translate }}
                 </p>
             </div>
         </div>
@@ -25,7 +24,7 @@
     <!-- Right column: form (full screen on mobile) -->
     <div class="reg-panel">
         <header class="reg-header">
-            <h1 class="reg-header__title">Nexus Bank</h1>
+            <h1 class="reg-header__title">{{ 'common.appName' | translate }}</h1>
             <span class="material-symbols-outlined reg-header__close" (click)="onNavigateBack()">close</span>
         </header>
 
@@ -34,14 +33,14 @@
 
             <div class="reg-mobile-security">
                 <span class="material-symbols-outlined">shield</span>
-                256-bit encryption
+                {{ 'auth.register.encryption' | translate }}
             </div>
         </main>
 
         <footer class="reg-footer">
-            <a class="reg-footer__link" href="#">Privacy Policy</a>
+            <a class="reg-footer__link" href="#">{{ 'auth.register.privacyPolicy' | translate }}</a>
             <span class="reg-footer__dot">&bull;</span>
-            <a class="reg-footer__link" href="#">Terms of Service</a>
+            <a class="reg-footer__link" href="#">{{ 'auth.register.termsOfService' | translate }}</a>
         </footer>
     </div>
 </div>

@@ -1,0 +1,26 @@
+<div class="lang-switcher">
+  <button
+    class="lang-switcher__btn"
+    type="button"
+    [attr.aria-label]="'languages.selectLabel' | translate"
+    (click)="toggle()"
+  >
+    <span class="material-symbols-outlined">language</span>
+    <span class="lang-switcher__code">{{ currentLang.toUpperCase() }}</span>
+  </button>
+
+  @if (isOpen()) {
+    <div class="lang-switcher__menu">
+      @for (lang of supportedLangs; track lang) {
+        <button
+          type="button"
+          class="lang-switcher__option"
+          [class.lang-switcher__option--active]="lang === currentLang"
+          (click)="select(lang)"
+        >
+          {{ 'languages.' + lang | translate }}
+        </button>
+      }
+    </div>
+  }
+</div>

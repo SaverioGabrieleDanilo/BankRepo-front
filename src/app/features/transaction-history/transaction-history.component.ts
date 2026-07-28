@@ -2,6 +2,7 @@ import { Component, OnInit, signal, computed, effect, inject } from '@angular/co
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
@@ -26,16 +27,12 @@ interface TransactionStatus {
 }
 
 const PAGE_SIZE = 5;
-const MONTH_NAMES_IT = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
-];
 const ICON_PALETTE = ['icon-blue', 'icon-teal', 'icon-purple', 'icon-orange'];
 
 @Component({
   selector: 'app-transaction-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, CurrencyPipe, RouterLink, TransactionHistorySkeleton, ErrorState],
+  imports: [CommonModule, FormsModule, CurrencyPipe, RouterLink, TransactionHistorySkeleton, ErrorState, TranslatePipe],
   templateUrl: './transaction-history.component.html',
   styleUrls: ['./transaction-history.component.scss']
 })
@@ -43,6 +40,7 @@ export class TransactionHistoryComponent implements OnInit {
   private bankAccountService = inject(BankAccountService);
   private transactionService = inject(TransactionService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   // Reactive State
   accounts = signal<BankAccount[]>([]);
@@ -269,21 +267,22 @@ export class TransactionHistoryComponent implements OnInit {
     const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
 
-    if (dCompare.getTime() === today.getTime()) return 'Today';
-    if (dCompare.getTime() === yesterday.getTime()) return 'Yesterday';
-    return `${d.getDate()} ${MONTH_NAMES_IT[d.getMonth()]}`;
+    if (dCompare.getTime() === today.getTime()) return this.translate.instant('transactionHistory.today');
+    if (dCompare.getTime() === yesterday.getTime()) return this.translate.instant('transactionHistory.yesterday');
+    const months = this.translate.instant('transactionHistory.months') as string[];
+    return `${d.getDate()} ${months[d.getMonth()]}`;
   }
 
   // Readable transaction status, derived from the actual field returned by the backend
   statusInfo(tx: Transaction): TransactionStatus {
     const raw = (tx.status || '').toUpperCase();
     if (raw.includes('PEND') || raw.includes('PROCESS')) {
-      return { label: 'Processing', cls: 'pending' };
+      return { label: this.translate.instant('transactionHistory.status.processing'), cls: 'pending' };
     }
     if (raw.includes('FAIL') || raw.includes('REJECT') || raw.includes('ERROR')) {
-      return { label: 'Failed', cls: 'failed' };
+      return { label: this.translate.instant('transactionHistory.status.failed'), cls: 'failed' };
     }
-    return { label: 'Completed', cls: 'completed' };
+    return { label: this.translate.instant('transactionHistory.status.completed'), cls: 'completed' };
   }
 
   // Icon avatar color, deterministic based on the transaction title
@@ -308,7 +307,13 @@ export class TransactionHistoryComponent implements OnInit {
   // Exports the currently filtered transactions in CSV format
   exportCsv(): void {
     const rows = this.filteredTransactions();
-    const header = ['Date', 'Description', 'Category', 'Status', 'Amount'];
+    const header = [
+      this.translate.instant('transactionHistory.export.date'),
+      this.translate.instant('transactionHistory.export.description'),
+      this.translate.instant('transactionHistory.export.category'),
+      this.translate.instant('transactionHistory.export.status'),
+      this.translate.instant('transactionHistory.export.amount'),
+    ];
     const lines = [header.join(';')];
 
     for (const tx of rows) {
@@ -331,15 +336,21 @@ export class TransactionHistoryComponent implements OnInit {
     const account = this.selectedAccount();
 
     doc.setFontSize(16);
-    doc.text('Transaction History', 14, 18);
+    doc.text(this.translate.instant('transactionHistory.title'), 14, 18);
     doc.setFontSize(10);
     doc.setTextColor(120);
-    doc.text(`Account: ${account?.bankAccountType ?? ''} — ${this.selectedIban()}`, 14, 25);
-    doc.text(`Generated on ${new Date().toLocaleDateString('en-GB')}`, 14, 30);
+    doc.text(`${this.translate.instant('transactionHistory.pdf.account')} ${account?.bankAccountType ?? ''} — ${this.selectedIban()}`, 14, 25);
+    doc.text(`${this.translate.instant('transactionHistory.pdf.generatedOn')} ${new Date().toLocaleDateString('en-GB')}`, 14, 30);
 
     autoTable(doc, {
       startY: 36,
-      head: [['Date', 'Description', 'Category', 'Status', 'Amount']],
+      head: [[
+        this.translate.instant('transactionHistory.export.date'),
+        this.translate.instant('transactionHistory.export.description'),
+        this.translate.instant('transactionHistory.export.category'),
+        this.translate.instant('transactionHistory.export.status'),
+        this.translate.instant('transactionHistory.export.amount'),
+      ]],
       body: rows.map((tx) => [
         tx.date,
         tx.title,

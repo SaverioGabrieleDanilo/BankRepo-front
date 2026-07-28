@@ -5,7 +5,7 @@
      routerLinkActive="nav-item--active" 
      [routerLinkActiveOptions]="{exact: true}">
     <span class="material-symbols-outlined">dashboard</span>
-    <span class="nav-item__label">Dashboard</span>
+    <span class="nav-item__label">{{ 'nav.dashboard' | translate }}</span>
   </a>
 
   <!-- Transfer -->
@@ -13,7 +13,7 @@
      routerLink="/transfer" 
      routerLinkActive="nav-item--active">
     <span class="material-symbols-outlined">payments</span>
-    <span class="nav-item__label">Transfer</span>
+    <span class="nav-item__label">{{ 'nav.transfer' | translate }}</span>
   </a>
 
   <!-- Accounts -->
@@ -21,7 +21,7 @@
      routerLink="/accounts" 
      routerLinkActive="nav-item--active">
     <span class="material-symbols-outlined">account_balance_wallet</span>
-    <span class="nav-item__label">Accounts</span>
+    <span class="nav-item__label">{{ 'nav.accounts' | translate }}</span>
   </a>
 
   <!-- Rubrica -->
@@ -29,7 +29,7 @@
      routerLink="/customer/contacts"
      routerLinkActive="nav-item--active">
     <span class="material-symbols-outlined">contacts</span>
-    <span class="nav-item__label">Rubrica</span>
+    <span class="nav-item__label">{{ 'nav.contacts' | translate }}</span>
   </a>
 
   <!-- Profile -->
@@ -37,6 +37,6 @@
      routerLink="/profile" 
      routerLinkActive="nav-item--active">
     <span class="material-symbols-outlined">person</span>
-    <span class="nav-item__label">Profile</span>
+    <span class="nav-item__label">{{ 'nav.profile' | translate }}</span>
   </a>
 </nav>

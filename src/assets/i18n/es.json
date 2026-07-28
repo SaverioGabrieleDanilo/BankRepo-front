@@ -1,0 +1,577 @@
+{
+  "common": {
+    "appName": "Nexus Bank"
+  },
+  "auth": {
+    "login": {
+      "redirecting": "Redirigiendo a la pagina de inicio de sesion segura…"
+    },
+    "register": {
+      "tagline": "Banca segura y sin fronteras, disenada para el profesional moderno.",
+      "encryption": "Cifrado de 256 bits",
+      "securityText": "Tus datos estan protegidos por los protocolos de seguridad mas avanzados del sector: proteccion de nivel institucional para tu patrimonio.",
+      "privacyPolicy": "Politica de privacidad",
+      "termsOfService": "Terminos de servicio",
+      "form": {
+        "stepLabel": "Paso {{step}} de 3",
+        "step1": {
+          "title": "Datos personales",
+          "subtitle": "Empecemos con tu identidad. Esta informacion debe coincidir con tu documento oficial."
+        },
+        "firstName": "Nombre",
+        "firstNamePlaceholder": "ej. Mario",
+        "lastName": "Apellido",
+        "lastNamePlaceholder": "ej. Rossi",
+        "dateOfBirth": "Fecha de nacimiento",
+        "taxId": "NIF (Codice Fiscale)",
+        "taxIdHelper": "Introduce tu codigo alfanumerico unico de 16 caracteres.",
+        "continue": "Continuar",
+        "step2": {
+          "title": "Acceso seguro",
+          "subtitle": "Crea tus credenciales unicas para acceder a los servicios de Nexus Bank."
+        },
+        "username": "Nombre de usuario",
+        "usernamePlaceholder": "Nombre de usuario unico",
+        "email": "Correo electronico",
+        "emailHelper": "Te enviaremos aqui tu codigo de verificacion.",
+        "setPassword": "Establecer contrasena",
+        "back": "Atras",
+        "step3": {
+          "title": "Seguridad final",
+          "subtitle": "Protege tu cuenta con una contrasena fuerte y compleja."
+        },
+        "password": "Contrasena",
+        "requirements": {
+          "minLength": "8+ caracteres",
+          "digit": "Un numero",
+          "lowercase": "Una letra minuscula",
+          "uppercase": "Una letra mayuscula",
+          "special": "Un caracter especial"
+        },
+        "legalPrefix": "Acepto los",
+        "termsLink": "Terminos y condiciones",
+        "legalSuffix": "y la politica de privacidad de las operaciones de Nexus Bank.",
+        "submitting": "Enviando...",
+        "complete": "Completar registro",
+        "error": "El registro fallo. Revisa los datos introducidos e intentalo de nuevo."
+      }
+    }
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "transfer": "Transferencia",
+    "accounts": "Cuentas",
+    "contacts": "Contactos",
+    "profile": "Perfil"
+  },
+  "dashboard": {
+    "welcome": "Hola, {{name}}",
+    "subtitle": "Tu resumen financiero esta listo.",
+    "errorTitle": "No se pudo cargar el panel",
+    "errorMessage": "No pudimos recuperar tus datos financieros. Comprueba tu conexion e intentalo de nuevo.",
+    "totalNetWorth": "Patrimonio neto total",
+    "incomeThisMonth": "Ingresos de este mes",
+    "expensesThisMonth": "Gastos de este mes",
+    "yourAccounts": "Tus cuentas",
+    "manage": "Gestionar",
+    "noCheckingAccount": "No hay cuenta corriente asociada a este perfil.",
+    "portfolioPerformance": "Rendimiento de la cartera",
+    "recentTransactions": "Transacciones recientes",
+    "view": "Ver",
+    "updatingTransactions": "Actualizando transacciones...",
+    "unableToLoadTransactions": "No se pudieron cargar las transacciones.",
+    "retry": "Reintentar",
+    "noRecentTransactions": "No hay transacciones recientes.",
+    "downloadStatements": "Descargar extractos",
+    "quickSend": "Envio rapido",
+    "add": "Anadir",
+    "sendMoney": "Enviar dinero"
+  },
+  "accountCard": {
+    "contableBalance": "Saldo contable",
+    "availableBalance": "Saldo disponible"
+  },
+  "activityItem": {
+    "defaultTitle": "Transaccion"
+  },
+  "accountDetails": {
+    "noActiveAccount": "Sin cuenta activa",
+    "requestFirstAccount": "Solicita la apertura de tu primera cuenta corriente",
+    "requestAccountOpening": "Solicitar apertura de cuenta",
+    "availableBalance": "Saldo disponible",
+    "accountingBalance": "Saldo contable",
+    "accruedInterest": "Intereses devengados",
+    "last10Transactions": "Ultimas 10 transacciones",
+    "viewAll": "Ver todas",
+    "filters": {
+      "all": "Todas",
+      "income": "Ingresos",
+      "expenses": "Gastos",
+      "investments": "Inversiones"
+    },
+    "noTransactionsFound": "No se encontraron transacciones.",
+    "accountLimits": "Limites de la cuenta",
+    "loadingLimits": "Cargando limites...",
+    "singleTransaction": "Transaccion individual",
+    "dailyLimit": "Limite diario",
+    "monthlyLimit": "Limite mensual",
+    "editLimits": "Editar limites",
+    "unableToLoadLimits": "No se pudieron cargar los limites.",
+    "retry": "Reintentar",
+    "accountStatement": "Extracto de cuenta",
+    "manage": "Gestionar",
+    "newAccount": "Nueva cuenta",
+    "deposit": "Deposito",
+    "secureBanner": "Proteccion Nexus Secure activa 24/7",
+    "selectAccount": "Seleccionar cuenta",
+    "newCheckingAccount": "Nueva cuenta corriente",
+    "initialBalanceOptional": "Saldo inicial (opcional)",
+    "cancel": "Cancelar",
+    "requestInProgress": "Solicitud en curso...",
+    "confirm": "Confirmar",
+    "depositFunds": "Depositar fondos",
+    "pendingApprovalMessage": "Esta cuenta esta pendiente de aprobacion. Podras depositar una vez aprobada.",
+    "amount": "Importe",
+    "depositType": "Tipo de deposito",
+    "cash": "Efectivo",
+    "check": "Cheque",
+    "numberOfItems": "Numero de billetes/cheques",
+    "descriptionOptional": "Descripcion (opcional)",
+    "descriptionPlaceholder": "ej. Salario",
+    "depositing": "Depositando...",
+    "manageAccount": "Gestionar cuenta",
+    "transferBalanceTo": "Transferir saldo restante a",
+    "selectAnAccount": "Selecciona una cuenta",
+    "noOtherActiveAccounts": "No hay otras cuentas activas disponibles",
+    "fullBalanceTransferHint": "El saldo total ({{amount}}) se transferira aqui antes de cerrar la cuenta.",
+    "manageLimits": "Gestionar limites",
+    "processing": "Procesando...",
+    "transferAndClose": "Transferir y cerrar",
+    "closeAccount": "Cerrar cuenta",
+    "errors": {
+      "invalidInitialBalance": "Introduce un saldo inicial valido.",
+      "openAccountFailed": "No se pudo completar la solicitud. Intentalo mas tarde.",
+      "notActiveDeposit": "Esta cuenta aun no esta activa. Podras depositar una vez aprobada.",
+      "invalidAmount": "Introduce un importe valido.",
+      "invalidItemsCount": "Introduce un numero valido de billetes/cheques.",
+      "depositFailed": "No se pudo completar el deposito. Intentalo mas tarde.",
+      "selectTargetAccount": "Selecciona una cuenta a la que transferir el saldo restante.",
+      "transferFailed": "No se pudo transferir el saldo restante. Intentalo mas tarde.",
+      "partialCloseFailure": "Saldo transferido, pero el cierre de la cuenta fallo: {{message}}",
+      "tryAgain": "intentalo de nuevo."
+    },
+    "statement": {
+      "title": "Extracto de cuenta",
+      "generatedOn": "Generado el",
+      "accountHolder": "Titular",
+      "accountType": "Tipo de cuenta",
+      "iban": "IBAN",
+      "status": "Estado",
+      "currentBalance": "Saldo actual",
+      "date": "Fecha",
+      "description": "Descripcion",
+      "category": "Categoria",
+      "amount": "Importe",
+      "completed": "Completada"
+    }
+  },
+  "languages": {
+    "en": "Ingles",
+    "it": "Italiano",
+    "es": "Espanol",
+    "selectLabel": "Idioma"
+  },
+  "header": {
+    "searchPlaceholder": "Buscar cuentas o transacciones...",
+    "titles": {
+      "default": "Nexus Bank",
+      "transfer": "Transferencia",
+      "transactions": "Transacciones",
+      "accountDetails": "Detalles de la cuenta",
+      "transactionDetails": "Detalles de la transaccion"
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "empty": "Sin notificaciones",
+      "items": {
+        "transferReceived": "Transferencia recibida de {{name}}",
+        "limitReached": "Limite mensual alcanzado al {{percent}}%",
+        "newSignIn": "Nuevo inicio de sesion desde un dispositivo desconocido"
+      },
+      "time": {
+        "minutesAgo": "hace {{count}} min",
+        "hoursAgo": "hace {{count}} horas",
+        "daysAgo": "hace {{count}} dia"
+      }
+    }
+  },
+  "transactionHistory": {
+    "title": "Historial de Transacciones",
+    "subtitle": "Gestiona y supervisa la actividad de tus cuentas",
+    "searchPlaceholder": "Buscar por concepto o tipo...",
+    "selectAnAccount": "Selecciona una cuenta",
+    "noAccountsAvailable": "No hay cuentas disponibles",
+    "updatedRealTime": "Actualizado en tiempo real",
+    "totalIncome": "Ingresos Totales",
+    "totalExpenses": "Gastos Totales",
+    "pending": "Pendiente",
+    "transactionsCount": "{{count}} Transacciones",
+    "total": "Total {{amount}}",
+    "income": "Ingresos",
+    "expenses": "Gastos",
+    "transactionType": "Tipo de Transaccion",
+    "all": "Todas",
+    "period": "Periodo",
+    "allTransactions": "Todas las transacciones",
+    "last30Days": "Ultimos 30 dias",
+    "currentMonth": "Mes actual",
+    "custom": "Personalizado",
+    "exportCsvAria": "Exportar transacciones a CSV",
+    "exportCsvTitle": "Exportar CSV",
+    "exportPdfAria": "Descargar transacciones como PDF",
+    "exportPdfTitle": "Descargar PDF",
+    "from": "Desde",
+    "to": "Hasta",
+    "loadingError": "Error de carga",
+    "loadErrorMessage": "No se pudieron recuperar las transacciones. Intentalo mas tarde.",
+    "loadErrorMessageShort": "No se pudieron recuperar las transacciones.",
+    "noTransactionsFound": "No se encontraron transacciones para los criterios seleccionados.",
+    "loadingTransactions": "Cargando transacciones...",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "months": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+    "status": {
+      "processing": "Procesando",
+      "failed": "Fallida",
+      "completed": "Completada"
+    },
+    "table": {
+      "date": "Fecha",
+      "transaction": "Transaccion",
+      "category": "Categoria",
+      "status": "Estado",
+      "amount": "Importe"
+    },
+    "export": {
+      "date": "Fecha",
+      "description": "Descripcion",
+      "category": "Categoria",
+      "status": "Estado",
+      "amount": "Importe"
+    },
+    "pdf": {
+      "account": "Cuenta:",
+      "generatedOn": "Generado el"
+    },
+    "showing": "Mostrando {{from}}-{{to}} de {{total}} transacciones",
+    "promo": {
+      "statementTitle": "Extracto de cuenta mensual",
+      "statementText": "El resumen financiero del mes actual esta listo para ver.",
+      "goToReport": "Ir al informe",
+      "securityTitle": "Centro de seguridad",
+      "securityText": "Consulta los dispositivos conectados y la actividad reciente de tu perfil.",
+      "verifyAccount": "Verificar cuenta"
+    }
+  },
+  "transactionDetails": {
+    "notFound": "Transaccion no encontrada",
+    "executed": "Ejecutada",
+    "recipient": "Beneficiario (Quien recibe)",
+    "sender": "Ordenante (Quien paga)",
+    "fullName": "Nombre y Apellido",
+    "iban": "IBAN",
+    "reference": "Concepto",
+    "noReasonSpecified": "Sin concepto especificado",
+    "transactionCode": "Codigo de Transaccion",
+    "copyId": "Copiar ID",
+    "downloadReceipt": "Descargar Recibo PDF",
+    "invalidId": "ID de transaccion no valido.",
+    "loadError": "No se pudieron cargar los detalles de la transaccion.",
+    "receipt": {
+      "title": "Recibo de Pago",
+      "transactionId": "ID de Transaccion",
+      "sender": "Ordenante",
+      "senderIban": "IBAN del Ordenante",
+      "recipient": "Beneficiario",
+      "recipientIban": "IBAN del Beneficiario",
+      "reason": "Concepto",
+      "noReasonSpecified": "Sin concepto especificado"
+    }
+  },
+  "transfer": {
+    "types": {
+      "internal": "Transferencia Interna",
+      "instant": "Transferencia Instantanea"
+    },
+    "data": {
+      "sourceAccount": "Cuenta de Origen",
+      "selectSourceAccount": "Selecciona una cuenta de origen...",
+      "available": "Disponible",
+      "reasonLabel": "Concepto",
+      "reasonPlaceholder": "ej. Factura #2024-05 Alquiler",
+      "continueToSummary": "Continuar al Resumen",
+      "disclaimer": "Las transacciones se procesan segun la normativa SEPA. Los tiempos de procesamiento pueden variar entre 1 y 3 dias habiles segun el banco del destinatario.",
+      "recentRecipients": "Beneficiarios Recientes",
+      "addressBook": "Libreta de Contactos",
+      "noSavedRecipients": "No hay beneficiarios guardados.",
+      "addOne": "Agregar uno",
+      "secureTransactions": "Transacciones Seguras",
+      "secureTransactionsText": "Cada transferencia esta cifrada y verificada mediante la autenticacion multifactor Nexus Secure ID.",
+      "helpfulTips": "Consejos Utiles",
+      "tipInstant": "Las transferencias entre cuentas Nexus Bank se procesan instantaneamente.",
+      "tipCutoff": "El horario limite para el procesamiento SEPA en el mismo dia es las 16:30 CET.",
+      "selectAccount": "Seleccionar Cuenta",
+      "recipientSelected": "Beneficiario seleccionado"
+    },
+    "amountInput": {
+      "label": "Importe",
+      "limitExceeded": "Limite Superado: El limite por transaccion individual es de € 5.000,00."
+    },
+    "advancedOptions": {
+      "toggle": "Opciones Avanzadas",
+      "notAvailableInternal": "No disponible para transferencias internas",
+      "transferType": "Tipo de Transferencia",
+      "ordinaryTransfer": "Transferencia Ordinaria (Estandar)",
+      "instantTransferFee": "Transferencia Instantanea (+€0,50)",
+      "executionDate": "Fecha de Ejecucion",
+      "bicSwift": "BIC/SWIFT",
+      "optional": "Opcional",
+      "country": "Pais",
+      "italy": "Italia",
+      "germany": "Alemania",
+      "france": "Francia",
+      "saveToAddressBook": "Guardar en Contactos"
+    },
+    "recipientSelector": {
+      "internalTransfer": "Transferencia Interna",
+      "internalTransferSubtitle": "Transferencia entre cuentas propias",
+      "recipientName": "Nombre del Beneficiario",
+      "recipientNamePlaceholder": "Nombre legal o razon social",
+      "nameError": "Introduce un nombre valido (min 2 caracteres).",
+      "destinationAccountIban": "Cuenta de Destino / IBAN",
+      "recipientIban": "IBAN del Beneficiario / Numero de Cuenta",
+      "ibanPlaceholder": "IT00 X 0000 00000 000000000000",
+      "selectInternalAccount": "Seleccionar cuenta interna",
+      "openContacts": "Abrir contactos",
+      "ibanError": "Introduce un formato de IBAN valido.",
+      "selectInternalAccountTitle": "Seleccionar Cuenta Interna",
+      "selectContactTitle": "Seleccionar Contacto",
+      "noDataFound": "No se encontraron datos.",
+      "selfTransfer": "Transferencia Propia",
+      "internalTransferReason": "Transferencia interna"
+    },
+    "summary": {
+      "pageTitle": "Resumen de la Transferencia",
+      "pageSubtitle": "Revisa los detalles de la operacion antes de continuar.",
+      "totalAmount": "Importe Total",
+      "fundsAvailable": "Fondos Disponibles",
+      "transferType": "Tipo de Transferencia",
+      "fees": "Comisiones",
+      "recipient": "Beneficiario",
+      "iban": "IBAN",
+      "internalAccount": "Cuenta Interna",
+      "correspondentBank": "Banco Corresponsal",
+      "beneficiaryBank": "Banco del Beneficiario",
+      "debitAccount": "Cuenta de Cargo",
+      "executionDate": "Fecha de Ejecucion",
+      "reason": "Concepto",
+      "nexusShieldSecurity": "Seguridad Nexus Shield",
+      "nexusShieldText": "Verifica cuidadosamente el IBAN del beneficiario. Una vez confirmada, una transferencia instantanea no puede revocarse. Estas autorizando una transaccion segura hacia un beneficiario verificado.",
+      "postTransferOutlook": "Perspectiva Post-Transferencia",
+      "currentBalance": "Saldo Actual",
+      "transferAmount": "Importe de la Transferencia",
+      "projectedBalance": "Saldo Proyectado",
+      "transactionError": "Error de Transaccion",
+      "processing": "Procesando...",
+      "confirmAndSend": "Confirmar y Enviar",
+      "editDetails": "Editar Detalles",
+      "needHelp": "¿Necesitas ayuda?",
+      "contactSupport": "Contactar con soporte",
+      "noTransferDataFound": "No se encontraron datos de la transferencia",
+      "reloadedMessage": "Parece que recargaste la pagina u omitiste un paso.",
+      "startNewTransfer": "Iniciar una nueva transferencia",
+      "genericError": "La operacion fallo. Intentalo de nuevo."
+    },
+    "success": {
+      "title": "Transferencia Completada",
+      "subtitle": "Tu transferencia se ha enviado correctamente.",
+      "totalAmount": "Importe Total",
+      "executed": "Ejecutada",
+      "transactionDetails": "Detalles de la Transaccion",
+      "referenceCode": "Codigo de Referencia",
+      "copyCode": "Copiar codigo",
+      "beneficiary": "Beneficiario",
+      "beneficiaryIban": "IBAN del Beneficiario",
+      "debitAccount": "Cuenta de Cargo",
+      "type": "Tipo",
+      "reason": "Concepto",
+      "securityNote": "Transaccion protegida por cifrado bancario de nivel empresarial y supervisada por el sistema antifraude Nexus Shield.",
+      "downloadReceipt": "Descargar Recibo PDF",
+      "backToDashboard": "Volver al Panel",
+      "noOperationFound": "No se encontro ninguna operacion"
+    }
+  },
+  "customer": {
+    "accountLimits": {
+      "title": "Limites de la Cuenta",
+      "subtitle": "Gestiona los limites de gasto y retiro de tu cuenta",
+      "loadingAccounts": "Cargando cuentas...",
+      "noAccountsAvailable": "No hay cuentas disponibles.",
+      "account": "Cuenta",
+      "loadingLimits": "Cargando limites...",
+      "singleTransaction": "Transaccion Individual",
+      "max": "Max",
+      "singleTransactionDescription": "Techo maximo para una sola operacion",
+      "dailyLimit": "Limite Diario",
+      "usedTodayText": "{{amount}} utilizados hoy ({{percent}}%)",
+      "monthlyLimit": "Limite Mensual",
+      "usedMonthText": "{{amount}} utilizados este mes ({{percent}}%)",
+      "lastUpdated": "Ultima actualizacion: {{date}}",
+      "discardChanges": "Descartar cambios",
+      "saving": "Guardando...",
+      "limitsUpdated": "Limites actualizados",
+      "saveLimits": "Guardar limites",
+      "labels": {
+        "singleTransactionLimit": "Limite de transaccion individual",
+        "dailyLimit": "Limite diario",
+        "monthlyLimit": "Limite mensual"
+      },
+      "validationMessage": "{{label}}: introduce un valor entre €{{min}} y €{{max}}.",
+      "errors": {
+        "loadAccountsFailed": "No se pudieron cargar tus cuentas. Intentalo de nuevo mas tarde.",
+        "loadLimitsFailed": "No se pudieron cargar los limites de esta cuenta.",
+        "saveLimitsFailed": "No se pudieron guardar los limites. Intentalo de nuevo mas tarde."
+      }
+    },
+    "contacts": {
+      "title": "Libreta de Beneficiarios",
+      "subtitle": "Gestiona tus contactos para transferencias rapidas y seguras.",
+      "newRecipient": "Nuevo Beneficiario",
+      "searchPlaceholder": "Buscar por nombre, apellido, IBAN o correo...",
+      "searchAriaLabel": "Buscar contactos",
+      "allRecipients": "Todos los Beneficiarios",
+      "resultsCount": "{{filtered}} de {{total}}",
+      "loading": "Cargando...",
+      "noMatchSearch": "Ningun contacto coincide con tu busqueda.",
+      "noSavedContacts": "No hay contactos guardados. Toca \"Nuevo Beneficiario\" para crear uno.",
+      "deleteThisContact": "¿Eliminar este contacto?",
+      "delete": "Eliminar",
+      "deleteContact": "Eliminar contacto",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "email": "Correo",
+      "note": "Nota",
+      "newContact": "Nuevo contacto",
+      "saving": "Guardando...",
+      "firstName": "Nombre *",
+      "lastName": "Apellido *",
+      "iban": "IBAN *",
+      "ibanPlaceholder": "IT00 X000 0000 0000 0000 0000 000",
+      "save": "Guardar",
+      "errors": {
+        "loadFailed": "No se pudo cargar la libreta de contactos. Intentalo de nuevo mas tarde.",
+        "requiredFields": "El nombre, apellido e IBAN son obligatorios.",
+        "saveFailed": "Error al guardar el contacto.",
+        "deleteFailed": "Error al eliminar el contacto."
+      }
+    }
+  },
+  "profile": {
+    "notificationsAria": "Notificaciones",
+    "passwordUpdated": "Contrasena actualizada correctamente.",
+    "passwordUpdateError": "No se pudo actualizar la contrasena. Intentalo de nuevo.",
+    "online": "En linea",
+    "createdOn": "Creado el",
+    "editProfile": "Editar Perfil",
+    "identityDocuments": "Documentos de Identidad",
+    "personalInfo": "Informacion Personal",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo",
+    "username": "Usuario",
+    "securityPrivacy": "Seguridad y Privacidad",
+    "changePassword": "Cambiar Contrasena",
+    "updateCredentials": "Actualizar credenciales",
+    "privacySettings": "Configuracion de Privacidad",
+    "manageConsents": "Gestionar consentimientos de datos",
+    "logoutSession": "Cerrar Sesion",
+    "confirmLogout": "¿Estas seguro de que quieres cerrar sesion?"
+  },
+  "admin": {
+    "shared": {
+      "brand": "Nexus Admin",
+      "sidebar": {
+        "dashboard": "Panel",
+        "userManagement": "Gestion de Usuarios",
+        "accountApprovals": "Aprobaciones de Cuentas",
+        "accountManagement": "Gestion de Cuentas",
+        "monitoring": "Monitoreo"
+      },
+      "bottomNav": {
+        "kpis": "KPIs",
+        "users": "Usuarios",
+        "approvals": "Aprobaciones",
+        "accounts": "Cuentas",
+        "txns": "Movimientos"
+      }
+    },
+    "accounts": {
+      "pageTitle": "Gestion de Cuentas",
+      "subtitle": "Cierra o reactiva las cuentas de los clientes",
+      "searchPlaceholder": "Buscar por nombre, usuario o IBAN...",
+      "loadingAccounts": "Cargando cuentas...",
+      "kpi": {
+        "activeAccounts": "Cuentas Activas",
+        "managedAssets": "Activos Gestionados",
+        "sampleCaveat": "sobre una muestra de {{count}} cuentas"
+      },
+      "noAccountsToManage": "No hay cuentas para gestionar.",
+      "table": {
+        "accountHolder": "Titular de la Cuenta",
+        "iban": "IBAN",
+        "status": "Estado",
+        "balance": "Saldo",
+        "actions": "Acciones"
+      },
+      "actions": {
+        "deposit": "Deposito",
+        "withdraw": "Retiro",
+        "closeAccount": "Cerrar cuenta",
+        "reactivate": "Reactivar"
+      },
+      "pagination": {
+        "page": "Pagina {{current}} de {{total}}",
+        "results": "Resultados {{start}}–{{end}} de {{total}}"
+      },
+      "modal": {
+        "depositFunds": "Depositar fondos",
+        "withdrawFunds": "Retirar fondos",
+        "close": "Cerrar",
+        "amount": "Importe (€)",
+        "depositType": "Tipo de deposito",
+        "cash": "Efectivo",
+        "check": "Cheque",
+        "banknotesChecks": "Billetes/cheques",
+        "descriptionOptional": "Descripcion (opcional)",
+        "cancel": "Cancelar",
+        "processing": "Procesando...",
+        "confirmDeposit": "Confirmar deposito",
+        "confirmWithdrawal": "Confirmar retiro"
+      },
+      "toast": {
+        "reactivated": "Cuenta de {{name}} reactivada.",
+        "closed": "Cuenta de {{name}} cerrada.",
+        "depositRegistered": "Deposito registrado para {{name}}.",
+        "withdrawalRegistered": "Retiro registrado para {{name}}."
+      },
+      "errors": {
+        "loadFailed": "No se pudieron cargar las cuentas. Intentalo de nuevo mas tarde.",
+        "updateStatusFailed": "No se pudo actualizar el estado de la cuenta de {{name}}.",
+        "invalidAmount": "Introduce un importe valido.",
+        "invalidItemsCount": "Introduce un numero valido de billetes/cheques.",
+        "depositFailed": "No se pudo completar el deposito. Intentalo de nuevo mas tarde.",
+        "withdrawFailed": "No se pudo completar el retiro. Intentalo de nuevo mas tarde."
+      }
+    }
+  }
+}

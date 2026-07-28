@@ -1,5 +1,6 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { KeycloakService } from '../../core/auth/keycloak.service';
 import { UserService } from '../../core/user/services/user.service';
 
@@ -16,13 +17,14 @@ interface UserProfile {
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
 export class ProfilePage implements OnInit {
   private readonly keycloakService = inject(KeycloakService);
   private readonly userService = inject(UserService);
+  private readonly translate = inject(TranslateService);
 
   // Inizializziamo con valori vuoti
   user = signal<UserProfile>({
@@ -103,7 +105,7 @@ export class ProfilePage implements OnInit {
   }
 
   handleLogout(): void {
-    const confirmLogout = confirm('Sei sicuro di voler effettuare il logout?');
+    const confirmLogout = confirm(this.translate.instant('profile.confirmLogout'));
     if (confirmLogout) {
       this.keycloakService.logout();
     }

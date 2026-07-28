@@ -24,7 +24,8 @@
   padding: 0 t.$margin-mobile;
   box-sizing: border-box;
 
-  .header-left {
+  .header-left,
+  .header-right {
     display: flex;
     align-items: center;
     gap: t.$gutter;

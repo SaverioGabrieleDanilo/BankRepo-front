@@ -3,8 +3,8 @@
   <!-- 1. KEYCLOAK HEADER -->
   @if (keycloakService.userProfile(); as user) {
     <section class="welcome-section">
-      <h2 class="welcome-section__title">Hello, {{ user.firstName }}</h2>
-      <p class="welcome-section__subtitle">Your financial overview is ready.</p>
+      <h2 class="welcome-section__title">{{ 'dashboard.welcome' | translate: { name: user.firstName } }}</h2>
+      <p class="welcome-section__subtitle">{{ 'dashboard.subtitle' | translate }}</p>
     </section>
   }
 
@@ -13,8 +13,8 @@
     <app-dashboard-skeleton />
   } @else if (accountsResource.error()) {
     <app-error-state
-      title="Unable to load the dashboard"
-      message="We could not retrieve your financial data. Check your connection and try again."
+      [title]="'dashboard.errorTitle' | translate"
+      [message]="'dashboard.errorMessage' | translate"
       (onRetry)="accountsResource.reload()" />
   } @else {
 
@@ -24,7 +24,7 @@
 
         <!-- 3. BALANCE AND STATISTICS CARD -->
         <section class="balance-card">
-          <p class="balance-card__label">Total Net Worth</p>
+          <p class="balance-card__label">{{ 'dashboard.totalNetWorth' | translate }}</p>
 
           <div class="balance-card__display">
             <span class="balance-card__amount">{{ totalNetWorth() | currency:'EUR':'symbol' }}</span>
@@ -39,14 +39,14 @@
 
           <div class="balance-card__stats">
             <div class="balance-card__stat-item">
-              <p class="balance-card__stat-label">Income this month</p>
+              <p class="balance-card__stat-label">{{ 'dashboard.incomeThisMonth' | translate }}</p>
               <p class="balance-card__stat-value">
                 {{ (data().monthlyIncome) | currency:'EUR':'symbol' }}
               </p>
             </div>
 
             <div class="balance-card__stat-item">
-              <p class="balance-card__stat-label">Expenses this month</p>
+              <p class="balance-card__stat-label">{{ 'dashboard.expensesThisMonth' | translate }}</p>
               <p class="balance-card__stat-value balance-card__stat-value--expense">
                 @if (data().monthlyExpenses > 0) {
                   -{{ data().monthlyExpenses | currency:'EUR':'symbol' }}
@@ -61,9 +61,9 @@
         <!-- 4. CHECKING ACCOUNTS SECTION -->
         <section class="accounts-section">
           <div class="accounts-section__header">
-            <h3 class="accounts-section__title">Your Accounts</h3>
+            <h3 class="accounts-section__title">{{ 'dashboard.yourAccounts' | translate }}</h3>
             <a class="accounts-section__manage-btn" routerLink="/accounts">
-              Manage <span class="material-symbols-outlined">chevron_right</span>
+              {{ 'dashboard.manage' | translate }} <span class="material-symbols-outlined">chevron_right</span>
             </a>
           </div>
 
@@ -71,7 +71,7 @@
             @for (acc of mappedAccounts(); track acc.iban; let isFirst = $first) {
               <app-account-card [account]="acc" [highlighted]="isFirst" />
             } @empty {
-              <p class="empty-text">No checking account associated with this profile.</p>
+              <p class="empty-text">{{ 'dashboard.noCheckingAccount' | translate }}</p>
             }
           </div>
         </section>
@@ -79,7 +79,7 @@
         <!-- 6. PERFORMANCE CHART (placeholder pending real history data) -->
         <section class="performance-card">
           <div class="performance-card__header">
-            <h3 class="performance-card__title">Portfolio Performance</h3>
+            <h3 class="performance-card__title">{{ 'dashboard.portfolioPerformance' | translate }}</h3>
             <div class="performance-card__ranges">
               @for (range of chartRanges; track range) {
                 <button
@@ -106,21 +106,21 @@
         <!-- 5. RECENT TRANSACTIONS SECTION -->
         <section class="activity-section">
           <div class="activity-section__header">
-            <h3 class="activity-section__title">Recent Transactions</h3>
+            <h3 class="activity-section__title">{{ 'dashboard.recentTransactions' | translate }}</h3>
             <a class="accounts-section__manage-btn" routerLink="/accounts">
-              View <span class="material-symbols-outlined">chevron_right</span>
+              {{ 'dashboard.view' | translate }} <span class="material-symbols-outlined">chevron_right</span>
             </a>
           </div>
 
           <div class="activity-list">
             @if (transactionsResource.isLoading()) {
-              <p class="loading-text">Updating transactions...</p>
+              <p class="loading-text">{{ 'dashboard.updatingTransactions' | translate }}</p>
             } @else if (transactionsResource.error()) {
               <div class="activity-error">
                 <span class="material-symbols-outlined">cloud_off</span>
-                <p>Unable to load transactions.</p>
+                <p>{{ 'dashboard.unableToLoadTransactions' | translate }}</p>
                 <button class="activity-error__retry" (click)="transactionsResource.reload()">
-                  <span class="material-symbols-outlined">refresh</span> Retry
+                  <span class="material-symbols-outlined">refresh</span> {{ 'dashboard.retry' | translate }}
                 </button>
               </div>
             } @else {
@@ -128,19 +128,19 @@
                 <!-- Uses app-activity-item, matching the ActivityItem class imported in the .ts -->
                 <app-activity-item [transaction]="tx" />
               } @empty {
-                <p class="empty-text">There are no recent transactions.</p>
+                <p class="empty-text">{{ 'dashboard.noRecentTransactions' | translate }}</p>
               }
             }
           </div>
 
           <a class="activity-section__statements-btn" routerLink="/accounts/history">
-            Download Statements
+            {{ 'dashboard.downloadStatements' | translate }}
           </a>
         </section>
 
         <!-- 7. QUICK SEND (placeholder, links to the transfer flow) -->
         <section class="quick-send-card">
-          <h3 class="quick-send-card__title">Quick Send</h3>
+          <h3 class="quick-send-card__title">{{ 'dashboard.quickSend' | translate }}</h3>
 
           <div class="quick-send-card__contacts">
             @for (contact of quickContacts; track contact.name) {
@@ -153,12 +153,12 @@
               <span class="quick-send-card__contact-avatar quick-send-card__contact-avatar--add">
                 <span class="material-symbols-outlined">add</span>
               </span>
-              <span class="quick-send-card__contact-name">Add</span>
+              <span class="quick-send-card__contact-name">{{ 'dashboard.add' | translate }}</span>
             </a>
           </div>
 
           <a class="quick-send-card__send-btn" routerLink="/transfer">
-            Send Money <span class="material-symbols-outlined">arrow_forward</span>
+            {{ 'dashboard.sendMoney' | translate }} <span class="material-symbols-outlined">arrow_forward</span>
           </a>
         </section>
       </aside>

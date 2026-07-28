@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BankAccountService } from '../../../core/bank-account/services/bank-account.service';
 import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
 import { AccountLimits } from '../../../core/bank-account/models/bank-account-admin.model';
@@ -9,15 +10,15 @@ import { AccountLimits } from '../../../core/bank-account/models/bank-account-ad
 // Must exactly mirror the AccountLimitsRequest constraints on the backend side
 // (@DecimalMin/@DecimalMax): a PUT out of range is still rejected with 400.
 const LIMIT_BOUNDS = {
-  singleTransactionLimit: { min: 0.01, max: 20000, label: 'Single transaction limit' },
-  dailyWithdrawalLimit: { min: 0.01, max: 10000, label: 'Daily limit' },
-  monthlyTransferLimit: { min: 0.01, max: 50000, label: 'Monthly limit' },
+  singleTransactionLimit: { min: 0.01, max: 20000, labelKey: 'customer.accountLimits.labels.singleTransactionLimit' },
+  dailyWithdrawalLimit: { min: 0.01, max: 10000, labelKey: 'customer.accountLimits.labels.dailyLimit' },
+  monthlyTransferLimit: { min: 0.01, max: 50000, labelKey: 'customer.accountLimits.labels.monthlyLimit' },
 } as const;
 
 @Component({
   selector: 'app-customer-account-limits',
   standalone: true,
-  imports: [FormsModule, CurrencyPipe, DatePipe],
+  imports: [FormsModule, CurrencyPipe, DatePipe, TranslatePipe],
   templateUrl: './account-limits.component.html',
   styleUrls: ['./account-limits.component.scss'],
 })
@@ -25,6 +26,7 @@ export class AccountLimitsPage implements OnInit {
   private accountService = inject(BankAccountService);
   private bankAccountService = inject(BankAccountService);
   private route = inject(ActivatedRoute);
+  private translate = inject(TranslateService);
 
   bounds = LIMIT_BOUNDS;
 
@@ -62,10 +64,14 @@ export class AccountLimitsPage implements OnInit {
 
   validationError = computed(() => {
     for (const key of Object.keys(LIMIT_BOUNDS) as (keyof typeof LIMIT_BOUNDS)[]) {
-      const { min, max, label } = LIMIT_BOUNDS[key];
+      const { min, max, labelKey } = LIMIT_BOUNDS[key];
       const value = this[key]();
       if (value < min || value > max) {
-        return `${label}: enter a value between €${min} and €${max.toLocaleString('en-US')}.`;
+        return this.translate.instant('customer.accountLimits.validationMessage', {
+          label: this.translate.instant(labelKey),
+          min,
+          max: max.toLocaleString('en-US'),
+        });
       }
     }
     return null;
@@ -87,7 +93,7 @@ export class AccountLimitsPage implements OnInit {
       },
       error: () => {
         this.isLoadingAccounts.set(false);
-        this.errorMessage.set('Unable to load your accounts. Please try again later.');
+        this.errorMessage.set(this.translate.instant('customer.accountLimits.errors.loadAccountsFailed'));
       },
     });
   }
@@ -111,7 +117,7 @@ export class AccountLimitsPage implements OnInit {
         this.isLoadingLimits.set(false);
       },
       error: () => {
-        this.errorMessage.set('Unable to load the limits for this account.');
+        this.errorMessage.set(this.translate.instant('customer.accountLimits.errors.loadLimitsFailed'));
         this.isLoadingLimits.set(false);
       },
     });
@@ -166,7 +172,7 @@ export class AccountLimitsPage implements OnInit {
         },
         error: (err) => {
           this.isSaving.set(false);
-          this.errorMessage.set(err?.error?.message ?? 'Unable to save the limits. Please try again later.');
+          this.errorMessage.set(err?.error?.message ?? this.translate.instant('customer.accountLimits.errors.saveLimitsFailed'));
         },
       });
   }

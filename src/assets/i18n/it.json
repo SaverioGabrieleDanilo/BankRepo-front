@@ -1,0 +1,577 @@
+{
+  "common": {
+    "appName": "Nexus Bank"
+  },
+  "auth": {
+    "login": {
+      "redirecting": "Reindirizzamento alla pagina di accesso sicura…"
+    },
+    "register": {
+      "tagline": "Servizi bancari sicuri e senza confini, pensati per il professionista moderno.",
+      "encryption": "Crittografia a 256 bit",
+      "securityText": "I tuoi dati sono protetti dai protocolli di sicurezza piu' avanzati del settore: protezione di livello istituzionale per il tuo patrimonio.",
+      "privacyPolicy": "Informativa sulla privacy",
+      "termsOfService": "Termini di servizio",
+      "form": {
+        "stepLabel": "Passo {{step}} di 3",
+        "step1": {
+          "title": "Dati personali",
+          "subtitle": "Iniziamo con la tua identita'. Queste informazioni devono corrispondere al tuo documento ufficiale."
+        },
+        "firstName": "Nome",
+        "firstNamePlaceholder": "es. Mario",
+        "lastName": "Cognome",
+        "lastNamePlaceholder": "es. Rossi",
+        "dateOfBirth": "Data di nascita",
+        "taxId": "Codice Fiscale",
+        "taxIdHelper": "Inserisci il tuo codice alfanumerico univoco di 16 caratteri.",
+        "continue": "Continua",
+        "step2": {
+          "title": "Accesso sicuro",
+          "subtitle": "Crea le tue credenziali univoche per accedere ai servizi Nexus Bank."
+        },
+        "username": "Nome utente",
+        "usernamePlaceholder": "Nome utente univoco",
+        "email": "Indirizzo email",
+        "emailHelper": "Invieremo qui il tuo codice di verifica.",
+        "setPassword": "Imposta password",
+        "back": "Indietro",
+        "step3": {
+          "title": "Sicurezza finale",
+          "subtitle": "Proteggi il tuo account con una password forte e complessa."
+        },
+        "password": "Password",
+        "requirements": {
+          "minLength": "8+ caratteri",
+          "digit": "Un numero",
+          "lowercase": "Una lettera minuscola",
+          "uppercase": "Una lettera maiuscola",
+          "special": "Un carattere speciale"
+        },
+        "legalPrefix": "Accetto i",
+        "termsLink": "Termini e condizioni",
+        "legalSuffix": "e l'informativa sulla privacy per le operazioni di Nexus Bank.",
+        "submitting": "Invio in corso...",
+        "complete": "Completa registrazione",
+        "error": "Registrazione non riuscita. Controlla i dati inseriti e riprova."
+      }
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "transfer": "Bonifico",
+    "accounts": "Conti",
+    "contacts": "Rubrica",
+    "profile": "Profilo"
+  },
+  "dashboard": {
+    "welcome": "Ciao, {{name}}",
+    "subtitle": "Il tuo quadro finanziario e' pronto.",
+    "errorTitle": "Impossibile caricare la dashboard",
+    "errorMessage": "Non siamo riusciti a recuperare i tuoi dati finanziari. Controlla la connessione e riprova.",
+    "totalNetWorth": "Patrimonio netto totale",
+    "incomeThisMonth": "Entrate del mese",
+    "expensesThisMonth": "Uscite del mese",
+    "yourAccounts": "I tuoi conti",
+    "manage": "Gestisci",
+    "noCheckingAccount": "Nessun conto corrente associato a questo profilo.",
+    "portfolioPerformance": "Performance del portafoglio",
+    "recentTransactions": "Transazioni recenti",
+    "view": "Vedi",
+    "updatingTransactions": "Aggiornamento transazioni...",
+    "unableToLoadTransactions": "Impossibile caricare le transazioni.",
+    "retry": "Riprova",
+    "noRecentTransactions": "Non ci sono transazioni recenti.",
+    "downloadStatements": "Scarica estratti conto",
+    "quickSend": "Invio rapido",
+    "add": "Aggiungi",
+    "sendMoney": "Invia denaro"
+  },
+  "accountCard": {
+    "contableBalance": "Saldo contabile",
+    "availableBalance": "Saldo disponibile"
+  },
+  "activityItem": {
+    "defaultTitle": "Transazione"
+  },
+  "accountDetails": {
+    "noActiveAccount": "Nessun conto attivo",
+    "requestFirstAccount": "Richiedi l'apertura del tuo primo conto corrente",
+    "requestAccountOpening": "Richiedi apertura conto",
+    "availableBalance": "Saldo disponibile",
+    "accountingBalance": "Saldo contabile",
+    "accruedInterest": "Interessi maturati",
+    "last10Transactions": "Ultime 10 transazioni",
+    "viewAll": "Vedi tutte",
+    "filters": {
+      "all": "Tutte",
+      "income": "Entrate",
+      "expenses": "Uscite",
+      "investments": "Investimenti"
+    },
+    "noTransactionsFound": "Nessuna transazione trovata.",
+    "accountLimits": "Limiti del conto",
+    "loadingLimits": "Caricamento limiti...",
+    "singleTransaction": "Transazione singola",
+    "dailyLimit": "Limite giornaliero",
+    "monthlyLimit": "Limite mensile",
+    "editLimits": "Modifica limiti",
+    "unableToLoadLimits": "Impossibile caricare i limiti.",
+    "retry": "Riprova",
+    "accountStatement": "Estratto conto",
+    "manage": "Gestisci",
+    "newAccount": "Nuovo conto",
+    "deposit": "Deposito",
+    "secureBanner": "Protezione Nexus Secure attiva 24/7",
+    "selectAccount": "Seleziona conto",
+    "newCheckingAccount": "Nuovo conto corrente",
+    "initialBalanceOptional": "Saldo iniziale (opzionale)",
+    "cancel": "Annulla",
+    "requestInProgress": "Richiesta in corso...",
+    "confirm": "Conferma",
+    "depositFunds": "Deposita fondi",
+    "pendingApprovalMessage": "Questo conto e' in attesa di approvazione. Potrai depositare una volta approvato.",
+    "amount": "Importo",
+    "depositType": "Tipo di deposito",
+    "cash": "Contanti",
+    "check": "Assegno",
+    "numberOfItems": "Numero di banconote/assegni",
+    "descriptionOptional": "Descrizione (opzionale)",
+    "descriptionPlaceholder": "es. Stipendio",
+    "depositing": "Deposito in corso...",
+    "manageAccount": "Gestisci conto",
+    "transferBalanceTo": "Trasferisci il saldo residuo a",
+    "selectAnAccount": "Seleziona un conto",
+    "noOtherActiveAccounts": "Nessun altro conto attivo disponibile",
+    "fullBalanceTransferHint": "L'intero saldo ({{amount}}) verra' trasferito qui prima della chiusura del conto.",
+    "manageLimits": "Gestisci limiti",
+    "processing": "Elaborazione...",
+    "transferAndClose": "Trasferisci e chiudi",
+    "closeAccount": "Chiudi conto",
+    "errors": {
+      "invalidInitialBalance": "Inserisci un saldo iniziale valido.",
+      "openAccountFailed": "Impossibile completare la richiesta. Riprova piu' tardi.",
+      "notActiveDeposit": "Questo conto non e' ancora attivo. Potrai depositare una volta approvato.",
+      "invalidAmount": "Inserisci un importo valido.",
+      "invalidItemsCount": "Inserisci un numero valido di banconote/assegni.",
+      "depositFailed": "Impossibile completare il deposito. Riprova piu' tardi.",
+      "selectTargetAccount": "Seleziona un conto su cui trasferire il saldo residuo.",
+      "transferFailed": "Impossibile trasferire il saldo residuo. Riprova piu' tardi.",
+      "partialCloseFailure": "Saldo trasferito, ma la chiusura del conto non e' riuscita: {{message}}",
+      "tryAgain": "riprova."
+    },
+    "statement": {
+      "title": "Estratto conto",
+      "generatedOn": "Generato il",
+      "accountHolder": "Intestatario",
+      "accountType": "Tipo di conto",
+      "iban": "IBAN",
+      "status": "Stato",
+      "currentBalance": "Saldo attuale",
+      "date": "Data",
+      "description": "Descrizione",
+      "category": "Categoria",
+      "amount": "Importo",
+      "completed": "Completata"
+    }
+  },
+  "languages": {
+    "en": "Inglese",
+    "it": "Italiano",
+    "es": "Spagnolo",
+    "selectLabel": "Lingua"
+  },
+  "header": {
+    "searchPlaceholder": "Cerca conti o transazioni...",
+    "titles": {
+      "default": "Nexus Bank",
+      "transfer": "Bonifico",
+      "transactions": "Transazioni",
+      "accountDetails": "Dettagli conto",
+      "transactionDetails": "Dettagli transazione"
+    },
+    "notifications": {
+      "title": "Notifiche",
+      "empty": "Nessuna notifica",
+      "items": {
+        "transferReceived": "Bonifico ricevuto da {{name}}",
+        "limitReached": "Limite mensile raggiunto all'{{percent}}%",
+        "newSignIn": "Nuovo accesso da un dispositivo sconosciuto"
+      },
+      "time": {
+        "minutesAgo": "{{count}} min fa",
+        "hoursAgo": "{{count}} ore fa",
+        "daysAgo": "{{count}} giorno fa"
+      }
+    }
+  },
+  "transactionHistory": {
+    "title": "Storico Transazioni",
+    "subtitle": "Gestisci e monitora l'attivita' dei tuoi conti",
+    "searchPlaceholder": "Cerca per causale o tipo...",
+    "selectAnAccount": "Seleziona un conto",
+    "noAccountsAvailable": "Nessun conto disponibile",
+    "updatedRealTime": "Aggiornato in tempo reale",
+    "totalIncome": "Entrate Totali",
+    "totalExpenses": "Uscite Totali",
+    "pending": "In sospeso",
+    "transactionsCount": "{{count}} Transazioni",
+    "total": "Totale {{amount}}",
+    "income": "Entrate",
+    "expenses": "Uscite",
+    "transactionType": "Tipo di Transazione",
+    "all": "Tutte",
+    "period": "Periodo",
+    "allTransactions": "Tutte le transazioni",
+    "last30Days": "Ultimi 30 giorni",
+    "currentMonth": "Mese corrente",
+    "custom": "Personalizzato",
+    "exportCsvAria": "Esporta transazioni in CSV",
+    "exportCsvTitle": "Esporta CSV",
+    "exportPdfAria": "Scarica transazioni come PDF",
+    "exportPdfTitle": "Scarica PDF",
+    "from": "Da",
+    "to": "A",
+    "loadingError": "Errore di caricamento",
+    "loadErrorMessage": "Impossibile recuperare le transazioni. Riprova piu' tardi.",
+    "loadErrorMessageShort": "Impossibile recuperare le transazioni.",
+    "noTransactionsFound": "Nessuna transazione trovata per i criteri selezionati.",
+    "loadingTransactions": "Caricamento transazioni...",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "months": ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"],
+    "status": {
+      "processing": "In elaborazione",
+      "failed": "Fallita",
+      "completed": "Completata"
+    },
+    "table": {
+      "date": "Data",
+      "transaction": "Transazione",
+      "category": "Categoria",
+      "status": "Stato",
+      "amount": "Importo"
+    },
+    "export": {
+      "date": "Data",
+      "description": "Descrizione",
+      "category": "Categoria",
+      "status": "Stato",
+      "amount": "Importo"
+    },
+    "pdf": {
+      "account": "Conto:",
+      "generatedOn": "Generato il"
+    },
+    "showing": "Da {{from}} a {{to}} su {{total}} transazioni",
+    "promo": {
+      "statementTitle": "Estratto conto mensile",
+      "statementText": "Il riepilogo finanziario del mese corrente e' pronto per la consultazione.",
+      "goToReport": "Vai al report",
+      "securityTitle": "Centro sicurezza",
+      "securityText": "Controlla i dispositivi collegati e l'attivita' recente del tuo profilo.",
+      "verifyAccount": "Verifica account"
+    }
+  },
+  "transactionDetails": {
+    "notFound": "Transazione non trovata",
+    "executed": "Eseguita",
+    "recipient": "Beneficiario (Chi riceve)",
+    "sender": "Ordinante (Chi paga)",
+    "fullName": "Nome e Cognome",
+    "iban": "IBAN",
+    "reference": "Causale",
+    "noReasonSpecified": "Nessuna causale specificata",
+    "transactionCode": "Codice Transazione",
+    "copyId": "Copia ID",
+    "downloadReceipt": "Scarica Ricevuta PDF",
+    "invalidId": "ID transazione non valido.",
+    "loadError": "Impossibile caricare i dettagli della transazione.",
+    "receipt": {
+      "title": "Ricevuta di Pagamento",
+      "transactionId": "ID Transazione",
+      "sender": "Ordinante",
+      "senderIban": "IBAN Ordinante",
+      "recipient": "Beneficiario",
+      "recipientIban": "IBAN Beneficiario",
+      "reason": "Causale",
+      "noReasonSpecified": "Nessuna causale specificata"
+    }
+  },
+  "transfer": {
+    "types": {
+      "internal": "Giroconto Interno",
+      "instant": "Bonifico Istantaneo"
+    },
+    "data": {
+      "sourceAccount": "Conto di Origine",
+      "selectSourceAccount": "Seleziona un conto di origine...",
+      "available": "Disponibile",
+      "reasonLabel": "Causale",
+      "reasonPlaceholder": "es. Fattura #2024-05 Affitto",
+      "continueToSummary": "Continua al Riepilogo",
+      "disclaimer": "Le transazioni vengono elaborate secondo la normativa SEPA. I tempi di elaborazione possono variare da 1 a 3 giorni lavorativi a seconda della banca del destinatario.",
+      "recentRecipients": "Beneficiari Recenti",
+      "addressBook": "Rubrica",
+      "noSavedRecipients": "Nessun beneficiario salvato.",
+      "addOne": "Aggiungine uno",
+      "secureTransactions": "Transazioni Sicure",
+      "secureTransactionsText": "Ogni bonifico e' cifrato e verificato tramite l'autenticazione multifattore Nexus Secure ID.",
+      "helpfulTips": "Suggerimenti Utili",
+      "tipInstant": "I bonifici tra conti Nexus Bank vengono elaborati istantaneamente.",
+      "tipCutoff": "L'orario limite per l'elaborazione SEPA in giornata e' le 16:30 CET.",
+      "selectAccount": "Seleziona Conto",
+      "recipientSelected": "Beneficiario selezionato"
+    },
+    "amountInput": {
+      "label": "Importo",
+      "limitExceeded": "Limite Superato: Il limite per singola transazione e' di € 5.000,00."
+    },
+    "advancedOptions": {
+      "toggle": "Opzioni Avanzate",
+      "notAvailableInternal": "Non disponibile per i giroconti interni",
+      "transferType": "Tipo di Bonifico",
+      "ordinaryTransfer": "Bonifico Ordinario (Standard)",
+      "instantTransferFee": "Bonifico Istantaneo (+€0,50)",
+      "executionDate": "Data di Esecuzione",
+      "bicSwift": "BIC/SWIFT",
+      "optional": "Opzionale",
+      "country": "Paese",
+      "italy": "Italia",
+      "germany": "Germania",
+      "france": "Francia",
+      "saveToAddressBook": "Salva in Rubrica"
+    },
+    "recipientSelector": {
+      "internalTransfer": "Giroconto Interno",
+      "internalTransferSubtitle": "Trasferimento tra conti interni",
+      "recipientName": "Nome Beneficiario",
+      "recipientNamePlaceholder": "Nome legale o ragione sociale",
+      "nameError": "Inserisci un nome valido (min 2 caratteri).",
+      "destinationAccountIban": "Conto di Destinazione / IBAN",
+      "recipientIban": "IBAN Beneficiario / Numero Conto",
+      "ibanPlaceholder": "IT00 X 0000 00000 000000000000",
+      "selectInternalAccount": "Seleziona conto interno",
+      "openContacts": "Apri contatti",
+      "ibanError": "Inserisci un formato IBAN valido.",
+      "selectInternalAccountTitle": "Seleziona Conto Interno",
+      "selectContactTitle": "Seleziona Contatto",
+      "noDataFound": "Nessun dato trovato.",
+      "selfTransfer": "Giroconto",
+      "internalTransferReason": "Giroconto interno"
+    },
+    "summary": {
+      "pageTitle": "Riepilogo Bonifico",
+      "pageSubtitle": "Verifica i dettagli dell'operazione prima di procedere.",
+      "totalAmount": "Importo Totale",
+      "fundsAvailable": "Fondi Disponibili",
+      "transferType": "Tipo di Bonifico",
+      "fees": "Commissioni",
+      "recipient": "Beneficiario",
+      "iban": "IBAN",
+      "internalAccount": "Conto Interno",
+      "correspondentBank": "Banca Corrispondente",
+      "beneficiaryBank": "Banca del Beneficiario",
+      "debitAccount": "Conto di Addebito",
+      "executionDate": "Data di Esecuzione",
+      "reason": "Causale",
+      "nexusShieldSecurity": "Sicurezza Nexus Shield",
+      "nexusShieldText": "Controlla attentamente l'IBAN del beneficiario. Una volta confermato, un bonifico istantaneo non puo' essere revocato. Stai autorizzando una transazione sicura verso un beneficiario verificato.",
+      "postTransferOutlook": "Prospetto Post-Bonifico",
+      "currentBalance": "Saldo Attuale",
+      "transferAmount": "Importo del Bonifico",
+      "projectedBalance": "Saldo Previsto",
+      "transactionError": "Errore di Transazione",
+      "processing": "Elaborazione in corso...",
+      "confirmAndSend": "Conferma e Invia",
+      "editDetails": "Modifica Dettagli",
+      "needHelp": "Serve aiuto?",
+      "contactSupport": "Contatta il supporto",
+      "noTransferDataFound": "Nessun dato di bonifico trovato",
+      "reloadedMessage": "Sembra che tu abbia ricaricato la pagina o saltato un passaggio.",
+      "startNewTransfer": "Inizia un nuovo bonifico",
+      "genericError": "L'operazione non e' riuscita. Riprova."
+    },
+    "success": {
+      "title": "Bonifico Completato",
+      "subtitle": "Il tuo bonifico e' stato inviato con successo.",
+      "totalAmount": "Importo Totale",
+      "executed": "Eseguito",
+      "transactionDetails": "Dettagli Transazione",
+      "referenceCode": "Codice di Riferimento",
+      "copyCode": "Copia codice",
+      "beneficiary": "Beneficiario",
+      "beneficiaryIban": "IBAN Beneficiario",
+      "debitAccount": "Conto di Addebito",
+      "type": "Tipo",
+      "reason": "Causale",
+      "securityNote": "Transazione protetta da crittografia bancaria di livello enterprise e monitorata dal sistema antifrode Nexus Shield.",
+      "downloadReceipt": "Scarica Ricevuta PDF",
+      "backToDashboard": "Torna alla Dashboard",
+      "noOperationFound": "Nessuna operazione trovata"
+    }
+  },
+  "customer": {
+    "accountLimits": {
+      "title": "Limiti del Conto",
+      "subtitle": "Gestisci i massimali di spesa e prelievo del tuo conto",
+      "loadingAccounts": "Caricamento conti...",
+      "noAccountsAvailable": "Nessun conto disponibile.",
+      "account": "Conto",
+      "loadingLimits": "Caricamento massimali...",
+      "singleTransaction": "Singola Transazione",
+      "max": "Max",
+      "singleTransactionDescription": "Tetto massimo per una singola operazione",
+      "dailyLimit": "Limite Giornaliero",
+      "usedTodayText": "{{amount}} utilizzati oggi ({{percent}}%)",
+      "monthlyLimit": "Limite Mensile",
+      "usedMonthText": "{{amount}} utilizzati questo mese ({{percent}}%)",
+      "lastUpdated": "Ultimo aggiornamento: {{date}}",
+      "discardChanges": "Annulla modifiche",
+      "saving": "Salvataggio...",
+      "limitsUpdated": "Massimali aggiornati",
+      "saveLimits": "Salva massimali",
+      "labels": {
+        "singleTransactionLimit": "Limite singola transazione",
+        "dailyLimit": "Limite giornaliero",
+        "monthlyLimit": "Limite mensile"
+      },
+      "validationMessage": "{{label}}: inserisci un valore tra €{{min}} e €{{max}}.",
+      "errors": {
+        "loadAccountsFailed": "Impossibile caricare i tuoi conti. Riprova piu' tardi.",
+        "loadLimitsFailed": "Impossibile caricare i massimali per questo conto.",
+        "saveLimitsFailed": "Impossibile salvare i massimali. Riprova piu' tardi."
+      }
+    },
+    "contacts": {
+      "title": "Rubrica Beneficiari",
+      "subtitle": "Gestisci i tuoi contatti per bonifici rapidi e sicuri.",
+      "newRecipient": "Nuovo Beneficiario",
+      "searchPlaceholder": "Cerca per nome, cognome, IBAN o email...",
+      "searchAriaLabel": "Cerca contatti",
+      "allRecipients": "Tutti i Beneficiari",
+      "resultsCount": "{{filtered}} di {{total}}",
+      "loading": "Caricamento...",
+      "noMatchSearch": "Nessun contatto corrisponde alla ricerca.",
+      "noSavedContacts": "Nessun contatto salvato. Tocca \"Nuovo Beneficiario\" per crearne uno.",
+      "deleteThisContact": "Eliminare questo contatto?",
+      "delete": "Elimina",
+      "deleteContact": "Elimina contatto",
+      "cancel": "Annulla",
+      "close": "Chiudi",
+      "email": "Email",
+      "note": "Nota",
+      "newContact": "Nuovo contatto",
+      "saving": "Salvataggio...",
+      "firstName": "Nome *",
+      "lastName": "Cognome *",
+      "iban": "IBAN *",
+      "ibanPlaceholder": "IT00 X000 0000 0000 0000 0000 000",
+      "save": "Salva",
+      "errors": {
+        "loadFailed": "Impossibile caricare la rubrica. Riprova piu' tardi.",
+        "requiredFields": "Nome, cognome e IBAN sono obbligatori.",
+        "saveFailed": "Errore durante il salvataggio del contatto.",
+        "deleteFailed": "Errore durante l'eliminazione del contatto."
+      }
+    }
+  },
+  "profile": {
+    "notificationsAria": "Notifiche",
+    "passwordUpdated": "Password aggiornata con successo.",
+    "passwordUpdateError": "Impossibile aggiornare la password. Riprova.",
+    "online": "Online",
+    "createdOn": "Creato il",
+    "editProfile": "Modifica Profilo",
+    "identityDocuments": "Documenti Identita'",
+    "personalInfo": "Informazioni Anagrafiche",
+    "firstName": "Nome",
+    "lastName": "Cognome",
+    "email": "Email",
+    "username": "Username",
+    "securityPrivacy": "Sicurezza e Privacy",
+    "changePassword": "Cambio Password",
+    "updateCredentials": "Aggiorna credenziali",
+    "privacySettings": "Impostazioni Privacy",
+    "manageConsents": "Gestisci consensi dati",
+    "logoutSession": "Logout Sessione",
+    "confirmLogout": "Sei sicuro di voler effettuare il logout?"
+  },
+  "admin": {
+    "shared": {
+      "brand": "Nexus Admin",
+      "sidebar": {
+        "dashboard": "Dashboard",
+        "userManagement": "Gestione Utenti",
+        "accountApprovals": "Approvazioni Conti",
+        "accountManagement": "Gestione Conti",
+        "monitoring": "Monitoraggio"
+      },
+      "bottomNav": {
+        "kpis": "KPI",
+        "users": "Utenti",
+        "approvals": "Approvazioni",
+        "accounts": "Conti",
+        "txns": "Movimenti"
+      }
+    },
+    "accounts": {
+      "pageTitle": "Gestione Conti",
+      "subtitle": "Chiudi o riattiva i conti dei clienti",
+      "searchPlaceholder": "Cerca per nome, username o IBAN...",
+      "loadingAccounts": "Caricamento conti...",
+      "kpi": {
+        "activeAccounts": "Conti Attivi",
+        "managedAssets": "Patrimonio Gestito",
+        "sampleCaveat": "su un campione di {{count}} conti"
+      },
+      "noAccountsToManage": "Nessun conto da gestire.",
+      "table": {
+        "accountHolder": "Titolare Conto",
+        "iban": "IBAN",
+        "status": "Stato",
+        "balance": "Saldo",
+        "actions": "Azioni"
+      },
+      "actions": {
+        "deposit": "Deposito",
+        "withdraw": "Prelievo",
+        "closeAccount": "Chiudi conto",
+        "reactivate": "Riattiva"
+      },
+      "pagination": {
+        "page": "Pagina {{current}} di {{total}}",
+        "results": "Risultati {{start}}–{{end}} di {{total}}"
+      },
+      "modal": {
+        "depositFunds": "Deposita fondi",
+        "withdrawFunds": "Preleva fondi",
+        "close": "Chiudi",
+        "amount": "Importo (€)",
+        "depositType": "Tipo di deposito",
+        "cash": "Contanti",
+        "check": "Assegno",
+        "banknotesChecks": "Banconote/assegni",
+        "descriptionOptional": "Descrizione (opzionale)",
+        "cancel": "Annulla",
+        "processing": "Elaborazione...",
+        "confirmDeposit": "Conferma deposito",
+        "confirmWithdrawal": "Conferma prelievo"
+      },
+      "toast": {
+        "reactivated": "Conto di {{name}} riattivato.",
+        "closed": "Conto di {{name}} chiuso.",
+        "depositRegistered": "Deposito registrato per {{name}}.",
+        "withdrawalRegistered": "Prelievo registrato per {{name}}."
+      },
+      "errors": {
+        "loadFailed": "Impossibile caricare i conti. Riprova più tardi.",
+        "updateStatusFailed": "Impossibile aggiornare lo stato del conto di {{name}}.",
+        "invalidAmount": "Inserisci un importo valido.",
+        "invalidItemsCount": "Inserisci un numero valido di banconote/assegni.",
+        "depositFailed": "Impossibile completare il deposito. Riprova più tardi.",
+        "withdrawFailed": "Impossibile completare il prelievo. Riprova più tardi."
+      }
+    }
+  }
+}

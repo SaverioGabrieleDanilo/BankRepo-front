@@ -1,5 +1,5 @@
 <div class="reg-progress">
-        <p class="reg-progress__label">Step {{ currentStep() }} of 3</p>
+        <p class="reg-progress__label">{{ 'auth.register.form.stepLabel' | translate: { step: currentStep() } }}</p>
         <div class="reg-progress__track">
             <div class="reg-progress__segment" [class.reg-progress__segment--active]="currentStep() >= 1"></div>
             <div class="reg-progress__segment" [class.reg-progress__segment--active]="currentStep() >= 2"></div>
@@ -12,41 +12,40 @@
         <section class="reg-step" [class.reg-step--active]="currentStep() === 1"
             [class.reg-step--hidden]="currentStep() !== 1">
             <div class="reg-step__header">
-                <h2 class="reg-step__title">Personal Details</h2>
-                <p class="reg-step__subtitle">Let's start with your identity. This information must match
-                    your official document.</p>
+                <h2 class="reg-step__title">{{ 'auth.register.form.step1.title' | translate }}</h2>
+                <p class="reg-step__subtitle">{{ 'auth.register.form.step1.subtitle' | translate }}</p>
             </div>
 
             <div class="reg-step__fields">
                 <div class="reg-form__group">
-                    <label class="reg-form__label">First Name</label>
-                    <input class="reg-form__input" placeholder="e.g. Mario" required type="text"
+                    <label class="reg-form__label">{{ 'auth.register.form.firstName' | translate }}</label>
+                    <input class="reg-form__input" [placeholder]="'auth.register.form.firstNamePlaceholder' | translate" required type="text"
                         [value]="firstName()" (input)="onFirstNameInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Last Name</label>
-                    <input class="reg-form__input" placeholder="e.g. Rossi" required type="text"
+                    <label class="reg-form__label">{{ 'auth.register.form.lastName' | translate }}</label>
+                    <input class="reg-form__input" [placeholder]="'auth.register.form.lastNamePlaceholder' | translate" required type="text"
                         [value]="lastName()" (input)="onLastNameInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Date of Birth</label>
+                    <label class="reg-form__label">{{ 'auth.register.form.dateOfBirth' | translate }}</label>
                     <input class="reg-form__input" required type="date"
                         [value]="dateOfBirth()" (input)="onDateOfBirthInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Tax ID (Codice Fiscale)</label>
+                    <label class="reg-form__label">{{ 'auth.register.form.taxId' | translate }}</label>
                     <input class="reg-form__input reg-form__input--uppercase" maxlength="16"
                         placeholder="RSSMRA80A01H501U" required type="text" />
-                    <span class="reg-form__helper">Enter your unique 16-character alphanumeric code.</span>
+                    <span class="reg-form__helper">{{ 'auth.register.form.taxIdHelper' | translate }}</span>
                 </div>
             </div>
 
             <div class="reg-step__actions">
                 <button class="btn-primary" type="button" (click)="goToStep(2)">
-                    Continue
+                    {{ 'auth.register.form.continue' | translate }}
                     <span class="material-symbols-outlined">arrow_forward</span>
                 </button>
             </div>
@@ -55,50 +54,50 @@
         <section class="reg-step" [class.reg-step--active]="currentStep() === 2"
             [class.reg-step--hidden]="currentStep() !== 2">
             <div class="reg-step__header">
-                <h2 class="reg-step__title">Secure Access</h2>
-                <p class="reg-step__subtitle">Create your unique credentials to access Nexus Bank services.</p>
+                <h2 class="reg-step__title">{{ 'auth.register.form.step2.title' | translate }}</h2>
+                <p class="reg-step__subtitle">{{ 'auth.register.form.step2.subtitle' | translate }}</p>
             </div>
 
             <div class="reg-step__fields">
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Username</label>
+                    <label class="reg-form__label">{{ 'auth.register.form.username' | translate }}</label>
                     <div class="reg-form__icon-wrapper">
-                        <input class="reg-form__input reg-form__input--icon-left" placeholder="Unique username"
+                        <input class="reg-form__input reg-form__input--icon-left" [placeholder]="'auth.register.form.usernamePlaceholder' | translate"
                             required type="text" [value]="username()" (input)="onUsernameInput($event)" />
                         <span class="material-symbols-outlined reg-form__icon-left">person</span>
                     </div>
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Email address</label>
+                    <label class="reg-form__label">{{ 'auth.register.form.email' | translate }}</label>
                     <div class="reg-form__icon-wrapper">
                         <input class="reg-form__input reg-form__input--icon-left" placeholder="email@example.com"
                             required type="email" [value]="email()" (input)="onEmailInput($event)" />
                         <span class="material-symbols-outlined reg-form__icon-left">mail</span>
                     </div>
-                    <span class="reg-form__helper">We'll send your verification code here.</span>
+                    <span class="reg-form__helper">{{ 'auth.register.form.emailHelper' | translate }}</span>
                 </div>
             </div>
 
             <div class="reg-step__actions reg-step__actions--double">
                 <button class="btn-primary" type="button" (click)="goToStep(3)">
-                    Set Password
+                    {{ 'auth.register.form.setPassword' | translate }}
                     <span class="material-symbols-outlined">lock</span>
                 </button>
-                <button class="btn-outline" type="button" (click)="goToStep(1)">Back</button>
+                <button class="btn-outline" type="button" (click)="goToStep(1)">{{ 'auth.register.form.back' | translate }}</button>
             </div>
         </section>
 
         <section class="reg-step" [class.reg-step--active]="currentStep() === 3"
             [class.reg-step--hidden]="currentStep() !== 3">
             <div class="reg-step__header">
-                <h2 class="reg-step__title">Final Security</h2>
-                <p class="reg-step__subtitle">Protect your account with a strong, complex password.</p>
+                <h2 class="reg-step__title">{{ 'auth.register.form.step3.title' | translate }}</h2>
+                <p class="reg-step__subtitle">{{ 'auth.register.form.step3.subtitle' | translate }}</p>
             </div>
 
             <div class="reg-step__fields">
                 <div class="reg-form__group">
-                    <label class="reg-form__label">Password</label>
+                    <label class="reg-form__label">{{ 'auth.register.form.password' | translate }}</label>
                     <div class="reg-form__icon-wrapper">
                         <input class="reg-form__input reg-form__input--icon-left reg-form__input--icon-right"
                             [type]="isPasswordVisible() ? 'text' : 'password'" (input)="onPasswordInput($event)"
@@ -128,23 +127,23 @@
                     <div class="reg-requirements">
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasMinLength()">
                             <span class="material-symbols-outlined">check_circle</span>
-                            8+ characters
+                            {{ 'auth.register.form.requirements.minLength' | translate }}
                         </div>
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasDigit()">
                             <span class="material-symbols-outlined">check_circle</span>
-                            One number
+                            {{ 'auth.register.form.requirements.digit' | translate }}
                         </div>
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasLowercase()">
                             <span class="material-symbols-outlined">check_circle</span>
-                            One lowercase letter
+                            {{ 'auth.register.form.requirements.lowercase' | translate }}
                         </div>
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasUppercase()">
                             <span class="material-symbols-outlined">check_circle</span>
-                            One uppercase letter
+                            {{ 'auth.register.form.requirements.uppercase' | translate }}
                         </div>
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasSpecialChar()">
                             <span class="material-symbols-outlined">check_circle</span>
-                            One special character
+                            {{ 'auth.register.form.requirements.special' | translate }}
                         </div>
                     </div>
                 </div>
@@ -156,8 +155,8 @@
                             <span class="material-symbols-outlined reg-form__checkbox-custom">check</span>
                         </div>
                         <span class="reg-form__legal-text">
-                            I accept the <a class="reg-form__legal-link" href="#">Terms and Conditions</a> and
-                            the Privacy Policy for Nexus Bank operations.
+                            {{ 'auth.register.form.legalPrefix' | translate }} <a class="reg-form__legal-link" href="#">{{ 'auth.register.form.termsLink' | translate }}</a>
+                            {{ 'auth.register.form.legalSuffix' | translate }}
                         </span>
                     </label>
                 </div>
@@ -169,10 +168,10 @@
 
             <div class="reg-step__actions reg-step__actions--double">
                 <button class="btn-primary" type="submit" [disabled]="isLoading()">
-                    {{ isLoading() ? 'Submitting...' : 'Complete Registration' }}
+                    {{ (isLoading() ? 'auth.register.form.submitting' : 'auth.register.form.complete') | translate }}
                     <span class="material-symbols-outlined">verified_user</span>
                 </button>
-                <button class="btn-outline" type="button" (click)="goToStep(2)">Back</button>
+                <button class="btn-outline" type="button" (click)="goToStep(2)">{{ 'auth.register.form.back' | translate }}</button>
             </div>
         </section>
     </form>

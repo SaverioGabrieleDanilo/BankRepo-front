@@ -1,10 +1,11 @@
 import { Component, signal, input, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-advanced-options',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './advanced-options.component.html',
   styleUrls: ['./advanced-options.component.scss']
 })

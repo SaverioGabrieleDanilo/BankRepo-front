@@ -1,12 +1,12 @@
 <aside class="desktop-sidebar desktop-only">
-  <nav class="sidebar-nav">
+  <nav class="sidebar-nav" aria-label="Employee navigation">
     @for (tab of navTabs; track tab.path) {
       <a
         class="sidebar-item"
         [routerLink]="tab.path"
         routerLinkActive="sidebar-item--active"
         [routerLinkActiveOptions]="{ exact: true }">
-        <span class="material-symbols-outlined">{{ tab.icon }}</span>
+        <span class="material-symbols-outlined" aria-hidden="true">{{ tab.icon }}</span>
         <span>{{ tab.label }}</span>
       </a>
     }

@@ -1,17 +1,19 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ContactService } from '../../../core/contact/services/contact.service';
 import { Contact, CreateContactRequest } from '../../../core/contact/models/contact.model';
 
 @Component({
   selector: 'app-contacts',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, TranslatePipe],
   templateUrl: './contacts.component.html',
   styleUrls: ['./contacts.component.scss'],
 })
 export class ContactsPage implements OnInit {
   private contactService = inject(ContactService);
+  private translate = inject(TranslateService);
 
   contacts = signal<Contact[]>([]);
   isLoading = signal(true);
@@ -57,7 +59,7 @@ export class ContactsPage implements OnInit {
         this.isLoading.set(false);
       },
       error: () => {
-        this.loadError.set("Unable to load the address book. Please try again later.");
+        this.loadError.set(this.translate.instant('customer.contacts.errors.loadFailed'));
         this.isLoading.set(false);
       },
     });
@@ -96,7 +98,7 @@ export class ContactsPage implements OnInit {
     };
 
     if (!request.name || !request.surname || !request.iban) {
-      this.formError.set('First name, last name and IBAN are required.');
+      this.formError.set(this.translate.instant('customer.contacts.errors.requiredFields'));
       return;
     }
 
@@ -110,7 +112,7 @@ export class ContactsPage implements OnInit {
         this.closeForm();
       },
       error: () => {
-        this.formError.set('Error while saving the contact.');
+        this.formError.set(this.translate.instant('customer.contacts.errors.saveFailed'));
         this.isSaving.set(false);
       },
     });
@@ -147,7 +149,7 @@ export class ContactsPage implements OnInit {
         this.closeContact();
       },
       error: () => {
-        this.deleteError.set("Error while deleting the contact.");
+        this.deleteError.set(this.translate.instant('customer.contacts.errors.deleteFailed'));
         this.confirmDelete.set(false);
       },
     });

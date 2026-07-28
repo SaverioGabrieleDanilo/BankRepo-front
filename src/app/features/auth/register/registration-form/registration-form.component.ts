@@ -1,18 +1,21 @@
-import { Component, signal, computed, output } from '@angular/core';
+import { Component, inject, signal, computed, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../../core/auth/services/auth.service';
 
 
 @Component({
   selector: 'app-registration-form',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './registration-form.component.html',
   styleUrls: ['./registration-form.component.scss']
 })
 export class RegistrationFormComponent {
+  private translate = inject(TranslateService);
+
   // --- EXIT SIGNAL (OUTPUT) ---
   // Notifies the parent when the user clicks "Back" from the first step to leave the page
   exitRegistration = output<void>();
@@ -123,7 +126,7 @@ export class RegistrationFormComponent {
       },
       error: () => {
         this.isLoading.set(false);
-        this.errorMessage.set('Registration failed. Check the information you entered and try again.');
+        this.errorMessage.set(this.translate.instant('auth.register.form.error'));
       }
     });
   }
