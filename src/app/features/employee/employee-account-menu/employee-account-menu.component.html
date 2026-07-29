@@ -2,7 +2,7 @@
   class="menu-trigger material-symbols-outlined"
   type="button"
   (click)="toggle()"
-  aria-label="Apri menu"
+  [attr.aria-label]="'employee.accountMenu.openMenuAria' | translate"
   [attr.aria-expanded]="isOpen()">
   menu
 </button>
@@ -15,15 +15,15 @@
     <div class="menu-drawer-avatar">{{ operatorInitials() }}</div>
     <div>
       <p class="menu-drawer-name">{{ operatorName() || 'Nexus Admin' }}</p>
-      <p class="menu-drawer-role">Operatore</p>
+      <p class="menu-drawer-role">{{ 'employee.accountMenu.role' | translate }}</p>
     </div>
   </div>
   <button class="menu-drawer-change-password" type="button" (click)="changePassword()">
     <span class="material-symbols-outlined">lock_reset</span>
-    Cambia Password
+    {{ 'employee.accountMenu.changePassword' | translate }}
   </button>
   <button class="menu-drawer-logout" type="button" (click)="logout()">
     <span class="material-symbols-outlined">logout</span>
-    Logout
+    {{ 'employee.accountMenu.logout' | translate }}
   </button>
 </aside>

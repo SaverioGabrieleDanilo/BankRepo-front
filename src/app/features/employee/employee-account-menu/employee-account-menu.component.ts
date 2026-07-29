@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { initialsOf } from '../employee.utils';
 
@@ -12,7 +13,7 @@ import { initialsOf } from '../employee.utils';
 @Component({
   selector: 'app-employee-account-menu',
   standalone: true,
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './employee-account-menu.component.html',
   styleUrls: ['./employee-account-menu.component.scss'],
 })

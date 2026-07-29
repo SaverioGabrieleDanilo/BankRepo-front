@@ -497,6 +497,177 @@
     "logoutSession": "Log Out",
     "confirmLogout": "Are you sure you want to log out?"
   },
+  "employee": {
+    "nav": {
+      "kpis": "KPIs",
+      "users": "Users",
+      "approvals": "Approvals",
+      "limits": "Limits"
+    },
+    "topbar": {
+      "title": "Nexus Employee",
+      "searchPlaceholder": "Search customer ID or name...",
+      "searchAriaLabel": "Search Customers"
+    },
+    "accountMenu": {
+      "openMenuAria": "Open menu",
+      "role": "Operator",
+      "changePassword": "Change Password",
+      "logout": "Logout"
+    },
+    "dashboard": {
+      "eyebrow": "Operations Overview",
+      "greeting": "Good morning, {{name}}",
+      "tasksForToday": "Tasks for Today",
+      "pendingApprovals": "Pending Approvals",
+      "reviewNow": "Review Now",
+      "quickLinks": "Quick Links",
+      "userDirectory": "User Directory",
+      "controls": "Controls",
+      "recentTransactions": "Recent Transactions",
+      "loading": "Loading...",
+      "noRecentTransactions": "No recent transactions.",
+      "dailyTasks": "Daily Tasks",
+      "viewQueue": "View Queue",
+      "customer": "Customer",
+      "description": "Description",
+      "status": "Status",
+      "when": "When",
+      "completed": "Completed",
+      "relativeTime": {
+        "now": "now",
+        "minutesAgo": "{{count}}m ago",
+        "hoursAgo": "{{count}}h ago",
+        "daysAgo": "{{count}}d ago"
+      },
+      "errors": {
+        "loadAccountsFailed": "Unable to load pending accounts.",
+        "loadTransactionsFailed": "Unable to load recent transactions."
+      }
+    },
+    "users": {
+      "searchPlaceholder": "Search customer ID or name...",
+      "searchPlaceholderMobile": "Search by name or ID...",
+      "searchAriaLabel": "Search Customers",
+      "totalUsers": "Total Users",
+      "pending": "Pending",
+      "blocked": "Blocked",
+      "recentUsers": "Recent Users",
+      "showing": "Showing {{count}} of {{total}}",
+      "filter": "Filter",
+      "statusFilters": {
+        "all": "All",
+        "active": "Active",
+        "pending": "Pending",
+        "blocked": "Blocked"
+      },
+      "table": {
+        "customerId": "Customer ID",
+        "name": "Name",
+        "email": "Email",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "loadingText": "Loading...",
+      "noUsersMatchFilters": "No users match the filters.",
+      "noUsersFound": "No users found.",
+      "viewProfile": "View Profile",
+      "profile": {
+        "username": "Username",
+        "email": "Email",
+        "dateOfBirth": "Date of Birth",
+        "registrationStatus": "Registration Status"
+      },
+      "back": "Back",
+      "approveBankAccount": "Approve Bank Account",
+      "rejectBankAccount": "Reject Bank Account",
+      "unblockUser": "Unblock User",
+      "blockUser": "Block User",
+      "cancel": "Cancel",
+      "errors": {
+        "loadFailed": "Unable to load the user list. Please try again later.",
+        "updatePendingAccountFailed": "Unable to update the pending account for {{name}}.",
+        "updateStatusFailed": "Unable to update status for {{name}}."
+      }
+    },
+    "approvals": {
+      "totalPending": "Total Pending",
+      "todaySuffix": "+{{count}} today",
+      "pendingDeposits": "Pending Deposits",
+      "queue": "Queue",
+      "openedToday": "Opened today",
+      "filter": "Filter",
+      "approve": "Approve",
+      "reject": "Reject",
+      "table": {
+        "applicant": "Applicant",
+        "iban": "IBAN",
+        "deposit": "Deposit",
+        "applied": "Applied",
+        "actions": "Actions",
+        "customer": "Customer",
+        "amount": "Amount",
+        "requested": "Requested"
+      },
+      "loading": "Loading...",
+      "noRequestsToday": "No requests opened today.",
+      "noRequestsPending": "No requests pending approval.",
+      "noDepositsPending": "No deposits pending approval.",
+      "errors": {
+        "loadApprovalsFailed": "Unable to load account opening requests. Please try again later.",
+        "loadDepositsFailed": "Unable to load pending deposits.",
+        "approveFailed": "Unable to approve the request. Please try again.",
+        "rejectFailed": "Unable to reject the request. Please try again.",
+        "approveDepositFailed": "Unable to approve the deposit. Please try again.",
+        "rejectDepositFailed": "Unable to reject the deposit. Please try again."
+      }
+    },
+    "accountLimits": {
+      "configureAccountLimits": "Configure Account Limits",
+      "account": "Account",
+      "switchAccount": "Switch account",
+      "closeAccount": "Close account",
+      "reactivateAccount": "Reactivate account",
+      "singleTransactionLimit": "Single Transaction Limit",
+      "dailyWithdrawalLimit": "Daily Withdrawal Limit",
+      "monthlyTransferLimit": "Monthly Transfer Limit",
+      "securityProtocolRequired": "Security Protocol Required",
+      "securityProtocolText": "Limit increases above €10,000 require Secondary Supervisor Authorization and a recorded verbal confirmation from the customer via secure line.",
+      "supervisorAuthorizationConfirmation": "Supervisor Authorization Confirmation",
+      "supervisorConfirmLabel": "I confirm Secondary Supervisor Authorization has been obtained for this limit increase above €10,000.",
+      "updating": "Updating...",
+      "changesSaved": "Changes Saved",
+      "saveChanges": "Save Changes",
+      "balance": "Balance",
+      "lastUpdated": "Last Updated: {{date}}",
+      "exposureConfiguration": "Exposure Configuration",
+      "singleTransaction": "Single Transaction",
+      "maxAmountPerPurchase": "Maximum amount per purchase",
+      "currentValue": "Current Value",
+      "dailyWithdrawal": "Daily Withdrawal",
+      "cashTransferLimit": "24-hour cash/transfer limit",
+      "monthlyTransfer": "Monthly Transfer",
+      "rollingLimit": "Rolling 30-day aggregate limit",
+      "resetChanges": "Reset Changes",
+      "updateAccountLimits": "Update Account Limits",
+      "limitUtilization": "Limit Utilization",
+      "usedTodayText": "{{amount}} of {{limit}} used today",
+      "usedMonthText": "{{amount}} of {{limit}} used this month",
+      "statusLabels": {
+        "active": "ACTIVE",
+        "pending": "PENDING",
+        "closed": "CLOSED",
+        "rejected": "REJECTED"
+      },
+      "errors": {
+        "loadAccountsFailed": "Unable to load the account list. Please try again later.",
+        "loadLimitsFailed": "Unable to load the limits for this account.",
+        "updateStatusFailed": "Unable to update the account status. Please try again.",
+        "supervisorConfirmationRequired": "Secondary Supervisor Authorization confirmation is required before saving limit increases above €10,000.",
+        "saveLimitsFailed": "Unable to save the limits. Please try again."
+      }
+    }
+  },
   "admin": {
     "shared": {
       "brand": "Nexus Admin",
@@ -513,6 +684,17 @@
         "approvals": "Approvals",
         "accounts": "Accounts",
         "txns": "Txns"
+      },
+      "txnType": {
+        "deposit": "Deposit",
+        "withdrawal": "Withdrawal",
+        "transfer": "Transfer",
+        "internalTransfer": "Internal Transfer"
+      },
+      "txnStatus": {
+        "completed": "Completed",
+        "pending": "Pending",
+        "rejected": "Rejected"
       }
     },
     "accounts": {
@@ -571,6 +753,210 @@
         "invalidItemsCount": "Enter a valid number of banknotes/checks.",
         "depositFailed": "Unable to complete the deposit. Please try again later.",
         "withdrawFailed": "Unable to complete the withdrawal. Please try again later."
+      }
+    },
+    "kpis": {
+      "pageTitle": "Dashboard",
+      "overviewTitle": "System Overview",
+      "overviewSubtitle": "Real-time metrics on users, accounts and transactions.",
+      "loadingMetrics": "Loading metrics...",
+      "activeUsers": "Active Users",
+      "pendingApprovals": "Pending Approvals",
+      "high": "High",
+      "averageWait": "Average wait",
+      "waitMinutes": "{{count}} min",
+      "volume24h": "Volume (24h)",
+      "realTime": "Real-time",
+      "recentTransactions": "Recent Transactions",
+      "noTransactionsSample": "No transactions in the loaded sample.",
+      "networkHealth": "Network Health",
+      "mainApiGateway": "Main API Gateway",
+      "primaryDatabase": "Primary Database",
+      "authService": "Auth Service",
+      "backupNodeB": "Backup Node B",
+      "stable": "Stable",
+      "nominal": "Nominal",
+      "idle": "Idle",
+      "nodePerformance": "Node Performance",
+      "avgCpuLoad": "Avg CPU Load",
+      "latency": "Latency",
+      "queuedRequests": "Queued Requests",
+      "noPendingRequests": "No pending requests.",
+      "totalManagedAssets": "Total Managed Assets",
+      "activeAccounts": "Active Accounts",
+      "sampleCaveat": "on a sample of {{count}} accounts",
+      "relativeTime": {
+        "justNow": "just now",
+        "minAgo": "{{count}} min ago",
+        "hourAgo": "{{count}} hour ago",
+        "hoursAgo": "{{count}} hours ago",
+        "dayAgo": "{{count}} day ago",
+        "daysAgo": "{{count}} days ago"
+      },
+      "errors": {
+        "loadMetricsFailed": "Unable to load metrics. Please try again later."
+      }
+    },
+    "users": {
+      "pageTitle": "User Management",
+      "addNewUser": "Add New User",
+      "searchPlaceholder": "Search bank users...",
+      "totalUsers": "Total Users",
+      "newToday": "New Today",
+      "pendingVerification": "Pending Verification",
+      "loadingUsers": "Loading users...",
+      "recentAccounts": "Recent Accounts",
+      "noUsersFound": "No users found.",
+      "protected": "Protected",
+      "protectedTitle": "ADMIN users cannot be suspended or blocked from here",
+      "changeStatusAria": "Change status of {{name}}",
+      "page": "Page {{current}} of {{total}}",
+      "showing": "Showing {{start}}-{{end}} of {{total}} users",
+      "table": {
+        "userName": "User Name",
+        "userId": "User ID",
+        "email": "Email",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "filters": {
+        "all": "All Users",
+        "active": "Active",
+        "suspended": "Suspended",
+        "blocked": "Blocked"
+      },
+      "statusOptions": {
+        "activate": "Activate",
+        "suspend": "Suspend",
+        "close": "Close"
+      },
+      "statusLabels": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "blocked": "Blocked"
+      },
+      "registrationLabels": {
+        "pending": "Pending approval",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "roleOptions": {
+        "customer": "Customer",
+        "employee": "Employee",
+        "admin": "Admin"
+      },
+      "modal": {
+        "title": "Add New User",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "username": "Username",
+        "email": "Email",
+        "dateOfBirth": "Date of Birth",
+        "role": "Role",
+        "openAccountCheckbox": "Open a checking account for this customer",
+        "initialBalance": "Initial balance (optional)",
+        "pendingApprovalHelper": "The account will be created with PENDING status and will need approval.",
+        "password": "Password",
+        "passwordHelper": "Min. 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "createUser": "Create User",
+        "close": "Close"
+      },
+      "addNewUserAria": "Add new user",
+      "errors": {
+        "loadFailed": "Unable to load users. Please try again later.",
+        "updateStatusFailed": "Unable to update the status of {{username}}.",
+        "createFailed": "Unable to create the user. Check the information entered and try again."
+      }
+    },
+    "approvals": {
+      "pageTitle": "Account Approvals",
+      "searchPlaceholder": "Search by name, username or IBAN...",
+      "batchActions": "Batch Actions ({{count}})",
+      "approveSelected": "Approve Selected",
+      "rejectSelected": "Reject Selected",
+      "apply": "Apply",
+      "exportCsv": "Export CSV",
+      "refresh": "Refresh",
+      "loadingRequests": "Loading requests...",
+      "pending": "Pending",
+      "sampleCaveatAccounts": "on a sample of {{count}} accounts",
+      "totalDeposits": "Total Deposits",
+      "sampleCaveatTransactions": "on a sample of {{count}} transactions",
+      "totalAccounts": "Total Accounts",
+      "noPendingRequests": "No pending requests.",
+      "pendingBadge": "Pending",
+      "iban": "IBAN",
+      "balance": "Balance",
+      "approve": "Approve",
+      "reject": "Reject",
+      "table": {
+        "requester": "Requester",
+        "iban": "IBAN",
+        "requestDate": "Request Date",
+        "balance": "Balance",
+        "actions": "Actions"
+      },
+      "recentActivity": "Recent Activity",
+      "approvedBadge": "APPROVED",
+      "rejectedBadge": "REJECTED",
+      "errors": {
+        "loadFailed": "Unable to load account opening requests. Please try again later.",
+        "updateFailed": "Unable to update the request of {{name}}."
+      },
+      "toast": {
+        "approved": "Account for {{name}} approved.",
+        "rejected": "Account for {{name}} rejected."
+      }
+    },
+    "txns": {
+      "pageTitle": "Monitoring",
+      "searchPlaceholder": "Search by name, IBAN or transaction ID...",
+      "amount": "Amount",
+      "min": "Min",
+      "max": "Max",
+      "exportCsv": "Export CSV",
+      "loadingTransactions": "Loading transactions...",
+      "volume1h": "Volume (1h)",
+      "volume24h": "Volume (24h)",
+      "sampleCaveat": "on a sample of {{count}} transactions",
+      "totalTransactions": "Total Transactions",
+      "pendingDeposits": "Pending Deposits",
+      "noTransactionsFound": "No transactions found.",
+      "sameAccount": "— same account —",
+      "filters": {
+        "all": "All",
+        "deposits": "Deposits",
+        "withdrawals": "Withdrawals",
+        "transfers": "Transfers",
+        "internalTransfers": "Internal Transfers"
+      },
+      "table": {
+        "transaction": "Transaction",
+        "dateTime": "Date & Time",
+        "sender": "Sender",
+        "recipient": "Recipient",
+        "amount": "Amount",
+        "type": "Type",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "viewDetailsAria": "View transaction details",
+      "modal": {
+        "title": "Transaction Details",
+        "sender": "Sender",
+        "recipient": "Recipient",
+        "type": "Type",
+        "description": "Description",
+        "close": "Close"
+      },
+      "errors": {
+        "loadFailed": "Unable to load transactions. Please try again later.",
+        "approveDepositFailed": "Unable to approve the deposit. Please try again.",
+        "rejectDepositFailed": "Unable to reject the deposit. Please try again."
       }
     }
   }

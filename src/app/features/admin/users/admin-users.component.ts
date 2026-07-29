@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UserService } from '../../../core/user/services/user.service';
 import { UserResponse, UserStatus, Role, AdminCreateUserRequest } from '../../../core/user/models/user.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
@@ -15,12 +16,13 @@ const ROWS_PER_PAGE = 10;
 @Component({
   selector: 'app-admin-users',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent, AdminCreateUserModalComponent],
+  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent, AdminCreateUserModalComponent, TranslatePipe],
   templateUrl: './admin-users.component.html',
   styleUrls: ['./admin-users.component.scss'],
 })
 export class AdminUsersPage implements OnInit {
   private readonly userService = inject(UserService);
+  private readonly translate = inject(TranslateService);
 
   users = signal<UserResponse[]>([]);
   totalElements = signal(0);
@@ -38,9 +40,9 @@ export class AdminUsersPage implements OnInit {
   addUserSubmitting = signal(false);
 
   readonly roleOptions: { label: string; value: Role }[] = [
-    { label: 'Customer', value: 'CUSTOMER' },
-    { label: 'Employee', value: 'EMPLOYEE' },
-    { label: 'Admin', value: 'ADMIN' },
+    { label: 'admin.users.roleOptions.customer', value: 'CUSTOMER' },
+    { label: 'admin.users.roleOptions.employee', value: 'EMPLOYEE' },
+    { label: 'admin.users.roleOptions.admin', value: 'ADMIN' },
   ];
 
   filteredUsers = computed(() => {
@@ -75,16 +77,16 @@ export class AdminUsersPage implements OnInit {
   pendingVerifications = computed(() => this.users().filter((user) => user.registrationStatus === 'PENDING').length);
 
   readonly filters: { label: string; value: StatusFilter }[] = [
-    { label: 'All Users', value: 'ALL' },
-    { label: 'Active', value: 'ACTIVE' },
-    { label: 'Suspended', value: 'SUSPENDED' },
-    { label: 'Blocked', value: 'CLOSED' },
+    { label: 'admin.users.filters.all', value: 'ALL' },
+    { label: 'admin.users.filters.active', value: 'ACTIVE' },
+    { label: 'admin.users.filters.suspended', value: 'SUSPENDED' },
+    { label: 'admin.users.filters.blocked', value: 'CLOSED' },
   ];
 
   readonly statusOptions: { label: string; value: UserStatus }[] = [
-    { label: 'Activate', value: 'ACTIVE' },
-    { label: 'Suspend', value: 'SUSPENDED' },
-    { label: 'Close', value: 'CLOSED' },
+    { label: 'admin.users.statusOptions.activate', value: 'ACTIVE' },
+    { label: 'admin.users.statusOptions.suspend', value: 'SUSPENDED' },
+    { label: 'admin.users.statusOptions.close', value: 'CLOSED' },
   ];
 
   ngOnInit(): void {
@@ -106,7 +108,7 @@ export class AdminUsersPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Unable to load users. Please try again later.');
+        this.loadError.set(this.translate.instant('admin.users.errors.loadFailed'));
         this.loading.set(false);
       },
     });
@@ -142,7 +144,9 @@ export class AdminUsersPage implements OnInit {
         this.load();
       },
       error: () => {
-        this.actionError.set(`Unable to update the status of ${user.username}.`);
+        this.actionError.set(
+          this.translate.instant('admin.users.errors.updateStatusFailed', { username: user.username })
+        );
       },
     });
   }
@@ -152,11 +156,19 @@ export class AdminUsersPage implements OnInit {
   }
 
   statusLabel(status: UserStatus): string {
-    return { ACTIVE: 'Active', SUSPENDED: 'Suspended', CLOSED: 'Blocked' }[status];
+    return {
+      ACTIVE: 'admin.users.statusLabels.active',
+      SUSPENDED: 'admin.users.statusLabels.suspended',
+      CLOSED: 'admin.users.statusLabels.blocked',
+    }[status];
   }
 
   registrationLabel(status: UserResponse['registrationStatus']): string {
-    return { PENDING: 'Pending approval', APPROVED: 'Approved', REJECTED: 'Rejected' }[status];
+    return {
+      PENDING: 'admin.users.registrationLabels.pending',
+      APPROVED: 'admin.users.registrationLabels.approved',
+      REJECTED: 'admin.users.registrationLabels.rejected',
+    }[status];
   }
 
   onAddUser(): void {
@@ -181,7 +193,9 @@ export class AdminUsersPage implements OnInit {
       },
       error: (err) => {
         this.addUserSubmitting.set(false);
-        this.addUserError.set(err?.error?.message ?? 'Unable to create the user. Check the information entered and try again.');
+        this.addUserError.set(
+          err?.error?.message ?? this.translate.instant('admin.users.errors.createFailed')
+        );
       },
     });
   }

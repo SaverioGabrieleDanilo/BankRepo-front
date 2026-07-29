@@ -13,8 +13,8 @@
 
   <!-- Saluto -->
   <section class="welcome-section">
-    <span class="welcome-eyebrow">Operations Overview</span>
-    <h2 class="welcome-title">Good morning, {{ operatorFirstName() }}</h2>
+    <span class="welcome-eyebrow">{{ 'employee.dashboard.eyebrow' | translate }}</span>
+    <h2 class="welcome-title">{{ 'employee.dashboard.greeting' | translate: { name: operatorFirstName() } }}</h2>
   </section>
 
   <!-- Mobile: layout a sezioni impilate -->
@@ -22,7 +22,7 @@
     <!-- Attivita' del Giorno -->
     <section class="tasks-section">
       <div class="section-header">
-        <h3 class="section-title">Tasks for Today</h3>
+        <h3 class="section-title">{{ 'employee.dashboard.tasksForToday' | translate }}</h3>
       </div>
 
       <div class="bento-grid">
@@ -30,10 +30,10 @@
           <div class="bento-card-top">
             <div>
               <span class="material-symbols-outlined bento-icon">pending_actions</span>
-              <p class="bento-label">Pending Approvals</p>
+              <p class="bento-label">{{ 'employee.dashboard.pendingApprovals' | translate }}</p>
               <h4 class="bento-value">{{ pendingApprovalsCount() }}</h4>
             </div>
-            <button class="btn-review" routerLink="/employee/approvals">Review Now</button>
+            <button class="btn-review" routerLink="/employee/approvals">{{ 'employee.dashboard.reviewNow' | translate }}</button>
           </div>
         </div>
       </div>
@@ -41,19 +41,19 @@
 
     <!-- Collegamenti Rapidi -->
     <section class="quick-links-section">
-      <h3 class="section-title">Quick Links</h3>
+      <h3 class="section-title">{{ 'employee.dashboard.quickLinks' | translate }}</h3>
       <div class="quick-links-grid">
         <button class="quick-link" routerLink="/employee/users">
           <div class="quick-link-icon quick-link-icon-users">
             <span class="material-symbols-outlined">group</span>
           </div>
-          <span class="quick-link-label">User Directory</span>
+          <span class="quick-link-label">{{ 'employee.dashboard.userDirectory' | translate }}</span>
         </button>
         <button class="quick-link" routerLink="/employee/account-limits">
           <div class="quick-link-icon quick-link-icon-controls">
             <span class="material-symbols-outlined">manage_accounts</span>
           </div>
-          <span class="quick-link-label">Controls</span>
+          <span class="quick-link-label">{{ 'employee.dashboard.controls' | translate }}</span>
         </button>
       </div>
     </section>
@@ -61,7 +61,7 @@
     <!-- Elaborati di Recente -->
     <section class="recent-section">
       <div class="section-header">
-        <h3 class="section-title">Recent Transactions</h3>
+        <h3 class="section-title">{{ 'employee.dashboard.recentTransactions' | translate }}</h3>
       </div>
 
       <div class="recent-list">
@@ -77,7 +77,7 @@
             </div>
           </div>
         } @empty {
-          <p class="recent-empty">{{ isLoading() ? 'Caricamento...' : 'Nessuna transazione recente.' }}</p>
+          <p class="recent-empty">{{ (isLoading() ? 'employee.dashboard.loading' : 'employee.dashboard.noRecentTransactions') | translate }}</p>
         }
       </div>
     </section>
@@ -89,30 +89,30 @@
       <div class="section-header">
         <h3 class="section-title section-title--lg">
           <span class="material-symbols-outlined">assignment_turned_in</span>
-          Daily Tasks
+          {{ 'employee.dashboard.dailyTasks' | translate }}
         </h3>
       </div>
 
       <div class="task-card" routerLink="/employee/approvals">
         <span class="material-symbols-outlined task-card-icon">pending_actions</span>
-        <p class="bento-label">Pending Approvals</p>
+        <p class="bento-label">{{ 'employee.dashboard.pendingApprovals' | translate }}</p>
         <div class="task-card-value">{{ pendingApprovalsCount() }}</div>
         <div class="task-card-cta">
-          View Queue <span class="material-symbols-outlined">arrow_forward</span>
+          {{ 'employee.dashboard.viewQueue' | translate }} <span class="material-symbols-outlined">arrow_forward</span>
         </div>
       </div>
 
       <div class="logs-card">
         <div class="logs-card-header">
-          <h4>Recent Transactions</h4>
+          <h4>{{ 'employee.dashboard.recentTransactions' | translate }}</h4>
         </div>
         <table class="logs-table">
           <thead>
             <tr>
-              <th>Customer</th>
-              <th>Description</th>
-              <th>Status</th>
-              <th>When</th>
+              <th>{{ 'employee.dashboard.customer' | translate }}</th>
+              <th>{{ 'employee.dashboard.description' | translate }}</th>
+              <th>{{ 'employee.dashboard.status' | translate }}</th>
+              <th>{{ 'employee.dashboard.when' | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -131,14 +131,14 @@
                 <td>
                   <span class="status-pill">
                     <span class="material-symbols-outlined">check_circle</span>
-                    Completed
+                    {{ 'employee.dashboard.completed' | translate }}
                   </span>
                 </td>
                 <td class="logs-time">{{ activity.timeAgo }}</td>
               </tr>
             } @empty {
               <tr>
-                <td colspan="4" class="logs-empty">{{ isLoading() ? 'Caricamento...' : 'Nessuna transazione recente.' }}</td>
+                <td colspan="4" class="logs-empty">{{ (isLoading() ? 'employee.dashboard.loading' : 'employee.dashboard.noRecentTransactions') | translate }}</td>
               </tr>
             }
           </tbody>
@@ -147,19 +147,19 @@
     </section>
 
     <aside class="quick-links-widget">
-      <h3 class="section-title">Quick Links</h3>
+      <h3 class="section-title">{{ 'employee.dashboard.quickLinks' | translate }}</h3>
       <div class="quick-links-grid quick-links-grid--desktop">
         <button class="quick-link" routerLink="/employee/users">
           <div class="quick-link-icon quick-link-icon-users">
             <span class="material-symbols-outlined">group</span>
           </div>
-          <span class="quick-link-label">User Directory</span>
+          <span class="quick-link-label">{{ 'employee.dashboard.userDirectory' | translate }}</span>
         </button>
         <button class="quick-link" routerLink="/employee/account-limits">
           <div class="quick-link-icon quick-link-icon-controls">
             <span class="material-symbols-outlined">manage_accounts</span>
           </div>
-          <span class="quick-link-label">Controls</span>
+          <span class="quick-link-label">{{ 'employee.dashboard.controls' | translate }}</span>
         </button>
       </div>
     </aside>

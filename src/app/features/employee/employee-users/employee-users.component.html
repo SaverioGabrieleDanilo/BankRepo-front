@@ -4,8 +4,8 @@
     <input
       class="search-input"
       type="text"
-      placeholder="Search customer ID or name..."
-      aria-label="Search Customers"
+      [placeholder]="'employee.users.searchPlaceholder' | translate"
+      [attr.aria-label]="'employee.users.searchAriaLabel' | translate"
       [value]="searchTerm()"
       (input)="onSearchInput($any($event.target).value)" />
   </div>
@@ -28,8 +28,8 @@
     <input
       class="search-input"
       type="text"
-      placeholder="Search by name or ID..."
-      aria-label="Search Customers"
+      [placeholder]="'employee.users.searchPlaceholderMobile' | translate"
+      [attr.aria-label]="'employee.users.searchAriaLabel' | translate"
       [value]="searchTerm()"
       (input)="onSearchInput($any($event.target).value)" />
   </section>
@@ -37,16 +37,16 @@
   <!-- Stats: mobile (total card + 2 rows) -->
   <section class="stats-section mobile-only">
     <div class="stat-card-total">
-      <span class="stat-label">Total Users</span>
+      <span class="stat-label">{{ 'employee.users.totalUsers' | translate }}</span>
       <span class="stat-value">{{ totalUsers() }}</span>
     </div>
     <div class="stat-side">
       <div class="stat-row">
-        <span class="stat-row-label">Pending</span>
+        <span class="stat-row-label">{{ 'employee.users.pending' | translate }}</span>
         <span class="stat-row-value">{{ pendingCount() }}</span>
       </div>
       <div class="stat-row stat-row-blocked">
-        <span class="stat-row-label">Blocked</span>
+        <span class="stat-row-label">{{ 'employee.users.blocked' | translate }}</span>
         <span class="stat-row-value">{{ blockedCount() }}</span>
       </div>
     </div>
@@ -55,30 +55,30 @@
   <!-- Stats: desktop (3 side-by-side cards) -->
   <section class="stats-grid-desktop desktop-only">
     <div class="stat-card-desktop">
-      <span class="stat-label">Total Users</span>
+      <span class="stat-label">{{ 'employee.users.totalUsers' | translate }}</span>
       <span class="stat-value">{{ totalUsers() }}</span>
     </div>
     <div class="stat-card-desktop">
-      <span class="stat-label">Pending</span>
+      <span class="stat-label">{{ 'employee.users.pending' | translate }}</span>
       <span class="stat-value">{{ pendingCount() }}</span>
     </div>
     <div class="stat-card-desktop stat-card-desktop--blocked">
-      <span class="stat-label">Blocked</span>
+      <span class="stat-label">{{ 'employee.users.blocked' | translate }}</span>
       <span class="stat-value">{{ blockedCount() }}</span>
     </div>
   </section>
 
   <!-- List Header -->
   <div class="list-header">
-    <h2 class="list-title">Recent Users</h2>
+    <h2 class="list-title">{{ 'employee.users.recentUsers' | translate }}</h2>
     <div class="list-header-right">
       <span class="results-count desktop-only">
-        Showing <strong>{{ filteredCustomers().length }}</strong> of {{ totalUsers() }}
+        {{ 'employee.users.showing' | translate: { count: filteredCustomers().length, total: totalUsers() } }}
       </span>
       <div class="filter-wrapper">
         <button class="btn-filter" [class.btn-filter-active]="statusFilter() !== 'all'" (click)="toggleFilterMenu()">
           <span class="material-symbols-outlined">filter_list</span>
-          {{ statusFilterLabels[statusFilter()] }}
+          {{ statusFilterLabels[statusFilter()] | translate }}
         </button>
         @if (isFilterMenuOpen()) {
           <div class="filter-scrim" (click)="closeFilterMenu()"></div>
@@ -88,7 +88,7 @@
                 class="filter-option"
                 [class.filter-option-active]="statusFilter() === option"
                 (click)="setStatusFilter(option)">
-                {{ statusFilterLabels[option] }}
+                {{ statusFilterLabels[option] | translate }}
               </button>
             }
           </div>
@@ -114,7 +114,7 @@
             [class.status-active]="customer.status === 'active'"
             [class.status-blocked]="customer.status === 'blocked'"
             [class.status-pending]="customer.status === 'pending'">
-            {{ customer.status }}
+            {{ statusFilterLabels[customer.status] | translate }}
           </span>
           <span class="material-symbols-outlined chevron">chevron_right</span>
         </div>
@@ -122,11 +122,11 @@
     } @empty {
       <p class="empty-text">
         @if (isLoading()) {
-          Loading...
+          {{ 'employee.users.loadingText' | translate }}
         } @else if (statusFilter() !== 'all' || searchTerm()) {
-          No users match the filters.
+          {{ 'employee.users.noUsersMatchFilters' | translate }}
         } @else {
-          No users found.
+          {{ 'employee.users.noUsersFound' | translate }}
         }
       </p>
     }
@@ -137,11 +137,11 @@
     <table>
       <thead>
         <tr>
-          <th>Customer ID</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Status</th>
-          <th class="actions-col">Actions</th>
+          <th>{{ 'employee.users.table.customerId' | translate }}</th>
+          <th>{{ 'employee.users.table.name' | translate }}</th>
+          <th>{{ 'employee.users.table.email' | translate }}</th>
+          <th>{{ 'employee.users.table.status' | translate }}</th>
+          <th class="actions-col">{{ 'employee.users.table.actions' | translate }}</th>
         </tr>
       </thead>
       <tbody>
@@ -161,12 +161,12 @@
                 [class.status-active]="customer.status === 'active'"
                 [class.status-blocked]="customer.status === 'blocked'"
                 [class.status-pending]="customer.status === 'pending'">
-                {{ customer.status }}
+                {{ statusFilterLabels[customer.status] | translate }}
               </span>
             </td>
             <td class="actions-col">
               <div class="table-actions">
-                <button class="icon-btn" title="View Profile" (click)="openActions(customer); showProfile()">
+                <button class="icon-btn" [attr.title]="'employee.users.viewProfile' | translate" (click)="openActions(customer); showProfile()">
                   <span class="material-symbols-outlined">visibility</span>
                 </button>
               </div>
@@ -176,11 +176,11 @@
           <tr>
             <td colspan="5" class="empty-text">
               @if (isLoading()) {
-                Loading...
+                {{ 'employee.users.loadingText' | translate }}
               } @else if (statusFilter() !== 'all' || searchTerm()) {
-                No users match the filters.
+                {{ 'employee.users.noUsersMatchFilters' | translate }}
               } @else {
-                No users found.
+                {{ 'employee.users.noUsersFound' | translate }}
               }
             </td>
           </tr>
@@ -215,30 +215,30 @@
     @if (viewingProfile()) {
       <div class="profile-details">
         <div class="profile-row">
-          <span class="profile-label">Username</span>
+          <span class="profile-label">{{ 'employee.users.profile.username' | translate }}</span>
           <span class="profile-value">{{ customer.username }}</span>
         </div>
         <div class="profile-row">
-          <span class="profile-label">Email</span>
+          <span class="profile-label">{{ 'employee.users.profile.email' | translate }}</span>
           <span class="profile-value">{{ customer.email }}</span>
         </div>
         <div class="profile-row">
-          <span class="profile-label">Date of Birth</span>
+          <span class="profile-label">{{ 'employee.users.profile.dateOfBirth' | translate }}</span>
           <span class="profile-value">{{ customer.dateOfBirth }}</span>
         </div>
         <div class="profile-row">
-          <span class="profile-label">Registration Status</span>
+          <span class="profile-label">{{ 'employee.users.profile.registrationStatus' | translate }}</span>
           <span class="profile-value">{{ customer.registrationStatus }}</span>
         </div>
       </div>
       <div class="action-sheet-actions">
-        <button class="action-btn action-btn-cancel" (click)="hideProfile()">Back</button>
+        <button class="action-btn action-btn-cancel" (click)="hideProfile()">{{ 'employee.users.back' | translate }}</button>
       </div>
     } @else {
       <div class="action-sheet-actions">
         <button class="action-btn" (click)="showProfile()">
           <span class="material-symbols-outlined">visibility</span>
-          View Profile
+          {{ 'employee.users.viewProfile' | translate }}
         </button>
         @if (customer.pendingAccountId !== null) {
           <button
@@ -246,14 +246,14 @@
             [disabled]="isActionLoading()"
             (click)="approveAccount(customer)">
             <span class="material-symbols-outlined">check_circle</span>
-            Approve Bank Account
+            {{ 'employee.users.approveBankAccount' | translate }}
           </button>
           <button
             class="action-btn action-btn-danger"
             [disabled]="isActionLoading()"
             (click)="rejectAccount(customer)">
             <span class="material-symbols-outlined">cancel</span>
-            Reject Bank Account
+            {{ 'employee.users.rejectBankAccount' | translate }}
           </button>
         } @else if (customer.status === 'blocked') {
           <button
@@ -261,7 +261,7 @@
             [disabled]="isActionLoading()"
             (click)="unblockUser(customer)">
             <span class="material-symbols-outlined">lock_open</span>
-            Unblock User
+            {{ 'employee.users.unblockUser' | translate }}
           </button>
         } @else {
           <button
@@ -269,10 +269,10 @@
             [disabled]="isActionLoading()"
             (click)="blockUser(customer)">
             <span class="material-symbols-outlined">lock</span>
-            Block User
+            {{ 'employee.users.blockUser' | translate }}
           </button>
         }
-        <button class="action-btn action-btn-cancel" (click)="closeActions()">Cancel</button>
+        <button class="action-btn action-btn-cancel" (click)="closeActions()">{{ 'employee.users.cancel' | translate }}</button>
       </div>
     }
   </div>

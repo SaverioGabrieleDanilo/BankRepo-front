@@ -1,15 +1,15 @@
 <app-admin-shell active="kpis">
 <div class="admin-page">
-  <app-admin-topbar title="Dashboard" />
+  <app-admin-topbar [title]="'admin.kpis.pageTitle' | translate" />
 
   <main class="admin-content">
     <section class="admin-overview">
-      <h2 class="admin-overview__title">System Overview</h2>
-      <p class="admin-overview__subtitle">Real-time metrics on users, accounts and transactions.</p>
+      <h2 class="admin-overview__title">{{ 'admin.kpis.overviewTitle' | translate }}</h2>
+      <p class="admin-overview__subtitle">{{ 'admin.kpis.overviewSubtitle' | translate }}</p>
     </section>
 
     @if (loading()) {
-      <p class="admin-hint">Loading metrics...</p>
+      <p class="admin-hint">{{ 'admin.kpis.loadingMetrics' | translate }}</p>
     } @else if (loadError()) {
       <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
     } @else {
@@ -25,7 +25,7 @@
               +12%
             </span>
           </div>
-          <p class="bento-card__label">Active Users</p>
+          <p class="bento-card__label">{{ 'admin.kpis.activeUsers' | translate }}</p>
           <h3 class="bento-card__value">{{ activeUsers() | number }}</h3>
         </div>
 
@@ -36,15 +36,15 @@
             </div>
             <span class="bento-card__trend bento-card__trend--negative">
               <span class="material-symbols-outlined">priority_high</span>
-              High
+              {{ 'admin.kpis.high' | translate }}
             </span>
           </div>
-          <p class="bento-card__label">Pending Approvals</p>
+          <p class="bento-card__label">{{ 'admin.kpis.pendingApprovals' | translate }}</p>
           <h3 class="bento-card__value">{{ pendingApprovals() }}</h3>
           @if (avgWaitMinutes(); as wait) {
             <div class="bento-card__footer">
-              <span>Average wait</span>
-              <span class="bento-card__pill">{{ wait }} min</span>
+              <span>{{ 'admin.kpis.averageWait' | translate }}</span>
+              <span class="bento-card__pill">{{ 'admin.kpis.waitMinutes' | translate: { count: wait } }}</span>
             </div>
           }
         </div>
@@ -56,10 +56,10 @@
             </div>
             <span class="bento-card__trend bento-card__trend--neutral">
               <span class="material-symbols-outlined">update</span>
-              Real-time
+              {{ 'admin.kpis.realTime' | translate }}
             </span>
           </div>
-          <p class="bento-card__label">Volume (24h)</p>
+          <p class="bento-card__label">{{ 'admin.kpis.volume24h' | translate }}</p>
           <h3 class="bento-card__value">{{ volumeLast24h() | currency: 'EUR' }}</h3>
           <div class="volume-bars">
             @for (bar of volumeBuckets(); track $index) {
@@ -74,11 +74,11 @@
         <!-- Activity Feed -->
         <section class="activity-panel">
           <div class="activity-panel__header">
-            <h4>Recent Transactions</h4>
+            <h4>{{ 'admin.kpis.recentTransactions' | translate }}</h4>
           </div>
 
           @if (recentTransactions().length === 0) {
-            <p class="admin-hint">No transactions in the loaded sample.</p>
+            <p class="admin-hint">{{ 'admin.kpis.noTransactionsSample' | translate }}</p>
           } @else {
             <div class="activity-list">
               @for (tx of recentTransactions(); track tx.id) {
@@ -88,7 +88,7 @@
                   </div>
                   <div class="activity-item__body">
                     <div class="activity-item__row">
-                      <p class="activity-item__title">{{ typeLabel(tx.type) }}</p>
+                      <p class="activity-item__title">{{ typeLabel(tx.type) | translate }}</p>
                       <span class="activity-item__time">{{ relativeTime(tx.transactionDate) }}</span>
                     </div>
                     <p class="activity-item__detail">
@@ -109,11 +109,11 @@
         <aside class="side-panel">
           <!-- Network Health -->
           <div class="network-health">
-            <h4 class="network-health__title">Network Health</h4>
+            <h4 class="network-health__title">{{ 'admin.kpis.networkHealth' | translate }}</h4>
             <div class="network-health__item">
               <div class="network-health__service">
                 <span class="material-symbols-outlined">cloud_queue</span>
-                <span>Main API Gateway</span>
+                <span>{{ 'admin.kpis.mainApiGateway' | translate }}</span>
               </div>
               <div class="network-health__status">
                 <span>99.9%</span>
@@ -123,30 +123,30 @@
             <div class="network-health__item">
               <div class="network-health__service">
                 <span class="material-symbols-outlined">database</span>
-                <span>Primary Database</span>
+                <span>{{ 'admin.kpis.primaryDatabase' | translate }}</span>
               </div>
               <div class="network-health__status">
-                <span>Stable</span>
+                <span>{{ 'admin.kpis.stable' | translate }}</span>
                 <div class="network-health__dot"></div>
               </div>
             </div>
             <div class="network-health__item">
               <div class="network-health__service">
                 <span class="material-symbols-outlined">lock_open</span>
-                <span>Auth Service</span>
+                <span>{{ 'admin.kpis.authService' | translate }}</span>
               </div>
               <div class="network-health__status">
-                <span>Nominal</span>
+                <span>{{ 'admin.kpis.nominal' | translate }}</span>
                 <div class="network-health__dot"></div>
               </div>
             </div>
             <div class="network-health__item" style="opacity: 0.6;">
               <div class="network-health__service">
                 <span class="material-symbols-outlined">hub</span>
-                <span>Backup Node B</span>
+                <span>{{ 'admin.kpis.backupNodeB' | translate }}</span>
               </div>
               <div class="network-health__status">
-                <span>Idle</span>
+                <span>{{ 'admin.kpis.idle' | translate }}</span>
                 <div class="network-health__dot network-health__dot--idle"></div>
               </div>
             </div>
@@ -154,7 +154,7 @@
 
           <!-- Node Performance -->
           <div class="system-load">
-            <h4 class="system-load__title">Node Performance</h4>
+            <h4 class="system-load__title">{{ 'admin.kpis.nodePerformance' | translate }}</h4>
             <div class="system-load__chart">
               <svg class="system-load__chart-svg" viewBox="0 0 300 120" preserveAspectRatio="none">
                 <defs>
@@ -179,11 +179,11 @@
             </div>
             <div class="system-load__stats">
               <div>
-                <p class="system-load__stat-label">Avg CPU Load</p>
+                <p class="system-load__stat-label">{{ 'admin.kpis.avgCpuLoad' | translate }}</p>
                 <p class="system-load__stat-value">{{ nodeCpuLoad }}%</p>
               </div>
               <div class="system-load__stats-item--right">
-                <p class="system-load__stat-label">Latency</p>
+                <p class="system-load__stat-label">{{ 'admin.kpis.latency' | translate }}</p>
                 <p class="system-load__stat-value">{{ nodeLatencyMs }}ms</p>
               </div>
             </div>
@@ -193,11 +193,11 @@
           <div class="side-card">
             <h4 class="side-card__title">
               <span class="material-symbols-outlined">hourglass_top</span>
-              Queued Requests
+              {{ 'admin.kpis.queuedRequests' | translate }}
             </h4>
 
             @if (topPendingRequests().length === 0) {
-              <p class="admin-hint">No pending requests.</p>
+              <p class="admin-hint">{{ 'admin.kpis.noPendingRequests' | translate }}</p>
             } @else {
               <div class="queue-list">
                 @for (account of topPendingRequests(); track account.id) {
@@ -222,7 +222,7 @@
             <span class="material-symbols-outlined">account_balance</span>
           </div>
           <div>
-            <p class="summary-card__label">Total Managed Assets</p>
+            <p class="summary-card__label">{{ 'admin.kpis.totalManagedAssets' | translate }}</p>
             <p class="summary-card__value">{{ totalManagedAssets() | currency: 'EUR' }}</p>
           </div>
         </div>
@@ -231,7 +231,7 @@
             <span class="material-symbols-outlined">public</span>
           </div>
           <div>
-            <p class="summary-card__label">Active Accounts</p>
+            <p class="summary-card__label">{{ 'admin.kpis.activeAccounts' | translate }}</p>
             <p class="summary-card__value">{{ activeUsers() | number }}</p>
           </div>
         </div>

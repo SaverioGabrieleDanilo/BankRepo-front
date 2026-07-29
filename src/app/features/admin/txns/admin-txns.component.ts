@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
 import { AdminTransaction, TransactionType } from '../../../core/transaction/models/transaction.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
@@ -16,12 +17,13 @@ const CSV_HEADER = ['ID', 'Date', 'Type', 'Amount', 'Sender', 'Sender IBAN', 'Re
 @Component({
   selector: 'app-admin-txns',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
+  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent, TranslatePipe],
   templateUrl: './admin-txns.component.html',
   styleUrls: ['./admin-txns.component.scss'],
 })
 export class AdminTxnsPage implements OnInit {
   private readonly transactionService = inject(TransactionService);
+  private readonly translate = inject(TranslateService);
 
   maskIban = maskIban;
 
@@ -45,11 +47,11 @@ export class AdminTxnsPage implements OnInit {
   );
 
   readonly filters: { label: string; value: TypeFilter }[] = [
-    { label: 'All', value: 'ALL' },
-    { label: 'Deposits', value: 'DEPOSIT' },
-    { label: 'Withdrawals', value: 'WITHDRAWAL' },
-    { label: 'Transfers', value: 'BANK_TRANSFER' },
-    { label: 'Internal Transfers', value: 'INTERNAL_TRANSFER' },
+    { label: 'admin.txns.filters.all', value: 'ALL' },
+    { label: 'admin.txns.filters.deposits', value: 'DEPOSIT' },
+    { label: 'admin.txns.filters.withdrawals', value: 'WITHDRAWAL' },
+    { label: 'admin.txns.filters.transfers', value: 'BANK_TRANSFER' },
+    { label: 'admin.txns.filters.internalTransfers', value: 'INTERNAL_TRANSFER' },
   ];
 
   filteredTransactions = computed(() => {
@@ -120,7 +122,7 @@ export class AdminTxnsPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Unable to load transactions. Please try again later.');
+        this.loadError.set(this.translate.instant('admin.txns.errors.loadFailed'));
         this.loading.set(false);
       },
     });
@@ -157,7 +159,12 @@ export class AdminTxnsPage implements OnInit {
   }
 
   typeLabel(type: TransactionType): string {
-    return { DEPOSIT: 'Deposit', WITHDRAWAL: 'Withdrawal', BANK_TRANSFER: 'Transfer', INTERNAL_TRANSFER: 'Internal Transfer' }[type];
+    return {
+      DEPOSIT: 'admin.shared.txnType.deposit',
+      WITHDRAWAL: 'admin.shared.txnType.withdrawal',
+      BANK_TRANSFER: 'admin.shared.txnType.transfer',
+      INTERNAL_TRANSFER: 'admin.shared.txnType.internalTransfer',
+    }[type];
   }
 
   typeIcon(type: TransactionType): string {
@@ -188,7 +195,9 @@ export class AdminTxnsPage implements OnInit {
       error: () => {
         this.stopApproving(id);
         this.approveError.set(
-          approved ? 'Unable to approve the deposit. Please try again.' : 'Unable to reject the deposit. Please try again.'
+          this.translate.instant(
+            approved ? 'admin.txns.errors.approveDepositFailed' : 'admin.txns.errors.rejectDepositFailed'
+          )
         );
       },
     });
@@ -203,7 +212,11 @@ export class AdminTxnsPage implements OnInit {
   }
 
   statusLabel(status: AdminTransaction['status']): string {
-    return { EXECUTED: 'Completed', PENDING: 'Pending', REJECTED: 'Rejected' }[status];
+    return {
+      EXECUTED: 'admin.shared.txnStatus.completed',
+      PENDING: 'admin.shared.txnStatus.pending',
+      REJECTED: 'admin.shared.txnStatus.rejected',
+    }[status];
   }
 
   statusIcon(status: AdminTransaction['status']): string {
@@ -218,7 +231,7 @@ export class AdminTxnsPage implements OnInit {
     const rows = this.filteredTransactions().map((tx) => [
       String(tx.id),
       tx.transactionDate,
-      this.typeLabel(tx.type),
+      this.translate.instant(this.typeLabel(tx.type)),
       String(tx.amount),
       tx.payerFullName,
       tx.payerIban,

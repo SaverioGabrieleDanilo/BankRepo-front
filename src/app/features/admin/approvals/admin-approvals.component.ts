@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
@@ -24,13 +25,14 @@ interface RecentAction {
 @Component({
   selector: 'app-admin-approvals',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
+  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent, TranslatePipe],
   templateUrl: './admin-approvals.component.html',
   styleUrls: ['./admin-approvals.component.scss'],
 })
 export class AdminApprovalsPage implements OnInit {
   private readonly accountService = inject(AccountAdminService);
   private readonly transactionService = inject(TransactionService);
+  private readonly translate = inject(TranslateService);
 
   maskIban = maskIban;
   initialsOf = initialsOf;
@@ -111,7 +113,7 @@ export class AdminApprovalsPage implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Unable to load account opening requests. Please try again later.');
+        this.loadError.set(this.translate.instant('admin.approvals.errors.loadFailed'));
         this.loading.set(false);
       },
     });
@@ -179,12 +181,17 @@ export class AdminApprovalsPage implements OnInit {
         });
         this.recentActions.update((list) => [{ name: account.ownerFullName, approved }, ...list].slice(0, 5));
         this.showToast(
-          approved ? `Account for ${account.ownerFullName} approved.` : `Account for ${account.ownerFullName} rejected.`
+          this.translate.instant(
+            approved ? 'admin.approvals.toast.approved' : 'admin.approvals.toast.rejected',
+            { name: account.ownerFullName }
+          )
         );
         this.load();
       },
       error: () => {
-        this.actionError.set(`Unable to update the request of ${account.ownerFullName}.`);
+        this.actionError.set(
+          this.translate.instant('admin.approvals.errors.updateFailed', { name: account.ownerFullName })
+        );
         this.pendingIds.update((ids) => {
           const next = new Set(ids);
           next.delete(account.id);

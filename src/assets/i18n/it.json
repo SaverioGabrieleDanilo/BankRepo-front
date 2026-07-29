@@ -497,6 +497,177 @@
     "logoutSession": "Logout Sessione",
     "confirmLogout": "Sei sicuro di voler effettuare il logout?"
   },
+  "employee": {
+    "nav": {
+      "kpis": "KPI",
+      "users": "Utenti",
+      "approvals": "Approvazioni",
+      "limits": "Limiti"
+    },
+    "topbar": {
+      "title": "Nexus Employee",
+      "searchPlaceholder": "Cerca ID cliente o nome...",
+      "searchAriaLabel": "Cerca Clienti"
+    },
+    "accountMenu": {
+      "openMenuAria": "Apri menu",
+      "role": "Operatore",
+      "changePassword": "Cambia Password",
+      "logout": "Logout"
+    },
+    "dashboard": {
+      "eyebrow": "Panoramica Operazioni",
+      "greeting": "Buongiorno, {{name}}",
+      "tasksForToday": "Attività di Oggi",
+      "pendingApprovals": "Approvazioni in Sospeso",
+      "reviewNow": "Rivedi Ora",
+      "quickLinks": "Link Rapidi",
+      "userDirectory": "Elenco Utenti",
+      "controls": "Controlli",
+      "recentTransactions": "Transazioni Recenti",
+      "loading": "Caricamento...",
+      "noRecentTransactions": "Nessuna transazione recente.",
+      "dailyTasks": "Attività Giornaliere",
+      "viewQueue": "Vedi Coda",
+      "customer": "Cliente",
+      "description": "Descrizione",
+      "status": "Stato",
+      "when": "Quando",
+      "completed": "Completato",
+      "relativeTime": {
+        "now": "adesso",
+        "minutesAgo": "{{count}}m fa",
+        "hoursAgo": "{{count}}h fa",
+        "daysAgo": "{{count}}g fa"
+      },
+      "errors": {
+        "loadAccountsFailed": "Impossibile caricare i conti in attesa di approvazione.",
+        "loadTransactionsFailed": "Impossibile caricare le transazioni recenti."
+      }
+    },
+    "users": {
+      "searchPlaceholder": "Cerca ID cliente o nome...",
+      "searchPlaceholderMobile": "Cerca per nome o ID...",
+      "searchAriaLabel": "Cerca Clienti",
+      "totalUsers": "Utenti Totali",
+      "pending": "In Sospeso",
+      "blocked": "Bloccati",
+      "recentUsers": "Utenti Recenti",
+      "showing": "Visualizzati {{count}} di {{total}}",
+      "filter": "Filtro",
+      "statusFilters": {
+        "all": "Tutti",
+        "active": "Attivi",
+        "pending": "In Sospeso",
+        "blocked": "Bloccati"
+      },
+      "table": {
+        "customerId": "ID Cliente",
+        "name": "Nome",
+        "email": "Email",
+        "status": "Stato",
+        "actions": "Azioni"
+      },
+      "loadingText": "Caricamento...",
+      "noUsersMatchFilters": "Nessun utente corrisponde ai filtri.",
+      "noUsersFound": "Nessun utente trovato.",
+      "viewProfile": "Vedi Profilo",
+      "profile": {
+        "username": "Username",
+        "email": "Email",
+        "dateOfBirth": "Data di Nascita",
+        "registrationStatus": "Stato Registrazione"
+      },
+      "back": "Indietro",
+      "approveBankAccount": "Approva Conto Bancario",
+      "rejectBankAccount": "Rifiuta Conto Bancario",
+      "unblockUser": "Sblocca Utente",
+      "blockUser": "Blocca Utente",
+      "cancel": "Annulla",
+      "errors": {
+        "loadFailed": "Impossibile caricare l'elenco utenti. Riprova più tardi.",
+        "updatePendingAccountFailed": "Impossibile aggiornare il conto in sospeso per {{name}}.",
+        "updateStatusFailed": "Impossibile aggiornare lo stato per {{name}}."
+      }
+    },
+    "approvals": {
+      "totalPending": "Totale in Sospeso",
+      "todaySuffix": "+{{count}} oggi",
+      "pendingDeposits": "Depositi in Sospeso",
+      "queue": "Coda",
+      "openedToday": "Aperte oggi",
+      "filter": "Filtro",
+      "approve": "Approva",
+      "reject": "Rifiuta",
+      "table": {
+        "applicant": "Richiedente",
+        "iban": "IBAN",
+        "deposit": "Deposito",
+        "applied": "Richiesto",
+        "actions": "Azioni",
+        "customer": "Cliente",
+        "amount": "Importo",
+        "requested": "Richiesto"
+      },
+      "loading": "Caricamento...",
+      "noRequestsToday": "Nessuna richiesta aperta oggi.",
+      "noRequestsPending": "Nessuna richiesta in attesa di approvazione.",
+      "noDepositsPending": "Nessun deposito in attesa di approvazione.",
+      "errors": {
+        "loadApprovalsFailed": "Impossibile caricare le richieste di approvazione. Riprova più tardi.",
+        "loadDepositsFailed": "Impossibile caricare i depositi in attesa di approvazione.",
+        "approveFailed": "Impossibile approvare la richiesta. Riprova.",
+        "rejectFailed": "Impossibile rifiutare la richiesta. Riprova.",
+        "approveDepositFailed": "Impossibile approvare il deposito. Riprova.",
+        "rejectDepositFailed": "Impossibile rifiutare il deposito. Riprova."
+      }
+    },
+    "accountLimits": {
+      "configureAccountLimits": "Configura Limiti Conto",
+      "account": "Conto",
+      "switchAccount": "Cambia conto",
+      "closeAccount": "Chiudi conto",
+      "reactivateAccount": "Riattiva conto",
+      "singleTransactionLimit": "Limite Transazione Singola",
+      "dailyWithdrawalLimit": "Limite Prelievo Giornaliero",
+      "monthlyTransferLimit": "Limite Trasferimento Mensile",
+      "securityProtocolRequired": "Protocollo di Sicurezza Richiesto",
+      "securityProtocolText": "Gli aumenti dei limiti superiori a €10.000 richiedono l'Autorizzazione del Supervisore Secondario e una conferma verbale registrata del cliente tramite linea sicura.",
+      "supervisorAuthorizationConfirmation": "Conferma Autorizzazione Supervisore",
+      "supervisorConfirmLabel": "Confermo che è stata ottenuta l'Autorizzazione del Supervisore Secondario per questo aumento di limite superiore a €10.000.",
+      "updating": "Aggiornamento...",
+      "changesSaved": "Modifiche Salvate",
+      "saveChanges": "Salva Modifiche",
+      "balance": "Saldo",
+      "lastUpdated": "Ultimo aggiornamento: {{date}}",
+      "exposureConfiguration": "Configurazione Esposizione",
+      "singleTransaction": "Transazione Singola",
+      "maxAmountPerPurchase": "Importo massimo per acquisto",
+      "currentValue": "Valore Attuale",
+      "dailyWithdrawal": "Prelievo Giornaliero",
+      "cashTransferLimit": "Limite contanti/trasferimenti 24 ore",
+      "monthlyTransfer": "Trasferimento Mensile",
+      "rollingLimit": "Limite aggregato mobile di 30 giorni",
+      "resetChanges": "Ripristina Modifiche",
+      "updateAccountLimits": "Aggiorna Limiti Conto",
+      "limitUtilization": "Utilizzo Limiti",
+      "usedTodayText": "{{amount}} di {{limit}} usati oggi",
+      "usedMonthText": "{{amount}} di {{limit}} usati questo mese",
+      "statusLabels": {
+        "active": "ATTIVO",
+        "pending": "IN ATTESA",
+        "closed": "CHIUSO",
+        "rejected": "RESPINTO"
+      },
+      "errors": {
+        "loadAccountsFailed": "Impossibile caricare l'elenco conti. Riprova più tardi.",
+        "loadLimitsFailed": "Impossibile caricare i massimali per questo conto.",
+        "updateStatusFailed": "Impossibile aggiornare lo stato del conto. Riprova.",
+        "supervisorConfirmationRequired": "È richiesta la conferma dell'Autorizzazione del Supervisore Secondario prima di salvare aumenti di limite superiori a €10.000.",
+        "saveLimitsFailed": "Impossibile salvare i massimali. Riprova."
+      }
+    }
+  },
   "admin": {
     "shared": {
       "brand": "Nexus Admin",
@@ -513,6 +684,17 @@
         "approvals": "Approvazioni",
         "accounts": "Conti",
         "txns": "Movimenti"
+      },
+      "txnType": {
+        "deposit": "Deposito",
+        "withdrawal": "Prelievo",
+        "transfer": "Trasferimento",
+        "internalTransfer": "Trasferimento Interno"
+      },
+      "txnStatus": {
+        "completed": "Completato",
+        "pending": "In Sospeso",
+        "rejected": "Rifiutato"
       }
     },
     "accounts": {
@@ -571,6 +753,210 @@
         "invalidItemsCount": "Inserisci un numero valido di banconote/assegni.",
         "depositFailed": "Impossibile completare il deposito. Riprova più tardi.",
         "withdrawFailed": "Impossibile completare il prelievo. Riprova più tardi."
+      }
+    },
+    "kpis": {
+      "pageTitle": "Dashboard",
+      "overviewTitle": "Panoramica del Sistema",
+      "overviewSubtitle": "Metriche in tempo reale su utenti, conti e transazioni.",
+      "loadingMetrics": "Caricamento metriche...",
+      "activeUsers": "Utenti Attivi",
+      "pendingApprovals": "Approvazioni in Sospeso",
+      "high": "Alto",
+      "averageWait": "Attesa media",
+      "waitMinutes": "{{count}} min",
+      "volume24h": "Volume (24h)",
+      "realTime": "Tempo Reale",
+      "recentTransactions": "Transazioni Recenti",
+      "noTransactionsSample": "Nessuna transazione nel campione caricato.",
+      "networkHealth": "Stato della Rete",
+      "mainApiGateway": "Gateway API Principale",
+      "primaryDatabase": "Database Primario",
+      "authService": "Servizio di Autenticazione",
+      "backupNodeB": "Nodo di Backup B",
+      "stable": "Stabile",
+      "nominal": "Nominale",
+      "idle": "Inattivo",
+      "nodePerformance": "Prestazioni Nodo",
+      "avgCpuLoad": "Carico CPU Medio",
+      "latency": "Latenza",
+      "queuedRequests": "Richieste in Coda",
+      "noPendingRequests": "Nessuna richiesta in sospeso.",
+      "totalManagedAssets": "Patrimonio Totale Gestito",
+      "activeAccounts": "Conti Attivi",
+      "sampleCaveat": "su un campione di {{count}} conti",
+      "relativeTime": {
+        "justNow": "adesso",
+        "minAgo": "{{count}} min fa",
+        "hourAgo": "{{count}} ora fa",
+        "hoursAgo": "{{count}} ore fa",
+        "dayAgo": "{{count}} giorno fa",
+        "daysAgo": "{{count}} giorni fa"
+      },
+      "errors": {
+        "loadMetricsFailed": "Impossibile caricare le metriche. Riprova più tardi."
+      }
+    },
+    "users": {
+      "pageTitle": "Gestione Utenti",
+      "addNewUser": "Aggiungi Nuovo Utente",
+      "searchPlaceholder": "Cerca utenti bancari...",
+      "totalUsers": "Utenti Totali",
+      "newToday": "Nuovi Oggi",
+      "pendingVerification": "Verifica in Sospeso",
+      "loadingUsers": "Caricamento utenti...",
+      "recentAccounts": "Account Recenti",
+      "noUsersFound": "Nessun utente trovato.",
+      "protected": "Protetto",
+      "protectedTitle": "Gli utenti ADMIN non possono essere sospesi o bloccati da qui",
+      "changeStatusAria": "Cambia stato di {{name}}",
+      "page": "Pagina {{current}} di {{total}}",
+      "showing": "Visualizzati {{start}}-{{end}} di {{total}} utenti",
+      "table": {
+        "userName": "Nome Utente",
+        "userId": "ID Utente",
+        "email": "Email",
+        "status": "Stato",
+        "actions": "Azioni"
+      },
+      "filters": {
+        "all": "Tutti gli Utenti",
+        "active": "Attivi",
+        "suspended": "Sospesi",
+        "blocked": "Bloccati"
+      },
+      "statusOptions": {
+        "activate": "Attiva",
+        "suspend": "Sospendi",
+        "close": "Chiudi"
+      },
+      "statusLabels": {
+        "active": "Attivo",
+        "suspended": "Sospeso",
+        "blocked": "Bloccato"
+      },
+      "registrationLabels": {
+        "pending": "In attesa di approvazione",
+        "approved": "Approvato",
+        "rejected": "Rifiutato"
+      },
+      "roleOptions": {
+        "customer": "Cliente",
+        "employee": "Impiegato",
+        "admin": "Admin"
+      },
+      "modal": {
+        "title": "Aggiungi Nuovo Utente",
+        "firstName": "Nome",
+        "lastName": "Cognome",
+        "username": "Username",
+        "email": "Email",
+        "dateOfBirth": "Data di Nascita",
+        "role": "Ruolo",
+        "openAccountCheckbox": "Apri un conto corrente per questo cliente",
+        "initialBalance": "Saldo iniziale (opzionale)",
+        "pendingApprovalHelper": "Il conto verrà creato con stato IN SOSPESO e richiederà approvazione.",
+        "password": "Password",
+        "passwordHelper": "Min. 8 caratteri, con una lettera maiuscola, una minuscola, un numero e un carattere speciale.",
+        "showPassword": "Mostra password",
+        "hidePassword": "Nascondi password",
+        "cancel": "Annulla",
+        "creating": "Creazione...",
+        "createUser": "Crea Utente",
+        "close": "Chiudi"
+      },
+      "addNewUserAria": "Aggiungi nuovo utente",
+      "errors": {
+        "loadFailed": "Impossibile caricare gli utenti. Riprova più tardi.",
+        "updateStatusFailed": "Impossibile aggiornare lo stato di {{username}}.",
+        "createFailed": "Impossibile creare l'utente. Controlla le informazioni inserite e riprova."
+      }
+    },
+    "approvals": {
+      "pageTitle": "Approvazioni Conti",
+      "searchPlaceholder": "Cerca per nome, username o IBAN...",
+      "batchActions": "Azioni Batch ({{count}})",
+      "approveSelected": "Approva Selezionati",
+      "rejectSelected": "Rifiuta Selezionati",
+      "apply": "Applica",
+      "exportCsv": "Esporta CSV",
+      "refresh": "Aggiorna",
+      "loadingRequests": "Caricamento richieste...",
+      "pending": "In Sospeso",
+      "sampleCaveatAccounts": "su un campione di {{count}} conti",
+      "totalDeposits": "Depositi Totali",
+      "sampleCaveatTransactions": "su un campione di {{count}} transazioni",
+      "totalAccounts": "Conti Totali",
+      "noPendingRequests": "Nessuna richiesta in sospeso.",
+      "pendingBadge": "In Sospeso",
+      "iban": "IBAN",
+      "balance": "Saldo",
+      "approve": "Approva",
+      "reject": "Rifiuta",
+      "table": {
+        "requester": "Richiedente",
+        "iban": "IBAN",
+        "requestDate": "Data Richiesta",
+        "balance": "Saldo",
+        "actions": "Azioni"
+      },
+      "recentActivity": "Attività Recente",
+      "approvedBadge": "APPROVATO",
+      "rejectedBadge": "RIFIUTATO",
+      "errors": {
+        "loadFailed": "Impossibile caricare le richieste di apertura conto. Riprova più tardi.",
+        "updateFailed": "Impossibile aggiornare la richiesta di {{name}}."
+      },
+      "toast": {
+        "approved": "Conto per {{name}} approvato.",
+        "rejected": "Conto per {{name}} rifiutato."
+      }
+    },
+    "txns": {
+      "pageTitle": "Monitoraggio",
+      "searchPlaceholder": "Cerca per nome, IBAN o ID transazione...",
+      "amount": "Importo",
+      "min": "Min",
+      "max": "Max",
+      "exportCsv": "Esporta CSV",
+      "loadingTransactions": "Caricamento transazioni...",
+      "volume1h": "Volume (1h)",
+      "volume24h": "Volume (24h)",
+      "sampleCaveat": "su un campione di {{count}} transazioni",
+      "totalTransactions": "Transazioni Totali",
+      "pendingDeposits": "Depositi in Sospeso",
+      "noTransactionsFound": "Nessuna transazione trovata.",
+      "sameAccount": "— stesso conto —",
+      "filters": {
+        "all": "Tutti",
+        "deposits": "Depositi",
+        "withdrawals": "Prelievi",
+        "transfers": "Trasferimenti",
+        "internalTransfers": "Trasferimenti Interni"
+      },
+      "table": {
+        "transaction": "Transazione",
+        "dateTime": "Data e Ora",
+        "sender": "Mittente",
+        "recipient": "Destinatario",
+        "amount": "Importo",
+        "type": "Tipo",
+        "status": "Stato",
+        "actions": "Azioni"
+      },
+      "viewDetailsAria": "Visualizza dettagli transazione",
+      "modal": {
+        "title": "Dettagli Transazione",
+        "sender": "Mittente",
+        "recipient": "Destinatario",
+        "type": "Tipo",
+        "description": "Descrizione",
+        "close": "Chiudi"
+      },
+      "errors": {
+        "loadFailed": "Impossibile caricare le transazioni. Riprova più tardi.",
+        "approveDepositFailed": "Impossibile approvare il deposito. Riprova.",
+        "rejectDepositFailed": "Impossibile rifiutare il deposito. Riprova."
       }
     }
   }

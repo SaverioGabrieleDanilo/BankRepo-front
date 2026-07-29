@@ -7,7 +7,7 @@
         routerLinkActive="sidebar-item--active"
         [routerLinkActiveOptions]="{ exact: true }">
         <span class="material-symbols-outlined" aria-hidden="true">{{ tab.icon }}</span>
-        <span>{{ tab.label }}</span>
+        <span>{{ tab.label | translate }}</span>
       </a>
     }
   </nav>

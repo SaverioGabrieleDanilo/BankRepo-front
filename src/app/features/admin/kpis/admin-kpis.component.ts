@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { forkJoin, interval } from 'rxjs';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UserService } from '../../../core/user/services/user.service';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
@@ -19,7 +20,7 @@ const REFRESH_INTERVAL_MS = 15000; // keep pending requests/deposits current wit
 @Component({
   selector: 'app-admin-kpis',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent],
+  imports: [CommonModule, AdminShellComponent, AdminTopbarComponent, TranslatePipe],
   templateUrl: './admin-kpis.component.html',
   styleUrls: ['./admin-kpis.component.scss'],
 })
@@ -28,6 +29,7 @@ export class AdminKpisPage implements OnInit {
   private readonly accountService = inject(AccountAdminService);
   private readonly transactionService = inject(TransactionService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly translate = inject(TranslateService);
 
   loading = signal(true);
   loadError = signal<string | null>(null);
@@ -123,7 +125,7 @@ export class AdminKpisPage implements OnInit {
         onComplete?.();
       },
       error: () => {
-        this.loadError.set('Unable to load metrics. Please try again later.');
+        this.loadError.set(this.translate.instant('admin.kpis.errors.loadMetricsFailed'));
         onComplete?.();
       },
     });
@@ -136,16 +138,29 @@ export class AdminKpisPage implements OnInit {
   relativeTime(iso: string): string {
     const diffMs = Date.now() - new Date(iso).getTime();
     const minutes = Math.floor(diffMs / 60000);
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return `${minutes} min ago`;
+    if (minutes < 1) return this.translate.instant('admin.kpis.relativeTime.justNow');
+    if (minutes < 60) return this.translate.instant('admin.kpis.relativeTime.minAgo', { count: minutes });
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+    if (hours < 24) {
+      return this.translate.instant(
+        hours === 1 ? 'admin.kpis.relativeTime.hourAgo' : 'admin.kpis.relativeTime.hoursAgo',
+        { count: hours }
+      );
+    }
     const days = Math.floor(hours / 24);
-    return `${days} ${days === 1 ? 'day' : 'days'} ago`;
+    return this.translate.instant(
+      days === 1 ? 'admin.kpis.relativeTime.dayAgo' : 'admin.kpis.relativeTime.daysAgo',
+      { count: days }
+    );
   }
 
   typeLabel(type: AdminTransaction['type']): string {
-    return { DEPOSIT: 'Deposit', WITHDRAWAL: 'Withdrawal', BANK_TRANSFER: 'Transfer', INTERNAL_TRANSFER: 'Internal Transfer' }[type];
+    return {
+      DEPOSIT: 'admin.shared.txnType.deposit',
+      WITHDRAWAL: 'admin.shared.txnType.withdrawal',
+      BANK_TRANSFER: 'admin.shared.txnType.transfer',
+      INTERNAL_TRANSFER: 'admin.shared.txnType.internalTransfer',
+    }[type];
   }
 
   typeIcon(type: AdminTransaction['type']): string {

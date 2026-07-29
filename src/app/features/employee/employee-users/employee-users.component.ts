@@ -1,5 +1,6 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { forkJoin } from 'rxjs';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UserService } from '../../../core/user/services/user.service';
 import { UserResponse, UserStatus } from '../../../core/user/models/user.model';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
@@ -29,10 +30,10 @@ export interface Customer {
 }
 
 export const STATUS_FILTER_LABELS: Record<CustomerStatusFilter, string> = {
-  all: 'All',
-  active: 'Active',
-  pending: 'Pending',
-  blocked: 'Blocked',
+  all: 'employee.users.statusFilters.all',
+  active: 'employee.users.statusFilters.active',
+  pending: 'employee.users.statusFilters.pending',
+  blocked: 'employee.users.statusFilters.blocked',
 };
 
 function toCustomerStatus(user: UserResponse, hasPendingAccount: boolean): CustomerStatus {
@@ -48,13 +49,14 @@ function toCustomerStatus(user: UserResponse, hasPendingAccount: boolean): Custo
 @Component({
   selector: 'app-employee-users',
   standalone: true,
-  imports: [EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent],
+  imports: [EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent, TranslatePipe],
   templateUrl: './employee-users.component.html',
   styleUrls: ['./employee-users.component.scss'],
 })
 export class EmployeeUsersPage implements OnInit {
   private userService = inject(UserService);
   private accountAdminService = inject(AccountAdminService);
+  private translate = inject(TranslateService);
 
   // The backend doesn't expose an aggregate statistics endpoint: totalUsers
   // comes from the page's totalElements field (a real count across all
@@ -117,7 +119,7 @@ export class EmployeeUsersPage implements OnInit {
       },
       error: () => {
         this.isLoading.set(false);
-        this.loadError.set('Unable to load the user list. Please try again later.');
+        this.loadError.set(this.translate.instant('employee.users.errors.loadFailed'));
       },
     });
   }
@@ -207,7 +209,7 @@ export class EmployeeUsersPage implements OnInit {
       },
       error: () => {
         this.isActionLoading.set(false);
-        this.actionError.set(`Unable to update the pending account for ${customer.name}.`);
+        this.actionError.set(this.translate.instant('employee.users.errors.updatePendingAccountFailed', { name: customer.name }));
       },
     });
   }
@@ -223,7 +225,7 @@ export class EmployeeUsersPage implements OnInit {
       },
       error: () => {
         this.isActionLoading.set(false);
-        this.actionError.set(`Unable to update status for ${customer.name}.`);
+        this.actionError.set(this.translate.instant('employee.users.errors.updateStatusFailed', { name: customer.name }));
       },
     });
   }

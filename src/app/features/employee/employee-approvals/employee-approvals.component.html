@@ -20,14 +20,14 @@
   <!-- Card Riepilogo -->
   <section class="summary-grid">
     <div class="summary-card">
-      <span class="summary-label">Total Pending</span>
+      <span class="summary-label">{{ 'employee.approvals.totalPending' | translate }}</span>
       <div class="summary-value-block">
         <span class="summary-value">{{ totalPending() }}</span>
-        <span class="summary-delta">+{{ pendingToday() }} today</span>
+        <span class="summary-delta">{{ 'employee.approvals.todaySuffix' | translate: { count: pendingToday() } }}</span>
       </div>
     </div>
     <div class="summary-card">
-      <span class="summary-label">Pending Deposits</span>
+      <span class="summary-label">{{ 'employee.approvals.pendingDeposits' | translate }}</span>
       <div class="summary-value-block">
         <span class="summary-value">{{ pendingDeposits().length }}</span>
       </div>
@@ -36,10 +36,10 @@
 
   <!-- Header Coda -->
   <div class="queue-header">
-    <h2 class="queue-title">Queue</h2>
+    <h2 class="queue-title">{{ 'employee.approvals.queue' | translate }}</h2>
     <button class="btn-text" [class.btn-text-active]="showTodayOnly()" (click)="toggleTodayFilter()">
       <span class="material-symbols-outlined">filter_list</span>
-      {{ showTodayOnly() ? 'Aperte oggi' : 'Filter' }}
+      {{ (showTodayOnly() ? 'employee.approvals.openedToday' : 'employee.approvals.filter') | translate }}
     </button>
   </div>
 
@@ -62,8 +62,8 @@
           </div>
         </div>
         <div class="approval-actions">
-          <button class="btn-approve" [disabled]="isRemoving(approval.id)" (click)="approve(approval.id)">Approve</button>
-          <button class="btn-reject" [disabled]="isRemoving(approval.id)" (click)="reject(approval.id)">Reject</button>
+          <button class="btn-approve" [disabled]="isRemoving(approval.id)" (click)="approve(approval.id)">{{ 'employee.approvals.approve' | translate }}</button>
+          <button class="btn-reject" [disabled]="isRemoving(approval.id)" (click)="reject(approval.id)">{{ 'employee.approvals.reject' | translate }}</button>
         </div>
       </div>
     } @empty {
@@ -71,11 +71,11 @@
         <span class="material-symbols-outlined empty-icon">task_alt</span>
         <p class="empty-text">
           @if (isLoading()) {
-            Caricamento...
+            {{ 'employee.approvals.loading' | translate }}
           } @else if (showTodayOnly() && approvals().length > 0) {
-            Nessuna richiesta aperta oggi.
+            {{ 'employee.approvals.noRequestsToday' | translate }}
           } @else {
-            Nessuna richiesta in attesa di approvazione.
+            {{ 'employee.approvals.noRequestsPending' | translate }}
           }
         </p>
       </div>
@@ -87,11 +87,11 @@
     <table>
       <thead>
         <tr>
-          <th>Applicant</th>
-          <th>IBAN</th>
-          <th>Deposit</th>
-          <th>Applied</th>
-          <th class="actions-col">Actions</th>
+          <th>{{ 'employee.approvals.table.applicant' | translate }}</th>
+          <th>{{ 'employee.approvals.table.iban' | translate }}</th>
+          <th>{{ 'employee.approvals.table.deposit' | translate }}</th>
+          <th>{{ 'employee.approvals.table.applied' | translate }}</th>
+          <th class="actions-col">{{ 'employee.approvals.table.actions' | translate }}</th>
         </tr>
       </thead>
       <tbody>
@@ -108,8 +108,8 @@
             <td>{{ approval.openingDate | date:'dd/MM/yyyy' }}</td>
             <td class="actions-col">
               <div class="table-actions">
-                <button class="btn-approve" [disabled]="isRemoving(approval.id)" (click)="approve(approval.id)">Approve</button>
-                <button class="btn-reject" [disabled]="isRemoving(approval.id)" (click)="reject(approval.id)">Reject</button>
+                <button class="btn-approve" [disabled]="isRemoving(approval.id)" (click)="approve(approval.id)">{{ 'employee.approvals.approve' | translate }}</button>
+                <button class="btn-reject" [disabled]="isRemoving(approval.id)" (click)="reject(approval.id)">{{ 'employee.approvals.reject' | translate }}</button>
               </div>
             </td>
           </tr>
@@ -119,11 +119,11 @@
               <span class="material-symbols-outlined empty-icon">task_alt</span>
               <p class="empty-text">
                 @if (isLoading()) {
-                  Caricamento...
+                  {{ 'employee.approvals.loading' | translate }}
                 } @else if (showTodayOnly() && approvals().length > 0) {
-                  Nessuna richiesta aperta oggi.
+                  {{ 'employee.approvals.noRequestsToday' | translate }}
                 } @else {
-                  Nessuna richiesta in attesa di approvazione.
+                  {{ 'employee.approvals.noRequestsPending' | translate }}
                 }
               </p>
             </td>
@@ -135,7 +135,7 @@
 
   <!-- Header Coda Depositi -->
   <div class="queue-header">
-    <h2 class="queue-title">Pending Deposits</h2>
+    <h2 class="queue-title">{{ 'employee.approvals.pendingDeposits' | translate }}</h2>
   </div>
 
   @if (depositLoadError(); as error) {
@@ -172,8 +172,8 @@
           </div>
         </div>
         <div class="approval-actions">
-          <button class="btn-approve" [disabled]="isRemovingDeposit(tx.id)" (click)="approveDeposit(tx.id)">Approve</button>
-          <button class="btn-reject" [disabled]="isRemovingDeposit(tx.id)" (click)="rejectDeposit(tx.id)">Reject</button>
+          <button class="btn-approve" [disabled]="isRemovingDeposit(tx.id)" (click)="approveDeposit(tx.id)">{{ 'employee.approvals.approve' | translate }}</button>
+          <button class="btn-reject" [disabled]="isRemovingDeposit(tx.id)" (click)="rejectDeposit(tx.id)">{{ 'employee.approvals.reject' | translate }}</button>
         </div>
       </div>
     } @empty {
@@ -181,9 +181,9 @@
         <span class="material-symbols-outlined empty-icon">task_alt</span>
         <p class="empty-text">
           @if (isLoadingDeposits()) {
-            Caricamento...
+            {{ 'employee.approvals.loading' | translate }}
           } @else {
-            Nessun deposito in attesa di approvazione.
+            {{ 'employee.approvals.noDepositsPending' | translate }}
           }
         </p>
       </div>
@@ -195,11 +195,11 @@
     <table>
       <thead>
         <tr>
-          <th>Customer</th>
-          <th>IBAN</th>
-          <th>Amount</th>
-          <th>Requested</th>
-          <th class="actions-col">Actions</th>
+          <th>{{ 'employee.approvals.table.customer' | translate }}</th>
+          <th>{{ 'employee.approvals.table.iban' | translate }}</th>
+          <th>{{ 'employee.approvals.table.amount' | translate }}</th>
+          <th>{{ 'employee.approvals.table.requested' | translate }}</th>
+          <th class="actions-col">{{ 'employee.approvals.table.actions' | translate }}</th>
         </tr>
       </thead>
       <tbody>
@@ -218,8 +218,8 @@
             <td>{{ tx.transactionDate | date:'dd/MM/yyyy HH:mm' }}</td>
             <td class="actions-col">
               <div class="table-actions">
-                <button class="btn-approve" [disabled]="isRemovingDeposit(tx.id)" (click)="approveDeposit(tx.id)">Approve</button>
-                <button class="btn-reject" [disabled]="isRemovingDeposit(tx.id)" (click)="rejectDeposit(tx.id)">Reject</button>
+                <button class="btn-approve" [disabled]="isRemovingDeposit(tx.id)" (click)="approveDeposit(tx.id)">{{ 'employee.approvals.approve' | translate }}</button>
+                <button class="btn-reject" [disabled]="isRemovingDeposit(tx.id)" (click)="rejectDeposit(tx.id)">{{ 'employee.approvals.reject' | translate }}</button>
               </div>
             </td>
           </tr>
@@ -229,9 +229,9 @@
               <span class="material-symbols-outlined empty-icon">task_alt</span>
               <p class="empty-text">
                 @if (isLoadingDeposits()) {
-                  Caricamento...
+                  {{ 'employee.approvals.loading' | translate }}
                 } @else {
-                  Nessun deposito in attesa di approvazione.
+                  {{ 'employee.approvals.noDepositsPending' | translate }}
                 }
               </p>
             </td>

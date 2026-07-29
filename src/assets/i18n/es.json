@@ -497,6 +497,177 @@
     "logoutSession": "Cerrar Sesion",
     "confirmLogout": "¿Estas seguro de que quieres cerrar sesion?"
   },
+  "employee": {
+    "nav": {
+      "kpis": "KPIs",
+      "users": "Usuarios",
+      "approvals": "Aprobaciones",
+      "limits": "Limites"
+    },
+    "topbar": {
+      "title": "Nexus Employee",
+      "searchPlaceholder": "Buscar ID de cliente o nombre...",
+      "searchAriaLabel": "Buscar Clientes"
+    },
+    "accountMenu": {
+      "openMenuAria": "Abrir menu",
+      "role": "Operador",
+      "changePassword": "Cambiar Contrasena",
+      "logout": "Cerrar sesion"
+    },
+    "dashboard": {
+      "eyebrow": "Resumen de Operaciones",
+      "greeting": "Buenos dias, {{name}}",
+      "tasksForToday": "Tareas de Hoy",
+      "pendingApprovals": "Aprobaciones Pendientes",
+      "reviewNow": "Revisar Ahora",
+      "quickLinks": "Enlaces Rapidos",
+      "userDirectory": "Directorio de Usuarios",
+      "controls": "Controles",
+      "recentTransactions": "Transacciones Recientes",
+      "loading": "Cargando...",
+      "noRecentTransactions": "No hay transacciones recientes.",
+      "dailyTasks": "Tareas Diarias",
+      "viewQueue": "Ver Cola",
+      "customer": "Cliente",
+      "description": "Descripcion",
+      "status": "Estado",
+      "when": "Cuando",
+      "completed": "Completado",
+      "relativeTime": {
+        "now": "ahora",
+        "minutesAgo": "hace {{count}}m",
+        "hoursAgo": "hace {{count}}h",
+        "daysAgo": "hace {{count}}d"
+      },
+      "errors": {
+        "loadAccountsFailed": "No se pudieron cargar las cuentas pendientes de aprobacion.",
+        "loadTransactionsFailed": "No se pudieron cargar las transacciones recientes."
+      }
+    },
+    "users": {
+      "searchPlaceholder": "Buscar ID de cliente o nombre...",
+      "searchPlaceholderMobile": "Buscar por nombre o ID...",
+      "searchAriaLabel": "Buscar Clientes",
+      "totalUsers": "Usuarios Totales",
+      "pending": "Pendiente",
+      "blocked": "Bloqueado",
+      "recentUsers": "Usuarios Recientes",
+      "showing": "Mostrando {{count}} de {{total}}",
+      "filter": "Filtro",
+      "statusFilters": {
+        "all": "Todos",
+        "active": "Activos",
+        "pending": "Pendientes",
+        "blocked": "Bloqueados"
+      },
+      "table": {
+        "customerId": "ID Cliente",
+        "name": "Nombre",
+        "email": "Correo",
+        "status": "Estado",
+        "actions": "Acciones"
+      },
+      "loadingText": "Cargando...",
+      "noUsersMatchFilters": "Ningun usuario coincide con los filtros.",
+      "noUsersFound": "No se encontraron usuarios.",
+      "viewProfile": "Ver Perfil",
+      "profile": {
+        "username": "Usuario",
+        "email": "Correo",
+        "dateOfBirth": "Fecha de Nacimiento",
+        "registrationStatus": "Estado de Registro"
+      },
+      "back": "Atras",
+      "approveBankAccount": "Aprobar Cuenta Bancaria",
+      "rejectBankAccount": "Rechazar Cuenta Bancaria",
+      "unblockUser": "Desbloquear Usuario",
+      "blockUser": "Bloquear Usuario",
+      "cancel": "Cancelar",
+      "errors": {
+        "loadFailed": "No se pudo cargar la lista de usuarios. Intentalo de nuevo mas tarde.",
+        "updatePendingAccountFailed": "No se pudo actualizar la cuenta pendiente de {{name}}.",
+        "updateStatusFailed": "No se pudo actualizar el estado de {{name}}."
+      }
+    },
+    "approvals": {
+      "totalPending": "Total Pendiente",
+      "todaySuffix": "+{{count}} hoy",
+      "pendingDeposits": "Depositos Pendientes",
+      "queue": "Cola",
+      "openedToday": "Abiertas hoy",
+      "filter": "Filtro",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "table": {
+        "applicant": "Solicitante",
+        "iban": "IBAN",
+        "deposit": "Deposito",
+        "applied": "Solicitado",
+        "actions": "Acciones",
+        "customer": "Cliente",
+        "amount": "Importe",
+        "requested": "Solicitado"
+      },
+      "loading": "Cargando...",
+      "noRequestsToday": "No hay solicitudes abiertas hoy.",
+      "noRequestsPending": "No hay solicitudes pendientes de aprobacion.",
+      "noDepositsPending": "No hay depositos pendientes de aprobacion.",
+      "errors": {
+        "loadApprovalsFailed": "No se pudieron cargar las solicitudes de aprobacion. Intentalo de nuevo mas tarde.",
+        "loadDepositsFailed": "No se pudieron cargar los depositos pendientes de aprobacion.",
+        "approveFailed": "No se pudo aprobar la solicitud. Intentalo de nuevo.",
+        "rejectFailed": "No se pudo rechazar la solicitud. Intentalo de nuevo.",
+        "approveDepositFailed": "No se pudo aprobar el deposito. Intentalo de nuevo.",
+        "rejectDepositFailed": "No se pudo rechazar el deposito. Intentalo de nuevo."
+      }
+    },
+    "accountLimits": {
+      "configureAccountLimits": "Configurar Limites de Cuenta",
+      "account": "Cuenta",
+      "switchAccount": "Cambiar cuenta",
+      "closeAccount": "Cerrar cuenta",
+      "reactivateAccount": "Reactivar cuenta",
+      "singleTransactionLimit": "Limite de Transaccion Unica",
+      "dailyWithdrawalLimit": "Limite de Retiro Diario",
+      "monthlyTransferLimit": "Limite de Transferencia Mensual",
+      "securityProtocolRequired": "Protocolo de Seguridad Requerido",
+      "securityProtocolText": "Los aumentos de limite superiores a 10.000 € requieren Autorizacion del Supervisor Secundario y una confirmacion verbal registrada del cliente a traves de linea segura.",
+      "supervisorAuthorizationConfirmation": "Confirmacion de Autorizacion del Supervisor",
+      "supervisorConfirmLabel": "Confirmo que se ha obtenido la Autorizacion del Supervisor Secundario para este aumento de limite superior a 10.000 €.",
+      "updating": "Actualizando...",
+      "changesSaved": "Cambios Guardados",
+      "saveChanges": "Guardar Cambios",
+      "balance": "Saldo",
+      "lastUpdated": "Ultima actualizacion: {{date}}",
+      "exposureConfiguration": "Configuracion de Exposicion",
+      "singleTransaction": "Transaccion Unica",
+      "maxAmountPerPurchase": "Importe maximo por compra",
+      "currentValue": "Valor Actual",
+      "dailyWithdrawal": "Retiro Diario",
+      "cashTransferLimit": "Limite de efectivo/transferencias de 24 horas",
+      "monthlyTransfer": "Transferencia Mensual",
+      "rollingLimit": "Limite agregado movil de 30 dias",
+      "resetChanges": "Restablecer Cambios",
+      "updateAccountLimits": "Actualizar Limites de Cuenta",
+      "limitUtilization": "Uso de Limites",
+      "usedTodayText": "{{amount}} de {{limit}} usado hoy",
+      "usedMonthText": "{{amount}} de {{limit}} usado este mes",
+      "statusLabels": {
+        "active": "ACTIVO",
+        "pending": "PENDIENTE",
+        "closed": "CERRADO",
+        "rejected": "RECHAZADO"
+      },
+      "errors": {
+        "loadAccountsFailed": "No se pudo cargar la lista de cuentas. Intentalo de nuevo mas tarde.",
+        "loadLimitsFailed": "No se pudieron cargar los limites de esta cuenta.",
+        "updateStatusFailed": "No se pudo actualizar el estado de la cuenta. Intentalo de nuevo.",
+        "supervisorConfirmationRequired": "Se requiere confirmacion de Autorizacion del Supervisor Secundario antes de guardar aumentos de limite superiores a 10.000 €.",
+        "saveLimitsFailed": "No se pudieron guardar los limites. Intentalo de nuevo."
+      }
+    }
+  },
   "admin": {
     "shared": {
       "brand": "Nexus Admin",
@@ -513,6 +684,17 @@
         "approvals": "Aprobaciones",
         "accounts": "Cuentas",
         "txns": "Movimientos"
+      },
+      "txnType": {
+        "deposit": "Deposito",
+        "withdrawal": "Retiro",
+        "transfer": "Transferencia",
+        "internalTransfer": "Transferencia Interna"
+      },
+      "txnStatus": {
+        "completed": "Completado",
+        "pending": "Pendiente",
+        "rejected": "Rechazado"
       }
     },
     "accounts": {
@@ -571,6 +753,210 @@
         "invalidItemsCount": "Introduce un numero valido de billetes/cheques.",
         "depositFailed": "No se pudo completar el deposito. Intentalo de nuevo mas tarde.",
         "withdrawFailed": "No se pudo completar el retiro. Intentalo de nuevo mas tarde."
+      }
+    },
+    "kpis": {
+      "pageTitle": "Panel",
+      "overviewTitle": "Resumen del Sistema",
+      "overviewSubtitle": "Metricas en tiempo real sobre usuarios, cuentas y transacciones.",
+      "loadingMetrics": "Cargando metricas...",
+      "activeUsers": "Usuarios Activos",
+      "pendingApprovals": "Aprobaciones Pendientes",
+      "high": "Alto",
+      "averageWait": "Espera promedio",
+      "waitMinutes": "{{count}} min",
+      "volume24h": "Volumen (24h)",
+      "realTime": "Tiempo real",
+      "recentTransactions": "Transacciones Recientes",
+      "noTransactionsSample": "No hay transacciones en la muestra cargada.",
+      "networkHealth": "Estado de la Red",
+      "mainApiGateway": "Puerta de Enlace API Principal",
+      "primaryDatabase": "Base de Datos Principal",
+      "authService": "Servicio de Autenticacion",
+      "backupNodeB": "Nodo de Respaldo B",
+      "stable": "Estable",
+      "nominal": "Nominal",
+      "idle": "Inactivo",
+      "nodePerformance": "Rendimiento del Nodo",
+      "avgCpuLoad": "Carga Media de CPU",
+      "latency": "Latencia",
+      "queuedRequests": "Solicitudes en Cola",
+      "noPendingRequests": "No hay solicitudes pendientes.",
+      "totalManagedAssets": "Activos Totales Gestionados",
+      "activeAccounts": "Cuentas Activas",
+      "sampleCaveat": "en una muestra de {{count}} cuentas",
+      "relativeTime": {
+        "justNow": "ahora mismo",
+        "minAgo": "hace {{count}} min",
+        "hourAgo": "hace {{count}} hora",
+        "hoursAgo": "hace {{count}} horas",
+        "dayAgo": "hace {{count}} dia",
+        "daysAgo": "hace {{count}} dias"
+      },
+      "errors": {
+        "loadMetricsFailed": "No se pudieron cargar las metricas. Intentalo de nuevo mas tarde."
+      }
+    },
+    "users": {
+      "pageTitle": "Gestion de Usuarios",
+      "addNewUser": "Anadir Nuevo Usuario",
+      "searchPlaceholder": "Buscar usuarios bancarios...",
+      "totalUsers": "Usuarios Totales",
+      "newToday": "Nuevos Hoy",
+      "pendingVerification": "Verificacion Pendiente",
+      "loadingUsers": "Cargando usuarios...",
+      "recentAccounts": "Cuentas Recientes",
+      "noUsersFound": "No se encontraron usuarios.",
+      "protected": "Protegido",
+      "protectedTitle": "Los usuarios ADMIN no pueden suspenderse ni bloquearse desde aqui",
+      "changeStatusAria": "Cambiar estado de {{name}}",
+      "page": "Pagina {{current}} de {{total}}",
+      "showing": "Mostrando {{start}}-{{end}} de {{total}} usuarios",
+      "table": {
+        "userName": "Nombre de Usuario",
+        "userId": "ID de Usuario",
+        "email": "Correo",
+        "status": "Estado",
+        "actions": "Acciones"
+      },
+      "filters": {
+        "all": "Todos los Usuarios",
+        "active": "Activos",
+        "suspended": "Suspendidos",
+        "blocked": "Bloqueados"
+      },
+      "statusOptions": {
+        "activate": "Activar",
+        "suspend": "Suspender",
+        "close": "Cerrar"
+      },
+      "statusLabels": {
+        "active": "Activo",
+        "suspended": "Suspendido",
+        "blocked": "Bloqueado"
+      },
+      "registrationLabels": {
+        "pending": "Aprobacion pendiente",
+        "approved": "Aprobado",
+        "rejected": "Rechazado"
+      },
+      "roleOptions": {
+        "customer": "Cliente",
+        "employee": "Empleado",
+        "admin": "Administrador"
+      },
+      "modal": {
+        "title": "Anadir Nuevo Usuario",
+        "firstName": "Nombre",
+        "lastName": "Apellido",
+        "username": "Usuario",
+        "email": "Correo",
+        "dateOfBirth": "Fecha de Nacimiento",
+        "role": "Rol",
+        "openAccountCheckbox": "Abrir una cuenta corriente para este cliente",
+        "initialBalance": "Saldo inicial (opcional)",
+        "pendingApprovalHelper": "La cuenta se creara con estado PENDIENTE y necesitara aprobacion.",
+        "password": "Contrasena",
+        "passwordHelper": "Min. 8 caracteres, con una mayuscula, una minuscula, un numero y un caracter especial.",
+        "showPassword": "Mostrar contrasena",
+        "hidePassword": "Ocultar contrasena",
+        "cancel": "Cancelar",
+        "creating": "Creando...",
+        "createUser": "Crear Usuario",
+        "close": "Cerrar"
+      },
+      "addNewUserAria": "Anadir nuevo usuario",
+      "errors": {
+        "loadFailed": "No se pudieron cargar los usuarios. Intentalo de nuevo mas tarde.",
+        "updateStatusFailed": "No se pudo actualizar el estado de {{username}}.",
+        "createFailed": "No se pudo crear el usuario. Verifica la informacion introducida e intentalo de nuevo."
+      }
+    },
+    "approvals": {
+      "pageTitle": "Aprobaciones de Cuentas",
+      "searchPlaceholder": "Buscar por nombre, usuario o IBAN...",
+      "batchActions": "Acciones en Lote ({{count}})",
+      "approveSelected": "Aprobar Seleccionados",
+      "rejectSelected": "Rechazar Seleccionados",
+      "apply": "Aplicar",
+      "exportCsv": "Exportar CSV",
+      "refresh": "Actualizar",
+      "loadingRequests": "Cargando solicitudes...",
+      "pending": "Pendiente",
+      "sampleCaveatAccounts": "en una muestra de {{count}} cuentas",
+      "totalDeposits": "Depositos Totales",
+      "sampleCaveatTransactions": "en una muestra de {{count}} transacciones",
+      "totalAccounts": "Cuentas Totales",
+      "noPendingRequests": "No hay solicitudes pendientes.",
+      "pendingBadge": "Pendiente",
+      "iban": "IBAN",
+      "balance": "Saldo",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "table": {
+        "requester": "Solicitante",
+        "iban": "IBAN",
+        "requestDate": "Fecha de Solicitud",
+        "balance": "Saldo",
+        "actions": "Acciones"
+      },
+      "recentActivity": "Actividad Reciente",
+      "approvedBadge": "APROBADO",
+      "rejectedBadge": "RECHAZADO",
+      "errors": {
+        "loadFailed": "No se pudieron cargar las solicitudes de apertura de cuenta. Intentalo de nuevo mas tarde.",
+        "updateFailed": "No se pudo actualizar la solicitud de {{name}}."
+      },
+      "toast": {
+        "approved": "Cuenta de {{name}} aprobada.",
+        "rejected": "Cuenta de {{name}} rechazada."
+      }
+    },
+    "txns": {
+      "pageTitle": "Monitoreo",
+      "searchPlaceholder": "Buscar por nombre, IBAN o ID de transaccion...",
+      "amount": "Importe",
+      "min": "Min",
+      "max": "Max",
+      "exportCsv": "Exportar CSV",
+      "loadingTransactions": "Cargando transacciones...",
+      "volume1h": "Volumen (1h)",
+      "volume24h": "Volumen (24h)",
+      "sampleCaveat": "en una muestra de {{count}} transacciones",
+      "totalTransactions": "Transacciones Totales",
+      "pendingDeposits": "Depositos Pendientes",
+      "noTransactionsFound": "No se encontraron transacciones.",
+      "sameAccount": "— misma cuenta —",
+      "filters": {
+        "all": "Todos",
+        "deposits": "Depositos",
+        "withdrawals": "Retiros",
+        "transfers": "Transferencias",
+        "internalTransfers": "Transferencias Internas"
+      },
+      "table": {
+        "transaction": "Transaccion",
+        "dateTime": "Fecha y Hora",
+        "sender": "Remitente",
+        "recipient": "Destinatario",
+        "amount": "Importe",
+        "type": "Tipo",
+        "status": "Estado",
+        "actions": "Acciones"
+      },
+      "viewDetailsAria": "Ver detalles de la transaccion",
+      "modal": {
+        "title": "Detalles de la Transaccion",
+        "sender": "Remitente",
+        "recipient": "Destinatario",
+        "type": "Tipo",
+        "description": "Descripcion",
+        "close": "Cerrar"
+      },
+      "errors": {
+        "loadFailed": "No se pudieron cargar las transacciones. Intentalo de nuevo mas tarde.",
+        "approveDepositFailed": "No se pudo aprobar el deposito. Intentalo de nuevo.",
+        "rejectDepositFailed": "No se pudo rechazar el deposito. Intentalo de nuevo."
       }
     }
   }

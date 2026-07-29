@@ -8,8 +8,8 @@ export interface EmployeeNavTab {
 // quindi ogni link usa routerLinkActiveOptions exact:true per evitare che
 // '/employee' risulti "attivo" anche su '/employee/dashboard' ecc.
 export const EMPLOYEE_NAV_TABS: readonly EmployeeNavTab[] = [
-  { label: 'KPIs', icon: 'dashboard', path: '/employee/dashboard' },
-  { label: 'Users', icon: 'group', path: '/employee/users' },
-  { label: 'Approvals', icon: 'pending_actions', path: '/employee/approvals' },
-  { label: 'Limits', icon: 'monitoring', path: '/employee/account-limits' },
+  { label: 'employee.nav.kpis', icon: 'dashboard', path: '/employee/dashboard' },
+  { label: 'employee.nav.users', icon: 'group', path: '/employee/users' },
+  { label: 'employee.nav.approvals', icon: 'pending_actions', path: '/employee/approvals' },
+  { label: 'employee.nav.limits', icon: 'monitoring', path: '/employee/account-limits' },
 ];

@@ -6,7 +6,7 @@
       routerLinkActive="active-nav-box"
       [routerLinkActiveOptions]="{ exact: true }">
       <span class="material-symbols-outlined">{{ tab.icon }}</span>
-      <span class="nav-label">{{ tab.label }}</span>
+      <span class="nav-label">{{ tab.label | translate }}</span>
     </a>
   }
 </nav>

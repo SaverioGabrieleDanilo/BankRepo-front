@@ -1,5 +1,6 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account-admin.model';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
@@ -22,13 +23,21 @@ export interface AccountApproval {
 @Component({
   selector: 'app-employee-approvals',
   standalone: true,
-  imports: [EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent, CurrencyPipe, DatePipe],
+  imports: [
+    EmployeeSidebarComponent,
+    EmployeeTopbarComponent,
+    EmployeeBottomNavComponent,
+    CurrencyPipe,
+    DatePipe,
+    TranslatePipe,
+  ],
   templateUrl: './employee-approvals.component.html',
   styleUrls: ['./employee-approvals.component.scss'],
 })
 export class EmployeeApprovalsPage implements OnInit {
   private accountAdminService = inject(AccountAdminService);
   private transactionService = inject(TransactionService);
+  private translate = inject(TranslateService);
 
   totalPending = signal(0);
   pendingToday = signal(0);
@@ -71,7 +80,7 @@ export class EmployeeApprovalsPage implements OnInit {
       },
       error: () => {
         this.isLoadingDeposits.set(false);
-        this.depositLoadError.set('Impossibile caricare i depositi in attesa di approvazione.');
+        this.depositLoadError.set(this.translate.instant('employee.approvals.errors.loadDepositsFailed'));
       },
     });
   }
@@ -99,9 +108,11 @@ export class EmployeeApprovalsPage implements OnInit {
       error: () => {
         this.stopRemovingDeposit(id);
         this.depositActionError.set(
-          approved
-            ? 'Impossibile approvare il deposito. Riprova.'
-            : 'Impossibile rifiutare il deposito. Riprova.'
+          this.translate.instant(
+            approved
+              ? 'employee.approvals.errors.approveDepositFailed'
+              : 'employee.approvals.errors.rejectDepositFailed'
+          )
         );
       },
     });
@@ -143,7 +154,7 @@ export class EmployeeApprovalsPage implements OnInit {
       },
       error: () => {
         this.isLoading.set(false);
-        this.loadError.set('Impossibile caricare le richieste di approvazione. Riprova più tardi.');
+        this.loadError.set(this.translate.instant('employee.approvals.errors.loadApprovalsFailed'));
       },
     });
   }
@@ -171,9 +182,9 @@ export class EmployeeApprovalsPage implements OnInit {
       error: () => {
         this.stopRemoving(id);
         this.actionError.set(
-          approved
-            ? 'Impossibile approvare la richiesta. Riprova.'
-            : 'Impossibile rifiutare la richiesta. Riprova.'
+          this.translate.instant(
+            approved ? 'employee.approvals.errors.approveFailed' : 'employee.approvals.errors.rejectFailed'
+          )
         );
       },
     });

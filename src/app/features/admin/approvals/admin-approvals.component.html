@@ -1,6 +1,6 @@
 <app-admin-shell active="approvals">
 <div class="admin-page">
-  <app-admin-topbar title="Account Approvels" />
+  <app-admin-topbar [title]="'admin.approvals.pageTitle' | translate" />
 
   <main class="admin-content">
     <div class="admin-search">
@@ -8,7 +8,7 @@
         <span class="material-symbols-outlined">search</span>
         <input
           type="text"
-          placeholder="Search by name, username or IBAN..."
+          [placeholder]="'admin.approvals.searchPlaceholder' | translate"
           [value]="searchTerm()"
           (input)="onSearchInput($event)"
         />
@@ -21,20 +21,20 @@
           (change)="onBatchActionChange($event)"
           [disabled]="selectedIds().size === 0"
         >
-          <option value="">Batch Actions ({{ selectedIds().size }})</option>
-          <option value="approve">Approve Selected</option>
-          <option value="reject">Reject Selected</option>
+          <option value="">{{ 'admin.approvals.batchActions' | translate: { count: selectedIds().size } }}</option>
+          <option value="approve">{{ 'admin.approvals.approveSelected' | translate }}</option>
+          <option value="reject">{{ 'admin.approvals.rejectSelected' | translate }}</option>
         </select>
         <button type="button" class="admin-batch-apply" [disabled]="!batchAction() || selectedIds().size === 0" (click)="applyBatchAction()">
-          Apply
+          {{ 'admin.approvals.apply' | translate }}
         </button>
         <button type="button" class="admin-export-btn" [disabled]="filteredAccounts().length === 0" (click)="exportCsv()">
           <span class="material-symbols-outlined">download</span>
-          Export CSV
+          {{ 'admin.approvals.exportCsv' | translate }}
         </button>
         <button type="button" class="admin-refresh-btn" (click)="load()">
           <span class="material-symbols-outlined">refresh</span>
-          Refresh
+          {{ 'admin.approvals.refresh' | translate }}
         </button>
       </div>
     </div>
@@ -44,7 +44,7 @@
     }
 
     @if (loading()) {
-      <p class="admin-hint">Loading requests...</p>
+      <p class="admin-hint">{{ 'admin.approvals.loadingRequests' | translate }}</p>
     } @else if (loadError()) {
       <p class="admin-hint admin-hint--error">{{ loadError() }}</p>
     } @else {
@@ -52,34 +52,34 @@
         <div class="kpi-card kpi-card--primary">
           <span class="material-symbols-outlined kpi-card__icon">pending_actions</span>
           <div>
-            <p class="kpi-card__label">Pending</p>
+            <p class="kpi-card__label">{{ 'admin.approvals.pending' | translate }}</p>
             <p class="kpi-card__value">{{ pendingAccounts().length }}</p>
             @if (isSampleTruncated()) {
-              <p class="kpi-card__caveat">on a sample of {{ sampledCount() }} accounts</p>
+              <p class="kpi-card__caveat">{{ 'admin.approvals.sampleCaveatAccounts' | translate: { count: sampledCount() } }}</p>
             }
           </div>
         </div>
         <div class="kpi-card kpi-card--secondary">
           <span class="material-symbols-outlined kpi-card__icon">paid</span>
           <div>
-            <p class="kpi-card__label">Total Deposits</p>
+            <p class="kpi-card__label">{{ 'admin.approvals.totalDeposits' | translate }}</p>
             <p class="kpi-card__value">{{ totalDeposits() | currency: 'EUR' }}</p>
             @if (isTxnSampleTruncated()) {
-              <p class="kpi-card__caveat">on a sample of {{ transactionsSample().length }} transactions</p>
+              <p class="kpi-card__caveat">{{ 'admin.approvals.sampleCaveatTransactions' | translate: { count: transactionsSample().length } }}</p>
             }
           </div>
         </div>
         <div class="kpi-card kpi-card--tertiary">
           <span class="material-symbols-outlined kpi-card__icon">account_balance</span>
           <div>
-            <p class="kpi-card__label">Total Accounts</p>
+            <p class="kpi-card__label">{{ 'admin.approvals.totalAccounts' | translate }}</p>
             <p class="kpi-card__value">{{ totalElements() | number }}</p>
           </div>
         </div>
       </section>
 
       @if (filteredAccounts().length === 0) {
-        <p class="admin-hint">No pending requests.</p>
+        <p class="admin-hint">{{ 'admin.approvals.noPendingRequests' | translate }}</p>
       } @else {
         <!-- Mobile: card list -->
         <section class="approvals-list mobile-only">
@@ -93,16 +93,16 @@
                     <p class="approval-card__username">&#64;{{ account.ownerUsername }}</p>
                   </div>
                 </div>
-                <span class="status-pill">Pending</span>
+                <span class="status-pill">{{ 'admin.approvals.pendingBadge' | translate }}</span>
               </div>
 
               <div class="approval-card__detail">
                 <div>
-                  <span class="approval-card__detail-label">IBAN</span>
+                  <span class="approval-card__detail-label">{{ 'admin.approvals.iban' | translate }}</span>
                   <span class="approval-card__detail-value">{{ maskIban(account.iban) }}</span>
                 </div>
                 <div>
-                  <span class="approval-card__detail-label">Balance</span>
+                  <span class="approval-card__detail-label">{{ 'admin.approvals.balance' | translate }}</span>
                   <span class="approval-card__detail-value">{{ account.balance | currency: 'EUR' }}</span>
                 </div>
               </div>
@@ -114,7 +114,7 @@
                   [disabled]="isBusy(account.id)"
                   (click)="decide(account, true)"
                 >
-                  Approve
+                  {{ 'admin.approvals.approve' | translate }}
                 </button>
                 <button
                   type="button"
@@ -122,7 +122,7 @@
                   [disabled]="isBusy(account.id)"
                   (click)="decide(account, false)"
                 >
-                  Reject
+                  {{ 'admin.approvals.reject' | translate }}
                 </button>
               </div>
             </div>
@@ -132,7 +132,7 @@
             <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
               <span class="material-symbols-outlined">chevron_left</span>
             </button>
-            <span class="pagination__label">Page {{ currentPage() + 1 }} of {{ totalFilteredPages() }}</span>
+            <span class="pagination__label">{{ 'admin.accounts.pagination.page' | translate: { current: currentPage() + 1, total: totalFilteredPages() } }}</span>
             <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
               <span class="material-symbols-outlined">chevron_right</span>
             </button>
@@ -147,11 +147,11 @@
                 <th class="admin-table__checkbox-col">
                   <input type="checkbox" [checked]="allOnPageSelected()" (change)="toggleSelectAllOnPage()" />
                 </th>
-                <th>Requester</th>
-                <th>IBAN</th>
-                <th>Request Date</th>
-                <th>Balance</th>
-                <th class="admin-table__actions-col">Actions</th>
+                <th>{{ 'admin.approvals.table.requester' | translate }}</th>
+                <th>{{ 'admin.approvals.table.iban' | translate }}</th>
+                <th>{{ 'admin.approvals.table.requestDate' | translate }}</th>
+                <th>{{ 'admin.approvals.table.balance' | translate }}</th>
+                <th class="admin-table__actions-col">{{ 'admin.approvals.table.actions' | translate }}</th>
               </tr>
             </thead>
             <tbody>
@@ -180,7 +180,7 @@
                         [disabled]="isBusy(account.id)"
                         (click)="decide(account, true)"
                       >
-                        Approve
+                        {{ 'admin.approvals.approve' | translate }}
                       </button>
                       <button
                         type="button"
@@ -188,7 +188,7 @@
                         [disabled]="isBusy(account.id)"
                         (click)="decide(account, false)"
                       >
-                        Reject
+                        {{ 'admin.approvals.reject' | translate }}
                       </button>
                     </div>
                   </td>
@@ -199,7 +199,7 @@
 
           <div class="pagination pagination--desktop">
             <p class="pagination__label">
-              Results {{ showingRange().start }}–{{ showingRange().end }} of {{ filteredAccounts().length | number }}
+              {{ 'admin.accounts.pagination.results' | translate: { start: showingRange().start, end: showingRange().end, total: (filteredAccounts().length | number) } }}
             </p>
             <div class="pagination__controls">
               <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
@@ -225,13 +225,13 @@
 
       @if (recentActions().length > 0) {
         <section class="recent-actions">
-          <h4 class="recent-actions__title">Recent Activity</h4>
+          <h4 class="recent-actions__title">{{ 'admin.approvals.recentActivity' | translate }}</h4>
           <div class="recent-actions__list">
             @for (item of recentActions(); track $index) {
               <div class="recent-actions__row">
                 <span>{{ item.name }}</span>
                 <span class="recent-actions__badge" [class.recent-actions__badge--approved]="item.approved">
-                  {{ item.approved ? 'APPROVED' : 'REJECTED' }}
+                  {{ (item.approved ? 'admin.approvals.approvedBadge' : 'admin.approvals.rejectedBadge') | translate }}
                 </span>
               </div>
             }

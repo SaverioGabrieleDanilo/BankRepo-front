@@ -1,6 +1,7 @@
 import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   AccountAdminService,
 } from '../../../core/bank-account/services/bank-account-admin.service';
@@ -17,12 +18,21 @@ import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bott
 @Component({
   selector: 'app-employee-account-limits',
   standalone: true,
-  imports: [FormsModule, EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent, CurrencyPipe, DatePipe],
+  imports: [
+    FormsModule,
+    EmployeeSidebarComponent,
+    EmployeeTopbarComponent,
+    EmployeeBottomNavComponent,
+    CurrencyPipe,
+    DatePipe,
+    TranslatePipe,
+  ],
   templateUrl: './employee-account-limits.component.html',
   styleUrls: ['./employee-account-limits.component.scss'],
 })
 export class EmployeeAccountLimitsPage implements OnInit {
   private accountAdminService = inject(AccountAdminService);
+  private translate = inject(TranslateService);
 
   accounts = signal<BankAccountAdmin[]>([]);
   selectedAccountId = signal<number | null>(null);
@@ -87,7 +97,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
       },
       error: () => {
         this.isLoadingAccounts.set(false);
-        this.errorMessage.set('Unable to load account list. Please try again later.');
+        this.errorMessage.set(this.translate.instant('employee.accountLimits.errors.loadAccountsFailed'));
       },
     });
   }
@@ -111,7 +121,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
         this.supervisorAuthorizationConfirmed.set(false);
       },
       error: () => {
-        this.errorMessage.set('Unable to load limits for this account.');
+        this.errorMessage.set(this.translate.instant('employee.accountLimits.errors.loadLimitsFailed'));
         this.isLoadingLimits.set(false);
       },
     });
@@ -143,7 +153,9 @@ export class EmployeeAccountLimitsPage implements OnInit {
       },
       error: (err) => {
         this.isChangingStatus.set(false);
-        this.errorMessage.set(err?.error?.message ?? 'Unable to update account status. Please try again.');
+        this.errorMessage.set(
+          err?.error?.message ?? this.translate.instant('employee.accountLimits.errors.updateStatusFailed')
+        );
       },
     });
   }
@@ -169,7 +181,7 @@ export class EmployeeAccountLimitsPage implements OnInit {
 
     if (this.requiresSupervisorAuthorization() && !this.supervisorAuthorizationConfirmed()) {
       this.errorMessage.set(
-        'Secondary Supervisor Authorization confirmation is required before saving limit increases above €10,000.'
+        this.translate.instant('employee.accountLimits.errors.supervisorConfirmationRequired')
       );
       return;
     }
@@ -195,7 +207,9 @@ export class EmployeeAccountLimitsPage implements OnInit {
         },
         error: (err) => {
           this.isSaving.set(false);
-          this.errorMessage.set(err?.error?.message ?? 'Unable to save limits. Please try again.');
+          this.errorMessage.set(
+            err?.error?.message ?? this.translate.instant('employee.accountLimits.errors.saveLimitsFailed')
+          );
         },
       });
   }

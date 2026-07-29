@@ -2,6 +2,7 @@ import { Component, signal, inject, OnInit, computed, DestroyRef } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { interval } from 'rxjs';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
@@ -28,21 +29,16 @@ const TYPE_ICONS: Record<string, string> = {
 
 const REFRESH_INTERVAL_MS = 15000; // keep recent activity current without a manual reload
 
-function timeAgo(isoDate: string): string {
-  const diffMs = Date.now() - new Date(isoDate).getTime();
-  const minutes = Math.floor(diffMs / 60000);
-  if (minutes < 1) return 'adesso';
-  if (minutes < 60) return `${minutes}m fa`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h fa`;
-  const days = Math.floor(hours / 24);
-  return `${days}g fa`;
-}
-
 @Component({
   selector: 'app-employee-dashboard',
   standalone: true,
-  imports: [RouterLink, EmployeeSidebarComponent, EmployeeTopbarComponent, EmployeeBottomNavComponent],
+  imports: [
+    RouterLink,
+    EmployeeSidebarComponent,
+    EmployeeTopbarComponent,
+    EmployeeBottomNavComponent,
+    TranslatePipe,
+  ],
   templateUrl: './employee-dashboard.component.html',
   styleUrls: ['./employee-dashboard.component.scss'],
 })
@@ -51,6 +47,7 @@ export class EmployeeDashboardPage implements OnInit {
   private transactionService = inject(TransactionService);
   private keycloakService = inject(KeycloakService);
   private destroyRef = inject(DestroyRef);
+  private translate = inject(TranslateService);
 
   operatorFirstName = computed(() => this.keycloakService.userProfile()?.firstName ?? 'Admin');
 
@@ -81,7 +78,7 @@ export class EmployeeDashboardPage implements OnInit {
           page.content.filter((acc) => acc.status === 'PENDING').length
         );
       },
-      error: () => this.loadError.set('Impossibile caricare i conti in attesa di approvazione.'),
+      error: () => this.loadError.set(this.translate.instant('employee.dashboard.errors.loadAccountsFailed')),
     });
 
     this.transactionService.getAdminTransactions(0, 5).subscribe({
@@ -94,7 +91,7 @@ export class EmployeeDashboardPage implements OnInit {
               customerName: name,
               customerInitials: initialsOf(name),
               description: `${tx.type} - ${tx.amount.toFixed(2)} EUR`,
-              timeAgo: timeAgo(tx.transactionDate),
+              timeAgo: this.timeAgo(tx.transactionDate),
               type: tx.type,
             };
           })
@@ -103,9 +100,20 @@ export class EmployeeDashboardPage implements OnInit {
       },
       error: () => {
         this.isLoading.set(false);
-        this.loadError.set('Impossibile caricare le transazioni recenti.');
+        this.loadError.set(this.translate.instant('employee.dashboard.errors.loadTransactionsFailed'));
       },
     });
+  }
+
+  private timeAgo(isoDate: string): string {
+    const diffMs = Date.now() - new Date(isoDate).getTime();
+    const minutes = Math.floor(diffMs / 60000);
+    if (minutes < 1) return this.translate.instant('employee.dashboard.relativeTime.now');
+    if (minutes < 60) return this.translate.instant('employee.dashboard.relativeTime.minutesAgo', { count: minutes });
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return this.translate.instant('employee.dashboard.relativeTime.hoursAgo', { count: hours });
+    const days = Math.floor(hours / 24);
+    return this.translate.instant('employee.dashboard.relativeTime.daysAgo', { count: days });
   }
 
   typeIcon(type: string): string {
