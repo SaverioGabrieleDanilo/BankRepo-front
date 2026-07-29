@@ -22,7 +22,7 @@ export interface BankAccount {
   bankAccountType: string;      // Es. 'Conto Corrente Active'
   iban: string;
   balance: number;
-  contableBalance: number;
-  interessiMaturati: number;
+  ledgerBalance: number;
+  accruedInterest: number;
   status: string;
 }

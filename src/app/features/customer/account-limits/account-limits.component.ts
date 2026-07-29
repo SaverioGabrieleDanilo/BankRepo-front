@@ -6,6 +6,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BankAccountService } from '../../../core/bank-account/services/bank-account.service';
 import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
 import { AccountLimits } from '../../../core/bank-account/models/bank-account-admin.model';
+import { usagePercent } from '../../../shared/utils';
 
 // Must exactly mirror the AccountLimitsRequest constraints on the backend side
 // (@DecimalMin/@DecimalMax): a PUT out of range is still rejected with 400.
@@ -24,7 +25,6 @@ const LIMIT_BOUNDS = {
 })
 export class AccountLimitsPage implements OnInit {
   private accountService = inject(BankAccountService);
-  private bankAccountService = inject(BankAccountService);
   private route = inject(ActivatedRoute);
   private translate = inject(TranslateService);
 
@@ -52,8 +52,8 @@ export class AccountLimitsPage implements OnInit {
   monthlyTransferUsed = signal(0);
   limitsUpdatedAt = signal<string | null>(null);
 
-  dailyUsagePercent = computed(() => this.usagePercent(this.dailyWithdrawalUsed(), this.dailyWithdrawalLimit()));
-  monthlyUsagePercent = computed(() => this.usagePercent(this.monthlyTransferUsed(), this.monthlyTransferLimit()));
+  dailyUsagePercent = computed(() => usagePercent(this.dailyWithdrawalUsed(), this.dailyWithdrawalLimit()));
+  monthlyUsagePercent = computed(() => usagePercent(this.monthlyTransferUsed(), this.monthlyTransferLimit()));
 
   hasUnsavedChanges = computed(
     () =>
@@ -83,7 +83,7 @@ export class AccountLimitsPage implements OnInit {
   ngOnInit(): void {
     const requestedId = Number(this.route.snapshot.queryParamMap.get('accountId')) || null;
 
-    this.bankAccountService.getUserAccountsReal().subscribe({
+    this.accountService.getUserAccountsReal().subscribe({
       next: (accounts) => {
         this.accounts.set(accounts);
         this.isLoadingAccounts.set(false);
@@ -121,11 +121,6 @@ export class AccountLimitsPage implements OnInit {
         this.isLoadingLimits.set(false);
       },
     });
-  }
-
-  private usagePercent(used: number, limit: number): number {
-    if (limit <= 0) return 0;
-    return Math.min(100, Math.round((used / limit) * 100));
   }
 
   onSingleLimitInput(event: Event): void {

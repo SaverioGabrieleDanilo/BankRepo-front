@@ -1,0 +1,22 @@
+@if (isOpen()) {
+  <div class="bottom-sheet-backdrop" (click)="close()">
+    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title">Select Account</h3>
+
+      <div class="sheet-list">
+        @for (acc of accounts(); track acc.id) {
+          <div class="sheet-item" (click)="select(acc)">
+            <div>
+              <div style="font-weight: 600;">{{ acc.bankAccountType }}</div>
+              <div style="font-size: 0.85em; opacity: 0.7;">{{ acc.iban }}</div>
+            </div>
+            @if (selectedAccountId() === acc.id) {
+              <span class="material-symbols-outlined filled-icon" style="color: var(--primary);">check_circle</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

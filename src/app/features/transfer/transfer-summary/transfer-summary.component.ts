@@ -53,7 +53,7 @@ export class TransferSummaryPage {
     };
 
     const call = data.isInternalTransfer
-      ? this.transactionService.giroconto(request)
+      ? this.transactionService.internalTransfer(request)
       : this.transactionService.transfer(request);
 
     call.subscribe({

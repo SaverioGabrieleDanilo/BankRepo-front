@@ -8,6 +8,7 @@ import { TransferFormData } from '../../../core/transaction/models/transaction.m
 import { ContactService } from '../../../core/contact/services/contact.service';
 import { BankAccountService } from '../../../core/bank-account/services/bank-account.service';
 import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
+import { validateItalianIban, maskIban as maskIbanUtil } from '../../../shared/utils';
 
 // --- SUB-COMPONENT AND INTERFACE IMPORTS ---
 import { RecipientSelector, Contact } from './recipient-selector/recipient-selector.component';
@@ -83,67 +84,21 @@ export class TransferDataPage implements OnInit {
     const activeAccount = this.account();
 
     const isNameValid = name.length >= 2;
-    // Call our new full validation method
-    const isIbanValid = this.validateItalianIban(iban);
+    const isIbanValid = validateItalianIban(iban);
     const maxBalance = activeAccount ? activeAccount.balance : 0;
     const isAmountValid = currentAmount !== null && currentAmount > 0 && currentAmount <= maxBalance;
 
     return !!activeAccount && isNameValid && isIbanValid && isAmountValid;
   });
 
-  /**
-   * Validates both the Italian IBAN syntax and the Modulo 97 algorithm.
-   */
-  private validateItalianIban(iban: string): boolean {
-    if (!iban) return false;
-
-    // Strip whitespace and uppercase
-    const cleanIban = iban.replace(/\s/g, '').toUpperCase();
-
-    // 1. Syntax regex check (IT + 2 digits + 1 letter + 10 digits + 12 alphanumeric)
-    const regex = /^IT\d{2}[A-Z]\d{10}[A-Z0-9]{12}$/;
-    if (!regex.test(cleanIban)) {
-      return false;
-    }
-
-    // 2. Modulo 97 algorithm check
-    // Move the first 4 characters to the end
-    const rearranged = cleanIban.substring(4) + cleanIban.substring(0, 4);
-    let numericString = '';
-
-    // Convert letters to numbers (A=10, B=11...)
-    for (let i = 0; i < rearranged.length; i++) {
-      const char = rearranged.charAt(i);
-      if (char >= '0' && char <= '9') {
-        numericString += char;
-      } else {
-        // charCodeAt(0) of 'A' is 65. So: (char_code - 65) + 10
-        numericString += (char.charCodeAt(0) - 65 + 10).toString();
-      }
-    }
-
-    try {
-      // Use BigInt because the numeric string can exceed 30 characters
-      const ibanNumber = BigInt(numericString);
-      // If the remainder mod 97 is 1, the IBAN is valid
-      return ibanNumber % 97n === 1n;
-    } catch (e) {
-      // If BigInt conversion fails on unexpected characters
-      return false;
-    }
-  }
-
-  // Quick selection of a recent recipient from the desktop sidebar
   fillRecipient(contact: Contact): void {
     if (this.isInternalTransfer()) return;
     this.recipientName.set(contact.name);
     this.recipientIban.set(contact.iban);
   }
 
-  // Masks the IBAN showing only the last 4 digits (desktop sidebar)
   maskIban(iban: string): string {
-    const clean = (iban || '').replace(/\s+/g, '');
-    return '**** ' + clean.slice(-4);
+    return maskIbanUtil(iban);
   }
 
   isAccountSelectedAsDestination(acc: BankAccount): boolean {
@@ -171,14 +126,13 @@ export class TransferDataPage implements OnInit {
   loadTransferData(): void {
     this.isLoading.set(true);
     this.bankAccountService.getUserAccountsReal().subscribe({
-      next: (conti) => {
-        this.accounts.set(conti);
+      next: (accounts) => {
+        this.accounts.set(accounts);
 
         const savedData = this.transactionService.transferData();
         if (savedData) {
-          // Look up the saved account by IBAN (more reliable than id), fallback to the first available.
-          const matchingAccount = conti.find((c) => savedData.sourceIban && c.iban === savedData.sourceIban)
-            ?? conti[0] ?? null;
+          const matchingAccount = accounts.find((a) => savedData.sourceIban && a.iban === savedData.sourceIban)
+            ?? accounts[0] ?? null;
           if (matchingAccount) this.selectAccount(matchingAccount);
 
           this.isInternalTransfer.set(savedData.isInternalTransfer);
@@ -186,8 +140,8 @@ export class TransferDataPage implements OnInit {
           this.recipientIban.set(savedData.recipientIban);
           this.amount.set(savedData.amount);
           this.reason.set(savedData.reason);
-        } else if (conti.length > 0) {
-          this.selectAccount(conti[0]);
+        } else if (accounts.length > 0) {
+          this.selectAccount(accounts[0]);
         }
         this.isLoading.set(false);
       },

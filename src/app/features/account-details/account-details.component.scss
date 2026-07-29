@@ -1,7 +1,6 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
 
-// Setup icone Material
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   display: inline-block;
@@ -11,13 +10,119 @@
   word-wrap: normal;
   white-space: nowrap;
   direction: ltr;
-  
+
   &.filled-icon {
     font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   }
 }
 
-// Struttura Header Statica Superiore
+.main-container {
+  max-width: t.$container-max-width;
+  margin: 0 auto;
+  padding: (t.$base-space * 4) t.$margin-mobile 112px t.$margin-mobile;
+  box-sizing: border-box;
+  margin-top: 64px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: t.$gutter;
+
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    gap: t.$gutter;
+  }
+
+  .sidebar-content {
+    display: flex;
+    flex-direction: column;
+    gap: t.$gutter;
+  }
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: t.$gutter;
+
+  .action-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: t.$gutter;
+    background-color: t.$surface-container-lowest;
+    border-radius: 12px;
+    border: 1px solid t.$outline-variant;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &:hover {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+
+      .tile-icon {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .tile-icon {
+    font-size: 30px;
+    color: t.$primary;
+    margin-bottom: t.$base-space;
+    transition: transform 0.2s ease;
+  }
+
+  .tile-text {
+    font-size: t.$font-body-md;
+    color: t.$on-surface;
+    font-weight: 500;
+  }
+}
+
+.security-banner {
+  position: relative;
+  height: 192px;
+  border-radius: 12px;
+  overflow: hidden;
+
+  .banner-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJfPf1Je6tm-3u8qr1K_-DimRv38_cxrbYmWxs5g95WMoX94jVuVSmSPd_CiPTg0GkjtUxlUzXHi3Rg9QDNZ8tMAgXT0lsn04qKxHKmBiSufDMprFuAAvr9MyxCDHexFLKy6ivfNmqXGltDbaevztBbd8TCO9fIfwemZjuuwIfB-h98wGds-sz10exADer1kNIKPQ8v4iozbWvGY1SEKyglCTEL6aNGHV63cP15wG89APvKUJZQD3fSZscnNaZADEqcopwVZVlGHE');
+    transition: transform 0.7s ease;
+  }
+
+  &:hover .banner-image {
+    transform: scale(1.1);
+  }
+
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(t.$primary, 0.8) 0%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: (t.$base-space * 3);
+    box-sizing: border-box;
+  }
+
+  .banner-text {
+    color: #ffffff;
+    font-size: t.$font-body-lg;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
 .app-header {
   position: fixed;
   top: 0;
@@ -67,505 +172,6 @@
   }
 }
 
-// Layout Principale Corpo Pagina
-.main-container {
-  max-width: t.$container-max-width;
-  margin: 0 auto;
-  padding: (t.$base-space * 4) t.$margin-mobile 112px t.$margin-mobile; 
-  box-sizing: border-box;
-  margin-top: 64px;
-}
-
-// Griglia Bento Responsiva
-.bento-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: t.$gutter;
-
-  .main-content {
-    display: flex;
-    flex-direction: column;
-    gap: t.$gutter;
-  }
-
-  .sidebar-content {
-    display: flex;
-    flex-direction: column;
-    gap: t.$gutter;
-  }
-}
-
-// Card del Saldo Bancario
-.balance-card {
-  position: relative;
-  overflow: hidden;
-  background-color: t.$primary-container;
-  border-radius: 12px;
-  padding: (t.$base-space * 4);
-  color: t.$on-primary;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  cursor: pointer; // Aggiunto
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-  &:hover {
-    box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15);
-  }
-  
-  &:active {
-    transform: scale(0.98); // Feedback visivo al click
-  }
-
-  .card-bg-pattern {
-    position: absolute;
-    inset: 0;
-    opacity: 0.1;
-    pointer-events: none;
-    background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0);
-    background-size: 24px 24px;
-  }
-
-  .card-body {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    gap: (t.$base-space * 3);
-  }
-
-  .card-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: start;
-  }
-
-  .card-label-secondary {
-    font-size: t.$font-label-lg;
-    opacity: 0.9;
-    margin: 0;
-  }
-
-  .card-iban {
-    font-size: t.$font-body-lg;
-    font-weight: 500;
-    margin: 4px 0 0 0;
-  }
-
-  .card-icon {
-    font-size: 36px;
-    opacity: 0.8;
-  }
-
-  .card-balance-section {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .card-amount {
-    font-size: t.$font-headline-lg;
-    font-weight: 700;
-    color: t.$on-primary;
-    margin: 0;
-  }
-
-  .card-footer-stats {
-    display: flex;
-    gap: (t.$base-space * 4);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: (t.$base-space * 3);
-
-    .card-stat-value {
-      font-size: t.$font-body-lg;
-      font-weight: 500;
-      color: t.$on-primary;
-      margin: 4px 0 0 0;
-    }
-  }
-
-  &.no-account-card {
-    cursor: default;
-
-    .card-amount {
-      font-size: t.$font-title-lg;
-    }
-
-    .btn {
-      align-self: flex-start;
-      margin-top: (t.$base-space * 2);
-      padding: 12px (t.$base-space * 4);
-      border-radius: 8px;
-      font-size: t.$font-body-md;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: opacity 0.2s ease;
-
-      &:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-      }
-
-      &.btn-primary {
-        background-color: t.$on-primary;
-        color: t.$primary;
-      }
-    }
-
-    .error-text {
-      margin: (t.$base-space * 2) 0 0 0;
-      color: #fecaca;
-      font-size: t.$font-body-md;
-    }
-  }
-}
-
-// Blocco Transazioni
-.transactions-panel {
-  background-color: t.$surface-container-lowest;
-  border-radius: 12px;
-  border: 1px solid t.$outline-variant;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-  overflow: hidden;
-
-  .panel-header {
-    padding: (t.$base-space * 3);
-    border-bottom: 1px solid t.$outline-variant;
-    display: flex;
-    flex-direction: column;
-    gap: t.$gutter;
-  }
-
-  .panel-title-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .panel-title {
-    font-size: t.$font-title-md;
-    font-weight: 600;
-    color: t.$primary;
-    margin: 0;
-  }
-
-  .btn-text {
-    background: transparent;
-    border: none;
-    color: t.$secondary;
-    font-size: t.$font-body-md;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-  }
-
-  // Wrapper Orizzontale dei Filtri
-  .filter-scroll-wrapper {
-    display: flex;
-    align-items: center;
-    gap: t.$base-space;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-
-  .filter-chip {
-    background-color: t.$surface-container-low;
-    color: t.$on-surface-variant;
-    border: none;
-    font-size: t.$font-label-lg;
-    font-weight: 500;
-    padding: t.$base-space (t.$base-space * 3);
-    border-radius: 9999px;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background-color: t.$surface-container-high;
-    }
-
-    &.active {
-      background-color: t.$primary;
-      color: t.$on-primary;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    }
-  }
-}
-
-// Righe Transazioni Singole
-.transaction-list {
-  display: flex;
-  flex-direction: column;
-
-  .transaction-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: t.$gutter (t.$base-space * 3);
-    border-bottom: 1px solid t.$outline-variant;
-    min-height: 72px;
-    box-sizing: border-box;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-
-    &:last-child {
-      border-bottom: none;
-    }
-
-    &:hover {
-      background-color: t.$surface-container-low;
-    }
-  }
-
-  .tx-info-block {
-    display: flex;
-    align-items: center;
-    gap: t.$gutter;
-  }
-
-  .tx-icon-frame {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background-color: t.$surface-container-low;
-    color: t.$primary;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s ease;
-
-    &.incoming {
-      background-color: t.$tertiary-fixed;
-      color: t.$on-tertiary-fixed-variant;
-    }
-  }
-
-  .transaction-item:hover .tx-icon-frame:not(.incoming) {
-    background-color: t.$secondary-container;
-    color: t.$on-secondary-container;
-  }
-
-  .tx-title {
-    font-size: t.$font-body-lg;
-    font-weight: 500;
-    color: t.$on-surface;
-    margin: 0;
-  }
-
-  .tx-meta {
-    font-size: t.$font-body-md;
-    color: t.$on-surface-variant;
-    margin: 4px 0 0 0;
-  }
-
-  .tx-amount {
-    font-size: t.$font-body-lg;
-    font-weight: 600;
-    color: t.$on-surface;
-    margin: 0;
-
-    &.positive {
-      color: t.$success;
-    }
-  }
-}
-
-// Stato vuoto filtri
-.empty-state {
-  padding: (t.$base-space * 4);
-  text-align: center;
-  color: t.$on-surface-variant;
-
-  .empty-icon {
-    font-size: 40px;
-    margin-bottom: t.$base-space;
-  }
-
-  .empty-text {
-    font-size: t.$font-body-lg;
-    margin: 0;
-  }
-}
-
-// Sezione Limiti
-.limits-card {
-  background-color: t.$surface-container-low;
-  border-radius: 12px;
-  padding: (t.$base-space * 3);
-  border: 1px solid t.$outline-variant;
-
-  .limits-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: (t.$base-space * 3);
-  }
-
-  .limit-icon-title {
-    color: t.$secondary;
-  }
-
-  .limits-body {
-    display: flex;
-    flex-direction: column;
-    gap: (t.$base-space * 3);
-  }
-
-  .limit-progress-group {
-    display: flex;
-    flex-direction: column;
-    gap: t.$base-space;
-  }
-
-  .limit-info-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .limit-label {
-    font-size: t.$font-body-md;
-    color: t.$on-surface-variant;
-  }
-
-  .limit-values {
-    font-size: t.$font-body-md;
-    font-weight: 500;
-    color: t.$primary;
-  }
-
-  .progress-bar-container {
-    width: 100%;
-    background-color: t.$surface-container-highest;
-    border-radius: 9999px;
-    height: 8px;
-    overflow: hidden;
-  }
-
-  .progress-bar-fill {
-    height: 100%;
-    border-radius: 9999px;
-    transition: width 1s ease-out;
-
-    &.primary-fill {
-      background-color: t.$primary;
-    }
-
-    &.secondary-fill {
-      background-color: t.$secondary-container;
-    }
-  }
-
-  .btn-outline {
-    width: 100%;
-    margin-top: t.$gutter;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid t.$secondary;
-    color: t.$secondary;
-    font-size: t.$font-body-md;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-
-    &:hover {
-      background-color: rgba(t.$secondary-container, 0.1);
-    }
-  }
-}
-
-// Griglia Azioni Veloci
-.quick-actions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: t.$gutter;
-
-  .action-tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: t.$gutter;
-    background-color: t.$surface-container-lowest;
-    border-radius: 12px;
-    border: 1px solid t.$outline-variant;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:active {
-      transform: scale(0.95);
-    }
-
-    &:hover {
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      
-      .tile-icon {
-        transform: scale(1.1);
-      }
-    }
-  }
-
-  .tile-icon {
-    font-size: 30px;
-    color: t.$primary;
-    margin-bottom: t.$base-space;
-    transition: transform 0.2s ease;
-  }
-
-  .tile-text {
-    font-size: t.$font-body-md;
-    color: t.$on-surface;
-    font-weight: 500;
-  }
-}
-
-// Banner Grafico Sicurezza
-.security-banner {
-  position: relative;
-  height: 192px;
-  border-radius: 12px;
-  overflow: hidden;
-
-  .banner-image {
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJfPf1Je6tm-3u8qr1K_-DimRv38_cxrbYmWxs5g95WMoX94jVuVSmSPd_CiPTg0GkjtUxlUzXHi3Rg9QDNZ8tMAgXT0lsn04qKxHKmBiSufDMprFuAAvr9MyxCDHexFLKy6ivfNmqXGltDbaevztBbd8TCO9fIfwemZjuuwIfB-h98wGds-sz10exADer1kNIKPQ8v4iozbWvGY1SEKyglCTEL6aNGHV63cP15wG89APvKUJZQD3fSZscnNaZADEqcopwVZVlGHE');
-    transition: transform 0.7s ease;
-  }
-
-  &:hover .banner-image {
-    transform: scale(1.1);
-  }
-
-  .banner-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(t.$primary, 0.8) 0%, transparent 100%);
-    display: flex;
-    align-items: flex-end;
-    padding: (t.$base-space * 3);
-    box-sizing: border-box;
-  }
-
-  .banner-text {
-    color: #ffffff;
-    font-size: t.$font-body-lg;
-    font-weight: 500;
-    margin: 0;
-  }
-}
-
-// Barra Mobile Inferiore Nativa
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -610,174 +216,10 @@
   }
 }
 
-// Overlay oscuro
-.bottom-sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 1000;
-  display: flex;
-  align-items: flex-end;
-  animation: fadeIn 0.3s ease;
-}
-
-// Il pannello che sale
-.bottom-sheet-content {
-  background: t.$surface-container-lowest;
-  width: 100%;
-  border-radius: 20px 20px 0 0;
-  padding: (t.$base-space * 4);
-  animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  max-height: 80vh;
-  overflow-y: auto;
-}
-
-.sheet-handle {
-  width: 40px;
-  height: 4px;
-  background: t.$outline-variant;
-  border-radius: 2px;
-  margin: 0 auto (t.$base-space * 3);
-}
-
-.sheet-title {
-  margin: 0 0 (t.$base-space * 3) 0;
-  color: t.$on-surface;
-}
-
-.sheet-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: (t.$base-space * 2) 0;
-  border-bottom: 1px solid t.$outline-variant;
-  cursor: pointer;
-
-  .sheet-item-name { font-weight: 600; color: t.$on-surface; }
-  .sheet-item-iban { font-size: 0.85em; color: t.$on-surface-variant; display: block; }
-}
-
-// Form del modale "Nuovo Conto"
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: t.$base-space;
-  margin-bottom: (t.$base-space * 3);
-}
-
-.form-label {
-  font-size: t.$font-body-md;
-  font-weight: 500;
-  color: t.$on-surface-variant;
-}
-
-.form-input {
-  padding: 12px (t.$base-space * 2);
-  border: 1px solid t.$outline-variant;
-  border-radius: 8px;
-  font-size: t.$font-body-lg;
-  color: t.$on-surface;
-  background-color: t.$surface-container-lowest;
-
-  &:focus {
-    outline: none;
-    border-color: t.$primary;
-  }
-}
-
-.form-hint {
-  font-size: t.$font-label-md;
-  color: t.$on-surface-variant;
-  margin: 0;
-}
-
-.sheet-actions {
-  display: flex;
-  gap: t.$base-space * 2;
-  margin-top: (t.$base-space * 2);
-}
-
-.btn {
-  flex: 1;
-  padding: 12px (t.$base-space * 3);
-  border-radius: 8px;
-  border: none;
-  font-size: t.$font-body-md;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-}
-
-.btn-primary {
-  background-color: t.$primary;
-  color: t.$on-primary;
-}
-
-.btn-secondary {
-  background: transparent;
-  border: 1px solid t.$outline-variant;
-  color: t.$on-surface;
-}
-
-.error-text {
-  margin: 0 0 (t.$base-space * 2) 0;
-  color: t.$error;
-  font-size: t.$font-body-md;
-}
-
-// Animazioni
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-
-// --- Limits loading/error inline ---
-.limits-loading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.limits-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: (t.$base-space * 2) 0;
-  text-align: center;
-
-  .material-symbols-outlined {
-    font-size: 28px;
-    color: t.$outline;
-    margin-bottom: 4px;
-  }
-
-  &__retry {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 8px 16px;
-    margin-top: 8px;
-    background-color: t.$primary;
-    color: t.$on-primary;
-    border: none;
-    border-radius: 999px;
-    font-size: t.$font-label-lg;
-    font-weight: 600;
-    cursor: pointer;
-
-    .material-symbols-outlined { font-size: 16px; }
-    &:active { transform: scale(0.96); }
-  }
-}
-
-// Media Query Desktop gestito tramite Mixin custom
 @include bp.respond-to('md') {
   .app-header {
     padding: 0 t.$margin-desktop;
-    
+
     .brand-logo {
       display: block;
     }
@@ -790,7 +232,7 @@
 
   .bento-grid {
     grid-template-columns: repeat(12, 1fr);
-    
+
     .main-content {
       grid-column: span 8;
     }

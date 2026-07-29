@@ -38,7 +38,7 @@ export class TransactionService {
     return this.http.post<TransactionResult>(`${this.baseUrl}/transfer`, request);
   }
 
-  giroconto(request: MoneyTransferRequest): Observable<TransactionResult> {
+  internalTransfer(request: MoneyTransferRequest): Observable<TransactionResult> {
     return this.http.post<TransactionResult>(`${this.baseUrl}/internal-transfer`, request);
   }
 
@@ -56,36 +56,39 @@ export class TransactionService {
   // --- Transaction history ---
 
   getTransfersByIban(iban: string): Observable<Transaction[]> {
-    return this.http.get<ApiTransaction[]>(`${this.baseUrl}/by-iban`, { params: { iban } }).pipe(
-      map(apiData => this.sortAndMapTransactions(apiData))
-    );
+    return this.http
+      .get<ApiTransaction[]>(`${this.baseUrl}/by-iban`, { params: { iban } })
+      .pipe(map((apiData) => this.sortAndMapTransactions(apiData)));
   }
 
   getUserGlobalTransfersReal(): Observable<Transaction[]> {
-    return this.http.get<ApiTransaction[]>(`${this.baseUrl}/user-transfers`).pipe(
-      map(apiData => this.sortAndMapTransactions(apiData))
-    );
+    return this.http
+      .get<ApiTransaction[]>(`${this.baseUrl}/user-transfers`)
+      .pipe(map((apiData) => this.sortAndMapTransactions(apiData)));
   }
 
   getUserTransfers(accountId: number, ownIban: string): Observable<Transaction[]> {
-    return this.http.get<ApiAccountTransaction>(
-      `${environment.apiUrl}/bank-accounts/${accountId}/transactions`,
-      { params: { page: 0, size: 50 } }
-    ).pipe(
-      map((pageResult: any) => pageResult.content.map((item: ApiAccountTransaction) => {
-        const incoming = item.payeeIban === ownIban;
-        return {
-          id: item.id,
-          title: item.description?.trim() || item.type,
-          category: incoming ? 'Income' : 'Expenses',
-          date: new Date(item.transactionDate).toLocaleDateString('it-IT'),
-          tags: item.type,
-          amount: incoming ? Math.abs(item.amount) : -Math.abs(item.amount),
-          icon: TYPE_ICON[item.type] ?? 'payments',
-          incoming,
-        } satisfies Transaction;
-      }))
-    );
+    return this.http
+      .get<ApiAccountTransaction>(`${environment.apiUrl}/bank-accounts/${accountId}/transactions`, {
+        params: { page: 0, size: 50 },
+      })
+      .pipe(
+        map((pageResult: any) =>
+          pageResult.content.map((item: ApiAccountTransaction) => {
+            const incoming = item.payeeIban === ownIban;
+            return {
+              id: item.id,
+              title: item.description?.trim() || item.type,
+              category: incoming ? 'Income' : 'Expenses',
+              date: new Date(item.transactionDate).toLocaleDateString('it-IT'),
+              tags: item.type,
+              amount: incoming ? Math.abs(item.amount) : -Math.abs(item.amount),
+              icon: TYPE_ICON[item.type] ?? 'payments',
+              incoming,
+            } satisfies Transaction;
+          }),
+        ),
+      );
   }
 
   // --- Transaction detail ---
@@ -96,7 +99,13 @@ export class TransactionService {
 
   // --- Deposit (self-service) ---
 
-  depositToAccount(request: { iban: string; amount: number; description?: string; depositType: string; itemsCount: number }): Observable<void> {
+  depositToAccount(request: {
+    iban: string;
+    amount: number;
+    description?: string;
+    depositType: string;
+    itemsCount: number;
+  }): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/deposit`, request);
   }
 
@@ -130,8 +139,10 @@ export class TransactionService {
   }
 
   private sortAndMapTransactions(apiData: ApiTransaction[]): Transaction[] {
-    const sorted = apiData.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
-    return sorted.map(item => {
+    const sorted = apiData.sort(
+      (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
+    );
+    return sorted.map((item) => {
       const incoming = this.isIncoming(item);
       return {
         id: item.transactionId,
@@ -142,7 +153,7 @@ export class TransactionService {
         amount: item.amount,
         icon: incoming ? 'south_east' : 'north_east',
         incoming,
-        status: item.status
+        status: item.status,
       };
     });
   }

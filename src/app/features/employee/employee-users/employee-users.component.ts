@@ -3,7 +3,7 @@ import { forkJoin } from 'rxjs';
 import { UserService } from '../../../core/user/services/user.service';
 import { UserResponse, UserStatus } from '../../../core/user/models/user.model';
 import { AccountAdminService } from '../../../core/bank-account/services/bank-account-admin.service';
-import { initialsOf } from '../employee.utils';
+import { initialsOf } from '../../../shared/utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
 import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bottom-nav.component';

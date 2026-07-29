@@ -105,7 +105,7 @@ export class DashboardComponent {
     return rawAccounts.map((acc: BankAccount) => ({
       name: acc.bankAccountType,
       iban: acc.iban,
-      balanceContable: acc.contableBalance,
+      balanceContable: acc.ledgerBalance,
       balanceAvailable: acc.balance,
       type: acc.balance > 50000 ? 'savings' : 'checking',
     }));

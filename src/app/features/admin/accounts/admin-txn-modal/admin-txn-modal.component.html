@@ -1,0 +1,88 @@
+@if (mode !== null) {
+<div
+  class="txn-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="mode === 'deposit' ? 'Deposit funds' : 'Withdraw funds'"
+  (click)="onClose()"
+>
+  <div class="txn-modal" (click)="$event.stopPropagation()">
+    <header class="txn-modal__header">
+      <h3>{{ mode === 'deposit' ? 'Deposit funds' : 'Withdraw funds' }}</h3>
+      <button type="button" (click)="onClose()" aria-label="Close">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    @if (mode === 'deposit') {
+      <form class="txn-modal__form" (submit)="onDepositSubmit($event, amountInput.value, depositTypeInput.value, itemsCountInput.value, descriptionInput.value)">
+        <div class="txn-modal__body">
+          <p class="txn-modal__iban">{{ account?.ownerFullName }} — {{ maskIban(account?.iban ?? '') }}</p>
+
+          <div class="txn-modal__field">
+            <label for="txnDepositAmount">Amount (€)</label>
+            <input #amountInput id="txnDepositAmount" type="text" inputmode="decimal" placeholder="0.00" required />
+          </div>
+
+          <div class="txn-modal__row">
+            <div class="txn-modal__field">
+              <label for="txnDepositType">Deposit type</label>
+              <select #depositTypeInput id="txnDepositType" required>
+                <option value="CASH">Cash</option>
+                <option value="CHECK">Check</option>
+              </select>
+            </div>
+            <div class="txn-modal__field">
+              <label for="txnItemsCount">Banknotes/checks</label>
+              <input #itemsCountInput id="txnItemsCount" type="number" min="1" step="1" value="1" required />
+            </div>
+          </div>
+
+          <div class="txn-modal__field">
+            <label for="txnDepositDescription">Description (optional)</label>
+            <input #descriptionInput id="txnDepositDescription" type="text" />
+          </div>
+
+          @if (displayError) {
+            <p class="txn-modal__error">{{ displayError }}</p>
+          }
+        </div>
+
+        <footer class="txn-modal__footer">
+          <button type="button" class="txn-modal__cancel-btn" (click)="onClose()">Cancel</button>
+          <button type="submit" class="txn-modal__submit-btn" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Processing...' : 'Confirm deposit' }}
+          </button>
+        </footer>
+      </form>
+    } @else {
+      <form class="txn-modal__form" (submit)="onWithdrawSubmit($event, amountInput.value, descriptionInput.value)">
+        <div class="txn-modal__body">
+          <p class="txn-modal__iban">{{ account?.ownerFullName }} — {{ maskIban(account?.iban ?? '') }}</p>
+
+          <div class="txn-modal__field">
+            <label for="txnWithdrawAmount">Amount (€)</label>
+            <input #amountInput id="txnWithdrawAmount" type="text" inputmode="decimal" placeholder="0.00" required />
+          </div>
+
+          <div class="txn-modal__field">
+            <label for="txnWithdrawDescription">Description (optional)</label>
+            <input #descriptionInput id="txnWithdrawDescription" type="text" />
+          </div>
+
+          @if (displayError) {
+            <p class="txn-modal__error">{{ displayError }}</p>
+          }
+        </div>
+
+        <footer class="txn-modal__footer">
+          <button type="button" class="txn-modal__cancel-btn" (click)="onClose()">Cancel</button>
+          <button type="submit" class="txn-modal__submit-btn" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Processing...' : 'Confirm withdrawal' }}
+          </button>
+        </footer>
+      </form>
+    }
+  </div>
+</div>
+}

@@ -30,11 +30,11 @@
       <div class="account-status-actions">
         @if (acc.status === 'ACTIVE') {
           <button class="action-btn action-btn-danger" [disabled]="isChangingStatus()" (click)="changeAccountStatus('CLOSED')">
-            Chiudi conto
+            Close Account
           </button>
         } @else if (acc.status === 'CLOSED' || acc.status === 'REJECTED') {
           <button class="action-btn action-btn-success" [disabled]="isChangingStatus()" (click)="changeAccountStatus('ACTIVE')">
-            Riattiva conto
+            Reactivate Account
           </button>
         }
       </div>
@@ -156,11 +156,11 @@
           <div class="account-status-actions">
             @if (acc.status === 'ACTIVE') {
               <button class="action-btn action-btn-danger" [disabled]="isChangingStatus()" (click)="changeAccountStatus('CLOSED')">
-                Chiudi conto
+                Close Account
               </button>
             } @else if (acc.status === 'CLOSED' || acc.status === 'REJECTED') {
               <button class="action-btn action-btn-success" [disabled]="isChangingStatus()" (click)="changeAccountStatus('ACTIVE')">
-                Riattiva conto
+                Reactivate Account
               </button>
             }
           </div>

@@ -1,0 +1,65 @@
+<div class="limits-card">
+  <div class="limits-header">
+    <span class="material-symbols-outlined limit-icon-title">speed</span>
+    <h3 class="panel-title">Account Limits</h3>
+  </div>
+
+  @if (isLoading()) {
+    <div class="limits-loading">
+      <span class="material-symbols-outlined" style="font-size:20px; color: t.$outline">hourglass_empty</span>
+      <p class="empty-text">Loading limits...</p>
+    </div>
+  } @else if (limits(); as lim) {
+    <div class="limits-body">
+      <div class="limit-progress-group">
+        <div class="limit-info-row">
+          <span class="limit-label">Single Transaction</span>
+          <span class="limit-values">
+            {{ lim.singleTransactionLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="limit-progress-group">
+        <div class="limit-info-row">
+          <span class="limit-label">Daily Limit</span>
+          <span class="limit-values">
+            {{ lim.dailyWithdrawalUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
+            {{ lim.dailyWithdrawalLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+          </span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill primary-fill" [style.width.%]="dailyUsagePercent()"></div>
+        </div>
+      </div>
+
+      <div class="limit-progress-group">
+        <div class="limit-info-row">
+          <span class="limit-label">Monthly Limit</span>
+          <span class="limit-values">
+            {{ lim.monthlyTransferUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
+            {{ lim.monthlyTransferLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+          </span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill secondary-fill" [style.width.%]="monthlyUsagePercent()"></div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="btn-outline"
+      [routerLink]="['/customer/account-limits']"
+      [queryParams]="{ accountId: accountId() }">
+      Edit Limits
+    </button>
+  } @else {
+    <div class="limits-error">
+      <span class="material-symbols-outlined">cloud_off</span>
+      <p class="empty-text">Unable to load limits.</p>
+      <button class="limits-error__retry" (click)="onRetry()">
+        <span class="material-symbols-outlined">refresh</span> Retry
+      </button>
+    </div>
+  }
+</div>

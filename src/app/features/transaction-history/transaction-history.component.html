@@ -50,164 +50,28 @@
     </select>
   </section>
 
-  <!-- 3. STATS GRID (desktop only) -->
-  <section class="stats-grid">
-    <div class="stat-card stat-card--balance">
-      <p class="stat-card__label">{{ 'accountCard.availableBalance' | translate }}</p>
-      <h3 class="stat-card__amount">{{ selectedAccount()?.balance | currency:'EUR':'symbol':'1.2-2' }}</h3>
-      <p class="stat-card__hint">{{ 'transactionHistory.updatedRealTime' | translate }}</p>
-    </div>
-
-    <div class="stat-card">
-      <p class="stat-card__label">{{ 'transactionHistory.totalIncome' | translate }}</p>
-      <h3 class="stat-card__amount stat-card__amount--income">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
-    </div>
-
-    <div class="stat-card">
-      <p class="stat-card__label">{{ 'transactionHistory.totalExpenses' | translate }}</p>
-      <h3 class="stat-card__amount stat-card__amount--expense">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
-    </div>
-
-    <div class="stat-card">
-      <p class="stat-card__label">{{ 'transactionHistory.pending' | translate }}</p>
-      <h3 class="stat-card__amount">{{ 'transactionHistory.transactionsCount' | translate: { count: pendingTransactions().length } }}</h3>
-      <p class="stat-card__hint">{{ 'transactionHistory.total' | translate: { amount: (pendingTotal() | currency:'EUR':'symbol':'1.2-2') } }}</p>
-    </div>
-  </section>
-
-  <!-- 4. INCOME/EXPENSE SUMMARY (mobile only, quick period summary) -->
-  <section class="summary-grid">
-    <div class="summary-card summary-card--income">
-      <div class="summary-card__header">
-        <span class="material-symbols-outlined">arrow_downward</span>
-        <p class="summary-card__label">{{ 'transactionHistory.income' | translate }}</p>
-      </div>
-      <h3 class="summary-card__amount">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
-    </div>
-
-    <div class="summary-card summary-card--expense">
-      <div class="summary-card__header">
-        <span class="material-symbols-outlined">arrow_upward</span>
-        <p class="summary-card__label">{{ 'transactionHistory.expenses' | translate }}</p>
-      </div>
-      <h3 class="summary-card__amount">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
-    </div>
-  </section>
+  <!-- 3. STATS GRID (desktop only) + 4. SUMMARY (mobile) -->
+  <app-tx-history-stats
+    [balance]="selectedAccount()?.balance ?? 0"
+    [totalIncomes]="totalIncomes()"
+    [totalExpenses]="totalExpenses()"
+    [pendingCount]="pendingTransactions().length"
+    [pendingTotal]="pendingTotal()" />
 
   <!-- 5. ADVANCED FILTERS -->
-  <section class="filters-box">
-    <!-- Search Bar -->
-    <div class="filters-box__search">
-      <span class="material-symbols-outlined filters-box__search-icon">search</span>
-      <input
-        type="text"
-        class="filters-box__search-input"
-        [placeholder]="'transactionHistory.searchPlaceholder' | translate"
-        [ngModel]="searchQuery()"
-        (ngModelChange)="searchQuery.set($event)">
-    </div>
-
-    <div class="filters-box__row">
-      <!-- Type Switcher (Tabs) -->
-      <div class="filters-box__group">
-        <p class="filters-box__label">{{ 'transactionHistory.transactionType' | translate }}</p>
-        <div class="tab-switcher">
-          <button
-            type="button"
-            class="tab-switcher__btn"
-            [class.tab-switcher__btn--active]="selectedType() === 'all'"
-            (click)="selectedType.set('all')">
-            {{ 'transactionHistory.all' | translate }}
-          </button>
-          <button
-            type="button"
-            class="tab-switcher__btn"
-            [class.tab-switcher__btn--active]="selectedType() === 'income'"
-            (click)="selectedType.set('income')">
-            {{ 'transactionHistory.income' | translate }}
-          </button>
-          <button
-            type="button"
-            class="tab-switcher__btn"
-            [class.tab-switcher__btn--active]="selectedType() === 'expense'"
-            (click)="selectedType.set('expense')">
-            {{ 'transactionHistory.expenses' | translate }}
-          </button>
-        </div>
-      </div>
-
-      <!-- Date Range Switcher Chips -->
-      <div class="filters-box__group filters-box__group--grow">
-        <p class="filters-box__label">{{ 'transactionHistory.period' | translate }}</p>
-        <div class="chips-scroll hide-scrollbar">
-          <button
-            type="button"
-            class="chip"
-            [class.chip--active]="datePreset() === 'all'"
-            (click)="setDatePreset('all')">
-            {{ 'transactionHistory.allTransactions' | translate }}
-          </button>
-
-          <button
-            type="button"
-            class="chip"
-            [class.chip--active]="datePreset() === '30days'"
-            (click)="setDatePreset('30days')">
-            <span class="material-symbols-outlined">calendar_month</span>
-            {{ 'transactionHistory.last30Days' | translate }}
-          </button>
-
-          <button
-            type="button"
-            class="chip"
-            [class.chip--active]="datePreset() === 'thisMonth'"
-            (click)="setDatePreset('thisMonth')">
-            {{ 'transactionHistory.currentMonth' | translate }}
-          </button>
-
-          <button
-            type="button"
-            class="chip"
-            [class.chip--active]="datePreset() === 'custom'"
-            (click)="setDatePreset('custom')">
-            <span class="material-symbols-outlined">date_range</span>
-            {{ 'transactionHistory.custom' | translate }}
-          </button>
-        </div>
-      </div>
-
-      <div class="filters-box__export-group">
-        <button type="button" class="filters-box__export" (click)="exportCsv()" [attr.aria-label]="'transactionHistory.exportCsvAria' | translate" [title]="'transactionHistory.exportCsvTitle' | translate">
-          <span class="material-symbols-outlined">download</span>
-        </button>
-        <button type="button" class="filters-box__export" (click)="exportPdf()" [attr.aria-label]="'transactionHistory.exportPdfAria' | translate" [title]="'transactionHistory.exportPdfTitle' | translate">
-          <span class="material-symbols-outlined">picture_as_pdf</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Date Range Input (visible if custom preset or if set) -->
-    @if (datePreset() === 'custom') {
-      <div class="date-range-picker">
-        <div class="date-range-picker__field">
-          <label class="date-range-picker__label">{{ 'transactionHistory.from' | translate }}</label>
-          <input
-            type="date"
-            class="date-range-picker__input"
-            [ngModel]="startDate()"
-            (ngModelChange)="startDate.set($event)">
-        </div>
-        <div class="date-range-picker__field">
-          <label class="date-range-picker__label">{{ 'transactionHistory.to' | translate }}</label>
-          <input
-            type="date"
-            class="date-range-picker__input"
-            [ngModel]="endDate()"
-            (ngModelChange)="endDate.set($event)">
-        </div>
-      </div>
-    }
-  </section>
+  <app-tx-history-filters
+    [searchQuery]="searchQuery()"
+    [selectedType]="selectedType()"
+    [datePreset]="datePreset()"
+    [startDate]="startDate()"
+    [endDate]="endDate()"
+    (searchQueryChange)="searchQuery.set($event)"
+    (selectedTypeChange)="selectedType.set($event)"
+    (datePresetChange)="setDatePreset($event)"
+    (startDateChange)="startDate.set($event)"
+    (endDateChange)="endDate.set($event)"
+    (exportCsv)="exportCsv()"
+    (exportPdf)="exportPdf()" />
 
   <!-- 6a. TRANSACTION LIST GROUPED BY DAY (mobile only) -->
   <div class="tx-groups">
@@ -275,7 +139,7 @@
             @for (tx of paginatedTransactions(); track tx.id) {
               <tr class="tx-table__row" (click)="goToDetail(tx.id)">
                 <td>
-                  <p class="tx-table__date">{{ dateLabel(tx) }}</p>
+                  <p class="tx-table__date">{{ dateLabel(tx.date) }}</p>
                   <p class="tx-table__subdate">{{ tx.date }}</p>
                 </td>
                 <td>
