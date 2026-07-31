@@ -1,8 +1,16 @@
 @if (isOpen()) {
   <div class="bottom-sheet-backdrop" (click)="close()">
-    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+    <div
+      #manageDialog
+      class="bottom-sheet-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manage-account-title"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="close()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Manage Account</h3>
+      <h3 class="sheet-title" id="manage-account-title">Manage Account</h3>
 
       <div class="form-group">
         <p class="card-label-secondary">{{ account()?.bankAccountType }}</p>
@@ -17,9 +25,20 @@
       </div>
 
       @if (account()?.balance !== 0) {
-        <p class="error-text">
-          The balance must be zero before this account can be closed.
-        </p>
+        <div class="form-group">
+          <label class="form-label" for="close-target-iban">Transfer remaining balance to</label>
+          <select
+            id="close-target-iban"
+            class="form-input"
+            [value]="closeTargetIban()"
+            (change)="onTargetChange($event)">
+            <option value="">Select an account</option>
+            @for (acc of otherAccounts(); track acc.id) {
+              <option [value]="acc.iban">{{ acc.bankAccountType }} — {{ acc.iban }}</option>
+            }
+          </select>
+          <p class="form-hint">The balance must be zero before this account can be closed.</p>
+        </div>
       }
 
       @if (error()) {
@@ -37,7 +56,7 @@
         <button
           class="btn btn-primary"
           type="button"
-          [disabled]="isClosing() || account()?.balance !== 0"
+          [disabled]="isClosing() || (account()?.balance !== 0 && !closeTargetIban())"
           (click)="confirmClose()">
           {{ isClosing() ? 'Closing...' : 'Close Account' }}
         </button>

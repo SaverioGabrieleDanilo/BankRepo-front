@@ -79,6 +79,9 @@
     <button type="button" class="filters-box__export" (click)="exportCsv.emit()" aria-label="Export transactions to CSV">
       <span class="material-symbols-outlined">download</span>
     </button>
+    <button type="button" class="filters-box__export" (click)="exportPdf.emit()" aria-label="Export transactions to PDF">
+      <span class="material-symbols-outlined">picture_as_pdf</span>
+    </button>
   </div>
 
   @if (datePreset() === 'custom') {

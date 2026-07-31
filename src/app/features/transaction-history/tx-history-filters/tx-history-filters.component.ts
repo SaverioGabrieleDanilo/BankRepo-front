@@ -24,4 +24,5 @@ export class TxHistoryFiltersComponent {
   startDateChange = output<string>();
   endDateChange = output<string>();
   exportCsv = output<void>();
+  exportPdf = output<void>();
 }
