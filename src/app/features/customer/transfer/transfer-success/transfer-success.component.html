@@ -1,0 +1,124 @@
+@if (transactionData(); as data) {
+<div class="success-page">
+  <!-- Decorative background -->
+  <div class="bg-glow"></div>
+
+  <main class="main-content">
+
+    <!-- Success Header -->
+    <div class="success-header">
+      <div class="checkmark-container">
+        <span class="material-symbols-outlined icon-bold">check_circle</span>
+      </div>
+      <h2>{{ 'transfer.success.title' | translate }}</h2>
+      <p>{{ 'transfer.success.subtitle' | translate }}</p>
+    </div>
+
+    <div class="success-layout">
+
+      <!-- Prominent Amount Card -->
+      <div class="amount-card">
+        <span class="card-label">{{ 'transfer.success.totalAmount' | translate }}</span>
+        <div class="amount-value">€ {{ data.amount | number:'1.2-2' }}</div>
+        <div class="execution-date">
+          <span class="material-symbols-outlined icon-small">calendar_today</span>
+          <span>{{ 'transfer.success.executed' | translate }}: {{ data.date | date:'dd MMM yyyy • HH:mm' }}</span>
+        </div>
+      </div>
+
+      <!-- Detailed Transaction List -->
+      <section class="details-section">
+        <div class="details-header">
+          <h3>{{ 'transfer.success.transactionDetails' | translate }}</h3>
+        </div>
+        <div class="details-body">
+
+          <!-- Row: Reference -->
+          <div class="details-row flex-between">
+            <div class="detail-group">
+              <span class="detail-label">{{ 'transfer.success.referenceCode' | translate }}</span>
+              <span class="detail-value">{{ data.reference }}</span>
+            </div>
+            <!-- Copy button with a dynamic class for the green check -->
+            <button class="copy-btn" (click)="copyReference()" [attr.aria-label]="'transfer.success.copyCode' | translate">
+              <span class="material-symbols-outlined" [class.text-success]="isCopied()">
+                {{ isCopied() ? 'check' : 'content_copy' }}
+              </span>
+            </button>
+          </div>
+
+          <!-- Row: Recipient -->
+          <div class="details-row">
+            <div class="detail-group">
+              <span class="detail-label">{{ 'transfer.success.beneficiary' | translate }}</span>
+              <span class="detail-value">{{ data.recipientName }}</span>
+            </div>
+          </div>
+
+          <!-- Row: IBAN -->
+          <div class="details-row full-width">
+            <div class="detail-group">
+              <span class="detail-label">{{ 'transfer.success.beneficiaryIban' | translate }}</span>
+              <span class="detail-value iban-text">{{ data.recipientIban }}</span>
+            </div>
+          </div>
+
+          <!-- Row: Source Account -->
+          <div class="details-row">
+            <div class="detail-group">
+              <span class="detail-label">{{ 'transfer.success.debitAccount' | translate }}</span>
+              <span class="detail-value">{{ data.sourceAccount }}</span>
+            </div>
+          </div>
+
+          <!-- Row: Type -->
+          <div class="details-row">
+            <div class="detail-group">
+              <span class="detail-label">{{ 'transfer.success.type' | translate }}</span>
+              <span class="detail-value">{{ data.type }}</span>
+            </div>
+          </div>
+
+          <!-- Row: Causale -->
+          <div class="details-row full-width">
+            <div class="detail-group">
+              <span class="detail-label">{{ 'transfer.success.reason' | translate }}</span>
+              <span class="detail-value body-text">{{ data.reason }}</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Security note (desktop only) -->
+        <div class="security-note">
+          <span class="material-symbols-outlined">verified_user</span>
+          <p>{{ 'transfer.success.securityNote' | translate }}</p>
+        </div>
+      </section>
+
+      <!-- Footer Actions -->
+      <div class="actions-stack">
+        <button class="btn btn-outline" (click)="downloadReceipt()">
+          <span class="material-symbols-outlined">download</span>
+          {{ 'transfer.success.downloadReceipt' | translate }}
+        </button>
+
+        <!-- Clears the in-memory data and returns to the dashboard when clicked -->
+        <button class="btn btn-primary" (click)="goToDashboard()">
+          <span class="material-symbols-outlined">dashboard</span>
+          {{ 'transfer.success.backToDashboard' | translate }}
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Canvas for the confetti animation -->
+  <canvas class="confetti-canvas" id="confetti" #confettiCanvas></canvas>
+</div>
+} @else {
+  <!-- Safety fallback if the page loads without data -->
+  <div class="empty-state-container" style="text-align: center; padding: 50px;">
+    <h2>{{ 'transfer.success.noOperationFound' | translate }}</h2>
+    <button class="btn btn-primary" (click)="goToDashboard()">{{ 'transfer.success.backToDashboard' | translate }}</button>
+  </div>
+}

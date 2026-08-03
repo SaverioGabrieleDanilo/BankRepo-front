@@ -1,0 +1,97 @@
+<main class="main-container">
+  @if (isLoading()) {
+    <app-account-details-skeleton />
+  } @else {
+    <div class="bento-grid">
+      <section class="main-content">
+        <app-balance-card
+          [account]="account()"
+          [hasAccounts]="accounts().length > 0"
+          (openSelector)="isModalOpen.set(true)"
+          (openNewAccount)="openNewAccountModal()"
+        />
+
+        <app-account-transaction-list
+          [transactions]="transactions()"
+          (selectTransaction)="goToDetail($event)"
+        />
+      </section>
+
+      <aside class="sidebar-content">
+        <app-account-limits-card
+          [limits]="limits()"
+          [isLoading]="isLoadingLimits()"
+          [accountId]="account()?.id ?? null"
+          (retry)="loadLimits(account()!.id)"
+        />
+
+        <div class="quick-actions-grid">
+          @if (account()) {
+            <button type="button" class="action-tile" (click)="downloadAccountStatement()">
+              <span class="material-symbols-outlined tile-icon" aria-hidden="true">download</span>
+              <span class="tile-text">{{ 'accountDetails.accountStatement' | translate }}</span>
+            </button>
+          }
+          @if (account()) {
+            <button type="button" class="action-tile" (click)="openManageModal()">
+              <span class="material-symbols-outlined tile-icon" aria-hidden="true">settings</span>
+              <span class="tile-text">{{ 'accountDetails.manage' | translate }}</span>
+            </button>
+          }
+          <button type="button" class="action-tile" (click)="openNewAccountModal()">
+            <span class="material-symbols-outlined tile-icon" aria-hidden="true">add_circle</span>
+            <span class="tile-text">{{ 'accountDetails.newAccount' | translate }}</span>
+          </button>
+          @if (account()) {
+            <button type="button" class="action-tile" (click)="openDepositModal()">
+              <span class="material-symbols-outlined tile-icon" aria-hidden="true">savings</span>
+              <span class="tile-text">{{ 'accountDetails.deposit' | translate }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="security-banner">
+          <div class="banner-image"></div>
+          <div class="banner-overlay">
+            <p class="banner-text">{{ 'accountDetails.secureBanner' | translate }}</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  }
+</main>
+
+<app-account-selector-modal
+  [accounts]="accounts()"
+  [selectedAccountId]="account()?.id ?? null"
+  [isOpen]="isModalOpen()"
+  (closed)="isModalOpen.set(false)"
+  (accountSelected)="selectAccount($event)"
+/>
+
+<app-new-account-modal
+  [isOpen]="isNewAccountModalOpen()"
+  [isLoading]="isOpeningAccount()"
+  [error]="openAccountError()"
+  (closed)="closeNewAccountModal()"
+  (confirmed)="confirmNewAccount($event)"
+/>
+
+<app-deposit-modal
+  [isOpen]="isDepositModalOpen()"
+  [accountStatus]="account()?.status ?? null"
+  [isLoading]="isDepositing()"
+  [error]="depositError()"
+  (closed)="closeDepositModal()"
+  (confirmed)="confirmDeposit($event)"
+/>
+
+<app-manage-account-modal
+  [isOpen]="isManageModalOpen()"
+  [account]="account()"
+  [isClosing]="isClosingAccount()"
+  [error]="closeAccountError()"
+  [otherAccounts]="otherActiveAccounts()"
+  (closed)="closeManageModal()"
+  (closeConfirmed)="confirmCloseAccount($event)"
+/>

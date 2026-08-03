@@ -1,0 +1,103 @@
+<main class="transaction-container">
+  
+  @if (isLoading()) {
+    <app-transaction-details-skeleton />
+  } @else if (errorMessage()) {
+    <app-error-state
+      [title]="'transactionDetails.notFound' | translate"
+      [message]="errorMessage()!"
+      (onRetry)="fetchTransactionDetails(route.snapshot.paramMap.get('id')!)" />
+  } @else if (transaction(); as tx) {
+    
+    <!-- Transaction Summary Header -->
+    <section class="tx-summary">
+      <div class="tx-summary__icon status-badge-glow">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      </div>
+      <div class="tx-summary__badge">
+        <span class="status-dot"></span>
+        {{ 'transactionDetails.executed' | translate }}
+      </div>
+      <h2 class="tx-summary__amount">
+        {{ tx.amount | currency:'EUR':'symbol':'1.2-2' }}
+      </h2>
+      <p class="tx-summary__date">
+        {{ tx.date | date:'MMMM dd, yyyy - HH:mm' }}
+      </p>
+    </section>
+
+    <!-- Details Bento Grid -->
+    <div class="bento-grid">
+      
+      <!-- Recipient Card -->
+      <div class="bento-card bento-card--lowest shadow-sm">
+        <div class="bento-card__header">
+          <h3 class="bento-card__title">{{ 'transactionDetails.recipient' | translate }}</h3>
+          <span class="material-symbols-outlined bento-card__icon">account_balance</span>
+        </div>
+        <div class="bento-card__body">
+          <div class="data-group">
+            <p class="data-group__label">{{ 'transactionDetails.fullName' | translate }}</p>
+            <p class="data-group__value data-group__value--title">
+              {{ tx.recipient.firstName }} {{ tx.recipient.lastName }}
+            </p>
+          </div>
+          <div class="data-group">
+            <p class="data-group__label">{{ 'transactionDetails.iban' | translate }}</p>
+            <p class="data-group__value data-group__value--mono">{{ tx.recipient.iban }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sender Card -->
+      <div class="bento-card bento-card--low">
+        <div class="bento-card__header">
+          <h3 class="bento-card__title">{{ 'transactionDetails.sender' | translate }}</h3>
+          <span class="material-symbols-outlined bento-card__icon">payments</span>
+        </div>
+        <div class="bento-card__row">
+          <div class="avatar">
+            {{ tx.sender.firstName.charAt(0) }}{{ tx.sender.lastName.charAt(0) }}
+          </div>
+          <div class="data-group">
+            <p class="data-group__label">{{ 'transactionDetails.fullName' | translate }}</p>
+            <p class="data-group__value data-group__value--title">
+              {{ tx.sender.firstName }} {{ tx.sender.lastName }}
+            </p>
+            <p class="data-group__value data-group__value--mono-sm">{{ tx.sender.iban }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes & Reference -->
+      <div class="bento-card bento-card--lowest">
+        <div class="data-group data-group--mb">
+          <p class="data-group__label">{{ 'transactionDetails.reference' | translate }}</p>
+          <p class="data-group__value data-group__value--italic">
+            {{ tx.cause || ('transactionDetails.noReasonSpecified' | translate) }}
+          </p>
+        </div>
+        <div class="data-group data-group--pt data-group--border">
+          <p class="data-group__label">{{ 'transactionDetails.transactionCode' | translate }}</p>
+          <div class="data-row-between">
+            <p class="data-group__value data-group__value--mono">{{ tx.id }}</p>
+            <button class="icon-btn-secondary" (click)="copyTransactionId()" [title]="'transactionDetails.copyId' | translate">
+              <span class="material-symbols-outlined">
+                {{ isCopied() ? 'check' : 'content_copy' }}
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button class="btn btn--primary" (click)="downloadReceiptPdf()">
+        <span class="material-symbols-outlined">picture_as_pdf</span>
+        {{ 'transactionDetails.downloadReceipt' | translate }}
+      </button>
+    </div>
+  }
+</main>

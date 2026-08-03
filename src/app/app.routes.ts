@@ -35,14 +35,14 @@ export const routes: Routes = [
     path: 'dashboard',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
+      import('./features/customer/dashboard/dashboard.component').then((m) => m.DashboardComponent),
     title: 'Dashboard - Mia Applicazione', // Corretto
   },
   {
     path: 'accounts',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/account-details/account-details.component').then(
+      import('./features/customer/account-details/account-details.component').then(
         (m) => m.AccountDetailsPage,
       ),
     title: 'Dettagli Conto - Mia Applicazione', // Corretto
@@ -51,7 +51,7 @@ export const routes: Routes = [
     path: 'transfer',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/transfer/transfer-layout.component').then((m) => m.TransferPage),
+      import('./features/customer/transfer/transfer-layout.component').then((m) => m.TransferPage),
     data: { showNav: false },
     title: 'Trasferimenti - Mia Applicazione', // Corretto
     children: [
@@ -63,7 +63,7 @@ export const routes: Routes = [
       {
         path: 'data', // l'URL finale sarà /transfer/data
         loadComponent: () =>
-          import('./features/transfer/transfer-data/transfer-data.component').then(
+          import('./features/customer/transfer/transfer-data/transfer-data.component').then(
             (m) => m.TransferDataPage,
           ),
         title: 'Inserimento Dati - Mia Applicazione',
@@ -71,7 +71,7 @@ export const routes: Routes = [
       {
         path: 'summary', // l'URL finale sarà /transfer/summary
         loadComponent: () =>
-          import('./features/transfer/transfer-summary/transfer-summary.component').then(
+          import('./features/customer/transfer/transfer-summary/transfer-summary.component').then(
             (m) => m.TransferSummaryPage,
           ),
         title: 'Riepilogo - Mia Applicazione',
@@ -79,7 +79,7 @@ export const routes: Routes = [
       {
         path: 'success', // l'URL finale sarà /transfer/succeeded
         loadComponent: () =>
-          import('./features/transfer/transfer-success/transfer-success.component').then(
+          import('./features/customer/transfer/transfer-success/transfer-success.component').then(
             (m) => m.TransferSuccessPage,
           ),
         title: 'Operazione Eseguita - Mia Applicazione',
@@ -89,7 +89,7 @@ export const routes: Routes = [
   {
     path: 'profile',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/profile/profile.component').then((m) => m.ProfilePage),
+    loadComponent: () => import('./features/customer/profile/profile.component').then((m) => m.ProfilePage),
     title: 'Profilo - Mia Applicazione', // Corretto
   },
   // {
@@ -102,7 +102,7 @@ export const routes: Routes = [
     path: 'transactions/:id/details',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/transaction-details/transaction-details.component').then(
+      import('./features/customer/transaction-details/transaction-details.component').then(
         (m) => m.TransactionDetailComponent,
       ),
     title: 'Conti - Mia Applicazione', // Corretto
@@ -111,7 +111,7 @@ export const routes: Routes = [
     path: 'accounts/history',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/transaction-history/transaction-history.component').then(
+      import('./features/customer/transaction-history/transaction-history.component').then(
         (m) => m.TransactionHistoryComponent,
       ),
     title: 'Conti - Mia Applicazione',

@@ -1,0 +1,139 @@
+@use 'tokens' as t;
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.balance-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: t.$primary-container;
+  border: none;
+  border-radius: 12px;
+  padding: (t.$base-space * 4);
+  color: t.$on-primary;
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .card-bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .card-body {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: (t.$base-space * 3);
+  }
+
+  .card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  .card-label-secondary {
+    font-size: t.$font-label-lg;
+    opacity: 0.9;
+    margin: 0;
+  }
+
+  .card-iban {
+    font-size: t.$font-body-lg;
+    font-weight: 500;
+    margin: 4px 0 0 0;
+  }
+
+  .card-icon {
+    font-size: 36px;
+    opacity: 0.8;
+  }
+
+  .card-balance-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .card-amount {
+    font-size: t.$font-headline-lg;
+    font-weight: 700;
+    color: t.$on-primary;
+    margin: 0;
+  }
+
+  .card-footer-stats {
+    display: flex;
+    gap: (t.$base-space * 4);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: (t.$base-space * 3);
+
+    .card-stat-value {
+      font-size: t.$font-body-lg;
+      font-weight: 500;
+      color: t.$on-primary;
+      margin: 4px 0 0 0;
+    }
+  }
+
+  &.no-account-card {
+    cursor: default;
+
+    .card-amount {
+      font-size: t.$font-title-lg;
+    }
+
+    .btn {
+      align-self: flex-start;
+      margin-top: (t.$base-space * 2);
+      padding: 12px (t.$base-space * 4);
+      border-radius: 8px;
+      font-size: t.$font-body-md;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s ease;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      &.btn-primary {
+        background-color: t.$on-primary;
+        color: t.$primary;
+      }
+    }
+
+    .error-text {
+      margin: (t.$base-space * 2) 0 0 0;
+      color: #fecaca;
+      font-size: t.$font-body-md;
+    }
+  }
+}

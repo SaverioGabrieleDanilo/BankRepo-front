@@ -1,0 +1,70 @@
+@if (isOpen()) {
+  <div class="bottom-sheet-backdrop" (click)="close()">
+    <div
+      #manageDialog
+      class="bottom-sheet-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manage-account-title"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="close()">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="manage-account-title">Manage Account</h3>
+
+      <div class="form-group">
+        <p class="card-label-secondary">{{ account()?.bankAccountType }}</p>
+        <p class="card-iban">{{ account()?.iban }}</p>
+      </div>
+
+      <div class="form-group">
+        <p class="form-label">Available Balance</p>
+        <p class="card-stat-value">
+          {{ (account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
+        </p>
+      </div>
+
+      @if (account()?.balance !== 0) {
+        <div class="form-group">
+          <label class="form-label" for="close-target-iban">Transfer remaining balance to</label>
+          <select
+            id="close-target-iban"
+            class="form-input"
+            [value]="closeTargetIban()"
+            (change)="onTargetChange($event)">
+            <option value="">Select an account</option>
+            @for (acc of otherAccounts(); track acc.id) {
+              <option [value]="acc.iban">{{ acc.bankAccountType }} — {{ acc.iban }}</option>
+            }
+          </select>
+          <p class="form-hint">The balance must be zero before this account can be closed.</p>
+        </div>
+      }
+
+      @if (error()) {
+        <p class="error-text" role="alert">{{ error() }}</p>
+      }
+
+      <div class="sheet-actions">
+        <a
+          class="btn btn-secondary"
+          [routerLink]="['/customer/account-limits']"
+          [queryParams]="{ accountId: account()?.id }"
+          (click)="close()">
+          Manage Limits
+        </a>
+        <button
+          class="btn btn-primary"
+          type="button"
+          [disabled]="isClosing() || (account()?.balance !== 0 && !closeTargetIban())"
+          (click)="confirmClose()">
+          {{ isClosing() ? 'Closing...' : 'Close Account' }}
+        </button>
+      </div>
+
+      <button class="btn-text" type="button" style="margin-top: 8px;" (click)="close()">
+        Cancel
+      </button>
+    </div>
+  </div>
+}

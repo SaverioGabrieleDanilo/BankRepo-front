@@ -1,0 +1,17 @@
+<div class="form-field amount-field">
+    <label for="amount">{{ 'transfer.amountInput.label' | translate }}</label>
+    <div class="input-container amount-container">
+        <span class="currency-symbol" aria-hidden="true">€</span>
+        <input type="text" id="amount" inputmode="decimal" class="form-control" placeholder="0,00" [value]="amountDisplay()"
+            [attr.aria-invalid]="limitExceeded() ? 'true' : null"
+            [attr.aria-describedby]="limitExceeded() ? 'amount-limit-error' : null"
+            (input)="onAmountInput($event)" (blur)="formatAmountOnBlur()">
+    </div>
+
+    @if (limitExceeded()) {
+    <div class="alert-box error" id="amount-limit-error" role="alert">
+        <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+        <p>{{ 'transfer.amountInput.limitExceeded' | translate }}</p>
+    </div>
+    }
+</div>

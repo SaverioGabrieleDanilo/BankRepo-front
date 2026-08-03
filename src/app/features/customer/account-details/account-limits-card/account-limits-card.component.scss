@@ -1,0 +1,150 @@
+@use 'tokens' as t;
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.limits-card {
+  background-color: t.$surface-container-low;
+  border-radius: 12px;
+  padding: (t.$base-space * 3);
+  border: 1px solid t.$outline-variant;
+
+  .limits-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: (t.$base-space * 3);
+  }
+
+  .limit-icon-title {
+    color: t.$secondary;
+  }
+
+  .panel-title {
+    font-size: t.$font-title-md;
+    font-weight: 600;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  .limits-body {
+    display: flex;
+    flex-direction: column;
+    gap: (t.$base-space * 3);
+  }
+
+  .limit-progress-group {
+    display: flex;
+    flex-direction: column;
+    gap: t.$base-space;
+  }
+
+  .limit-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .limit-label {
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+  }
+
+  .limit-values {
+    font-size: t.$font-body-md;
+    font-weight: 500;
+    color: t.$primary;
+  }
+
+  .progress-bar-container {
+    width: 100%;
+    background-color: t.$surface-container-highest;
+    border-radius: 9999px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 1s ease-out;
+
+    &.primary-fill {
+      background-color: t.$primary;
+    }
+
+    &.secondary-fill {
+      background-color: t.$secondary-container;
+    }
+  }
+
+  .btn-outline {
+    width: 100%;
+    margin-top: t.$gutter;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid t.$secondary;
+    color: t.$secondary;
+    font-size: t.$font-body-md;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(t.$secondary-container, 0.1);
+    }
+  }
+}
+
+.empty-text {
+  font-size: t.$font-body-lg;
+  margin: 0;
+  color: t.$on-surface-variant;
+}
+
+.limits-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.limits-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: (t.$base-space * 2) 0;
+  text-align: center;
+
+  .material-symbols-outlined {
+    font-size: 28px;
+    color: t.$outline;
+    margin-bottom: 4px;
+  }
+
+  &__retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    margin-top: 8px;
+    background-color: t.$primary;
+    color: t.$on-primary;
+    border: none;
+    border-radius: 999px;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    cursor: pointer;
+
+    .material-symbols-outlined { font-size: 16px; }
+    &:active { transform: scale(0.96); }
+  }
+}

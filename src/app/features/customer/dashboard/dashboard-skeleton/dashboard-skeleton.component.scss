@@ -1,0 +1,316 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+@use 'skeleton' as skel;
+
+// ---- Base shimmer bar ----
+.skel__bar {
+  border-radius: 8px;
+  background-color: t.$surface-container-high;
+  @include skel.pulse;
+}
+
+// ---- Welcome ----
+.skel__welcome {
+  margin-bottom: t.$gutter;
+
+  & .skel__bar--title-lg {
+    width: 220px;
+    height: 28px;
+    margin-bottom: 8px;
+  }
+  & .skel__bar--subtitle {
+    width: 180px;
+    height: 14px;
+  }
+}
+
+// ---- Layout ----
+.skel__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: t.$gutter;
+
+  @include bp.respond-to('lg') {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+}
+
+.skel__main {
+  display: flex;
+  flex-direction: column;
+  gap: t.$gutter;
+
+  @include bp.respond-to('lg') {
+    grid-column: span 8;
+  }
+}
+
+.skel__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: t.$gutter;
+
+  @include bp.respond-to('lg') {
+    grid-column: span 4;
+  }
+}
+
+// ---- Balance Card ----
+.skel__balance {
+  background-color: t.$primary-container;
+  border-radius: 12px;
+  padding: 24px;
+
+  & .skel__bar--label {
+    width: 140px;
+    height: 12px;
+    margin-bottom: 12px;
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.skel__balance-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  & .skel__bar--amount {
+    width: 180px;
+    height: 32px;
+    background-color: rgba(255, 255, 255, 0.35);
+  }
+  & .skel__bar--trend {
+    width: 56px;
+    height: 14px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.skel__balance-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 16px;
+}
+
+.skel__stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  & .skel__bar--stat-label {
+    width: 100px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+  & .skel__bar--stat-value {
+    width: 120px;
+    height: 16px;
+    background-color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+// ---- Section header ----
+.skel__section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  & .skel__bar--section-title {
+    width: 150px;
+    height: 18px;
+    background-color: t.$surface-container-highest;
+  }
+  & .skel__bar--link {
+    width: 48px;
+    height: 14px;
+    background-color: t.$surface-container-highest;
+  }
+}
+
+// ---- Accounts ----
+.skel__accounts {
+}
+
+.skel__cards-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @include bp.respond-to('lg') {
+    flex-direction: row;
+  }
+}
+
+.skel__card {
+  flex: 1;
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  & .skel__bar--card-label {
+    width: 90px;
+    height: 12px;
+  }
+  & .skel__bar--card-amount {
+    width: 140px;
+    height: 22px;
+  }
+  & .skel__bar--card-sub {
+    width: 110px;
+    height: 12px;
+  }
+}
+
+// ---- Performance chart ----
+.skel__chart {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 20px;
+
+  & .skel__bar--pill-group {
+    width: 120px;
+    height: 28px;
+    border-radius: 999px;
+    background-color: t.$surface-container-highest;
+  }
+}
+
+.skel__chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 160px;
+}
+
+.skel__chart-col {
+  flex: 1;
+  border-radius: 6px 6px 0 0;
+  background-color: t.$surface-container-high;
+  @include skel.pulse;
+}
+
+// ---- Activity ----
+.skel__activity {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.skel__activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.skel__activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid t.$outline-variant;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.skel__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: t.$surface-container-high;
+  flex-shrink: 0;
+  @include skel.pulse;
+}
+
+.skel__activity-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  & .skel__bar--activity-line-long {
+    width: 80%;
+    height: 10px;
+  }
+  & .skel__bar--activity-line-short {
+    width: 50%;
+    height: 10px;
+  }
+}
+
+.skel__bar--activity-amount {
+  width: 64px;
+  height: 14px;
+  border-radius: 999px;
+}
+
+.skel__bar--statements-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  margin-top: 12px;
+  background-color: t.$surface-container-high;
+}
+
+// ---- Quick Send ----
+.skel__quick-send {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skel__contacts-row {
+  display: flex;
+  gap: 16px;
+}
+
+.skel__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+
+  & .skel__bar--contact-name {
+    width: 36px;
+    height: 10px;
+  }
+}
+
+.skel__bar--send-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  background-color: t.$surface-container-highest;
+}
+
+// ---- Main wrapper (matches dashboard-main) ----
+.skel {
+  margin-top: 80px;
+  padding: 0 t.$margin-mobile 32px;
+  max-width: t.$container-max-width;
+  margin-left: auto;
+  margin-right: auto;
+  flex-grow: 1;
+
+  @include bp.respond-to('md') {
+    padding: 0 t.$margin-desktop 48px;
+  }
+}

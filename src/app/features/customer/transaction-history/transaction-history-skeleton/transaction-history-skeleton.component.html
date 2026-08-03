@@ -1,0 +1,146 @@
+<main class="skel" role="status" aria-live="polite" aria-busy="true" [attr.aria-label]="'common.loading' | translate">
+
+  <!-- Heading (desktop) -->
+  <header class="skel__heading">
+    <div>
+      <div class="skel__bar skel__bar--title"></div>
+      <div class="skel__bar skel__bar--subtitle"></div>
+    </div>
+    <div class="skel__pills">
+      @for (i of [1,2]; track i) {
+        <div class="skel__pill"></div>
+      }
+    </div>
+  </header>
+
+  <!-- Hero card (mobile) -->
+  <section class="skel__hero">
+    <div class="skel__hero-top">
+      <div>
+        <div class="skel__bar skel__bar--hero-name"></div>
+        <div class="skel__bar skel__bar--hero-iban"></div>
+      </div>
+      <div class="skel__icon-circle"></div>
+    </div>
+    <div class="skel__bar skel__bar--hero-label"></div>
+    <div class="skel__bar skel__bar--hero-balance"></div>
+    <div class="skel__bar skel__bar--hero-select"></div>
+  </section>
+
+  <!-- Stats grid (desktop) -->
+  <section class="skel__stats">
+    @for (i of [1,2,3,4]; track i) {
+      <div class="skel__stat-card" [class.skel__stat-card--primary]="i === 1">
+        <div class="skel__bar skel__bar--stat-label"></div>
+        <div class="skel__bar skel__bar--stat-amount"></div>
+        @if (i === 1 || i === 4) {
+          <div class="skel__bar skel__bar--stat-hint"></div>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- Summary grid (mobile) -->
+  <section class="skel__summary">
+    @for (i of [1,2]; track i) {
+      <div class="skel__summary-card">
+        <div class="skel__summary-header">
+          <div class="skel__icon-circle-sm"></div>
+          <div class="skel__bar skel__bar--summary-label"></div>
+        </div>
+        <div class="skel__bar skel__bar--summary-amount"></div>
+      </div>
+    }
+  </section>
+
+  <!-- Filters -->
+  <section class="skel__filters">
+    <div class="skel__bar skel__bar--search"></div>
+    <div class="skel__filters-row">
+      <div class="skel__tabs">
+        @for (i of [1,2,3]; track i) {
+          <div class="skel__bar skel__bar--tab"></div>
+        }
+      </div>
+      <div class="skel__chips">
+        @for (i of [1,2,3,4]; track i) {
+          <div class="skel__bar skel__bar--chip"></div>
+        }
+      </div>
+      <div class="skel__bar skel__bar--export"></div>
+    </div>
+  </section>
+
+  <!-- TX groups (mobile) -->
+  <div class="skel__tx-groups">
+    <div class="skel__bar skel__bar--day-label"></div>
+    <div class="skel__tx-card">
+      @for (i of [1,2,3]; track i) {
+        <div class="skel__tx-row">
+          <div class="skel__tx-icon"></div>
+          <div class="skel__tx-text">
+            <div class="skel__bar skel__bar--tx-title"></div>
+            <div class="skel__bar skel__bar--tx-meta"></div>
+          </div>
+          <div class="skel__bar skel__bar--tx-amount"></div>
+        </div>
+      }
+    </div>
+    <div class="skel__bar skel__bar--day-label" style="width:80px; margin-top: 24px;"></div>
+    <div class="skel__tx-card">
+      @for (i of [1,2]; track i) {
+        <div class="skel__tx-row">
+          <div class="skel__tx-icon"></div>
+          <div class="skel__tx-text">
+            <div class="skel__bar skel__bar--tx-title"></div>
+            <div class="skel__bar skel__bar--tx-meta"></div>
+          </div>
+          <div class="skel__bar skel__bar--tx-amount"></div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- TX table (desktop) -->
+  <div class="skel__table">
+    <table>
+      <thead>
+        <tr>
+          <th><div class="skel__bar skel__bar--th" style="width:60px"></div></th>
+          <th><div class="skel__bar skel__bar--th" style="width:80px"></div></th>
+          <th><div class="skel__bar skel__bar--th" style="width:70px"></div></th>
+          <th><div class="skel__bar skel__bar--th" style="width:60px"></div></th>
+          <th><div class="skel__bar skel__bar--th" style="width:70px; margin-left:auto"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (i of [1,2,3,4,5]; track i) {
+          <tr class="skel__table-row">
+            <td>
+              <div class="skel__bar skel__bar--table-date"></div>
+              <div class="skel__bar skel__bar--table-sub"></div>
+            </td>
+            <td>
+              <div class="skel__table-merchant">
+                <div class="skel__tx-icon"></div>
+                <div>
+                  <div class="skel__bar skel__bar--table-title"></div>
+                  <div class="skel__bar skel__bar--table-tags"></div>
+                </div>
+              </div>
+            </td>
+            <td><div class="skel__bar skel__bar--table-pill"></div></td>
+            <td>
+              <div class="skel__table-status">
+                <div class="skel__dot"></div>
+                <div class="skel__bar skel__bar--table-status"></div>
+              </div>
+            </td>
+            <td><div class="skel__bar skel__bar--table-amount"></div></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</main>

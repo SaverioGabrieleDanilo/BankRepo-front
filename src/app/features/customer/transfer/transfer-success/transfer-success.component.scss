@@ -1,0 +1,367 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.success-page {
+    position: relative;
+    min-height: 100vh;
+    background-color: t.$background;
+    color: t.$on-background;
+    overflow: hidden;
+    padding-top: 4.5rem;
+    /* Margine per la tua top bar globale */
+    padding-bottom: 4rem;
+    /* Margine per la bottom nav */
+}
+
+/* Sfondo sfumato decorativo */
+.bg-glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 24rem;
+    background: linear-gradient(to bottom, rgba(t.$primary-fixed, 0.4), transparent);
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.main-content {
+    position: relative;
+    z-index: 10;
+    max-width: 32rem;
+    /* approx max-w-lg */
+    margin: 0 auto;
+    padding: 0 t.$margin-mobile;
+    display: flex;
+    flex-direction: column;
+
+    @include bp.respond-to('md') {
+        max-width: t.$container-max-width;
+        padding: 0 t.$margin-desktop;
+    }
+}
+
+/* --- Layout a due colonne (solo desktop) --- */
+@include bp.respond-to('md') {
+    .success-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "amount details"
+            "actions details";
+        align-items: start;
+        gap: 2rem;
+    }
+
+    .amount-card {
+        grid-area: amount;
+        margin-bottom: 0;
+    }
+
+    .details-section {
+        grid-area: details;
+    }
+
+    .actions-stack {
+        grid-area: actions;
+        margin-top: 0;
+        align-self: end;
+    }
+}
+
+/* --- SUCCESS HEADER --- */
+.success-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: t.$base-space * 3;
+
+    .checkmark-container {
+        width: 5rem;
+        height: 5rem;
+        background-color: #d1fae5;
+        /* Colore smeraldo specifico per il successo */
+        border: 1px solid #a7f3d0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        .icon-bold {
+            color: #059669;
+            font-size: 48px;
+            font-variation-settings: 'wght' 600, 'FILL' 1;
+        }
+    }
+
+    h2 {
+        font-size: t.$font-headline-lg-mobile;
+        color: t.$primary;
+        font-weight: 600;
+        margin: 0 0 0.5rem 0;
+    }
+
+    p {
+        font-size: t.$font-body-lg;
+        color: t.$on-surface-variant;
+        max-width: 280px;
+        margin: 0;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* --- AMOUNT CARD --- */
+.amount-card {
+    background-color: t.$surface-container-lowest;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: t.$gutter;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(t.$outline-variant, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .card-label {
+        font-size: t.$font-label-md;
+        color: t.$on-surface-variant;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.25rem;
+    }
+
+    .amount-value {
+        font-size: t.$font-headline-lg;
+        /* Usiamo headline-lg che corrisponde a 32px */
+        color: t.$primary;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.5px;
+        /* Aggiunto per dare l'effetto "numero" compatto */
+    }
+
+    .execution-date {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.25rem 0.75rem;
+        background-color: t.$surface-container-high;
+        border-radius: 9999px;
+
+        span {
+            font-size: t.$font-label-md;
+            color: t.$on-surface-variant;
+        }
+
+        .icon-small {
+            font-size: 16px;
+        }
+    }
+}
+
+/* --- DETAILS SECTION --- */
+.details-section {
+    background-color: t.$surface-container-lowest;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(t.$outline-variant, 0.3);
+    overflow: hidden;
+
+    .details-header {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid rgba(t.$outline-variant, 0.2);
+        background-color: t.$surface-container-low;
+
+        h3 {
+            font-size: t.$font-title-md;
+            color: t.$primary;
+            margin: 0;
+            font-weight: 600;
+        }
+    }
+
+    .details-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: t.$gutter;
+
+        @include bp.respond-to('md') {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 1.5rem;
+        }
+    }
+
+    .details-row {
+        display: flex;
+        flex-direction: column;
+
+        @include bp.respond-to('md') {
+            &.full-width {
+                grid-column: span 2;
+            }
+        }
+
+        &.flex-between {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .detail-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: t.$font-label-md;
+            color: t.$on-surface-variant;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: t.$font-title-md;
+            color: t.$on-surface;
+            font-weight: 500;
+
+            &.iban-text {
+                font-family: monospace;
+                font-size: t.$font-body-md;
+                word-break: break-all;
+            }
+
+            &.body-text {
+                font-size: t.$font-body-md;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .copy-btn {
+        background: none;
+        border: none;
+        color: t.$secondary;
+        cursor: pointer;
+        transition: transform 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:active {
+            transform: scale(0.9);
+        }
+
+        .text-success {
+            color: t.$success;
+        }
+
+        span {
+            font-size: 20px;
+        }
+    }
+}
+
+/* --- NOTA SICUREZZA (solo desktop) --- */
+.security-note {
+    display: none;
+
+    @include bp.respond-to('md') {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin: 0 1.5rem 1.5rem;
+        padding: 1rem;
+        background-color: t.$surface-container-low;
+        border-radius: 0.5rem;
+
+        .material-symbols-outlined {
+            color: t.$secondary;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        p {
+            font-size: t.$font-label-md;
+            color: t.$on-surface-variant;
+            margin: 0;
+            line-height: 1.4;
+        }
+    }
+}
+
+/* --- PULSANTI AZIONE --- */
+.actions-stack {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .btn {
+        width: 100%;
+        height: 3.5rem;
+        border-radius: 0.75rem;
+        font-size: t.$font-title-md;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.2s;
+        border: none;
+
+        &:active {
+            transform: scale(0.98);
+        }
+
+        &.btn-primary {
+            background-color: t.$primary;
+            color: t.$on-primary;
+            box-shadow: 0 4px 10px rgba(t.$primary, 0.2);
+        }
+
+        &.btn-outline {
+            background-color: transparent;
+            border: 1px solid t.$secondary;
+            color: t.$secondary;
+
+            &:hover {
+                background-color: t.$surface-variant;
+            }
+        }
+    }
+}
+
+/* --- CONFETTI CANVAS --- */
+.confetti-canvas {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+}

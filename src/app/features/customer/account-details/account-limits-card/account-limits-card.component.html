@@ -1,0 +1,77 @@
+<div class="limits-card">
+  <div class="limits-header">
+    <span class="material-symbols-outlined limit-icon-title" aria-hidden="true">speed</span>
+    <h3 class="panel-title">Account Limits</h3>
+  </div>
+
+  @if (isLoading()) {
+    <div class="limits-loading" role="status">
+      <span class="material-symbols-outlined" style="font-size:20px; color: t.$outline" aria-hidden="true">hourglass_empty</span>
+      <p class="empty-text">Loading limits...</p>
+    </div>
+  } @else if (limits(); as lim) {
+    <div class="limits-body">
+      <div class="limit-progress-group">
+        <div class="limit-info-row">
+          <span class="limit-label">Single Transaction</span>
+          <span class="limit-values">
+            {{ lim.singleTransactionLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="limit-progress-group">
+        <div class="limit-info-row">
+          <span class="limit-label">Daily Limit</span>
+          <span class="limit-values">
+            {{ lim.dailyWithdrawalUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
+            {{ lim.dailyWithdrawalLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+          </span>
+        </div>
+        <div
+          class="progress-bar-container"
+          role="progressbar"
+          aria-label="Daily Limit"
+          [attr.aria-valuenow]="dailyUsagePercent()"
+          aria-valuemin="0"
+          aria-valuemax="100">
+          <div class="progress-bar-fill primary-fill" [style.width.%]="dailyUsagePercent()"></div>
+        </div>
+      </div>
+
+      <div class="limit-progress-group">
+        <div class="limit-info-row">
+          <span class="limit-label">Monthly Limit</span>
+          <span class="limit-values">
+            {{ lim.monthlyTransferUsed | currency:'EUR':'symbol':'1.0-0':'it-IT' }} /
+            {{ lim.monthlyTransferLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+          </span>
+        </div>
+        <div
+          class="progress-bar-container"
+          role="progressbar"
+          aria-label="Monthly Limit"
+          [attr.aria-valuenow]="monthlyUsagePercent()"
+          aria-valuemin="0"
+          aria-valuemax="100">
+          <div class="progress-bar-fill secondary-fill" [style.width.%]="monthlyUsagePercent()"></div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="btn-outline"
+      [routerLink]="['/customer/account-limits']"
+      [queryParams]="{ accountId: accountId() }">
+      Edit Limits
+    </button>
+  } @else {
+    <div class="limits-error" role="alert">
+      <span class="material-symbols-outlined" aria-hidden="true">cloud_off</span>
+      <p class="empty-text">Unable to load limits.</p>
+      <button type="button" class="limits-error__retry" (click)="onRetry()">
+        <span class="material-symbols-outlined" aria-hidden="true">refresh</span> Retry
+      </button>
+    </div>
+  }
+</div>

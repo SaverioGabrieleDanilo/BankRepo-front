@@ -1,0 +1,227 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+@use 'skeleton' as skel;
+
+.skel__bar {
+  border-radius: 8px;
+  background-color: t.$surface-container-high;
+  @include skel.pulse;
+}
+
+.skel {
+  padding: 4.5rem t.$margin-mobile 2rem;
+  max-width: 28rem;
+  margin: 0 auto;
+
+  @include bp.respond-to('md') {
+    max-width: t.$container-max-width;
+    padding: calc(t.$base-space * 4) t.$margin-desktop;
+  }
+}
+
+// ---- Heading (desktop) ----
+.skel__heading {
+  display: none;
+  margin-bottom: calc(t.$base-space * 4);
+
+  @include bp.respond-to('md') {
+    display: block;
+  }
+}
+
+.skel__bar--title    { width: 250px; height: 28px; margin-bottom: 8px; }
+.skel__bar--subtitle { width: 350px; height: 14px; }
+
+// ---- Layout ----
+.skel__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  @include bp.respond-to('md') {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.skel__form-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @include bp.respond-to('md') {
+    max-width: 46rem;
+  }
+}
+
+.skel__sidebar {
+  display: none;
+
+  @include bp.respond-to('md') {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 320px;
+    flex-shrink: 0;
+  }
+}
+
+// ---- Fields ----
+.skel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skel__bar--label { width: 110px; height: 12px; }
+
+// ---- Select trigger ----
+.skel__select {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: calc(t.$base-space * 3) calc(t.$base-space * 4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skel__select-left {
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+}
+
+.skel__icon-circle-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: t.$surface-container-high;
+  flex-shrink: 0;
+  @include skel.pulse;
+}
+
+.skel__bar--select-name { width: 120px; height: 14px; margin-bottom: 4px; }
+.skel__bar--select-iban { width: 180px; height: 10px; background-color: t.$surface-container-highest; }
+.skel__bar--arrow       { width: 24px;  height: 24px; border-radius: 4px; }
+
+.skel__bar--balance-helper { width: 140px; height: 10px; align-self: flex-end; background-color: t.$surface-container-highest; margin-top: 4px; }
+
+// ---- Tabs ----
+.skel__tabs {
+  display: flex;
+  padding: 4px;
+  background-color: t.$surface-container-low;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.skel__bar--tab {
+  flex: 1;
+  height: 40px;
+  border-radius: 8px;
+}
+
+// ---- Inputs ----
+.skel__input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  background-color: t.$surface-container-lowest;
+}
+
+.skel__amount-input {
+  display: flex;
+  gap: t.$gutter;
+}
+
+.skel__bar--currency { width: 48px; height: 48px; border-radius: 12px; }
+.skel__bar--amount-field { flex: 1; height: 48px; border-radius: 12px; }
+
+.skel__textarea {
+  width: 100%;
+  height: 72px;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  background-color: t.$surface-container-lowest;
+}
+
+.skel__bar--toggle { width: 200px; height: 14px; }
+
+.skel__bar--submit {
+  width: 100%;
+  height: 56px;
+  border-radius: 999px;
+  margin-top: 1rem;
+}
+
+// ---- Sidebar cards ----
+.skel__sidebar-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: calc(t.$base-space * 3);
+  display: flex;
+  flex-direction: column;
+  gap: calc(t.$base-space * 2);
+
+  &--accent {
+    background-color: t.$primary-container;
+    border-color: t.$primary-container;
+  }
+}
+
+.skel__bar--card-title { width: 140px; height: 16px; }
+.skel__bar--card-text  { width: 100%; height: 12px; }
+
+.skel__recipient {
+  display: flex;
+  align-items: center;
+  gap: calc(t.$base-space * 1.5);
+  padding: calc(t.$base-space * 1.5) 0;
+}
+
+.skel__avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: t.$secondary-container;
+  flex-shrink: 0;
+  @include skel.pulse;
+}
+
+.skel__recipient-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skel__bar--recipient-name { width: 100px; height: 12px; }
+.skel__bar--recipient-iban { width: 80px;  height: 8px;  background-color: t.$surface-container-highest; }
+
+.skel__tip {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(t.$base-space * 1.5);
+}
+
+.skel__bar--tip-text { width: 100%; height: 12px; }
+
+// ---- Disclaimer ----
+.skel__disclaimer {
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.skel__bar--disclaimer { width: 320px; height: 10px; border-radius: 4px; }
+
+.skel__disclaimer-icons {
+  display: flex;
+  gap: 1.5rem;
+}
