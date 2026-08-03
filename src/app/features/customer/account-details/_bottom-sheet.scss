@@ -1,4 +1,5 @@
 @use 'tokens' as t;
+@use 'buttons' as btn;
 
 .bottom-sheet-backdrop {
   position: fixed;
@@ -85,19 +86,8 @@
 }
 
 .btn {
+  @include btn.btn-compact;
   flex: 1;
-  padding: 12px (t.$base-space * 3);
-  border-radius: 8px;
-  border: none;
-  font-size: t.$font-body-md;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
 }
 
 .btn-primary {
@@ -112,15 +102,8 @@
 }
 
 .btn-text {
-  background: transparent;
-  border: none;
-  color: t.$secondary;
+  @include btn.btn-text;
   font-size: t.$font-body-md;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
 }
 
 .error-text {

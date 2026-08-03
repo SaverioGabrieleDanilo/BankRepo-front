@@ -1,5 +1,6 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
+@use 'buttons' as btn;
 
 // Colori badge di rischio: livello medio non presente nella palette M3 dei token
 $risk-low-bg: t.$success-container;
@@ -119,17 +120,11 @@ $risk-medium-text: #854d0e;
   }
 
   .btn-text {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    background: transparent;
-    border: none;
+    @include btn.btn-text($color: t.$primary);
     border-radius: 9999px;
     padding: 4px t.$base-space;
-    color: t.$primary;
     font-size: t.$font-label-lg;
     font-weight: 500;
-    cursor: pointer;
 
     .material-symbols-outlined {
       font-size: 18px;

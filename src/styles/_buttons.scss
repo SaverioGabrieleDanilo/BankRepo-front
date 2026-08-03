@@ -1,0 +1,84 @@
+// Mixin condivisi per i pattern di bottone ripetuti nell'app.
+// Ogni mixin isola la parte comune; dimensioni/colori specifici restano
+// negli argomenti cosi' da preservare l'aspetto attuale dei singoli componenti.
+@use 'tokens' as t;
+
+// Bottone di azione principale a piena larghezza (CTA), tipicamente in fondo a form/flussi
+@mixin btn-cta($radius: 9999px, $height: 3.5rem, $active-scale: 0.95) {
+  width: 100%;
+  height: $height;
+  border-radius: $radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(#{$active-scale});
+  }
+}
+
+// Variante piena (background colorato), con stato disabled coerente
+@mixin btn-fill($bg: t.$primary, $color: t.$on-primary, $shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), $hover-bg: t.$primary-container) {
+  background-color: $bg;
+  color: $color;
+
+  @if $shadow {
+    box-shadow: $shadow;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $hover-bg;
+  }
+
+  &:disabled {
+    background-color: rgba(t.$on-surface, 0.12);
+    color: rgba(t.$on-surface, 0.38);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Variante outline (bordo, sfondo trasparente)
+@mixin btn-outline($border-color: t.$outline, $color: t.$on-surface-variant, $hover-bg: t.$surface-container) {
+  background-color: transparent;
+  border: 1px solid $border-color;
+  color: $color;
+
+  &:hover:not(:disabled) {
+    background-color: $hover-bg;
+  }
+}
+
+// Bottone compatto (dentro card/modali, non a piena larghezza)
+@mixin btn-compact($radius: 8px) {
+  padding: 12px (t.$base-space * 3);
+  border-radius: $radius;
+  border: none;
+  font-size: t.$font-body-md;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Bottone testuale/link (senza sfondo/bordo)
+@mixin btn-text($color: t.$secondary) {
+  background: transparent;
+  border: none;
+  color: $color;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}

@@ -1,5 +1,6 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
+@use 'buttons' as btn;
 
 // --- LAYOUT A DUE COLONNE ---
 .reg-layout {
@@ -171,19 +172,13 @@
 }
 
 .btn-outline {
+    @include btn.btn-outline($color: t.$primary);
     width: 100%;
     height: 56px;
-    color: t.$primary;
     font-size: t.$font-title-md;
     font-weight: 500;
     border-radius: 12px;
-    border: 1px solid t.$outline;
-    background-color: transparent;
     transition: all 0.2s ease;
-
-    &:hover {
-        background-color: t.$surface-container;
-    }
 }
 
 // --- FOOTER LEGALE ---

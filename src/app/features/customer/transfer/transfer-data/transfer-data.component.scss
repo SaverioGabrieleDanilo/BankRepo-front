@@ -1,5 +1,6 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
+@use 'buttons' as btn;
 
 // Setup icone Material con variazione di riempimento come su account-details
 .material-symbols-outlined {
@@ -354,38 +355,11 @@
   gap: 1rem;
 
   .btn {
-    width: 100%;
-    height: 3.5rem;
-    border-radius: 9999px;
+    @include btn.btn-cta;
     font-size: t.$font-title-md;
-    font-weight: 500;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-
-    &:active {
-      transform: scale(0.95);
-    }
 
     &.btn-primary {
-      background-color: t.$primary;
-      color: t.$on-primary;
-      border: none;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-
-      &:hover:not(:disabled) {
-        background-color: t.$primary-container;
-      }
-
-      &:disabled {
-        background-color: rgba(t.$on-surface, 0.12);
-        color: rgba(t.$on-surface, 0.38);
-        box-shadow: none;
-        cursor: not-allowed;
-        transform: none;
-      }
+      @include btn.btn-fill;
     }
   }
 }

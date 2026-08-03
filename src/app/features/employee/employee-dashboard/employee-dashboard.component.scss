@@ -1,5 +1,6 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
+@use 'buttons' as btn;
 
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -279,12 +280,9 @@
 // Elaborati di Recente
 .recent-section {
   .btn-text {
-    background: transparent;
-    border: none;
-    color: t.$primary;
+    @include btn.btn-text($color: t.$primary);
     font-size: t.$font-label-lg;
     font-weight: 500;
-    cursor: pointer;
   }
 }
 
