@@ -2,13 +2,13 @@
   <div class="balance-card no-account-card">
     <div class="card-bg-pattern"></div>
     <div class="card-body">
-      <p class="card-label-secondary">No active account</p>
-      <h2 class="card-amount">Request the opening of your first checking account</h2>
+      <p class="card-label-secondary">{{ 'accountDetails.noActiveAccount' | translate }}</p>
+      <h2 class="card-amount">{{ 'accountDetails.requestFirstAccount' | translate }}</h2>
       <button
         class="btn btn-primary"
         type="button"
         (click)="onNewAccountClick()">
-        Request Account Opening
+        {{ 'accountDetails.requestAccountOpening' | translate }}
       </button>
     </div>
   </div>
@@ -17,7 +17,7 @@
     class="balance-card"
     role="button"
     tabindex="0"
-    aria-label="Switch account"
+    [attr.aria-label]="'accountDetails.switchAccount' | translate"
     (click)="onCardClick()"
     (keydown.enter)="onCardClick()"
     (keydown.space)="$event.preventDefault(); onCardClick()">
@@ -28,7 +28,7 @@
 
       <div class="card-row">
         <div class="card-balance-section">
-          <p class="card-label-secondary">Available Balance</p>
+          <p class="card-label-secondary">{{ 'accountDetails.availableBalance' | translate }}</p>
           <h2 class="card-amount">
             {{ (account()?.balance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
           </h2>
@@ -37,13 +37,13 @@
       </div>
       <div class="card-footer-stats">
         <div>
-          <p class="card-label-secondary">Accounting Balance</p>
+          <p class="card-label-secondary">{{ 'accountDetails.accountingBalance' | translate }}</p>
           <p class="card-stat-value">
             {{ (account()?.ledgerBalance ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
           </p>
         </div>
         <div>
-          <p class="card-label-secondary">Accrued Interest</p>
+          <p class="card-label-secondary">{{ 'accountDetails.accruedInterest' | translate }}</p>
           <p class="card-stat-value">
             {{ (account()?.accruedInterest ?? 0) | currency:'EUR':'symbol':'1.2-2':'it-IT' }}
           </p>

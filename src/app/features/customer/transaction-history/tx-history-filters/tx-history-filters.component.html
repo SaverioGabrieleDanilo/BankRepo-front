@@ -1,53 +1,53 @@
 <section class="filters-box">
   <div class="filters-box__search">
     <span class="material-symbols-outlined filters-box__search-icon" aria-hidden="true">search</span>
-    <label class="sr-only" for="tx-search">Search transactions</label>
+    <label class="sr-only" for="tx-search">{{ 'transactionHistory.searchLabel' | translate }}</label>
     <input
       id="tx-search"
       type="text"
       class="filters-box__search-input"
-      placeholder="Search by reason or type..."
+      [placeholder]="'transactionHistory.searchPlaceholder' | translate"
       [ngModel]="searchQuery()"
       (ngModelChange)="searchQueryChange.emit($event)">
   </div>
 
   <div class="filters-box__row">
     <div class="filters-box__group">
-      <p class="filters-box__label" id="tx-type-label">Transaction Type</p>
+      <p class="filters-box__label" id="tx-type-label">{{ 'transactionHistory.transactionType' | translate }}</p>
       <div class="tab-switcher" role="group" aria-labelledby="tx-type-label">
         <button
           type="button"
           class="tab-switcher__btn"
           [class.tab-switcher__btn--active]="selectedType() === 'all'"
           (click)="selectedTypeChange.emit('all')">
-          All
+          {{ 'transactionHistory.all' | translate }}
         </button>
         <button
           type="button"
           class="tab-switcher__btn"
           [class.tab-switcher__btn--active]="selectedType() === 'income'"
           (click)="selectedTypeChange.emit('income')">
-          Income
+          {{ 'transactionHistory.income' | translate }}
         </button>
         <button
           type="button"
           class="tab-switcher__btn"
           [class.tab-switcher__btn--active]="selectedType() === 'expense'"
           (click)="selectedTypeChange.emit('expense')">
-          Expenses
+          {{ 'transactionHistory.expenses' | translate }}
         </button>
       </div>
     </div>
 
     <div class="filters-box__group filters-box__group--grow">
-      <p class="filters-box__label" id="tx-period-label">Period</p>
+      <p class="filters-box__label" id="tx-period-label">{{ 'transactionHistory.period' | translate }}</p>
       <div class="chips-scroll hide-scrollbar" role="group" aria-labelledby="tx-period-label">
         <button
           type="button"
           class="chip"
           [class.chip--active]="datePreset() === 'all'"
           (click)="datePresetChange.emit('all')">
-          All transactions
+          {{ 'transactionHistory.allTransactions' | translate }}
         </button>
 
         <button
@@ -56,7 +56,7 @@
           [class.chip--active]="datePreset() === '30days'"
           (click)="datePresetChange.emit('30days')">
           <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
-          Last 30 Days
+          {{ 'transactionHistory.last30Days' | translate }}
         </button>
 
         <button
@@ -64,7 +64,7 @@
           class="chip"
           [class.chip--active]="datePreset() === 'thisMonth'"
           (click)="datePresetChange.emit('thisMonth')">
-          Current Month
+          {{ 'transactionHistory.currentMonth' | translate }}
         </button>
 
         <button
@@ -73,15 +73,15 @@
           [class.chip--active]="datePreset() === 'custom'"
           (click)="datePresetChange.emit('custom')">
           <span class="material-symbols-outlined" aria-hidden="true">date_range</span>
-          Custom
+          {{ 'transactionHistory.custom' | translate }}
         </button>
       </div>
     </div>
 
-    <button type="button" class="filters-box__export" (click)="exportCsv.emit()" aria-label="Export transactions to CSV">
+    <button type="button" class="filters-box__export" (click)="exportCsv.emit()" [attr.aria-label]="'transactionHistory.exportCsvAria' | translate">
       <span class="material-symbols-outlined" aria-hidden="true">download</span>
     </button>
-    <button type="button" class="filters-box__export" (click)="exportPdf.emit()" aria-label="Export transactions to PDF">
+    <button type="button" class="filters-box__export" (click)="exportPdf.emit()" [attr.aria-label]="'transactionHistory.exportPdfAria' | translate">
       <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
     </button>
   </div>
@@ -89,7 +89,7 @@
   @if (datePreset() === 'custom') {
     <div class="date-range-picker">
       <div class="date-range-picker__field">
-        <label class="date-range-picker__label" for="tx-date-from">From</label>
+        <label class="date-range-picker__label" for="tx-date-from">{{ 'transactionHistory.from' | translate }}</label>
         <input
           id="tx-date-from"
           type="date"
@@ -98,7 +98,7 @@
           (ngModelChange)="startDateChange.emit($event)">
       </div>
       <div class="date-range-picker__field">
-        <label class="date-range-picker__label" for="tx-date-to">To</label>
+        <label class="date-range-picker__label" for="tx-date-to">{{ 'transactionHistory.to' | translate }}</label>
         <input
           id="tx-date-to"
           type="date"

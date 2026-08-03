@@ -1,12 +1,13 @@
 import { Component, input, output, signal, computed } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Transaction } from '../../../../core/transaction/models/transaction.model';
 
 @Component({
   selector: 'app-account-transaction-list',
   standalone: true,
-  imports: [DecimalPipe, RouterLink],
+  imports: [DecimalPipe, RouterLink, TranslatePipe],
   templateUrl: './account-transaction-list.component.html',
   styleUrls: ['./account-transaction-list.component.scss']
 })

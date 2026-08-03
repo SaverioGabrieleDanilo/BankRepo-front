@@ -1,10 +1,11 @@
 import { Component, input } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-tx-history-stats',
   standalone: true,
-  imports: [CommonModule, CurrencyPipe],
+  imports: [CommonModule, CurrencyPipe, TranslatePipe],
   templateUrl: './tx-history-stats.component.html',
   styleUrls: ['./tx-history-stats.component.scss'],
 })

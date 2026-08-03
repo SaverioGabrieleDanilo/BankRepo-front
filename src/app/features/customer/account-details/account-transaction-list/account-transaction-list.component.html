@@ -1,16 +1,16 @@
 <div class="transactions-panel">
   <div class="panel-header">
     <div class="panel-title-container">
-      <h3 class="panel-title">Last 10 Transactions</h3>
+      <h3 class="panel-title">{{ 'accountDetails.last10Transactions' | translate }}</h3>
       <a class="btn-text" routerLink="/accounts/history">
-        View all <span class="material-symbols-outlined text-sm" aria-hidden="true">chevron_right</span>
+        {{ 'accountDetails.viewAll' | translate }} <span class="material-symbols-outlined text-sm" aria-hidden="true">chevron_right</span>
       </a>
     </div>
 
     <div class="filter-scroll-wrapper">
       @for (filter of filters; track filter) {
         <button (click)="setFilter(filter)" [class.active]="selectedFilter() === filter" [attr.aria-pressed]="selectedFilter() === filter" class="filter-chip">
-          {{ filter }}
+          {{ 'accountDetails.filters.' + filter.toLowerCase() | translate }}
         </button>
       }
     </div>
@@ -35,7 +35,7 @@
     } @empty {
       <div class="empty-state">
         <span class="material-symbols-outlined empty-icon" aria-hidden="true">info</span>
-        <p class="empty-text">No transactions found.</p>
+        <p class="empty-text">{{ 'accountDetails.noTransactionsFound' | translate }}</p>
       </div>
     }
   </div>

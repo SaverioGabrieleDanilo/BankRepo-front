@@ -1,0 +1,16 @@
+@if (isOpen()) {
+  <div class="bottom-sheet-backdrop" (click)="close()">
+    <div
+      #sheetDialog
+      class="bottom-sheet-content"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="labelledBy()"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="close()">
+      <div class="sheet-handle"></div>
+      <ng-content></ng-content>
+    </div>
+  </div>
+}

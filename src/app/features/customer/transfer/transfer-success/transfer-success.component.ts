@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common'; // Includes DatePipe and Decimal
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { TransactionService } from '../../../../core/transaction/services/transaction.service';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 @Component({
   selector: 'app-transfer-success',
@@ -56,8 +58,57 @@ export class TransferSuccessPage implements AfterViewInit {
   }
 
   downloadReceipt() {
-    console.log('Starting PDF download for:', this.transactionData()?.reference);
-    // Receipt download logic
+    const data = this.transactionData();
+    if (!data) return;
+
+    const doc = new jsPDF();
+    const t = (key: string) => this.translate.instant('transfer.success.' + key);
+
+    doc.setFontSize(18);
+    doc.text(t('title'), 14, 20);
+
+    doc.setFontSize(10);
+    doc.setTextColor(120);
+    doc.text(
+      `${this.translate.instant('transactionHistory.pdf.generatedOn')} ${new Date().toLocaleDateString('en-GB')}`,
+      14,
+      27,
+    );
+
+    doc.setDrawColor(220);
+    doc.line(14, 32, 196, 32);
+
+    doc.setFontSize(12);
+    doc.setTextColor(20);
+    doc.text(
+      `${t('totalAmount')}: ${(data.amount ?? 0).toLocaleString('en-GB', { style: 'currency', currency: 'EUR' })}`,
+      14,
+      42,
+    );
+
+    doc.setFontSize(10);
+    doc.text(
+      `${t('executed')}: ${data.date.toLocaleDateString('en-GB')} ${data.date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`,
+      14,
+      49,
+    );
+
+    autoTable(doc, {
+      startY: 58,
+      theme: 'plain',
+      styles: { fontSize: 10, cellPadding: 3 },
+      columnStyles: { 0: { fontStyle: 'bold', textColor: [100, 100, 100], cellWidth: 60 } },
+      body: [
+        [t('referenceCode'), data.reference],
+        [t('beneficiary'), data.recipientName],
+        [t('beneficiaryIban'), data.recipientIban],
+        [t('debitAccount'), data.sourceAccount],
+        [t('type'), data.type],
+        [t('reason'), data.reason || '-'],
+      ],
+    });
+
+    doc.save(`receipt-${data.reference}.pdf`);
   }
 
   goToDashboard() {

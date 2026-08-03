@@ -1,24 +1,24 @@
 <section class="stats-grid">
   <div class="stat-card stat-card--balance">
-    <p class="stat-card__label">Available Balance</p>
+    <p class="stat-card__label">{{ 'accountCard.availableBalance' | translate }}</p>
     <h3 class="stat-card__amount">{{ balance() | currency:'EUR':'symbol':'1.2-2' }}</h3>
-    <p class="stat-card__hint">Updated in real time</p>
+    <p class="stat-card__hint">{{ 'transactionHistory.updatedRealTime' | translate }}</p>
   </div>
 
   <div class="stat-card">
-    <p class="stat-card__label">Total Income</p>
+    <p class="stat-card__label">{{ 'transactionHistory.totalIncome' | translate }}</p>
     <h3 class="stat-card__amount stat-card__amount--income">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
   </div>
 
   <div class="stat-card">
-    <p class="stat-card__label">Total Expenses</p>
+    <p class="stat-card__label">{{ 'transactionHistory.totalExpenses' | translate }}</p>
     <h3 class="stat-card__amount stat-card__amount--expense">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
   </div>
 
   <div class="stat-card">
-    <p class="stat-card__label">Pending</p>
-    <h3 class="stat-card__amount">{{ pendingCount() }} Transactions</h3>
-    <p class="stat-card__hint">Total {{ pendingTotal() | currency:'EUR':'symbol':'1.2-2' }}</p>
+    <p class="stat-card__label">{{ 'transactionHistory.pending' | translate }}</p>
+    <h3 class="stat-card__amount">{{ 'transactionHistory.transactionsCount' | translate: { count: pendingCount() } }}</h3>
+    <p class="stat-card__hint">{{ 'transactionHistory.total' | translate: { amount: (pendingTotal() | currency:'EUR':'symbol':'1.2-2') } }}</p>
   </div>
 </section>
 
@@ -26,7 +26,7 @@
   <div class="summary-card summary-card--income">
     <div class="summary-card__header">
       <span class="material-symbols-outlined">arrow_downward</span>
-      <p class="summary-card__label">Income</p>
+      <p class="summary-card__label">{{ 'transactionHistory.income' | translate }}</p>
     </div>
     <h3 class="summary-card__amount">+{{ totalIncomes() | currency:'EUR':'symbol':'1.2-2' }}</h3>
   </div>
@@ -34,7 +34,7 @@
   <div class="summary-card summary-card--expense">
     <div class="summary-card__header">
       <span class="material-symbols-outlined">arrow_upward</span>
-      <p class="summary-card__label">Expenses</p>
+      <p class="summary-card__label">{{ 'transactionHistory.expenses' | translate }}</p>
     </div>
     <h3 class="summary-card__amount">-{{ totalExpenses() | currency:'EUR':'symbol':'1.2-2' }}</h3>
   </div>

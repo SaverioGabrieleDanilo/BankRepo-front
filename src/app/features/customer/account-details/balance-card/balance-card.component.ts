@@ -1,11 +1,12 @@
 import { Component, input, output } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BankAccount } from '../../../../core/bank-account/models/bank-account.model';
 
 @Component({
   selector: 'app-balance-card',
   standalone: true,
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, TranslatePipe],
   templateUrl: './balance-card.component.html',
   styleUrls: ['./balance-card.component.scss']
 })

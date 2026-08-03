@@ -3,7 +3,10 @@ import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BankAccountService } from '../../../core/bank-account/services/bank-account.service';
-import { AccountLimits, DepositType } from '../../../core/bank-account/models/bank-account-admin.model';
+import {
+  AccountLimits,
+  DepositType,
+} from '../../../core/bank-account/models/bank-account-admin.model';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
 import { Transaction } from '../../../core/transaction/models/transaction.model';
 import { BankAccount } from '../../../core/bank-account/models/bank-account.model';
@@ -31,19 +34,17 @@ import autoTable from 'jspdf-autotable';
     BalanceCard,
     AccountTransactionList,
     AccountLimitsCard,
-    TranslatePipe
+    TranslatePipe,
   ],
   templateUrl: './account-details.component.html',
-  styleUrls: ['./account-details.component.scss']
+  styleUrls: ['./account-details.component.scss'],
 })
 export class AccountDetailsPage implements OnInit {
   constructor(private router: Router) {}
-  private transactionService = inject(TransactionService);
-  private bankAccountService = inject(BankAccountService);
   private keycloakService = inject(KeycloakService);
   private translate = inject(TranslateService);
-
-  private manageTriggerEl: HTMLElement | null = null;
+  private transactionService = inject(TransactionService);
+  private bankAccountService = inject(BankAccountService);
 
   accounts = signal<BankAccount[]>([]);
   account = signal<BankAccount | null>(null);
@@ -67,7 +68,7 @@ export class AccountDetailsPage implements OnInit {
   closeAccountError = signal<string | null>(null);
 
   otherActiveAccounts = computed(() =>
-    this.accounts().filter(acc => acc.id !== this.account()?.id && acc.status === 'ACTIVE')
+    this.accounts().filter((acc) => acc.id !== this.account()?.id && acc.status === 'ACTIVE'),
   );
 
   ngOnInit(): void {
@@ -82,7 +83,7 @@ export class AccountDetailsPage implements OnInit {
         if (accounts.length > 0) this.selectAccount(accounts[0]);
         else this.isLoading.set(false);
       },
-      error: () => this.isLoading.set(false)
+      error: () => this.isLoading.set(false),
     });
   }
 
@@ -109,7 +110,9 @@ export class AccountDetailsPage implements OnInit {
     if (initialBalanceInput?.trim()) {
       const parsed = parseFloat(initialBalanceInput.replace(',', '.'));
       if (isNaN(parsed) || parsed < 0) {
-        this.openAccountError.set(this.translate.instant('accountDetails.errors.invalidInitialBalance'));
+        this.openAccountError.set(
+          this.translate.instant('accountDetails.errors.invalidInitialBalance'),
+        );
         return;
       }
       initialBalance = parsed;
@@ -125,8 +128,10 @@ export class AccountDetailsPage implements OnInit {
       },
       error: () => {
         this.isOpeningAccount.set(false);
-        this.openAccountError.set(this.translate.instant('accountDetails.errors.openAccountFailed'));
-      }
+        this.openAccountError.set(
+          this.translate.instant('accountDetails.errors.openAccountFailed'),
+        );
+      },
     });
   }
 
@@ -140,7 +145,12 @@ export class AccountDetailsPage implements OnInit {
     this.depositError.set(null);
   }
 
-  confirmDeposit(payload: { amount: string; depositType: string; itemsCount: string; description: string }): void {
+  confirmDeposit(payload: {
+    amount: string;
+    depositType: string;
+    itemsCount: string;
+    description: string;
+  }): void {
     const acc = this.account();
     if (!acc) return;
 
@@ -165,27 +175,28 @@ export class AccountDetailsPage implements OnInit {
 
     this.isDepositing.set(true);
     this.depositError.set(null);
-    this.transactionService.depositToAccount({
-      iban: acc.iban,
-      amount,
-      depositType,
-      itemsCount,
-      description: payload.description?.trim() || undefined
-    }).subscribe({
-      next: () => {
-        this.isDepositing.set(false);
-        this.isDepositModalOpen.set(false);
-        this.loadDashboardData();
-      },
-      error: () => {
-        this.isDepositing.set(false);
-        this.depositError.set(this.translate.instant('accountDetails.errors.depositFailed'));
-      }
-    });
+    this.transactionService
+      .depositToAccount({
+        iban: acc.iban,
+        amount,
+        depositType,
+        itemsCount,
+        description: payload.description?.trim() || undefined,
+      })
+      .subscribe({
+        next: () => {
+          this.isDepositing.set(false);
+          this.isDepositModalOpen.set(false);
+          this.loadDashboardData();
+        },
+        error: () => {
+          this.isDepositing.set(false);
+          this.depositError.set(this.translate.instant('accountDetails.errors.depositFailed'));
+        },
+      });
   }
 
   openManageModal(): void {
-    this.manageTriggerEl = document.activeElement as HTMLElement;
     this.closeAccountError.set(null);
     this.isManageModalOpen.set(true);
   }
@@ -193,8 +204,6 @@ export class AccountDetailsPage implements OnInit {
   closeManageModal(): void {
     this.closeAccountError.set(null);
     this.isManageModalOpen.set(false);
-    this.manageTriggerEl?.focus();
-    this.manageTriggerEl = null;
   }
 
   confirmCloseAccount(targetIban: string): void {
@@ -203,24 +212,33 @@ export class AccountDetailsPage implements OnInit {
 
     if (acc.balance !== 0) {
       if (!targetIban) {
-        this.closeAccountError.set(this.translate.instant('accountDetails.errors.selectTargetAccount'));
+        this.closeAccountError.set(
+          this.translate.instant('accountDetails.errors.selectTargetAccount'),
+        );
         return;
       }
 
       this.isClosingAccount.set(true);
       this.closeAccountError.set(null);
-      this.transactionService.internalTransfer({
-        sourceIban: acc.iban,
-        targetIban,
-        amount: acc.balance,
-        description: 'Account closure balance transfer',
-      }).subscribe({
-        next: () => this.closeAccountAfterTransfer(acc.id),
-        error: (err: HttpErrorResponse) => {
-          this.isClosingAccount.set(false);
-          this.closeAccountError.set(this.extractErrorMessage(err, this.translate.instant('accountDetails.errors.transferFailed')));
-        }
-      });
+      this.transactionService
+        .internalTransfer({
+          sourceIban: acc.iban,
+          targetIban,
+          amount: acc.balance,
+          description: 'Account closure balance transfer',
+        })
+        .subscribe({
+          next: () => this.closeAccountAfterTransfer(acc.id),
+          error: (err: HttpErrorResponse) => {
+            this.isClosingAccount.set(false);
+            this.closeAccountError.set(
+              this.extractErrorMessage(
+                err,
+                this.translate.instant('accountDetails.errors.transferFailed'),
+              ),
+            );
+          },
+        });
       return;
     }
 
@@ -234,8 +252,13 @@ export class AccountDetailsPage implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.isClosingAccount.set(false);
-        this.closeAccountError.set(this.extractErrorMessage(err, this.translate.instant('accountDetails.errors.openAccountFailed')));
-      }
+        this.closeAccountError.set(
+          this.extractErrorMessage(
+            err,
+            this.translate.instant('accountDetails.errors.openAccountFailed'),
+          ),
+        );
+      },
     });
   }
 
@@ -250,10 +273,13 @@ export class AccountDetailsPage implements OnInit {
         this.isClosingAccount.set(false);
         this.closeAccountError.set(
           this.translate.instant('accountDetails.errors.partialCloseFailure', {
-            message: this.extractErrorMessage(err, this.translate.instant('accountDetails.errors.tryAgain')),
+            message: this.extractErrorMessage(
+              err,
+              this.translate.instant('accountDetails.errors.tryAgain'),
+            ),
           }),
         );
-      }
+      },
     });
   }
 
@@ -267,7 +293,7 @@ export class AccountDetailsPage implements OnInit {
         this.transactions.set(transfers);
         this.isLoading.set(false);
       },
-      error: () => this.isLoading.set(false)
+      error: () => this.isLoading.set(false),
     });
   }
 
@@ -281,7 +307,7 @@ export class AccountDetailsPage implements OnInit {
       error: () => {
         this.limits.set(null);
         this.isLoadingLimits.set(false);
-      }
+      },
     });
   }
 
@@ -294,7 +320,8 @@ export class AccountDetailsPage implements OnInit {
     if (!acc) return;
 
     const user = this.keycloakService.userProfile();
-    const holderName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.username || '';
+    const holderName =
+      [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.username || '';
     const rows = this.transactions();
 
     const doc = new jsPDF();
@@ -318,7 +345,11 @@ export class AccountDetailsPage implements OnInit {
     doc.text(`${t('status')}: ${acc.status}`, 14, 58);
 
     doc.setFontSize(12);
-    doc.text(`${t('currentBalance')}: ${acc.balance.toLocaleString('en-GB', { style: 'currency', currency: 'EUR' })}`, 120, 46);
+    doc.text(
+      `${t('currentBalance')}: ${acc.balance.toLocaleString('en-GB', { style: 'currency', currency: 'EUR' })}`,
+      120,
+      46,
+    );
 
     autoTable(doc, {
       startY: 66,
