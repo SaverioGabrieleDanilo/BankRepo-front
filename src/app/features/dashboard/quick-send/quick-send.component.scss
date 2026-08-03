@@ -1,0 +1,69 @@
+@use 'tokens' as t;
+
+.quick-send-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 20px;
+
+  &__title {
+    font-size: t.$font-title-lg;
+    color: t.$primary;
+    margin: 0 0 16px;
+  }
+
+  &__contacts {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  &__contact-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: t.$font-label-lg;
+    font-weight: 700;
+
+    &--add {
+      background-color: t.$surface-container-high;
+      color: t.$primary;
+    }
+  }
+
+  &__contact-name {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+
+  &__send-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background-color: t.$primary;
+    color: t.$on-primary;
+    font-weight: 600;
+    font-size: t.$font-label-lg;
+    border-radius: 999px;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+}

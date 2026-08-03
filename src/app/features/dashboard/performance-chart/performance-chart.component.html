@@ -1,0 +1,30 @@
+<section class="performance-card">
+  <div class="performance-card__header">
+    <h3 class="performance-card__title">
+      {{ 'dashboard.portfolioPerformance' | translate }}
+    </h3>
+    <div class="performance-card__ranges">
+      @for (range of chartRanges; track range) {
+        <button
+          type="button"
+          class="performance-card__range-btn"
+          [class.performance-card__range-btn--active]="selectedRange() === range"
+          [attr.aria-pressed]="selectedRange() === range"
+          (click)="selectRange(range)"
+        >
+          {{ range }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div
+    class="performance-card__chart"
+    role="img"
+    [attr.aria-label]="'dashboard.portfolioPerformance' | translate"
+  >
+    @for (value of chartBars(); track $index) {
+      <div class="performance-card__bar" [style.height.%]="value"></div>
+    }
+  </div>
+</section>

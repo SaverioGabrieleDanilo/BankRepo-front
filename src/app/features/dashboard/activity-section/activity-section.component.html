@@ -1,0 +1,42 @@
+<section class="activity-section">
+  <div class="activity-section__header">
+    <h3 class="activity-section__title">
+      {{ 'dashboard.recentTransactions' | translate }}
+    </h3>
+    <a class="activity-section__manage-btn" routerLink="/accounts">
+      {{ 'dashboard.view' | translate }}
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </a>
+  </div>
+
+  <div class="activity-list">
+    @if (isLoading()) {
+      <p class="loading-text" role="status">
+        {{ 'dashboard.updatingTransactions' | translate }}
+      </p>
+    } @else if (hasError()) {
+      <div class="activity-error" role="alert">
+        <span class="material-symbols-outlined" aria-hidden="true">cloud_off</span>
+        <p>{{ 'dashboard.unableToLoadTransactions' | translate }}</p>
+        <button
+          type="button"
+          class="activity-error__retry"
+          (click)="retry.emit()"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+          {{ 'dashboard.retry' | translate }}
+        </button>
+      </div>
+    } @else {
+      @for (tx of transactions(); track tx.id) {
+        <app-activity-item [transaction]="tx" />
+      } @empty {
+        <p class="empty-text">{{ 'dashboard.noRecentTransactions' | translate }}</p>
+      }
+    }
+  </div>
+
+  <a class="activity-section__statements-btn" routerLink="/accounts/history">
+    {{ 'dashboard.downloadStatements' | translate }}
+  </a>
+</section>

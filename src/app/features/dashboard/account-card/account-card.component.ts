@@ -18,7 +18,6 @@ export interface Account {
   templateUrl: './account-card.component.html',
   styleUrls: ['./account-card.component.scss'],
 })
-
 export class AccountCard {
   // Receives the visually mapped "Account" object
   account = input.required<Account>();

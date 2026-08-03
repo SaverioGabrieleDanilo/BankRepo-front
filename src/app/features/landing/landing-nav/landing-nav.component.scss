@@ -1,0 +1,136 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.landing-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: rgba(t.$surface, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid t.$outline-variant;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 t.$margin-mobile;
+
+    @include bp.respond-to('lg') {
+      height: 80px;
+      max-width: t.$container-max-width;
+      margin: 0 auto;
+      padding: 0 t.$margin-desktop;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__menu-btn {
+    display: flex;
+    color: t.$primary;
+
+    @include bp.respond-to('lg') {
+      display: none;
+    }
+  }
+
+  &__logo-icon {
+    color: t.$primary;
+    font-size: 24px;
+  }
+
+  &__logo-text {
+    font-size: t.$font-title-lg;
+    font-weight: 700;
+    color: t.$primary;
+  }
+
+  &__links {
+    display: none;
+
+    @include bp.respond-to('lg') {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+  }
+
+  &__link {
+    color: t.$on-surface-variant;
+    font-size: t.$font-title-md;
+    font-weight: 500;
+
+    &:hover {
+      color: t.$primary;
+      text-decoration: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__login {
+    display: none;
+    color: t.$primary;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 9999px;
+
+    &:hover {
+      background-color: t.$surface-container;
+      text-decoration: none;
+    }
+
+    @include bp.respond-to('md') {
+      display: block;
+    }
+  }
+
+  &__cta {
+    background-color: t.$primary-container;
+    color: t.$on-primary;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    font-size: t.$font-label-lg;
+
+    &:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+  }
+
+  &__mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px t.$margin-mobile 24px;
+    border-top: 1px solid t.$outline-variant;
+    background-color: t.$surface;
+
+    a {
+      padding: 12px;
+      border-radius: 8px;
+      color: t.$on-surface;
+
+      &:hover {
+        background-color: t.$surface-container;
+        text-decoration: none;
+      }
+    }
+
+    @include bp.respond-to('lg') {
+      display: none;
+    }
+  }
+}

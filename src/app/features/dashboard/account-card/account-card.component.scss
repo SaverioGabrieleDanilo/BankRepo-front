@@ -1,106 +1,107 @@
 @use 'tokens' as t;
 
 .account-card {
-    background-color: t.$surface-container-lowest;
-    border: 1px solid t.$outline-variant;
-    border-radius: 12px;
-    padding: 16px;
-    transition: all 0.2s ease;
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
 
-    &:hover {
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  &:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  // Variante "conto principale": evidenziata nell'affiancamento desktop
+  &--highlighted {
+    background-color: t.$primary-container;
+    border-color: t.$primary-container;
+
+    .account-card__name,
+    .account-card__bal-val,
+    .account-card__bal-val--main {
+      color: t.$on-primary;
     }
 
-    // Variante "conto principale": evidenziata nell'affiancamento desktop
-    &--highlighted {
-        background-color: t.$primary-container;
-        border-color: t.$primary-container;
-
-        .account-card__name, .account-card__bal-val,
-        .account-card__bal-val--main {
-            color: t.$on-primary;
-        }
-
-        .account-card__iban,
-        .account-card__bal-label {
-            color: t.$on-primary-container;
-        }
-
-        .account-card__icon--checking,
-        .account-card__icon--savings {
-            background-color: rgba(255, 255, 255, 0.15);
-            color: t.$on-primary;
-        }
-
-        > .material-symbols-outlined {
-            color: t.$on-primary;
-        }
+    .account-card__iban,
+    .account-card__bal-label {
+      color: t.$on-primary-container;
     }
 
-    &__header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
+    .account-card__icon--checking,
+    .account-card__icon--savings {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: t.$on-primary;
     }
 
-    &__info {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+    > .material-symbols-outlined {
+      color: t.$on-primary;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--checking {
+      background-color: t.$secondary-container;
+      color: t.$on-secondary-container;
     }
 
-    &__icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        &--checking {
-            background-color: t.$secondary-container;
-            color: t.$on-secondary-container;
-        }
-
-        &--savings {
-            background-color: t.$tertiary-fixed;
-            color: t.$on-tertiary-fixed;
-        }
+    &--savings {
+      background-color: t.$tertiary-fixed;
+      color: t.$on-tertiary-fixed;
     }
+  }
 
-    &__name {
-        font-size: t.$font-title-md;
-        color: t.$primary;
-        margin: 0;
+  &__name {
+    font-size: t.$font-title-md;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  &__iban {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+    margin: 0;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 16px;
+  }
+
+  &__bal-label {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 0;
+  }
+
+  &__bal-val {
+    font-size: t.$font-body-md;
+    font-weight: 600;
+    margin: 0;
+
+    &--main {
+      font-size: t.$font-title-lg;
+      color: t.$primary;
     }
-
-    &__iban {
-        font-size: t.$font-label-md;
-        color: t.$on-surface-variant;
-        margin: 0;
-    }
-
-    &__footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-top: 16px;
-    }
-
-    &__bal-label {
-        font-size: t.$font-label-md;
-        color: t.$outline;
-        margin: 0;
-    }
-
-    &__bal-val {
-        font-size: t.$font-body-md;
-        font-weight: 600;
-        margin: 0;
-
-        &--main {
-            font-size: t.$font-title-lg;
-            color: t.$primary;
-        }
-    }
+  }
 }

@@ -1,0 +1,17 @@
+<section class="accounts-section">
+  <div class="accounts-section__header">
+    <h3 class="accounts-section__title">{{ 'dashboard.yourAccounts' | translate }}</h3>
+    <a class="accounts-section__manage-btn" routerLink="/accounts">
+      {{ 'dashboard.manage' | translate }}
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </a>
+  </div>
+
+  <div class="accounts-list">
+    @for (acc of accounts(); track acc.iban; let isFirst = $first) {
+      <app-account-card [account]="acc" [highlighted]="isFirst" />
+    } @empty {
+      <p class="empty-text">{{ 'dashboard.noCheckingAccount' | translate }}</p>
+    }
+  </div>
+</section>

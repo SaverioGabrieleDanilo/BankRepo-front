@@ -1,0 +1,127 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.testimonials {
+  padding: 48px t.$margin-mobile;
+
+  @include bp.respond-to('md') {
+    max-width: t.$container-max-width;
+    margin: 0 auto;
+    padding: 64px t.$margin-desktop;
+  }
+
+  &__title {
+    text-align: center;
+    font-size: t.$font-headline-md;
+    color: t.$on-surface;
+    margin-bottom: 40px;
+
+    @include bp.respond-to('md') {
+      font-size: t.$font-headline-lg;
+    }
+  }
+
+  &__carousel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__nav {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid t.$outline-variant;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: t.$surface-container;
+    }
+
+    @include bp.respond-to('md') {
+      display: flex;
+    }
+  }
+
+  &__card {
+    scroll-snap-align: start;
+    flex: 0 0 100%;
+    background-color: t.$surface-container-low;
+    border: 1px solid t.$outline-variant;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+
+    @include bp.respond-to('md') {
+      flex: 0 0 calc(50% - 12px);
+    }
+
+    @include bp.respond-to('lg') {
+      flex: 0 0 calc(33.333% - 16px);
+    }
+  }
+
+  &__stars {
+    display: flex;
+    gap: 2px;
+    color: t.$secondary;
+    margin-bottom: 16px;
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1;
+      font-size: 18px;
+    }
+  }
+
+  &__quote {
+    color: t.$on-surface-variant;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: t.$primary-fixed;
+    color: t.$on-primary-fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__role {
+    font-size: t.$font-label-md;
+    color: t.$on-surface-variant;
+  }
+}

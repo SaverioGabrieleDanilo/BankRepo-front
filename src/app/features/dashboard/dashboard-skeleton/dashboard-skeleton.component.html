@@ -1,5 +1,10 @@
-<main class="skel" role="status" aria-live="polite" aria-busy="true" [attr.aria-label]="'common.loading' | translate">
-
+<main
+  class="skel"
+  role="status"
+  aria-live="polite"
+  aria-busy="true"
+  [attr.aria-label]="'common.loading' | translate"
+>
   <!-- Welcome -->
   <section class="skel__welcome">
     <div class="skel__bar skel__bar--title-lg"></div>
@@ -7,10 +12,8 @@
   </section>
 
   <div class="skel__layout">
-
     <!-- Colonna principale -->
     <div class="skel__main">
-
       <!-- Balance card -->
       <section class="skel__balance">
         <div class="skel__bar skel__bar--label"></div>
@@ -57,20 +60,19 @@
           <div class="skel__bar skel__bar--pill-group"></div>
         </div>
         <div class="skel__chart-bars">
-          <div class="skel__chart-col" style="height:40%"></div>
-          <div class="skel__chart-col" style="height:65%"></div>
-          <div class="skel__chart-col" style="height:50%"></div>
-          <div class="skel__chart-col" style="height:80%"></div>
-          <div class="skel__chart-col" style="height:55%"></div>
-          <div class="skel__chart-col" style="height:70%"></div>
-          <div class="skel__chart-col" style="height:45%"></div>
+          <div class="skel__chart-col" style="height: 40%"></div>
+          <div class="skel__chart-col" style="height: 65%"></div>
+          <div class="skel__chart-col" style="height: 50%"></div>
+          <div class="skel__chart-col" style="height: 80%"></div>
+          <div class="skel__chart-col" style="height: 55%"></div>
+          <div class="skel__chart-col" style="height: 70%"></div>
+          <div class="skel__chart-col" style="height: 45%"></div>
         </div>
       </section>
     </div>
 
     <!-- Sidebar -->
     <aside class="skel__sidebar">
-
       <!-- Activity -->
       <section class="skel__activity">
         <div class="skel__section-header">
@@ -78,7 +80,7 @@
           <div class="skel__bar skel__bar--link"></div>
         </div>
         <div class="skel__activity-list">
-          @for (i of [1,2,3,4,5]; track i) {
+          @for (i of [1, 2, 3, 4, 5]; track i) {
             <div class="skel__activity-item">
               <div class="skel__avatar"></div>
               <div class="skel__activity-lines">
@@ -94,9 +96,9 @@
 
       <!-- Quick Send -->
       <section class="skel__quick-send">
-        <div class="skel__bar skel__bar--section-title" style="width:40%"></div>
+        <div class="skel__bar skel__bar--section-title" style="width: 40%"></div>
         <div class="skel__contacts-row">
-          @for (i of [1,2,3]; track i) {
+          @for (i of [1, 2, 3]; track i) {
             <div class="skel__contact">
               <div class="skel__avatar"></div>
               <div class="skel__bar skel__bar--contact-name"></div>
@@ -106,6 +108,5 @@
         <div class="skel__bar skel__bar--send-btn"></div>
       </section>
     </aside>
-
   </div>
 </main>

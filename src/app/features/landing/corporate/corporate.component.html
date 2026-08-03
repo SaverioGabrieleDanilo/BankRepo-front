@@ -1,0 +1,44 @@
+<section class="corporate" id="corporate">
+  <div class="corporate__header">
+    <div class="corporate__intro">
+      <span class="corporate__eyebrow">For Your Business</span>
+      <h2 class="corporate__title">Corporate Scale</h2>
+      <p class="corporate__subtitle">
+        Power your company's financial operations with enterprise-grade tools.
+      </p>
+    </div>
+    <a class="corporate__cta" routerLink="/register">
+      Open a business account
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+
+  <div class="corporate__grid">
+    <app-feature-card
+      [dark]="true"
+      iconName="payments"
+      title="Mass Payments API"
+      description="Automate payments to suppliers and employees in over 150 countries with a single click."
+      [bullets]="['Up to 100,000 payments per call', 'Automatic ERP reconciliation']"
+    >
+    </app-feature-card>
+
+    <app-feature-card
+      [dark]="true"
+      iconName="credit_card"
+      title="Corporate Cards"
+      description="Manage business expenses with total flexibility and issue instant virtual cards."
+      [bullets]="['Dynamic spending controls', 'Real-time tracking']"
+    >
+    </app-feature-card>
+
+    <app-feature-card
+      [dark]="true"
+      iconName="account_balance"
+      title="Treasury Management"
+      description="Optimize your company's liquidity across multiple currencies with advanced forecasting tools."
+      [bullets]="['Multi-entity cash pooling', 'Automated investments']"
+    >
+    </app-feature-card>
+  </div>
+</section>

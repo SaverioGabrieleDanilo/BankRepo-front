@@ -122,3 +122,13 @@
     &--short { width: 50%; background-color: t.$surface-container-high; }
   }
 }
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

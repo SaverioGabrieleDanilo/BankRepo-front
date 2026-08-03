@@ -1,31 +1,33 @@
 <div class="account-card" [class.account-card--highlighted]="highlighted()">
-    <div class="account-card__header">
-        <div class="account-card__info">
-            <!-- The class changes dynamically based on the account type -->
-            <div class="account-card__icon" [class]="'account-card__icon--' + account().type">
-                <span class="material-symbols-outlined" aria-hidden="true">
-                    {{ account().type === 'savings' ? 'savings' : 'payments' }}
-                </span>
-            </div>
-            <div>
-                <p class="account-card__name">{{ account().name }}</p>
-                <!-- We use the masked IBAN via the computed signal -->
-                <p class="account-card__iban">{{ maskedIban() }}</p>
-            </div>
-        </div>
-        <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+  <div class="account-card__header">
+    <div class="account-card__info">
+      <!-- The class changes dynamically based on the account type -->
+      <div class="account-card__icon" [class]="'account-card__icon--' + account().type">
+        <span class="material-symbols-outlined" aria-hidden="true">
+          {{ account().type === 'savings' ? 'savings' : 'payments' }}
+        </span>
+      </div>
+      <div>
+        <p class="account-card__name">{{ account().name }}</p>
+        <!-- We use the masked IBAN via the computed signal -->
+        <p class="account-card__iban">{{ maskedIban() }}</p>
+      </div>
     </div>
+    <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+  </div>
 
-    <div class="account-card__footer">
-        <div class="account-card__balance">
-            <p class="account-card__bal-label">{{ 'accountCard.contableBalance' | translate }}</p>
-            <p class="account-card__bal-val">{{ account().balanceContable | currency:'EUR':'symbol':'1.2-2' }}</p>
-        </div>
-        <div class="account-card__balance account-card__balance--right">
-            <p class="account-card__bal-label">{{ 'accountCard.availableBalance' | translate }}</p>
-            <p class="account-card__bal-val account-card__bal-val--main">
-                {{ account().balanceAvailable | currency:'EUR':'symbol':'1.2-2' }}
-            </p>
-        </div>
+  <div class="account-card__footer">
+    <div class="account-card__balance">
+      <p class="account-card__bal-label">{{ 'accountCard.contableBalance' | translate }}</p>
+      <p class="account-card__bal-val">
+        {{ account().balanceContable | currency: 'EUR' : 'symbol' : '1.2-2' }}
+      </p>
     </div>
+    <div class="account-card__balance account-card__balance--right">
+      <p class="account-card__bal-label">{{ 'accountCard.availableBalance' | translate }}</p>
+      <p class="account-card__bal-val account-card__bal-val--main">
+        {{ account().balanceAvailable | currency: 'EUR' : 'symbol' : '1.2-2' }}
+      </p>
+    </div>
+  </div>
 </div>

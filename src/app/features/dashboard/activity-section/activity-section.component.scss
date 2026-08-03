@@ -1,0 +1,86 @@
+@use 'tokens' as t;
+
+.activity-section {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    font-size: t.$font-title-lg;
+    color: t.$primary;
+    margin-bottom: 0px;
+  }
+
+  &__manage-btn {
+    color: t.$secondary;
+    font-size: t.$font-label-lg;
+    display: flex;
+    align-items: center;
+  }
+
+  &__statements-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    margin-top: 12px;
+    color: t.$secondary;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    background-color: t.$surface-container-lowest;
+    border: 1px solid t.$outline-variant;
+    border-radius: 12px;
+    text-decoration: none;
+  }
+}
+
+.activity-list {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.activity-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: (t.$base-space * 4) (t.$base-space * 2);
+  text-align: center;
+
+  .material-symbols-outlined {
+    font-size: 32px;
+    color: t.$outline;
+    margin-bottom: t.$base-space;
+  }
+
+  p {
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+    margin: 0 0 (t.$base-space * 2);
+  }
+
+  &__retry {
+    display: inline-flex;
+    align-items: center;
+    gap: (t.$base-space * 0.5);
+    padding: (t.$base-space * 1) (t.$base-space * 3);
+    background-color: t.$primary;
+    color: t.$on-primary;
+    border: none;
+    border-radius: 999px;
+    font-size: t.$font-label-lg;
+    font-weight: 600;
+    cursor: pointer;
+
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@use 'tokens' as t;
+
+.balance-card {
+  background-color: t.$primary-container;
+  color: t.$on-primary;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  &__label {
+    font-size: t.$font-label-md;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  &__display {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__amount {
+    font-size: 32px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  &__trend {
+    color: t.$success;
+    font-size: t.$font-label-md;
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+
+    &--negative {
+      color: t.$error;
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 16px;
+  }
+
+  &__stat-label {
+    font-size: t.$font-label-md;
+    color: t.$on-primary-container;
+    margin-bottom: 4px;
+  }
+
+  &__stat-value {
+    font-size: t.$font-title-md;
+    font-weight: 600;
+
+    &--expense {
+      color: #6ee7b7;
+    }
+  }
+}

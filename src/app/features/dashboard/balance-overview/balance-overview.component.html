@@ -1,0 +1,41 @@
+<section class="balance-card">
+  <p class="balance-card__label">{{ 'dashboard.totalNetWorth' | translate }}</p>
+
+  <div class="balance-card__display">
+    <span class="balance-card__amount">{{
+      totalNetWorth() | currency: 'EUR' : 'symbol'
+    }}</span>
+
+    <span
+      class="balance-card__trend"
+      [class.balance-card__trend--negative]="!isTrendPositive()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">
+        {{ isTrendPositive() ? 'arrow_upward' : 'arrow_downward' }}
+      </span>
+      {{ absoluteTrendPercentage() }}%
+    </span>
+  </div>
+
+  <div class="balance-card__stats">
+    <div class="balance-card__stat-item">
+      <p class="balance-card__stat-label">{{ 'dashboard.incomeThisMonth' | translate }}</p>
+      <p class="balance-card__stat-value">
+        {{ income() | currency: 'EUR' : 'symbol' }}
+      </p>
+    </div>
+
+    <div class="balance-card__stat-item">
+      <p class="balance-card__stat-label">
+        {{ 'dashboard.expensesThisMonth' | translate }}
+      </p>
+      <p class="balance-card__stat-value balance-card__stat-value--expense">
+        @if (expenses() > 0) {
+          -{{ expenses() | currency: 'EUR' : 'symbol' }}
+        } @else {
+          {{ 0 | currency: 'EUR' : 'symbol' }}
+        }
+      </p>
+    </div>
+  </div>
+</section>

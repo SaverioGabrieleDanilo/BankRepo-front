@@ -6,7 +6,9 @@
     </div>
     <div class="activity-item__texts">
       <!-- Transaction title/reason -->
-      <p class="activity-item__name">{{ transaction().title || ('activityItem.defaultTitle' | translate) }}</p>
+      <p class="activity-item__name">
+        {{ transaction().title || ('activityItem.defaultTitle' | translate) }}
+      </p>
       <!-- Date already formatted by the service -->
       <p class="activity-item__date">{{ transaction().date }}</p>
     </div>
@@ -14,6 +16,7 @@
 
   <!-- Conditional color and sign (+ for income, - for expenses) -->
   <p class="activity-item__amount" [class.activity-item__amount--incoming]="transaction().incoming">
-    {{ transaction().incoming ? '+' : '-' }} {{ transaction().amount | currency:'EUR':'symbol':'1.2-2' }}
+    {{ transaction().incoming ? '+' : '-' }}
+    {{ transaction().amount | currency: 'EUR' : 'symbol' : '1.2-2' }}
   </p>
 </div>

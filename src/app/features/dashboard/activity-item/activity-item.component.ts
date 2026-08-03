@@ -19,11 +19,11 @@ export class ActivityItem {
   // Compute the icon: use the one provided by the service, or a default arrow
   icon = computed(() => {
     const tx = this.transaction();
-    
+
     if (tx.icon) {
       return tx.icon;
     }
-    
+
     return tx.incoming ? 'south_east' : 'north_east';
   });
 }

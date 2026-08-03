@@ -1,0 +1,78 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.corporate {
+  background-color: t.$primary-container;
+  color: t.$on-primary-container;
+  padding: 48px t.$margin-mobile;
+
+  @include bp.respond-to('md') {
+    max-width: t.$container-max-width;
+    margin: 0 auto;
+    padding: 64px t.$margin-desktop;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 48px;
+
+    @include bp.respond-to('md') {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+  }
+
+  &__eyebrow {
+    display: block;
+    font-size: t.$font-label-lg;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+
+  &__title {
+    font-size: t.$font-headline-md;
+    margin-bottom: 12px;
+
+    @include bp.respond-to('md') {
+      font-size: t.$font-headline-lg;
+    }
+  }
+
+  &__subtitle {
+    max-width: 480px;
+    opacity: 0.85;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: t.$on-primary-container;
+    color: t.$primary-container;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    @include bp.respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

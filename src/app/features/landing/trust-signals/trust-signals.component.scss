@@ -1,0 +1,70 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.trust-signals {
+  padding: 32px t.$margin-mobile;
+  background-color: t.$surface-container-lowest;
+  border-top: 1px solid t.$outline-variant;
+  border-bottom: 1px solid t.$outline-variant;
+
+  @include bp.respond-to('md') {
+    max-width: t.$container-max-width;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 32px t.$margin-desktop;
+  }
+
+  &__label {
+    font-size: t.$font-label-lg;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: t.$outline;
+    text-align: center;
+    margin-bottom: 16px;
+
+    @include bp.respond-to('md') {
+      margin-bottom: 0;
+      text-align: left;
+      white-space: nowrap;
+    }
+  }
+
+  &__logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    opacity: 0.7;
+    filter: grayscale(1);
+    transition:
+      opacity 0.3s ease,
+      filter 0.3s ease;
+
+    &:hover {
+      opacity: 1;
+      filter: grayscale(0);
+    }
+
+    @include bp.respond-to('md') {
+      justify-content: flex-end;
+      gap: 40px;
+    }
+  }
+
+  &__logo {
+    font-size: t.$font-title-lg;
+    font-weight: 700;
+    color: t.$on-surface-variant;
+
+    &--desktop {
+      display: none;
+
+      @include bp.respond-to('lg') {
+        display: inline;
+      }
+    }
+  }
+}

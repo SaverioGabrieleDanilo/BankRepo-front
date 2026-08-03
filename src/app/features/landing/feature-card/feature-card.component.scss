@@ -9,7 +9,9 @@
   border-radius: 20px;
   background-color: t.$surface-container-low;
   border: 1px solid t.$outline-variant;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   @include bp.respond-to('md') {
     padding: 40px;

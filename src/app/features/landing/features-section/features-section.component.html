@@ -1,0 +1,33 @@
+<section class="features-layout" id="features">
+  <h2 class="features-layout__title">Engineered Excellence</h2>
+  <p class="features-layout__subtitle">Our platform rests on three fundamental pillars.</p>
+
+  <div class="features-layout__grid">
+    <app-feature-card
+      iconName="shield_lock"
+      title="Military-Grade Security"
+      description="We protect your assets end-to-end, 24 hours a day."
+      iconContainerClass="bg-primary"
+      [bullets]="['AI-based fraud monitoring', 'AES-256 encryption', 'Biometric authentication']"
+    >
+    </app-feature-card>
+
+    <app-feature-card
+      iconName="bolt"
+      title="Nexus Speed"
+      description="Our optimized routing network drastically reduces settlement times."
+      iconContainerClass="bg-secondary"
+      [bullets]="['Instant SEPA transfers', 'Real-time FX settlement', 'High-frequency API']"
+    >
+    </app-feature-card>
+
+    <app-feature-card
+      iconName="support_agent"
+      title="24/7 Professional Support"
+      description="You're never alone: a dedicated team is always by your side."
+      iconContainerClass="bg-tertiary"
+      [bullets]="['Dedicated assistance', 'Certified wealth managers', 'Chat, phone and email']"
+    >
+    </app-feature-card>
+  </div>
+</section>

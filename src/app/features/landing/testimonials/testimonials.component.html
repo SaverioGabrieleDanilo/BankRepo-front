@@ -1,0 +1,151 @@
+<section class="testimonials">
+  <h2 class="testimonials__title">Trusted by Industry Leaders</h2>
+
+  <div class="testimonials__carousel">
+    <button
+      class="testimonials__nav testimonials__nav--prev"
+      type="button"
+      (click)="scrollTestimonials(-1)"
+      aria-label="Previous reviews"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+    </button>
+
+    <div class="testimonials__track" #testimonialsTrack>
+      <article class="testimonials__card">
+        <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+        </div>
+        <p class="testimonials__quote">
+          "Migrating our corporate treasury to Nexus was incredibly simple. The mass payments API
+          saved us 40 hours a week in reconciliation."
+        </p>
+        <div class="testimonials__author">
+          <div class="testimonials__avatar">SJ</div>
+          <div>
+            <p class="testimonials__name">Sarah Jenkins</p>
+            <p class="testimonials__role">CFO, TechFlow Inc.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonials__card">
+        <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+        </div>
+        <p class="testimonials__quote">
+          "The game changer our startup was waiting for: we manage cash flow in real time with no
+          more surprises at month's end."
+        </p>
+        <div class="testimonials__author">
+          <div class="testimonials__avatar">MR</div>
+          <div>
+            <p class="testimonials__name">Marcus R.</p>
+            <p class="testimonials__role">Founder, Loopline</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonials__card">
+        <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+        </div>
+        <p class="testimonials__quote">
+          "Nexus offers enterprise-level support that we used to be able to afford only by going to
+          the big tier-1 banks."
+        </p>
+        <div class="testimonials__author">
+          <div class="testimonials__avatar">EL</div>
+          <div>
+            <p class="testimonials__name">Elena L.</p>
+            <p class="testimonials__role">VP, GlobalTrade</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonials__card">
+        <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+        </div>
+        <p class="testimonials__quote">
+          "The interface is clean, fast and designed for people who work with numbers every day. A
+          real step up from our old bank."
+        </p>
+        <div class="testimonials__author">
+          <div class="testimonials__avatar">AB</div>
+          <div>
+            <p class="testimonials__name">Alessandro Bianchi</p>
+            <p class="testimonials__role">CTO, Innovate Italia</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonials__card">
+        <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+        </div>
+        <p class="testimonials__quote">
+          "The 24/7 support is real: they resolved a complex API integration issue in under an hour,
+          over the weekend."
+        </p>
+        <div class="testimonials__author">
+          <div class="testimonials__avatar">MD</div>
+          <div>
+            <p class="testimonials__name">Marco De Luca</p>
+            <p class="testimonials__role">Operations Manager, EuroLogistics</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonials__card">
+        <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+        </div>
+        <p class="testimonials__quote">
+          "The app's performance is outstanding, even while handling dozens of transactions a day for
+          our clients."
+        </p>
+        <div class="testimonials__author">
+          <div class="testimonials__avatar">GV</div>
+          <div>
+            <p class="testimonials__name">Giulia V.</p>
+            <p class="testimonials__role">Head of Design, CreativeHub</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <button
+      class="testimonials__nav testimonials__nav--next"
+      type="button"
+      (click)="scrollTestimonials(1)"
+      aria-label="Next reviews"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
+  </div>
+</section>

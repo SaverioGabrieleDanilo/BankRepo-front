@@ -1,0 +1,16 @@
+@use 'tokens' as t;
+
+.welcome-section {
+  margin-bottom: t.$gutter;
+
+  &__title {
+    font-size: t.$font-headline-lg-mobile;
+    color: t.$primary;
+    margin-bottom: 4px;
+  }
+
+  &__subtitle {
+    font-size: t.$font-body-md;
+    color: t.$on-surface-variant;
+  }
+}

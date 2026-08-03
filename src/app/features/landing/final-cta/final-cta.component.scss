@@ -1,0 +1,67 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.final-cta {
+  background-color: t.$primary;
+  color: t.$on-primary;
+  padding: 64px t.$margin-mobile;
+  text-align: center;
+
+  @include bp.respond-to('md') {
+    padding: 96px t.$margin-desktop;
+  }
+
+  &__title {
+    font-size: t.$font-headline-lg-mobile;
+    margin-bottom: 16px;
+
+    @include bp.respond-to('md') {
+      font-size: t.$font-headline-lg;
+    }
+  }
+
+  &__subtitle {
+    opacity: 0.85;
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+
+    @include bp.respond-to('sm') {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+
+  &__primary {
+    background-color: t.$surface-container-lowest;
+    color: t.$primary;
+    font-weight: 600;
+    padding: 16px 40px;
+    border-radius: 9999px;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+  }
+
+  &__secondary {
+    border: 1px solid rgba(t.$on-primary, 0.4);
+    color: t.$on-primary;
+    font-weight: 600;
+    padding: 16px 40px;
+    border-radius: 9999px;
+
+    &:hover {
+      background-color: rgba(t.$on-primary, 0.1);
+      text-decoration: none;
+    }
+  }
+}

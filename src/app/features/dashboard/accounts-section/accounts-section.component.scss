@@ -1,0 +1,41 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.accounts-section {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    font-size: t.$font-title-lg;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  &__manage-btn {
+    color: t.$secondary;
+    font-size: t.$font-label-lg;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  // Su desktop i conti si affiancano invece di impilarsi
+  @include bp.respond-to('lg') {
+    flex-direction: row;
+    align-items: stretch;
+
+    > app-account-card {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}

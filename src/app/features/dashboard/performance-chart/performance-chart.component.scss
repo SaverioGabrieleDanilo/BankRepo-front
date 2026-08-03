@@ -1,0 +1,63 @@
+@use 'tokens' as t;
+
+.performance-card {
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+  padding: 20px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__title {
+    font-size: t.$font-title-lg;
+    color: t.$primary;
+    margin: 0;
+  }
+
+  &__ranges {
+    display: flex;
+    gap: 4px;
+    background-color: t.$surface-container-low;
+    border-radius: 999px;
+    padding: 4px;
+  }
+
+  &__range-btn {
+    background: transparent;
+    border: none;
+    color: t.$on-surface-variant;
+    font-size: t.$font-label-md;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &--active {
+      background-color: t.$primary;
+      color: t.$on-primary;
+    }
+  }
+
+  &__chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 160px;
+  }
+
+  &__bar {
+    flex: 1;
+    background-color: t.$secondary-container;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+    min-height: 4px;
+  }
+}

@@ -1,0 +1,62 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: t.$surface-container-lowest;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 16px t.$margin-mobile calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid t.$outline-variant;
+
+  @include bp.respond-to('lg') {
+    display: none; // Nascondiamo la barra inferiore su schermi di grandi dimensioni
+  }
+
+  &__cta {
+    background-color: t.$secondary-container;
+    color: t.$on-secondary-container;
+    padding: 8px 24px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &-text {
+      font-size: t.$font-label-md;
+      font-weight: 700;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: t.$on-surface-variant;
+    opacity: 0.7;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  &__icon {
+    font-size: 24px;
+  }
+
+  &__text {
+    font-size: t.$font-label-md;
+  }
+}

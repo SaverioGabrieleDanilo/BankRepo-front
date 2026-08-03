@@ -1,0 +1,63 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+.faq {
+  padding: 48px t.$margin-mobile;
+  background-color: t.$surface-container-highest;
+
+  @include bp.respond-to('md') {
+    padding: 64px t.$margin-desktop;
+  }
+
+  &__title {
+    text-align: center;
+    font-size: t.$font-headline-md;
+    color: t.$on-surface;
+    margin-bottom: 32px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  &__item {
+    background-color: t.$surface;
+    border: 1px solid t.$outline-variant;
+    border-radius: 16px;
+    padding: 20px 24px;
+
+    &[open] .faq__question .material-symbols-outlined {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__question {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: t.$font-title-md;
+    font-weight: 500;
+    color: t.$on-surface;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    .material-symbols-outlined {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &__answer {
+    margin-top: 16px;
+    color: t.$on-surface-variant;
+  }
+}

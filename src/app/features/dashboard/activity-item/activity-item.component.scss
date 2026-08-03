@@ -1,88 +1,90 @@
 @use 'tokens' as t; // Assicurati che l'import sia configurato correttamente
 
 .activity-item {
-    padding: 16px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px; // Evita che l'importo si schiacci contro il testo su schermi molto piccoli
+  border-bottom: 1px solid t.$outline-variant;
+  transition: background-color 0.2s ease;
+  cursor: pointer; // Indica all'utente che l'elemento è cliccabile
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: t.$surface-container-lowest;
+  }
+
+  &__info {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 16px; // Evita che l'importo si schiacci contro il testo su schermi molto piccoli
-    border-bottom: 1px solid t.$outline-variant;
-    transition: background-color 0.2s ease;
-    cursor: pointer; // Indica all'utente che l'elemento è cliccabile
+    gap: 12px;
+    min-width: 0;
+    overflow: hidden;
+    flex: 1;
+  }
 
-    &:last-child {
-        border-bottom: none;
+  // Contenitore per i testi (Titolo, Data, IBAN)
+  &__texts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  &__icon {
+    flex-shrink: 0; // Impedisce all'icona di deformarsi o rimpicciolirsi
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: t.$surface-container-high;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Colore icona standard
+    span {
+      color: t.$primary;
     }
+  }
 
-    &:hover {
-        background-color: t.$surface-container-lowest;
+  &__name {
+    font-size: t.$font-title-md;
+    margin: 0;
+    color: t.$on-surface;
+
+    // Gestione testo lungo: tronca con "..." se supera lo spazio disponibile
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__date {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 0;
+  }
+
+  &__iban {
+    font-size: t.$font-label-sm;
+    color: t.$outline;
+    font-family: monospace; // Rende i caratteri dell'IBAN perfettamente allineati e leggibili
+    letter-spacing: 0.5px;
+  }
+
+  &__amount {
+    flex-shrink: 0; // Impedisce all'importo di andare a capo
+    font-size: t.$font-title-md;
+    font-weight: 600;
+    color: t.$on-surface;
+
+    // Modificatore per le entrate
+    &--incoming {
+      color: t.$success;
     }
-
-    &__info {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-        overflow: hidden;
-        flex: 1;
-    }
-
-    // Contenitore per i testi (Titolo, Data, IBAN)
-    &__texts {
-        display: flex;
-        flex-direction: column;
-        gap: 2px; 
-        min-width: 0;
-        overflow: hidden;
-    }
-
-    &__icon {
-        flex-shrink: 0; // Impedisce all'icona di deformarsi o rimpicciolirsi
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        background-color: t.$surface-container-high;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        
-        // Colore icona standard
-        span { color: t.$primary; }
-    }
-
-    &__name {
-        font-size: t.$font-title-md;
-        margin: 0;
-        color: t.$on-surface;
-        
-        // Gestione testo lungo: tronca con "..." se supera lo spazio disponibile
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    &__date {
-        font-size: t.$font-label-md;
-        color: t.$outline;
-        margin: 0;
-    }
-
-    &__iban {
-        font-size: t.$font-label-sm;
-        color: t.$outline;
-        font-family: monospace; // Rende i caratteri dell'IBAN perfettamente allineati e leggibili
-        letter-spacing: 0.5px;
-    }
-
-    &__amount {
-        flex-shrink: 0; // Impedisce all'importo di andare a capo
-        font-size: t.$font-title-md;
-        font-weight: 600;
-        color: t.$on-surface;
-
-        // Modificatore per le entrate
-        &--incoming {
-            color: t.$success;
-        }
-    }
+  }
 }

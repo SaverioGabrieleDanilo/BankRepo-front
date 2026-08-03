@@ -1,0 +1,23 @@
+<section class="quick-send-card">
+  <h3 class="quick-send-card__title">{{ 'dashboard.quickSend' | translate }}</h3>
+
+  <div class="quick-send-card__contacts">
+    @for (contact of quickContacts; track contact.name) {
+      <a class="quick-send-card__contact" routerLink="/transfer">
+        <span class="quick-send-card__contact-avatar">{{ contact.initials }}</span>
+        <span class="quick-send-card__contact-name">{{ contact.name }}</span>
+      </a>
+    }
+    <a class="quick-send-card__contact" routerLink="/transfer">
+      <span class="quick-send-card__contact-avatar quick-send-card__contact-avatar--add">
+        <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      </span>
+      <span class="quick-send-card__contact-name">{{ 'dashboard.add' | translate }}</span>
+    </a>
+  </div>
+
+  <a class="quick-send-card__send-btn" routerLink="/transfer">
+    {{ 'dashboard.sendMoney' | translate }}
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+  </a>
+</section>

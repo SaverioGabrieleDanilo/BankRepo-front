@@ -1,14 +1,17 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 
 // UI sub-components
-import { AccountCard } from './account-card/account-card.component';
-import { ActivityItem } from './activity-item/activity-item.component';
+import { Welcome } from './welcome/welcome.component';
+import { BalanceOverview } from './balance-overview/balance-overview.component';
+import { AccountsSection } from './accounts-section/accounts-section.component';
+import { PerformanceChart } from './performance-chart/performance-chart.component';
+import { ActivitySection } from './activity-section/activity-section.component';
+import { QuickSend } from './quick-send/quick-send.component';
 import { DashboardSkeleton } from './dashboard-skeleton/dashboard-skeleton.component';
 import { ErrorState } from '../../shared/components/error-state/error-state.component';
+import { Account } from './account-card/account-card.component';
 
 // Core services and models
 import { KeycloakService } from '../../core/auth/keycloak.service';
@@ -23,31 +26,18 @@ interface OverviewData {
   monthlyExpenses: number;
 }
 
-export interface Account {
-  name: string;
-  iban: string;
-  balanceContable: number;
-  balanceAvailable: number;
-  type: 'checking' | 'savings' | 'investment';
-}
-
-type ChartRange = '1D' | '1W' | '1M';
-
-interface QuickContact {
-  name: string;
-  initials: string;
-}
-
 @Component({
   selector: 'app-dashboard',
   standalone: true,
   imports: [
-    AccountCard,
-    ActivityItem,
+    Welcome,
+    BalanceOverview,
+    AccountsSection,
+    PerformanceChart,
+    ActivitySection,
+    QuickSend,
     DashboardSkeleton,
     ErrorState,
-    CurrencyPipe,
-    RouterLink,
     TranslatePipe,
   ],
   templateUrl: './dashboard.component.html',
@@ -116,29 +106,4 @@ export class DashboardComponent {
     const rawAccounts = this.accountsResource.value() ?? [];
     return rawAccounts.reduce((sum, acc) => sum + acc.balance, 0);
   });
-
-  isTrendPositive = computed(() => this.data().trendPercentage >= 0);
-  absoluteTrendPercentage = computed(() => Math.abs(this.data().trendPercentage));
-
-  // --- "Portfolio Performance" chart (placeholder, pending real history data) ---
-  private readonly chartDataByRange: Record<ChartRange, number[]> = {
-    '1D': [40, 55, 45, 60, 50, 70, 65],
-    '1W': [35, 50, 42, 68, 58, 90, 78],
-    '1M': [30, 45, 55, 40, 65, 60, 85],
-  };
-
-  chartRanges: ChartRange[] = ['1D', '1W', '1M'];
-  selectedRange = signal<ChartRange>('1W');
-  chartBars = computed(() => this.chartDataByRange[this.selectedRange()]);
-
-  selectRange(range: ChartRange): void {
-    this.selectedRange.set(range);
-  }
-
-  // --- "Quick Send" (placeholder, links to the real transfer flow) ---
-  quickContacts: QuickContact[] = [
-    { name: 'Sara', initials: 'SA' },
-    { name: 'Marco', initials: 'MA' },
-    { name: 'Elena', initials: 'EL' },
-  ];
 }

@@ -1,0 +1,41 @@
+<nav class="landing-nav">
+  <div class="landing-nav__inner">
+    <div class="landing-nav__brand">
+      <button
+        class="landing-nav__menu-btn"
+        type="button"
+        (click)="toggleMobileNav()"
+        [attr.aria-expanded]="isMobileNavOpen()"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+      <span class="material-symbols-outlined landing-nav__logo-icon" aria-hidden="true"
+        >account_balance</span
+      >
+      <span class="landing-nav__logo-text">Nexus Bank</span>
+    </div>
+
+    <div class="landing-nav__links">
+      <a class="landing-nav__link" href="#features">Features</a>
+      <a class="landing-nav__link" href="#corporate">Business</a>
+      <a class="landing-nav__link" href="#borderless">Global</a>
+      <a class="landing-nav__link" href="#faq">FAQ</a>
+    </div>
+
+    <div class="landing-nav__actions">
+      <a class="landing-nav__login" routerLink="/login">Sign In</a>
+      <a class="landing-nav__cta" routerLink="/register">Open an Account</a>
+    </div>
+  </div>
+
+  @if (isMobileNavOpen()) {
+    <div class="landing-nav__mobile-menu">
+      <a class="landing-nav__link" href="#features">Features</a>
+      <a class="landing-nav__link" href="#corporate">Business</a>
+      <a class="landing-nav__link" href="#borderless">Global</a>
+      <a class="landing-nav__link" href="#faq">FAQ</a>
+      <a class="landing-nav__login" routerLink="/login">Sign In</a>
+    </div>
+  }
+</nav>
