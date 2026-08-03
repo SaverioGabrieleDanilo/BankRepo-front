@@ -14,10 +14,14 @@
 .balance-card {
   position: relative;
   overflow: hidden;
+  width: 100%;
   background-color: t.$primary-container;
+  border: none;
   border-radius: 12px;
   padding: (t.$base-space * 4);
   color: t.$on-primary;
+  font: inherit;
+  text-align: left;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;

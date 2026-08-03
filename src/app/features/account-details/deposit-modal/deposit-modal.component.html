@@ -1,8 +1,16 @@
 @if (isOpen()) {
   <div class="bottom-sheet-backdrop" (click)="close()">
-    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+    <div
+      #depositDialog
+      class="bottom-sheet-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="deposit-modal-title"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="close()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Deposit Funds</h3>
+      <h3 class="sheet-title" id="deposit-modal-title">Deposit Funds</h3>
 
       @if (accountStatus() !== 'ACTIVE') {
         <p class="error-text">

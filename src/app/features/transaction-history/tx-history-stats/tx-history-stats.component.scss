@@ -1,0 +1,109 @@
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* --- STATS GRID (desktop) --- */
+.stats-grid {
+  display: none;
+  gap: t.$gutter;
+  margin-bottom: calc(t.$base-space * 4);
+
+  @include bp.respond-to('md') {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp.respond-to('lg') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-card {
+  padding: calc(t.$base-space * 2.5);
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+
+  &__label {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 0 0 8px;
+  }
+
+  &__amount {
+    font-size: t.$font-title-lg;
+    font-weight: 700;
+    color: t.$on-surface;
+    margin: 0;
+
+    &--income { color: #059669; }
+    &--expense { color: t.$error; }
+  }
+
+  &__hint {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 8px 0 0;
+  }
+
+  &--balance {
+    background-color: t.$primary-container;
+    border-color: t.$primary-container;
+
+    .stat-card__label,
+    .stat-card__hint { color: t.$on-primary-container; }
+    .stat-card__amount { color: t.$on-primary; }
+  }
+}
+
+/* --- SUMMARY ENTRATE/USCITE (mobile) --- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: t.$gutter;
+  margin-bottom: calc(t.$base-space * 4);
+
+  @include bp.respond-to('md') {
+    display: none;
+  }
+}
+
+.summary-card {
+  padding: calc(t.$base-space * 2);
+  background-color: t.$surface-container-lowest;
+  border: 1px solid t.$outline-variant;
+  border-radius: 12px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: calc(t.$base-space * 1);
+    margin-bottom: calc(t.$base-space * 1);
+
+    span { font-size: 20px; }
+  }
+
+  &__label {
+    font-size: t.$font-label-md;
+    color: t.$outline;
+    margin: 0;
+  }
+
+  &__amount {
+    font-size: t.$font-title-lg;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &--income {
+    .summary-card__header span, .summary-card__amount { color: #059669; }
+  }
+
+  &--expense {
+    .summary-card__header span, .summary-card__amount { color: t.$error; }
+  }
+}

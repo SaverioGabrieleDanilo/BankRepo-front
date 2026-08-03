@@ -7,6 +7,16 @@ button {
   background: none;
   font-family: inherit;
   outline: none;
+
+  &:focus-visible {
+    outline: 2px solid t.$primary;
+    outline-offset: 2px;
+  }
+}
+
+[role='button']:focus-visible {
+  outline: 2px solid t.$primary;
+  outline-offset: 2px;
 }
 
 .password-status-banner {

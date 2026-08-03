@@ -1,6 +1,9 @@
 {
   "common": {
-    "appName": "Nexus Bank"
+    "appName": "Nexus Bank",
+    "back": "Atrás",
+    "loading": "Cargando",
+    "close": "Cerrar"
   },
   "auth": {
     "login": {
@@ -41,6 +44,8 @@
           "subtitle": "Protege tu cuenta con una contrasena fuerte y compleja."
         },
         "password": "Contrasena",
+        "showPassword": "Mostrar contrasena",
+        "hidePassword": "Ocultar contrasena",
         "requirements": {
           "minLength": "8+ caracteres",
           "digit": "Un numero",
@@ -264,6 +269,8 @@
       "generatedOn": "Generado el"
     },
     "showing": "Mostrando {{from}}-{{to}} de {{total}} transacciones",
+    "previousPage": "Pagina anterior",
+    "nextPage": "Pagina siguiente",
     "promo": {
       "statementTitle": "Extracto de cuenta mensual",
       "statementText": "El resumen financiero del mes actual esta listo para ver.",
@@ -304,6 +311,7 @@
       "instant": "Transferencia Instantanea"
     },
     "data": {
+      "pageTitle": "Transferir Fondos",
       "sourceAccount": "Cuenta de Origen",
       "selectSourceAccount": "Selecciona una cuenta de origen...",
       "available": "Disponible",

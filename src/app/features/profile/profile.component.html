@@ -1,26 +1,33 @@
 <!-- Top App Bar -->
 <header class="profile-header">
-  <div class="profile-header__brand" (click)="onHome()">
-    <span class="material-symbols-outlined">menu</span>
+  <div
+    class="profile-header__brand"
+    role="button"
+    tabindex="0"
+    [attr.aria-label]="'common.appName' | translate"
+    (click)="onHome()"
+    (keydown.enter)="onHome()"
+    (keydown.space)="$event.preventDefault(); onHome()">
+    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
     <h1 class="profile-header__title">{{ 'common.appName' | translate }}</h1>
   </div>
   <div class="profile-header__actions">
-    <nav class="profile-header__nav">
+    <nav class="profile-header__nav" aria-label="Main navigation">
       <a class="nav-link" href="/dashboard">{{ 'nav.dashboard' | translate }}</a>
       <a class="nav-link" href="/transfer">{{ 'nav.transfer' | translate }}</a>
-      <a class="nav-link nav-link--active" href="/profile">{{ 'nav.profile' | translate }}</a>
+      <a class="nav-link nav-link--active" href="/profile" aria-current="page">{{ 'nav.profile' | translate }}</a>
     </nav>
     <button class="profile-header__notif" [attr.aria-label]="'profile.notificationsAria' | translate">
-      <span class="material-symbols-outlined">notifications</span>
+      <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
     </button>
   </div>
 </header>
 
 <main class="profile-main">
   @if (passwordChangeStatus() === 'success') {
-    <div class="password-status-banner password-status-banner--success">{{ 'profile.passwordUpdated' | translate }}</div>
+    <div class="password-status-banner password-status-banner--success" role="status">{{ 'profile.passwordUpdated' | translate }}</div>
   } @else if (passwordChangeStatus() === 'error') {
-    <div class="password-status-banner password-status-banner--error">{{ 'profile.passwordUpdateError' | translate }}</div>
+    <div class="password-status-banner password-status-banner--error" role="alert">{{ 'profile.passwordUpdateError' | translate }}</div>
   }
   <div class="profile-grid">
     
@@ -29,7 +36,7 @@
       <div class="glass-card identity-card">
         <div class="identity-card__avatar-wrapper">
           <div class="identity-card__avatar"></div>
-          <div class="identity-card__status" [title]="'profile.online' | translate"></div>
+          <div class="identity-card__status" role="img" [attr.aria-label]="'profile.online' | translate"></div>
         </div>
         <!-- CORRETTO: Inserito surname al posto di username duplicato -->
         <h2 class="identity-card__name">{{ user().name }} {{ user().surname }}</h2>
@@ -43,11 +50,11 @@
       </div>
 
       <div class="glass-card actions-card">
-        <button class="action-btn" (click)="editProfile()">
-          <span class="material-symbols-outlined">edit</span> {{ 'profile.editProfile' | translate }}
+        <button class="action-btn" type="button" (click)="editProfile()">
+          <span class="material-symbols-outlined" aria-hidden="true">edit</span> {{ 'profile.editProfile' | translate }}
         </button>
-        <button class="action-btn action-btn--secondary" (click)="viewDocuments()">
-          <span class="material-symbols-outlined">description</span> {{ 'profile.identityDocuments' | translate }}
+        <button class="action-btn action-btn--secondary" type="button" (click)="viewDocuments()">
+          <span class="material-symbols-outlined" aria-hidden="true">description</span> {{ 'profile.identityDocuments' | translate }}
         </button>
       </div>
     </div>
@@ -56,7 +63,7 @@
     <div class="profile-grid__col-right">
       <section class="glass-card info-section">
         <h3 class="section-title">
-          <span class="material-symbols-outlined">person_pin</span> {{ 'profile.personalInfo' | translate }}
+          <span class="material-symbols-outlined" aria-hidden="true">person_pin</span> {{ 'profile.personalInfo' | translate }}
         </h3>
         <div class="info-grid">
           <div class="info-field"><label class="info-field__label">{{ 'profile.firstName' | translate }}</label><p class="info-field__value">{{ user().name }}</p></div>
@@ -68,35 +75,41 @@
 
       <section class="glass-card security-section">
         <h3 class="section-title">
-          <span class="material-symbols-outlined">shield</span> {{ 'profile.securityPrivacy' | translate }}
+          <span class="material-symbols-outlined" aria-hidden="true">shield</span> {{ 'profile.securityPrivacy' | translate }}
         </h3>
         <div class="security-list">
-          <div class="security-item" (click)="navigateToSecurity('password')">
+          <div class="security-item" role="button" tabindex="0"
+            (click)="navigateToSecurity('password')"
+            (keydown.enter)="navigateToSecurity('password')"
+            (keydown.space)="$event.preventDefault(); navigateToSecurity('password')">
             <div class="security-item__icon-box security-item__icon-box--primary">
-              <span class="material-symbols-outlined">lock_reset</span>
+              <span class="material-symbols-outlined" aria-hidden="true">lock_reset</span>
             </div>
             <div class="security-item__text">
               <h4 class="security-item__title">{{ 'profile.changePassword' | translate }}</h4>
               <p class="security-item__description">{{ 'profile.updateCredentials' | translate }}</p>
             </div>
-            <span class="material-symbols-outlined security-item__arrow">chevron_right</span>
+            <span class="material-symbols-outlined security-item__arrow" aria-hidden="true">chevron_right</span>
           </div>
 
-          <div class="security-item" (click)="navigateToSecurity('privacy')">
+          <div class="security-item" role="button" tabindex="0"
+            (click)="navigateToSecurity('privacy')"
+            (keydown.enter)="navigateToSecurity('privacy')"
+            (keydown.space)="$event.preventDefault(); navigateToSecurity('privacy')">
             <div class="security-item__icon-box security-item__icon-box--secondary">
-              <span class="material-symbols-outlined">visibility_off</span>
+              <span class="material-symbols-outlined" aria-hidden="true">visibility_off</span>
             </div>
             <div class="security-item__text">
               <h4 class="security-item__title">{{ 'profile.privacySettings' | translate }}</h4>
               <p class="security-item__description">{{ 'profile.manageConsents' | translate }}</p>
             </div>
-            <span class="material-symbols-outlined security-item__arrow">chevron_right</span>
+            <span class="material-symbols-outlined security-item__arrow" aria-hidden="true">chevron_right</span>
           </div>
         </div>
-        
+
         <div class="logout-wrapper">
-          <button class="logout-btn" (click)="handleLogout()">
-            <span class="material-symbols-outlined">logout</span> {{ 'profile.logoutSession' | translate }}
+          <button class="logout-btn" type="button" (click)="handleLogout()">
+            <span class="material-symbols-outlined" aria-hidden="true">logout</span> {{ 'profile.logoutSession' | translate }}
           </button>
         </div>
       </section>

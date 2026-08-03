@@ -3,13 +3,13 @@
     <div class="panel-title-container">
       <h3 class="panel-title">Last 10 Transactions</h3>
       <a class="btn-text" routerLink="/accounts/history">
-        View all <span class="material-symbols-outlined text-sm">chevron_right</span>
+        View all <span class="material-symbols-outlined text-sm" aria-hidden="true">chevron_right</span>
       </a>
     </div>
 
     <div class="filter-scroll-wrapper">
       @for (filter of filters; track filter) {
-        <button (click)="setFilter(filter)" [class.active]="selectedFilter() === filter" class="filter-chip">
+        <button (click)="setFilter(filter)" [class.active]="selectedFilter() === filter" [attr.aria-pressed]="selectedFilter() === filter" class="filter-chip">
           {{ filter }}
         </button>
       }
@@ -18,10 +18,10 @@
 
   <div class="transaction-list">
     @for (tx of filteredTransactions(); track tx.id) {
-      <div class="transaction-item" (click)="onTransactionClick((tx.id).toString())">
+      <button type="button" class="transaction-item" (click)="onTransactionClick((tx.id).toString())">
         <div class="tx-info-block">
           <div class="tx-icon-frame" [class.incoming]="tx.incoming">
-            <span class="material-symbols-outlined">{{ tx.icon }}</span>
+            <span class="material-symbols-outlined" aria-hidden="true">{{ tx.icon }}</span>
           </div>
           <div>
             <p class="tx-title">{{ tx.title }}</p>
@@ -31,10 +31,10 @@
         <p class="tx-amount" [class.positive]="tx.incoming">
           {{ tx.incoming ? '+' : '-' }} € {{ tx.amount | number:'1.2-2':'it-IT' }}
         </p>
-      </div>
+      </button>
     } @empty {
       <div class="empty-state">
-        <span class="material-symbols-outlined empty-icon">info</span>
+        <span class="material-symbols-outlined empty-icon" aria-hidden="true">info</span>
         <p class="empty-text">No transactions found.</p>
       </div>
     }

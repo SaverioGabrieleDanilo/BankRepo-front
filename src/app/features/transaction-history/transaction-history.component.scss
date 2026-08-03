@@ -21,12 +21,6 @@
 /* Semantica utility helper */
 .text-right { text-align: right; }
 
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
-}
-
 /* --- 1. HEADING + ACCOUNT PILLS (desktop) --- */
 .page-heading {
   display: none;
@@ -169,315 +163,6 @@
   }
 }
 
-/* --- 3. STATS GRID (desktop) --- */
-.stats-grid {
-  display: none;
-  gap: t.$gutter;
-  margin-bottom: calc(t.$base-space * 4);
-
-  @include bp.respond-to('md') {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @include bp.respond-to('lg') {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.stat-card {
-  padding: calc(t.$base-space * 2.5);
-  background-color: t.$surface-container-lowest;
-  border: 1px solid t.$outline-variant;
-  border-radius: 12px;
-
-  &__label {
-    font-size: t.$font-label-md;
-    color: t.$outline;
-    margin: 0 0 8px;
-  }
-
-  &__amount {
-    font-size: t.$font-title-lg;
-    font-weight: 700;
-    color: t.$on-surface;
-    margin: 0;
-
-    &--income { color: #059669; }
-    &--expense { color: t.$error; }
-  }
-
-  &__hint {
-    font-size: t.$font-label-md;
-    color: t.$outline;
-    margin: 8px 0 0;
-  }
-
-  &--balance {
-    background-color: t.$primary-container;
-    border-color: t.$primary-container;
-
-    .stat-card__label,
-    .stat-card__hint { color: t.$on-primary-container; }
-    .stat-card__amount { color: t.$on-primary; }
-  }
-}
-
-/* --- 4. SUMMARY ENTRATE/USCITE (mobile) --- */
-.summary-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: t.$gutter;
-  margin-bottom: calc(t.$base-space * 4);
-
-  @include bp.respond-to('md') {
-    display: none;
-  }
-}
-
-.summary-card {
-  padding: calc(t.$base-space * 2);
-  background-color: t.$surface-container-lowest;
-  border: 1px solid t.$outline-variant;
-  border-radius: 12px;
-
-  &__header {
-    display: flex;
-    align-items: center;
-    gap: calc(t.$base-space * 1);
-    margin-bottom: calc(t.$base-space * 1);
-
-    span { font-size: 20px; }
-  }
-
-  &__label {
-    font-size: t.$font-label-md;
-    color: t.$outline;
-    margin: 0;
-  }
-
-  &__amount {
-    font-size: t.$font-title-lg;
-    margin: 0;
-    font-weight: 600;
-  }
-
-  &--income {
-    .summary-card__header span, .summary-card__amount { color: #059669; }
-  }
-
-  &--expense {
-    .summary-card__header span, .summary-card__amount { color: t.$error; }
-  }
-}
-
-/* --- 5. ADVANCED FILTERS --- */
-.filters-box {
-  display: flex;
-  flex-direction: column;
-  gap: calc(t.$base-space * 2.5);
-  margin-bottom: calc(t.$base-space * 4);
-
-  &__search {
-    position: relative;
-    width: 100%;
-
-    &-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: t.$outline;
-    }
-
-    &-input {
-      width: 100%;
-      padding: calc(t.$base-space * 1.5) calc(t.$base-space * 2) calc(t.$base-space * 1.5) calc(t.$base-space * 5);
-      background-color: t.$surface-container-lowest;
-      border: 1px solid t.$outline-variant;
-      border-radius: 12px;
-      font-size: t.$font-body-md;
-      color: t.$on-surface;
-      transition: all 0.2s ease;
-
-      &:focus {
-        outline: none;
-        box-shadow: 0 0 0 2px t.$primary;
-      }
-    }
-  }
-
-  &__row {
-    display: flex;
-    flex-direction: column;
-    gap: calc(t.$base-space * 2.5);
-
-    @include bp.respond-to('md') {
-      flex-direction: row;
-      align-items: flex-end;
-    }
-  }
-
-  &__group {
-    min-width: 0;
-
-    &--grow {
-      @include bp.respond-to('md') {
-        flex: 1;
-      }
-    }
-  }
-
-  &__label {
-    font-size: t.$font-label-md;
-    color: t.$outline;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: calc(t.$base-space * 1);
-    font-weight: 600;
-  }
-
-  &__export-group {
-    display: none;
-    flex-shrink: 0;
-    gap: calc(t.$base-space * 1);
-
-    @include bp.respond-to('md') {
-      display: flex;
-    }
-  }
-
-  &__export {
-    display: none;
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    align-items: center;
-    justify-content: center;
-    background-color: t.$surface-container-lowest;
-    border: 1px solid t.$outline-variant;
-    border-radius: 12px;
-    color: t.$on-surface-variant;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    @include bp.respond-to('md') {
-      display: flex;
-    }
-
-    &:hover {
-      border-color: t.$primary;
-      color: t.$primary;
-    }
-  }
-}
-
-/* Tabs Switcher Component */
-.tab-switcher {
-  display: flex;
-  padding: 4px;
-  background-color: t.$surface-container-low;
-  border-radius: 12px;
-  gap: 4px;
-
-  @include bp.respond-to('md') {
-    width: fit-content;
-  }
-
-  &__btn {
-    flex: 1;
-    padding: calc(t.$base-space * 1) calc(t.$base-space * 1.5);
-    background: transparent;
-    border: none;
-    font-size: t.$font-label-lg;
-    color: t.$on-surface-variant;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-
-    &--active {
-      background-color: #ffffff;
-      color: t.$primary;
-      font-weight: 600;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-  }
-}
-
-/* Horizontal Scroll Chips */
-.chips-scroll {
-  display: flex;
-  gap: calc(t.$base-space * 1);
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-
-.chip {
-  display: flex;
-  align-items: center;
-  gap: calc(t.$base-space * 1);
-  padding: calc(t.$base-space * 1) calc(t.$base-space * 2);
-  background-color: t.$surface-container-high;
-  color: t.$on-surface-variant;
-  border: none;
-  border-radius: 999px;
-  font-size: t.$font-label-md;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform 0.1s ease, background-color 0.2s ease, color 0.2s ease;
-
-  span { font-size: 18px; }
-  &:active { transform: scale(0.95); }
-
-  &--active {
-    background-color: t.$primary;
-    color: #ffffff;
-  }
-}
-
-/* Selettore Intervallo Data Personalizzato */
-.date-range-picker {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: t.$gutter;
-  padding: calc(t.$base-space * 2);
-  background-color: t.$surface-container-lowest;
-  border: 1px solid t.$outline-variant;
-  border-radius: 12px;
-
-  @include bp.respond-to('md') {
-    grid-template-columns: repeat(2, minmax(0, 220px));
-  }
-
-  &__field {
-    display: flex;
-    flex-direction: column;
-    gap: calc(t.$base-space * 0.5);
-  }
-
-  &__label {
-    font-size: t.$font-label-md;
-    color: t.$outline;
-    font-weight: 500;
-  }
-
-  &__input {
-    padding: calc(t.$base-space * 1);
-    border: 1px solid t.$outline-variant;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: t.$font-body-md;
-    color: t.$on-surface;
-    background-color: t.$surface-container-low;
-
-    &:focus {
-      outline: none;
-      border-color: t.$primary;
-    }
-  }
-}
-
 /* --- 6a. LISTA TRANSAZIONI RAGGRUPPATA PER GIORNO (mobile) --- */
 .tx-groups {
   @include bp.respond-to('md') {
@@ -520,11 +205,22 @@
   align-items: center;
   gap: calc(t.$base-space * 1.5);
   padding: calc(t.$base-space * 2);
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: inherit;
   cursor: pointer;
   transition: background-color 0.2s ease;
 
   &:hover {
     background-color: t.$surface-container;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$primary;
+    outline-offset: -2px;
   }
 
   &__icon {
@@ -624,6 +320,11 @@
 
   &__row {
     cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid t.$primary;
+      outline-offset: -2px;
+    }
     transition: background-color 0.2s ease;
 
     &:hover {

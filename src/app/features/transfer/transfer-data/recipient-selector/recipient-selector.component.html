@@ -41,8 +41,9 @@
 
       <!-- Button inside the text field for a clean look -->
       <button type="button" class="field-action-btn" (click)="openAccountModal()"
-              [attr.title]="(isInternal() ? 'transfer.recipientSelector.selectInternalAccount' : 'transfer.recipientSelector.openContacts') | translate">
-        <span class="material-symbols-outlined">
+              [attr.title]="(isInternal() ? 'transfer.recipientSelector.selectInternalAccount' : 'transfer.recipientSelector.openContacts') | translate"
+              [attr.aria-label]="(isInternal() ? 'transfer.recipientSelector.selectInternalAccount' : 'transfer.recipientSelector.openContacts') | translate">
+        <span class="material-symbols-outlined" aria-hidden="true">
           {{ isInternal() ? 'account_balance_wallet' : 'contacts' }}
         </span>
       </button>
@@ -57,21 +58,29 @@
 <!-- BOTTOM SHEET / SELECTION DIALOG: Aligned with account-details -->
 @if (isModalOpen()) {
   <div class="modal-overlay" (click)="closeAccountModal()">
-    <div class="modal-content" (click)="$event.stopPropagation()">
+    <div
+      #recipientDialog
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="recipient-modal-title"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="closeAccountModal()">
       <div class="sheet-handle"></div>
       
       <div class="modal-header">
-        <h3>{{ (isInternal() ? 'transfer.recipientSelector.selectInternalAccountTitle' : 'transfer.recipientSelector.selectContactTitle') | translate }}</h3>
-        <button class="close-btn" (click)="closeAccountModal()">
-          <span class="material-symbols-outlined">close</span>
+        <h3 id="recipient-modal-title">{{ (isInternal() ? 'transfer.recipientSelector.selectInternalAccountTitle' : 'transfer.recipientSelector.selectContactTitle') | translate }}</h3>
+        <button class="close-btn" type="button" [attr.aria-label]="'common.close' | translate" (click)="closeAccountModal()">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
 
       <div class="account-list">
         @for (item of modalList(); track item.iban) {
-          <div class="account-item" (click)="selectAccount(item.name, item.iban)">
+          <button type="button" class="account-item" (click)="selectAccount(item.name, item.iban)">
             <div class="item-icon">
-              <span class="material-symbols-outlined">
+              <span class="material-symbols-outlined" aria-hidden="true">
                 {{ isInternal() ? 'account_balance' : 'person' }}
               </span>
             </div>
@@ -79,10 +88,10 @@
               <h4>{{ item.name }}</h4>
               <p>{{ item.iban }}</p>
             </div>
-          </div>
+          </button>
         } @empty {
           <div class="empty-state">
-            <span class="material-symbols-outlined empty-icon">search_off</span>
+            <span class="material-symbols-outlined empty-icon" aria-hidden="true">search_off</span>
             <p>{{ 'transfer.recipientSelector.noDataFound' | translate }}</p>
           </div>
         }

@@ -24,26 +24,26 @@
 
       <div class="quick-actions-grid">
         @if (account()) {
-          <div class="action-tile" (click)="downloadAccountStatement()">
-            <span class="material-symbols-outlined tile-icon">download</span>
+          <button type="button" class="action-tile" (click)="downloadAccountStatement()">
+            <span class="material-symbols-outlined tile-icon" aria-hidden="true">download</span>
             <span class="tile-text">{{ 'accountDetails.accountStatement' | translate }}</span>
-          </div>
+          </button>
         }
         @if (account()) {
-          <div class="action-tile" (click)="openManageModal()">
-            <span class="material-symbols-outlined tile-icon">settings</span>
+          <button type="button" class="action-tile" (click)="openManageModal()">
+            <span class="material-symbols-outlined tile-icon" aria-hidden="true">settings</span>
             <span class="tile-text">{{ 'accountDetails.manage' | translate }}</span>
-          </div>
+          </button>
         }
-        <div class="action-tile" (click)="openNewAccountModal()">
-          <span class="material-symbols-outlined tile-icon">add_circle</span>
+        <button type="button" class="action-tile" (click)="openNewAccountModal()">
+          <span class="material-symbols-outlined tile-icon" aria-hidden="true">add_circle</span>
           <span class="tile-text">{{ 'accountDetails.newAccount' | translate }}</span>
-        </div>
+        </button>
         @if (account()) {
-          <div class="action-tile" (click)="openDepositModal()">
-            <span class="material-symbols-outlined tile-icon">savings</span>
+          <button type="button" class="action-tile" (click)="openDepositModal()">
+            <span class="material-symbols-outlined tile-icon" aria-hidden="true">savings</span>
             <span class="tile-text">{{ 'accountDetails.deposit' | translate }}</span>
-          </div>
+          </button>
         }
       </div>
 

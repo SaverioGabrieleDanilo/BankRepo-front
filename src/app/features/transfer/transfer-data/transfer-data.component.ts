@@ -1,4 +1,4 @@
-import { Component, signal, inject, OnInit, computed } from '@angular/core';
+import { Component, ElementRef, signal, inject, OnInit, computed, effect, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -90,6 +90,21 @@ export class TransferDataPage implements OnInit {
 
     return !!activeAccount && isNameValid && isIbanValid && isAmountValid;
   });
+
+  private sourceAccountDialogRef = viewChild<ElementRef<HTMLElement>>('sourceAccountDialog');
+  private previouslyFocusedEl: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => {
+      if (this.isSelectorOpen()) {
+        this.previouslyFocusedEl = document.activeElement as HTMLElement;
+        queueMicrotask(() => this.sourceAccountDialogRef()?.nativeElement.focus());
+      } else if (this.previouslyFocusedEl) {
+        this.previouslyFocusedEl.focus();
+        this.previouslyFocusedEl = null;
+      }
+    });
+  }
 
   fillRecipient(contact: Contact): void {
     if (this.isInternalTransfer()) return;

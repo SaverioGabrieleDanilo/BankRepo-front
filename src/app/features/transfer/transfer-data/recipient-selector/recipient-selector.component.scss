@@ -255,11 +255,15 @@
   .account-item {
     display: flex;
     align-items: center;
+    width: 100%;
     gap: 1rem;
     padding: (t.$base-space * 3);
     border-radius: 12px;
     background-color: t.$surface-container-lowest;
     border: 1px solid t.$outline-variant;
+    font: inherit;
+    text-align: left;
+    color: inherit;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease, padding-left 0.15s ease;
 

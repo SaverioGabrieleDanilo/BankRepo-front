@@ -1,6 +1,9 @@
 {
   "common": {
-    "appName": "Nexus Bank"
+    "appName": "Nexus Bank",
+    "back": "Back",
+    "loading": "Loading",
+    "close": "Close"
   },
   "auth": {
     "login": {
@@ -41,6 +44,8 @@
           "subtitle": "Protect your account with a strong, complex password."
         },
         "password": "Password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
         "requirements": {
           "minLength": "8+ characters",
           "digit": "One number",
@@ -264,6 +269,8 @@
       "generatedOn": "Generated on"
     },
     "showing": "Showing {{from}}-{{to}} of {{total}} transactions",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
     "promo": {
       "statementTitle": "Monthly Account Statement",
       "statementText": "The financial summary for the current month is ready to view.",
@@ -304,6 +311,7 @@
       "instant": "Instant Transfer"
     },
     "data": {
+      "pageTitle": "Transfer Funds",
       "sourceAccount": "Source Account",
       "selectSourceAccount": "Select a source account...",
       "available": "Available",

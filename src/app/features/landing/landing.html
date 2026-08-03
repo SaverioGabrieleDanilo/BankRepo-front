@@ -1,10 +1,10 @@
 <nav class="landing-nav">
   <div class="landing-nav__inner">
     <div class="landing-nav__brand">
-      <button class="landing-nav__menu-btn" type="button" (click)="toggleMobileNav()" [attr.aria-expanded]="isMobileNavOpen()">
-        <span class="material-symbols-outlined">menu</span>
+      <button class="landing-nav__menu-btn" type="button" (click)="toggleMobileNav()" [attr.aria-expanded]="isMobileNavOpen()" aria-label="Toggle navigation menu">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
       </button>
-      <span class="material-symbols-outlined landing-nav__logo-icon">account_balance</span>
+      <span class="material-symbols-outlined landing-nav__logo-icon" aria-hidden="true">account_balance</span>
       <span class="landing-nav__logo-text">Nexus Bank</span>
     </div>
 
@@ -39,7 +39,7 @@
 
     <div class="hero__intro">
       <div class="hero__badge">
-        <span class="material-symbols-outlined">verified</span>
+        <span class="material-symbols-outlined" aria-hidden="true">verified</span>
         <span>Trusted by over 120,000 users worldwide</span>
       </div>
 
@@ -53,18 +53,18 @@
       <div class="hero__actions">
         <a class="btn-cta" routerLink="/register">
           Open an Account
-          <span class="material-symbols-outlined">arrow_forward</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
         </a>
         <a class="btn-secondary" href="#features">Learn more</a>
       </div>
 
       <div class="hero__checklist">
         <div class="hero__checklist-item">
-          <span class="material-symbols-outlined">done</span>
+          <span class="material-symbols-outlined" aria-hidden="true">done</span>
           <span>No fees</span>
         </div>
         <div class="hero__checklist-item">
-          <span class="material-symbols-outlined">done</span>
+          <span class="material-symbols-outlined" aria-hidden="true">done</span>
           <span>Cancel anytime</span>
         </div>
       </div>
@@ -81,7 +81,7 @@
 
       <div class="hero__floating-card glass-panel">
         <div class="hero__floating-icon">
-          <span class="material-symbols-outlined">arrow_upward</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
         </div>
         <div class="hero__floating-text">
           <p class="hero__floating-label">Instant Transfer</p>
@@ -136,11 +136,11 @@
   <section class="badges">
     <div class="badges__wrapper">
       <div class="badges__item">
-        <span class="material-symbols-outlined badges__icon">verified_user</span>
+        <span class="material-symbols-outlined badges__icon" aria-hidden="true">verified_user</span>
         <span class="badges__text">End-to-End Encryption</span>
       </div>
       <div class="badges__item">
-        <span class="material-symbols-outlined badges__icon">account_balance</span>
+        <span class="material-symbols-outlined badges__icon" aria-hidden="true">account_balance</span>
         <span class="badges__text">Member of the Global Financial Stability Board</span>
       </div>
     </div>
@@ -155,7 +155,7 @@
       </div>
       <a class="corporate__cta" routerLink="/register">
         Open a business account
-        <span class="material-symbols-outlined">arrow_forward</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
       </a>
     </div>
 
@@ -194,20 +194,20 @@
       </div>
       <a class="complete-anywhere__cta" routerLink="/register">
         Get started
-        <span class="material-symbols-outlined">arrow_forward</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
       </a>
     </div>
 
     <div class="complete-anywhere__grid">
       <div class="complete-anywhere__panel complete-anywhere__panel--analytics">
-        <span class="material-symbols-outlined complete-anywhere__panel-icon">monitoring</span>
+        <span class="material-symbols-outlined complete-anywhere__panel-icon" aria-hidden="true">monitoring</span>
         <h4 class="complete-anywhere__panel-title">Real-Time Analytics</h4>
         <p class="complete-anywhere__panel-text">Monitor balance, trends and transactions from a single dashboard.</p>
       </div>
 
       <div class="complete-anywhere__panel complete-anywhere__panel--cards">
         <div>
-          <span class="material-symbols-outlined complete-anywhere__panel-icon">credit_card</span>
+          <span class="material-symbols-outlined complete-anywhere__panel-icon" aria-hidden="true">credit_card</span>
           <h4 class="complete-anywhere__panel-title">Card Management</h4>
           <p class="complete-anywhere__panel-text">Lock, unlock and set limits instantly.</p>
         </div>
@@ -220,7 +220,7 @@
       </div>
 
       <div class="complete-anywhere__panel complete-anywhere__panel--wealth">
-        <span class="material-symbols-outlined complete-anywhere__panel-icon">pie_chart</span>
+        <span class="material-symbols-outlined complete-anywhere__panel-icon" aria-hidden="true">pie_chart</span>
         <h4 class="complete-anywhere__panel-title">Wealth</h4>
         <p class="complete-anywhere__panel-label">Consolidated total</p>
         <p class="complete-anywhere__panel-amount">€1,245,000</p>
@@ -257,17 +257,17 @@
 
     <div class="testimonials__carousel">
       <button class="testimonials__nav testimonials__nav--prev" type="button" (click)="scrollTestimonials(-1)" aria-label="Previous reviews">
-        <span class="material-symbols-outlined">chevron_left</span>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
       </button>
 
       <div class="testimonials__track" #testimonialsTrack>
         <article class="testimonials__card">
-          <div class="testimonials__stars">
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
+          <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
           </div>
           <p class="testimonials__quote">"Migrating our corporate treasury to Nexus was incredibly simple. The mass payments API saved us 40 hours a week in reconciliation."</p>
           <div class="testimonials__author">
@@ -280,12 +280,12 @@
         </article>
 
         <article class="testimonials__card">
-          <div class="testimonials__stars">
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
+          <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
           </div>
           <p class="testimonials__quote">"The game changer our startup was waiting for: we manage cash flow in real time with no more surprises at month's end."</p>
           <div class="testimonials__author">
@@ -298,12 +298,12 @@
         </article>
 
         <article class="testimonials__card">
-          <div class="testimonials__stars">
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
+          <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
           </div>
           <p class="testimonials__quote">"Nexus offers enterprise-level support that we used to be able to afford only by going to the big tier-1 banks."</p>
           <div class="testimonials__author">
@@ -316,12 +316,12 @@
         </article>
 
         <article class="testimonials__card">
-          <div class="testimonials__stars">
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
+          <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
           </div>
           <p class="testimonials__quote">"The interface is clean, fast and designed for people who work with numbers every day. A real step up from our old bank."</p>
           <div class="testimonials__author">
@@ -334,12 +334,12 @@
         </article>
 
         <article class="testimonials__card">
-          <div class="testimonials__stars">
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
+          <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
           </div>
           <p class="testimonials__quote">"The 24/7 support is real: they resolved a complex API integration issue in under an hour, over the weekend."</p>
           <div class="testimonials__author">
@@ -352,12 +352,12 @@
         </article>
 
         <article class="testimonials__card">
-          <div class="testimonials__stars">
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
-            <span class="material-symbols-outlined">star</span>
+          <div class="testimonials__stars" role="img" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
           </div>
           <p class="testimonials__quote">"The app's performance is outstanding, even while handling dozens of transactions a day for our clients."</p>
           <div class="testimonials__author">
@@ -371,7 +371,7 @@
       </div>
 
       <button class="testimonials__nav testimonials__nav--next" type="button" (click)="scrollTestimonials(1)" aria-label="Next reviews">
-        <span class="material-symbols-outlined">chevron_right</span>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
       </button>
     </div>
   </section>
@@ -383,7 +383,7 @@
       <details class="faq__item">
         <summary class="faq__question">
           How long does identity verification (KYC) take?
-          <span class="material-symbols-outlined">expand_more</span>
+          <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
         </summary>
         <p class="faq__answer">Most verifications are completed within 24-48 hours thanks to our digital KYC process.</p>
       </details>
@@ -391,7 +391,7 @@
       <details class="faq__item">
         <summary class="faq__question">
           Are my funds insured?
-          <span class="material-symbols-outlined">expand_more</span>
+          <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
         </summary>
         <p class="faq__answer">Yes, personal and business deposits are insured up to €2,500,000 through our network of partner banks, well beyond standard limits.</p>
       </details>
@@ -399,7 +399,7 @@
       <details class="faq__item">
         <summary class="faq__question">
           Can I integrate Nexus with my accounting software?
-          <span class="material-symbols-outlined">expand_more</span>
+          <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
         </summary>
         <p class="faq__answer">Nexus offers native real-time integrations with QuickBooks, Xero, NetSuite and Sage, plus direct data feeds for custom ERP configurations.</p>
       </details>
@@ -418,7 +418,7 @@
 
 <footer class="landing-footer">
   <div class="landing-footer__brand">
-    <span class="material-symbols-outlined">account_balance</span>
+    <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
     <span>Nexus Bank</span>
   </div>
   <p class="landing-footer__copy">© 2026 Nexus Bank. All rights reserved.</p>
@@ -429,7 +429,7 @@
    <a routerLink="/register"> <span class="bottom-navigation__cta-text">Get Started</span></a>
   </div>
   <a class="bottom-navigation__item" href="#faq">
-    <span class="material-symbols-outlined bottom-navigation__icon">help</span>
+    <span class="material-symbols-outlined bottom-navigation__icon" aria-hidden="true">help</span>
     <span class="bottom-navigation__text">Help</span>
   </a>
 </nav>

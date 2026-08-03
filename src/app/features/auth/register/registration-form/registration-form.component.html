@@ -18,35 +18,35 @@
 
             <div class="reg-step__fields">
                 <div class="reg-form__group">
-                    <label class="reg-form__label">{{ 'auth.register.form.firstName' | translate }}</label>
-                    <input class="reg-form__input" [placeholder]="'auth.register.form.firstNamePlaceholder' | translate" required type="text"
+                    <label class="reg-form__label" for="reg-firstName">{{ 'auth.register.form.firstName' | translate }}</label>
+                    <input id="reg-firstName" class="reg-form__input" [placeholder]="'auth.register.form.firstNamePlaceholder' | translate" required type="text"
                         [value]="firstName()" (input)="onFirstNameInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">{{ 'auth.register.form.lastName' | translate }}</label>
-                    <input class="reg-form__input" [placeholder]="'auth.register.form.lastNamePlaceholder' | translate" required type="text"
+                    <label class="reg-form__label" for="reg-lastName">{{ 'auth.register.form.lastName' | translate }}</label>
+                    <input id="reg-lastName" class="reg-form__input" [placeholder]="'auth.register.form.lastNamePlaceholder' | translate" required type="text"
                         [value]="lastName()" (input)="onLastNameInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">{{ 'auth.register.form.dateOfBirth' | translate }}</label>
-                    <input class="reg-form__input" required type="date"
+                    <label class="reg-form__label" for="reg-dob">{{ 'auth.register.form.dateOfBirth' | translate }}</label>
+                    <input id="reg-dob" class="reg-form__input" required type="date"
                         [value]="dateOfBirth()" (input)="onDateOfBirthInput($event)" />
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">{{ 'auth.register.form.taxId' | translate }}</label>
-                    <input class="reg-form__input reg-form__input--uppercase" maxlength="16"
-                        placeholder="RSSMRA80A01H501U" required type="text" />
-                    <span class="reg-form__helper">{{ 'auth.register.form.taxIdHelper' | translate }}</span>
+                    <label class="reg-form__label" for="reg-taxId">{{ 'auth.register.form.taxId' | translate }}</label>
+                    <input id="reg-taxId" class="reg-form__input reg-form__input--uppercase" maxlength="16"
+                        placeholder="RSSMRA80A01H501U" required type="text" [attr.aria-describedby]="'reg-taxId-helper'" />
+                    <span id="reg-taxId-helper" class="reg-form__helper">{{ 'auth.register.form.taxIdHelper' | translate }}</span>
                 </div>
             </div>
 
             <div class="reg-step__actions">
                 <button class="btn-primary" type="button" (click)="goToStep(2)">
                     {{ 'auth.register.form.continue' | translate }}
-                    <span class="material-symbols-outlined">arrow_forward</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </button>
             </div>
         </section>
@@ -60,29 +60,29 @@
 
             <div class="reg-step__fields">
                 <div class="reg-form__group">
-                    <label class="reg-form__label">{{ 'auth.register.form.username' | translate }}</label>
+                    <label class="reg-form__label" for="reg-username">{{ 'auth.register.form.username' | translate }}</label>
                     <div class="reg-form__icon-wrapper">
-                        <input class="reg-form__input reg-form__input--icon-left" [placeholder]="'auth.register.form.usernamePlaceholder' | translate"
+                        <input id="reg-username" class="reg-form__input reg-form__input--icon-left" [placeholder]="'auth.register.form.usernamePlaceholder' | translate"
                             required type="text" [value]="username()" (input)="onUsernameInput($event)" />
-                        <span class="material-symbols-outlined reg-form__icon-left">person</span>
+                        <span class="material-symbols-outlined reg-form__icon-left" aria-hidden="true">person</span>
                     </div>
                 </div>
 
                 <div class="reg-form__group">
-                    <label class="reg-form__label">{{ 'auth.register.form.email' | translate }}</label>
+                    <label class="reg-form__label" for="reg-email">{{ 'auth.register.form.email' | translate }}</label>
                     <div class="reg-form__icon-wrapper">
-                        <input class="reg-form__input reg-form__input--icon-left" placeholder="email@example.com"
-                            required type="email" [value]="email()" (input)="onEmailInput($event)" />
-                        <span class="material-symbols-outlined reg-form__icon-left">mail</span>
+                        <input id="reg-email" class="reg-form__input reg-form__input--icon-left" placeholder="email@example.com"
+                            required type="email" [value]="email()" (input)="onEmailInput($event)" [attr.aria-describedby]="'reg-email-helper'" />
+                        <span class="material-symbols-outlined reg-form__icon-left" aria-hidden="true">mail</span>
                     </div>
-                    <span class="reg-form__helper">{{ 'auth.register.form.emailHelper' | translate }}</span>
+                    <span id="reg-email-helper" class="reg-form__helper">{{ 'auth.register.form.emailHelper' | translate }}</span>
                 </div>
             </div>
 
             <div class="reg-step__actions reg-step__actions--double">
                 <button class="btn-primary" type="button" (click)="goToStep(3)">
                     {{ 'auth.register.form.setPassword' | translate }}
-                    <span class="material-symbols-outlined">lock</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">lock</span>
                 </button>
                 <button class="btn-outline" type="button" (click)="goToStep(1)">{{ 'auth.register.form.back' | translate }}</button>
             </div>
@@ -97,20 +97,22 @@
 
             <div class="reg-step__fields">
                 <div class="reg-form__group">
-                    <label class="reg-form__label">{{ 'auth.register.form.password' | translate }}</label>
+                    <label class="reg-form__label" for="reg-password">{{ 'auth.register.form.password' | translate }}</label>
                     <div class="reg-form__icon-wrapper">
-                        <input class="reg-form__input reg-form__input--icon-left reg-form__input--icon-right"
+                        <input id="reg-password" class="reg-form__input reg-form__input--icon-left reg-form__input--icon-right"
                             [type]="isPasswordVisible() ? 'text' : 'password'" (input)="onPasswordInput($event)"
                             placeholder="••••••••" required />
-                        <span class="material-symbols-outlined reg-form__icon-left">key</span>
-                        <button class="reg-form__icon-right-btn" type="button" (click)="togglePassword()">
-                            <span class="material-symbols-outlined">
+                        <span class="material-symbols-outlined reg-form__icon-left" aria-hidden="true">key</span>
+                        <button class="reg-form__icon-right-btn" type="button"
+                            [attr.aria-label]="(isPasswordVisible() ? 'auth.register.form.hidePassword' : 'auth.register.form.showPassword') | translate"
+                            (click)="togglePassword()">
+                            <span class="material-symbols-outlined" aria-hidden="true">
                                 {{ isPasswordVisible() ? 'visibility_off' : 'visibility' }}
                             </span>
                         </button>
                     </div>
 
-                    <div class="reg-strength">
+                    <div class="reg-strength" aria-hidden="true">
                         <div class="reg-strength__bar" [class.reg-strength__bar--weak]="passwordStrength() === 1"
                             [class.reg-strength__bar--medium]="passwordStrength() === 2"
                             [class.reg-strength__bar--good]="passwordStrength() === 3"
@@ -126,23 +128,23 @@
 
                     <div class="reg-requirements">
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasMinLength()">
-                            <span class="material-symbols-outlined">check_circle</span>
+                            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                             {{ 'auth.register.form.requirements.minLength' | translate }}
                         </div>
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasDigit()">
-                            <span class="material-symbols-outlined">check_circle</span>
+                            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                             {{ 'auth.register.form.requirements.digit' | translate }}
                         </div>
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasLowercase()">
-                            <span class="material-symbols-outlined">check_circle</span>
+                            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                             {{ 'auth.register.form.requirements.lowercase' | translate }}
                         </div>
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasUppercase()">
-                            <span class="material-symbols-outlined">check_circle</span>
+                            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                             {{ 'auth.register.form.requirements.uppercase' | translate }}
                         </div>
                         <div class="reg-requirements__item" [class.reg-requirements__item--valid]="hasSpecialChar()">
-                            <span class="material-symbols-outlined">check_circle</span>
+                            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                             {{ 'auth.register.form.requirements.special' | translate }}
                         </div>
                     </div>
@@ -169,7 +171,7 @@
             <div class="reg-step__actions reg-step__actions--double">
                 <button class="btn-primary" type="submit" [disabled]="isLoading()">
                     {{ (isLoading() ? 'auth.register.form.submitting' : 'auth.register.form.complete') | translate }}
-                    <span class="material-symbols-outlined">verified_user</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
                 </button>
                 <button class="btn-outline" type="button" (click)="goToStep(2)">{{ 'auth.register.form.back' | translate }}</button>
             </div>

@@ -37,8 +37,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
   padding: (t.$base-space * 2) 0;
+  border: none;
   border-bottom: 1px solid t.$outline-variant;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: inherit;
   cursor: pointer;
 
   .sheet-item-name { font-weight: 600; color: t.$on-surface; }

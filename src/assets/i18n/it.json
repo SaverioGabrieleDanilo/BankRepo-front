@@ -1,6 +1,9 @@
 {
   "common": {
-    "appName": "Nexus Bank"
+    "appName": "Nexus Bank",
+    "back": "Indietro",
+    "loading": "Caricamento in corso",
+    "close": "Chiudi"
   },
   "auth": {
     "login": {
@@ -41,6 +44,8 @@
           "subtitle": "Proteggi il tuo account con una password forte e complessa."
         },
         "password": "Password",
+        "showPassword": "Mostra password",
+        "hidePassword": "Nascondi password",
         "requirements": {
           "minLength": "8+ caratteri",
           "digit": "Un numero",
@@ -264,6 +269,8 @@
       "generatedOn": "Generato il"
     },
     "showing": "Da {{from}} a {{to}} su {{total}} transazioni",
+    "previousPage": "Pagina precedente",
+    "nextPage": "Pagina successiva",
     "promo": {
       "statementTitle": "Estratto conto mensile",
       "statementText": "Il riepilogo finanziario del mese corrente e' pronto per la consultazione.",
@@ -304,6 +311,7 @@
       "instant": "Bonifico Istantaneo"
     },
     "data": {
+      "pageTitle": "Trasferisci Fondi",
       "sourceAccount": "Conto di Origine",
       "selectSourceAccount": "Seleziona un conto di origine...",
       "available": "Disponibile",

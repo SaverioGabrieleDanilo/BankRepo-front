@@ -1,12 +1,12 @@
 <div class="error-state">
   <div class="error-state__icon-circle">
-    <span class="material-symbols-outlined">{{ icon() }}</span>
+    <span class="material-symbols-outlined" aria-hidden="true">{{ icon() }}</span>
   </div>
   <h3 class="error-state__title">{{ title() }}</h3>
   <p class="error-state__message">{{ message() }}</p>
   @if (showRetry()) {
     <button class="error-state__retry" (click)="onRetry.emit()">
-      <span class="material-symbols-outlined">refresh</span>
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
       {{ retryLabel() }}
     </button>
   }

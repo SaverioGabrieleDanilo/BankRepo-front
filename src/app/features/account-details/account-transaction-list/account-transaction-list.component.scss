@@ -101,6 +101,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
+    text-align: left;
     padding: t.$gutter (t.$base-space * 3);
     border-bottom: 1px solid t.$outline-variant;
     min-height: 72px;

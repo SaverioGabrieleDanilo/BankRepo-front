@@ -1,8 +1,16 @@
 @if (isOpen()) {
   <div class="bottom-sheet-backdrop" (click)="close()">
-    <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+    <div
+      #newAccountDialog
+      class="bottom-sheet-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="new-account-modal-title"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="close()">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">New Checking Account</h3>
+      <h3 class="sheet-title" id="new-account-modal-title">New Checking Account</h3>
 
       <div class="form-group">
         <label class="form-label" for="new-account-balance">Initial balance (optional)</label>

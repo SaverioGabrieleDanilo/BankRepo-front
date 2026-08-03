@@ -5,14 +5,14 @@
   </section>
 
   @if (errorMessage(); as error) {
-    <div class="error-banner">
-      <span class="material-symbols-outlined error-icon">error</span>
+    <div class="error-banner" role="alert">
+      <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
       <p class="error-text">{{ error }}</p>
     </div>
   }
 
   @if (isLoadingAccounts()) {
-    <p class="empty-text">{{ 'customer.accountLimits.loadingAccounts' | translate }}</p>
+    <p class="empty-text" role="status">{{ 'customer.accountLimits.loadingAccounts' | translate }}</p>
   } @else if (accounts().length === 0) {
     <p class="empty-text">{{ 'customer.accountLimits.noAccountsAvailable' | translate }}</p>
   } @else {
@@ -31,13 +31,13 @@
       </div>
     } @else if (selectedAccount(); as acc) {
       <p class="account-iban-hint">
-        <span class="material-symbols-outlined">account_balance_wallet</span>
+        <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
         {{ acc.iban }}
       </p>
     }
 
     @if (isLoadingLimits()) {
-      <p class="empty-text">{{ 'customer.accountLimits.loadingLimits' | translate }}</p>
+      <p class="empty-text" role="status">{{ 'customer.accountLimits.loadingLimits' | translate }}</p>
     } @else {
       <section class="limits-card">
         <div class="limit-field">
@@ -66,7 +66,13 @@
           <p class="limit-usage-text">
             {{ 'customer.accountLimits.usedTodayText' | translate: { amount: (dailyWithdrawalUsed() | currency:'EUR':'symbol':'1.0-0':'it-IT'), percent: dailyUsagePercent() } }}
           </p>
-          <div class="progress-bar-container">
+          <div
+            class="progress-bar-container"
+            role="progressbar"
+            [attr.aria-label]="'customer.accountLimits.dailyLimit' | translate"
+            [attr.aria-valuenow]="dailyUsagePercent()"
+            aria-valuemin="0"
+            aria-valuemax="100">
             <div class="progress-bar-fill primary-fill" [style.width.%]="dailyUsagePercent()"></div>
           </div>
           <div class="input-wrapper">
@@ -89,7 +95,13 @@
           <p class="limit-usage-text">
             {{ 'customer.accountLimits.usedMonthText' | translate: { amount: (monthlyTransferUsed() | currency:'EUR':'symbol':'1.0-0':'it-IT'), percent: monthlyUsagePercent() } }}
           </p>
-          <div class="progress-bar-container">
+          <div
+            class="progress-bar-container"
+            role="progressbar"
+            [attr.aria-label]="'customer.accountLimits.monthlyLimit' | translate"
+            [attr.aria-valuenow]="monthlyUsagePercent()"
+            aria-valuemin="0"
+            aria-valuemax="100">
             <div class="progress-bar-fill secondary-fill" [style.width.%]="monthlyUsagePercent()"></div>
           </div>
           <div class="input-wrapper">
@@ -105,8 +117,8 @@
         </div>
 
         @if (validationError(); as verr) {
-          <div class="error-banner">
-            <span class="material-symbols-outlined error-icon">error</span>
+          <div class="error-banner" role="alert">
+            <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
             <p class="error-text">{{ verr }}</p>
           </div>
         }
@@ -128,7 +140,7 @@
             type="button"
             [disabled]="isSaving() || !hasUnsavedChanges() || !!validationError()"
             (click)="saveChanges()">
-            <span class="material-symbols-outlined">{{ isSaved() ? 'check_circle' : 'save' }}</span>
+            <span class="material-symbols-outlined" aria-hidden="true">{{ isSaved() ? 'check_circle' : 'save' }}</span>
             {{ (isSaving() ? 'customer.accountLimits.saving' : isSaved() ? 'customer.accountLimits.limitsUpdated' : 'customer.accountLimits.saveLimits') | translate }}
           </button>
         </div>

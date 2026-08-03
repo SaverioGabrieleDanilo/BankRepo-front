@@ -3,7 +3,7 @@
         <div class="account-card__info">
             <!-- The class changes dynamically based on the account type -->
             <div class="account-card__icon" [class]="'account-card__icon--' + account().type">
-                <span class="material-symbols-outlined">
+                <span class="material-symbols-outlined" aria-hidden="true">
                     {{ account().type === 'savings' ? 'savings' : 'payments' }}
                 </span>
             </div>
@@ -13,7 +13,7 @@
                 <p class="account-card__iban">{{ maskedIban() }}</p>
             </div>
         </div>
-        <span class="material-symbols-outlined">more_vert</span>
+        <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
     </div>
 
     <div class="account-card__footer">

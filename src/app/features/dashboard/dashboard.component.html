@@ -30,7 +30,7 @@
             <span class="balance-card__amount">{{ totalNetWorth() | currency:'EUR':'symbol' }}</span>
 
             <span class="balance-card__trend" [class.balance-card__trend--negative]="!isTrendPositive()">
-              <span class="material-symbols-outlined">
+              <span class="material-symbols-outlined" aria-hidden="true">
                 {{ isTrendPositive() ? 'arrow_upward' : 'arrow_downward' }}
               </span>
               {{ absoluteTrendPercentage() }}%
@@ -63,7 +63,7 @@
           <div class="accounts-section__header">
             <h3 class="accounts-section__title">{{ 'dashboard.yourAccounts' | translate }}</h3>
             <a class="accounts-section__manage-btn" routerLink="/accounts">
-              {{ 'dashboard.manage' | translate }} <span class="material-symbols-outlined">chevron_right</span>
+              {{ 'dashboard.manage' | translate }} <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </a>
           </div>
 
@@ -83,8 +83,10 @@
             <div class="performance-card__ranges">
               @for (range of chartRanges; track range) {
                 <button
+                  type="button"
                   class="performance-card__range-btn"
                   [class.performance-card__range-btn--active]="selectedRange() === range"
+                  [attr.aria-pressed]="selectedRange() === range"
                   (click)="selectRange(range)">
                   {{ range }}
                 </button>
@@ -92,7 +94,7 @@
             </div>
           </div>
 
-          <div class="performance-card__chart">
+          <div class="performance-card__chart" role="img" [attr.aria-label]="'dashboard.portfolioPerformance' | translate">
             @for (value of chartBars(); track $index) {
               <div class="performance-card__bar" [style.height.%]="value"></div>
             }
@@ -108,19 +110,19 @@
           <div class="activity-section__header">
             <h3 class="activity-section__title">{{ 'dashboard.recentTransactions' | translate }}</h3>
             <a class="accounts-section__manage-btn" routerLink="/accounts">
-              {{ 'dashboard.view' | translate }} <span class="material-symbols-outlined">chevron_right</span>
+              {{ 'dashboard.view' | translate }} <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </a>
           </div>
 
           <div class="activity-list">
             @if (transactionsResource.isLoading()) {
-              <p class="loading-text">{{ 'dashboard.updatingTransactions' | translate }}</p>
+              <p class="loading-text" role="status">{{ 'dashboard.updatingTransactions' | translate }}</p>
             } @else if (transactionsResource.error()) {
-              <div class="activity-error">
-                <span class="material-symbols-outlined">cloud_off</span>
+              <div class="activity-error" role="alert">
+                <span class="material-symbols-outlined" aria-hidden="true">cloud_off</span>
                 <p>{{ 'dashboard.unableToLoadTransactions' | translate }}</p>
-                <button class="activity-error__retry" (click)="transactionsResource.reload()">
-                  <span class="material-symbols-outlined">refresh</span> {{ 'dashboard.retry' | translate }}
+                <button type="button" class="activity-error__retry" (click)="transactionsResource.reload()">
+                  <span class="material-symbols-outlined" aria-hidden="true">refresh</span> {{ 'dashboard.retry' | translate }}
                 </button>
               </div>
             } @else {
@@ -151,14 +153,14 @@
             }
             <a class="quick-send-card__contact" routerLink="/transfer">
               <span class="quick-send-card__contact-avatar quick-send-card__contact-avatar--add">
-                <span class="material-symbols-outlined">add</span>
+                <span class="material-symbols-outlined" aria-hidden="true">add</span>
               </span>
               <span class="quick-send-card__contact-name">{{ 'dashboard.add' | translate }}</span>
             </a>
           </div>
 
           <a class="quick-send-card__send-btn" routerLink="/transfer">
-            {{ 'dashboard.sendMoney' | translate }} <span class="material-symbols-outlined">arrow_forward</span>
+            {{ 'dashboard.sendMoney' | translate }} <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
           </a>
         </section>
       </aside>

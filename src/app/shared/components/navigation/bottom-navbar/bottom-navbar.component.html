@@ -1,26 +1,26 @@
-<nav class="bottom-nav">
+<nav class="bottom-nav" aria-label="Main navigation">
   <!-- Dashboard -->
-  <a class="nav-item" 
-     routerLink="/dashboard" 
-     routerLinkActive="nav-item--active" 
+  <a class="nav-item"
+     routerLink="/dashboard"
+     routerLinkActive="nav-item--active"
      [routerLinkActiveOptions]="{exact: true}">
-    <span class="material-symbols-outlined">dashboard</span>
+    <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
     <span class="nav-item__label">{{ 'nav.dashboard' | translate }}</span>
   </a>
 
   <!-- Transfer -->
-  <a class="nav-item" 
-     routerLink="/transfer" 
+  <a class="nav-item"
+     routerLink="/transfer"
      routerLinkActive="nav-item--active">
-    <span class="material-symbols-outlined">payments</span>
+    <span class="material-symbols-outlined" aria-hidden="true">payments</span>
     <span class="nav-item__label">{{ 'nav.transfer' | translate }}</span>
   </a>
 
   <!-- Accounts -->
-  <a class="nav-item" 
-     routerLink="/accounts" 
+  <a class="nav-item"
+     routerLink="/accounts"
      routerLinkActive="nav-item--active">
-    <span class="material-symbols-outlined">account_balance_wallet</span>
+    <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
     <span class="nav-item__label">{{ 'nav.accounts' | translate }}</span>
   </a>
 
@@ -28,15 +28,15 @@
   <a class="nav-item"
      routerLink="/customer/contacts"
      routerLinkActive="nav-item--active">
-    <span class="material-symbols-outlined">contacts</span>
+    <span class="material-symbols-outlined" aria-hidden="true">contacts</span>
     <span class="nav-item__label">{{ 'nav.contacts' | translate }}</span>
   </a>
 
   <!-- Profile -->
-  <a class="nav-item" 
-     routerLink="/profile" 
+  <a class="nav-item"
+     routerLink="/profile"
      routerLinkActive="nav-item--active">
-    <span class="material-symbols-outlined">person</span>
+    <span class="material-symbols-outlined" aria-hidden="true">person</span>
     <span class="nav-item__label">{{ 'nav.profile' | translate }}</span>
   </a>
 </nav>

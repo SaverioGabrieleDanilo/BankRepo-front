@@ -1,12 +1,12 @@
 <div class="limits-card">
   <div class="limits-header">
-    <span class="material-symbols-outlined limit-icon-title">speed</span>
+    <span class="material-symbols-outlined limit-icon-title" aria-hidden="true">speed</span>
     <h3 class="panel-title">Account Limits</h3>
   </div>
 
   @if (isLoading()) {
-    <div class="limits-loading">
-      <span class="material-symbols-outlined" style="font-size:20px; color: t.$outline">hourglass_empty</span>
+    <div class="limits-loading" role="status">
+      <span class="material-symbols-outlined" style="font-size:20px; color: t.$outline" aria-hidden="true">hourglass_empty</span>
       <p class="empty-text">Loading limits...</p>
     </div>
   } @else if (limits(); as lim) {
@@ -28,7 +28,13 @@
             {{ lim.dailyWithdrawalLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
           </span>
         </div>
-        <div class="progress-bar-container">
+        <div
+          class="progress-bar-container"
+          role="progressbar"
+          aria-label="Daily Limit"
+          [attr.aria-valuenow]="dailyUsagePercent()"
+          aria-valuemin="0"
+          aria-valuemax="100">
           <div class="progress-bar-fill primary-fill" [style.width.%]="dailyUsagePercent()"></div>
         </div>
       </div>
@@ -41,7 +47,13 @@
             {{ lim.monthlyTransferLimit | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
           </span>
         </div>
-        <div class="progress-bar-container">
+        <div
+          class="progress-bar-container"
+          role="progressbar"
+          aria-label="Monthly Limit"
+          [attr.aria-valuenow]="monthlyUsagePercent()"
+          aria-valuemin="0"
+          aria-valuemax="100">
           <div class="progress-bar-fill secondary-fill" [style.width.%]="monthlyUsagePercent()"></div>
         </div>
       </div>
@@ -54,11 +66,11 @@
       Edit Limits
     </button>
   } @else {
-    <div class="limits-error">
-      <span class="material-symbols-outlined">cloud_off</span>
+    <div class="limits-error" role="alert">
+      <span class="material-symbols-outlined" aria-hidden="true">cloud_off</span>
       <p class="empty-text">Unable to load limits.</p>
-      <button class="limits-error__retry" (click)="onRetry()">
-        <span class="material-symbols-outlined">refresh</span> Retry
+      <button type="button" class="limits-error__retry" (click)="onRetry()">
+        <span class="material-symbols-outlined" aria-hidden="true">refresh</span> Retry
       </button>
     </div>
   }

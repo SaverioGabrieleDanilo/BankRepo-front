@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, computed } from '@angular/core';
+import { Component, ElementRef, effect, inject, OnInit, signal, computed, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ContactService } from '../../../core/contact/services/contact.service';
@@ -45,6 +45,33 @@ export class ContactsPage implements OnInit {
   });
 
   totalCount = computed(() => this.contacts().length);
+
+  private contactDialogRef = viewChild<ElementRef<HTMLElement>>('contactDialog');
+  private newContactDialogRef = viewChild<ElementRef<HTMLElement>>('newContactDialog');
+  private previouslyFocusedEl: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => {
+      const contact = this.selectedContact();
+      if (contact) {
+        this.previouslyFocusedEl = document.activeElement as HTMLElement;
+        queueMicrotask(() => this.contactDialogRef()?.nativeElement.focus());
+      } else if (this.previouslyFocusedEl && !this.showForm()) {
+        this.previouslyFocusedEl.focus();
+        this.previouslyFocusedEl = null;
+      }
+    });
+
+    effect(() => {
+      if (this.showForm()) {
+        this.previouslyFocusedEl = document.activeElement as HTMLElement;
+        queueMicrotask(() => this.newContactDialogRef()?.nativeElement.focus());
+      } else if (this.previouslyFocusedEl && !this.selectedContact()) {
+        this.previouslyFocusedEl.focus();
+        this.previouslyFocusedEl = null;
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.loadContacts();

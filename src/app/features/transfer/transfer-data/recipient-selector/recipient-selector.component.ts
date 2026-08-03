@@ -1,4 +1,4 @@
-import { Component, model, input, signal, computed, inject } from '@angular/core';
+import { Component, ElementRef, effect, model, input, signal, computed, inject, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -33,6 +33,21 @@ export class RecipientSelector {
 
   // --- LOCAL STATE ---
   isModalOpen = signal<boolean>(false);
+
+  private dialogRef = viewChild<ElementRef<HTMLElement>>('recipientDialog');
+  private previouslyFocusedEl: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => {
+      if (this.isModalOpen()) {
+        this.previouslyFocusedEl = document.activeElement as HTMLElement;
+        queueMicrotask(() => this.dialogRef()?.nativeElement.focus());
+      } else if (this.previouslyFocusedEl) {
+        this.previouslyFocusedEl.focus();
+        this.previouslyFocusedEl = null;
+      }
+    });
+  }
 
   // 2. Filter the list if isInternal is active, excluding the source account
   modalList = computed(() => {

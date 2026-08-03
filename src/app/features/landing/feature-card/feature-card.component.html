@@ -1,6 +1,6 @@
 <div class="feature-card" [class.feature-card--dark]="dark()">
   <div class="feature-card__icon" [class]="iconContainerClass()">
-    <span class="material-symbols-outlined">{{ iconName() }}</span>
+    <span class="material-symbols-outlined" aria-hidden="true">{{ iconName() }}</span>
   </div>
 
   <h3 class="feature-card__title">{{ title() }}</h3>
@@ -10,7 +10,7 @@
     <ul class="feature-card__list">
       @for (bullet of bullets(); track bullet) {
         <li class="feature-card__list-item">
-          <span class="material-symbols-outlined feature-card__list-icon">check_circle</span>
+          <span class="material-symbols-outlined feature-card__list-icon" aria-hidden="true">check_circle</span>
           <span>{{ bullet }}</span>
         </li>
       }
@@ -20,7 +20,7 @@
   @if (linkText()) {
     <a class="feature-card__link" [href]="linkHref()">
       {{ linkText() }}
-      <span class="material-symbols-outlined">arrow_forward</span>
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
     </a>
   }
 </div>

@@ -1,11 +1,5 @@
 <main class="main-content">
 
-  <!-- Page heading (desktop only) -->
-  <!-- <header class="page-heading">
-    <h1>Transfer Funds</h1>
-    <p>Securely move money between your accounts or to a third party.</p>
-  </header> -->
-
   <div class="transfer-layout">
     <div class="transfer-form-col">
       @if (isLoading()) {
@@ -15,11 +9,11 @@
 
         <!-- Source Account: Selector consistent with the Bento Box style -->
         <div class="form-field">
-          <label>{{ 'transfer.data.sourceAccount' | translate }}</label>
+          <label id="source-account-label">{{ 'transfer.data.sourceAccount' | translate }}</label>
 
-          <div class="custom-select-trigger" (click)="isSelectorOpen.set(true)">
+          <button type="button" class="custom-select-trigger" aria-haspopup="dialog" [attr.aria-expanded]="isSelectorOpen()" aria-labelledby="source-account-label" (click)="isSelectorOpen.set(true)">
             <div class="trigger-left">
-              <span class="material-symbols-outlined select-icon-left">account_balance_wallet</span>
+              <span class="material-symbols-outlined select-icon-left" aria-hidden="true">account_balance_wallet</span>
               <div class="account-details-brief">
                 @if (account()) {
                 <span class="account-name">{{ account()?.bankAccountType }}</span>
@@ -30,9 +24,9 @@
               </div>
             </div>
             <div class="trigger-right">
-              <span class="material-symbols-outlined select-arrow">expand_more</span>
+              <span class="material-symbols-outlined select-arrow" aria-hidden="true">expand_more</span>
             </div>
-          </div>
+          </button>
 
           <!-- Balance moved to align right below the card -->
           @if (account()) {
@@ -76,9 +70,9 @@
       <div class="transfer-disclaimer">
         <p>{{ 'transfer.data.disclaimer' | translate }}</p>
         <div class="security-icons">
-          <span class="material-symbols-outlined">lock_person</span>
-          <span class="material-symbols-outlined">verified</span>
-          <span class="material-symbols-outlined">shield</span>
+          <span class="material-symbols-outlined" aria-hidden="true">lock_person</span>
+          <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+          <span class="material-symbols-outlined" aria-hidden="true">shield</span>
         </div>
       </div>
     </div>
@@ -109,7 +103,7 @@
       </div>
 
       <div class="sidebar-card sidebar-card--accent">
-        <span class="material-symbols-outlined sidebar-card__icon">shield</span>
+        <span class="material-symbols-outlined sidebar-card__icon" aria-hidden="true">shield</span>
         <h3 class="sidebar-card__title">{{ 'transfer.data.secureTransactions' | translate }}</h3>
         <p>{{ 'transfer.data.secureTransactionsText' | translate }}</p>
       </div>
@@ -118,11 +112,11 @@
         <h3 class="sidebar-card__title">{{ 'transfer.data.helpfulTips' | translate }}</h3>
         <ul class="tips-list">
           <li>
-            <span class="material-symbols-outlined">info</span>
+            <span class="material-symbols-outlined" aria-hidden="true">info</span>
             {{ 'transfer.data.tipInstant' | translate }}
           </li>
           <li>
-            <span class="material-symbols-outlined">schedule</span>
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
             {{ 'transfer.data.tipCutoff' | translate }}
           </li>
         </ul>
@@ -136,15 +130,25 @@
 <!-- BOTTOM SHEET: Updated to disable conflicting accounts -->
 @if (isSelectorOpen()) {
 <div class="bottom-sheet-backdrop" (click)="isSelectorOpen.set(false)">
-  <div class="bottom-sheet-content" (click)="$event.stopPropagation()">
+  <div
+    #sourceAccountDialog
+    class="bottom-sheet-content"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="select-source-account-title"
+    tabindex="-1"
+    (click)="$event.stopPropagation()"
+    (keydown.escape)="isSelectorOpen.set(false)">
     <div class="sheet-handle"></div>
-    <h3 class="sheet-title">{{ 'transfer.data.selectAccount' | translate }}</h3>
+    <h3 class="sheet-title" id="select-source-account-title">{{ 'transfer.data.selectAccount' | translate }}</h3>
 
     <div class="sheet-list">
       @for (acc of accounts(); track acc.id) {
-      <div class="sheet-item" [class.selected]="account()?.id === acc.id"
+      <button type="button" class="sheet-item" [class.selected]="account()?.id === acc.id"
         [class.disabled]="isAccountSelectedAsDestination(acc)"
-        (click)="isAccountSelectedAsDestination(acc) ? null : selectAccount(acc)">
+        [disabled]="isAccountSelectedAsDestination(acc)"
+        [attr.aria-current]="account()?.id === acc.id ? 'true' : null"
+        (click)="selectAccount(acc)">
 
         <div>
           <span class="sheet-item-name">{{ acc.bankAccountType }}</span>
@@ -159,10 +163,10 @@
         <div class="sheet-item-right-block">
           <span class="sheet-item-amount">€ {{ acc.balance | number:'1.2-2' }}</span>
           @if (account()?.id === acc.id) {
-          <span class="material-symbols-outlined filled-icon" style="color: var(--primary);">check_circle</span>
+          <span class="material-symbols-outlined filled-icon" aria-hidden="true" style="color: var(--primary);">check_circle</span>
           }
         </div>
-      </div>
+      </button>
       }
     </div>
   </div>

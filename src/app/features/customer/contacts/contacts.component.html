@@ -5,20 +5,20 @@
       <p class="contacts-header__subtitle">{{ 'customer.contacts.subtitle' | translate }}</p>
     </div>
     <button class="btn-add" (click)="openForm()">
-      <span class="material-symbols-outlined">add</span>
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
       {{ 'customer.contacts.newRecipient' | translate }}
     </button>
   </section>
 
   @if (loadError(); as error) {
-    <div class="error-banner">
-      <span class="material-symbols-outlined error-icon">error</span>
+    <div class="error-banner" role="alert">
+      <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
       <p class="error-text">{{ error }}</p>
     </div>
   }
 
   <section class="search-section">
-    <span class="material-symbols-outlined search-icon">search</span>
+    <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
     <input
       class="search-input"
       type="text"
@@ -31,7 +31,7 @@
   <section class="list-section">
     <div class="list-header">
       <h2 class="list-title">
-        <span class="material-symbols-outlined list-title-icon">list_alt</span>
+        <span class="material-symbols-outlined list-title-icon" aria-hidden="true">list_alt</span>
         {{ 'customer.contacts.allRecipients' | translate }}
       </h2>
       <span class="results-count">{{ 'customer.contacts.resultsCount' | translate: { filtered: filteredContacts().length, total: totalCount() } }}</span>
@@ -42,16 +42,16 @@
     } @else {
       <div class="contact-list">
         @for (contact of filteredContacts(); track contact.id) {
-          <div class="contact-row" (click)="openContact(contact)">
+          <button type="button" class="contact-row" (click)="openContact(contact)">
             <div class="contact-main">
-              <div class="contact-avatar">{{ getInitials(contact) }}</div>
+              <div class="contact-avatar" aria-hidden="true">{{ getInitials(contact) }}</div>
               <div class="contact-info">
                 <p class="contact-name">{{ contact.name }} {{ contact.surname }}</p>
                 <p class="contact-iban">{{ contact.iban }}</p>
               </div>
             </div>
-            <span class="material-symbols-outlined chevron">chevron_right</span>
-          </div>
+            <span class="material-symbols-outlined chevron" aria-hidden="true">chevron_right</span>
+          </button>
         } @empty {
           <p class="empty-text">
             @if (searchTerm()) {
@@ -69,19 +69,26 @@
 <!-- Action Sheet: contact details -->
 @if (selectedContact(); as contact) {
   <div class="scrim" (click)="closeContact()"></div>
-  <div class="action-sheet">
+  <div
+    #contactDialog
+    class="action-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-sheet-name"
+    tabindex="-1"
+    (keydown.escape)="closeContact()">
     <div class="action-sheet-handle"></div>
     <div class="action-sheet-header">
-      <div class="action-sheet-avatar">{{ getInitials(contact) }}</div>
+      <div class="action-sheet-avatar" aria-hidden="true">{{ getInitials(contact) }}</div>
       <div>
-        <h3 class="action-sheet-name">{{ contact.name }} {{ contact.surname }}</h3>
+        <h3 class="action-sheet-name" id="contact-sheet-name">{{ contact.name }} {{ contact.surname }}</h3>
         <p class="action-sheet-code">{{ contact.iban }}</p>
       </div>
     </div>
 
     @if (deleteError(); as error) {
-      <div class="error-banner">
-        <span class="material-symbols-outlined error-icon">error</span>
+      <div class="error-banner" role="alert">
+        <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
         <p class="error-text">{{ error }}</p>
       </div>
     }
@@ -90,11 +97,11 @@
       <div class="confirm-delete">
         <p class="confirm-delete__text">{{ 'customer.contacts.deleteThisContact' | translate }}</p>
         <div class="confirm-delete__actions">
-          <button class="action-btn action-btn-danger" (click)="deleteContact()">
-            <span class="material-symbols-outlined">delete</span>
+          <button class="action-btn action-btn-danger" type="button" (click)="deleteContact()">
+            <span class="material-symbols-outlined" aria-hidden="true">delete</span>
             {{ 'customer.contacts.delete' | translate }}
           </button>
-          <button class="action-btn action-btn-cancel" (click)="cancelDelete()">{{ 'customer.contacts.cancel' | translate }}</button>
+          <button class="action-btn action-btn-cancel" type="button" (click)="cancelDelete()">{{ 'customer.contacts.cancel' | translate }}</button>
         </div>
       </div>
     } @else {
@@ -114,11 +121,11 @@
       </div>
 
       <div class="action-sheet-actions">
-        <button class="action-btn action-btn-danger" (click)="promptDelete()">
-          <span class="material-symbols-outlined">delete</span>
+        <button class="action-btn action-btn-danger" type="button" (click)="promptDelete()">
+          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
           {{ 'customer.contacts.deleteContact' | translate }}
         </button>
-        <button class="action-btn action-btn-cancel" (click)="closeContact()">{{ 'customer.contacts.close' | translate }}</button>
+        <button class="action-btn action-btn-cancel" type="button" (click)="closeContact()">{{ 'customer.contacts.close' | translate }}</button>
       </div>
     }
   </div>
@@ -127,13 +134,20 @@
 <!-- Form: add contact -->
 @if (showForm()) {
   <div class="scrim" (click)="closeForm()"></div>
-  <div class="action-sheet">
+  <div
+    #newContactDialog
+    class="action-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="new-contact-title"
+    tabindex="-1"
+    (keydown.escape)="closeForm()">
     <div class="action-sheet-handle"></div>
-    <h3 class="form-title">{{ 'customer.contacts.newContact' | translate }}</h3>
+    <h3 class="form-title" id="new-contact-title">{{ 'customer.contacts.newContact' | translate }}</h3>
 
     @if (formError(); as error) {
-      <div class="error-banner">
-        <span class="material-symbols-outlined error-icon">error</span>
+      <div class="error-banner" role="alert">
+        <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
         <p class="error-text">{{ error }}</p>
       </div>
     }
@@ -167,7 +181,7 @@
       <div class="form-actions">
         <button class="action-btn action-btn-cancel" type="button" (click)="closeForm()">{{ 'customer.contacts.cancel' | translate }}</button>
         <button class="action-btn action-btn-primary" type="submit" [disabled]="isSaving()">
-          <span class="material-symbols-outlined">{{ isSaving() ? 'hourglass_empty' : 'check' }}</span>
+          <span class="material-symbols-outlined" aria-hidden="true">{{ isSaving() ? 'hourglass_empty' : 'check' }}</span>
           {{ (isSaving() ? 'customer.contacts.saving' : 'customer.contacts.save') | translate }}
         </button>
       </div>

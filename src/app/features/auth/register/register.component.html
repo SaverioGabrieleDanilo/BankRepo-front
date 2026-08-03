@@ -1,7 +1,7 @@
 <div class="reg-layout">
     <!-- Left column: illustration (desktop only) -->
     <div class="reg-visual">
-        <span class="material-symbols-outlined reg-visual__watermark">account_balance</span>
+        <span class="material-symbols-outlined reg-visual__watermark" aria-hidden="true">account_balance</span>
 
         <div class="reg-visual__content">
             <div>
@@ -11,7 +11,7 @@
 
             <div>
                 <div class="reg-visual__security">
-                    <span class="material-symbols-outlined">shield</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">shield</span>
                     <span>{{ 'auth.register.encryption' | translate }}</span>
                 </div>
                 <p class="reg-visual__security-text">
@@ -25,14 +25,16 @@
     <div class="reg-panel">
         <header class="reg-header">
             <h1 class="reg-header__title">{{ 'common.appName' | translate }}</h1>
-            <span class="material-symbols-outlined reg-header__close" (click)="onNavigateBack()">close</span>
+            <button type="button" class="reg-header__close" [attr.aria-label]="'common.back' | translate" (click)="onNavigateBack()">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
         </header>
 
         <main class="reg-main">
             <app-registration-form></app-registration-form>
 
             <div class="reg-mobile-security">
-                <span class="material-symbols-outlined">shield</span>
+                <span class="material-symbols-outlined" aria-hidden="true">shield</span>
                 {{ 'auth.register.encryption' | translate }}
             </div>
         </main>

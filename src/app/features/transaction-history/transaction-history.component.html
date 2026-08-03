@@ -14,7 +14,7 @@
           class="account-pill"
           [class.account-pill--active]="acc.iban === selectedIban()"
           (click)="selectedIban.set(acc.iban)">
-          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
           <span class="account-pill__text">
             <span class="account-pill__name">{{ acc.bankAccountType }}</span>
             <span class="account-pill__iban">{{ maskIban(acc.iban) }}</span>
@@ -31,7 +31,7 @@
         <p class="account-hero__name">{{ selectedAccount()?.bankAccountType || ('transactionHistory.selectAnAccount' | translate) }}</p>
         <p class="account-hero__iban">{{ maskIban(selectedIban()) }}</p>
       </div>
-      <span class="material-symbols-outlined account-hero__icon">account_balance_wallet</span>
+      <span class="material-symbols-outlined account-hero__icon" aria-hidden="true">account_balance_wallet</span>
     </div>
 
     <p class="account-hero__label">{{ 'accountCard.availableBalance' | translate }}</p>
@@ -89,9 +89,9 @@
         <p class="tx-groups__label">{{ group.label }}</p>
         <div class="tx-card">
           @for (tx of group.items; track tx.id) {
-            <div class="tx-row" (click)="goToDetail(tx.id)">
+            <button type="button" class="tx-row" (click)="goToDetail(tx.id)">
               <div class="tx-row__icon" [ngClass]="iconBgClass(tx)">
-                <span class="material-symbols-outlined">{{ tx.icon }}</span>
+                <span class="material-symbols-outlined" aria-hidden="true">{{ tx.icon }}</span>
               </div>
 
               <div class="tx-row__details">
@@ -102,7 +102,7 @@
               <p class="tx-row__amount" [class.tx-row__amount--positive]="tx.incoming">
                 {{ tx.incoming ? '+' : '-' }}{{ tx.amount | currency:'EUR':'symbol':'1.2-2' }}
               </p>
-            </div>
+            </button>
           }
         </div>
       }
@@ -113,13 +113,14 @@
   <div class="tx-table">
     <div class="tx-table__scroll">
       <table class="tx-table__table">
+        <caption class="sr-only">{{ 'transactionHistory.title' | translate }}</caption>
         <thead>
           <tr>
-            <th>{{ 'transactionHistory.table.date' | translate }}</th>
-            <th>{{ 'transactionHistory.table.transaction' | translate }}</th>
-            <th>{{ 'transactionHistory.table.category' | translate }}</th>
-            <th>{{ 'transactionHistory.table.status' | translate }}</th>
-            <th class="text-right">{{ 'transactionHistory.table.amount' | translate }}</th>
+            <th scope="col">{{ 'transactionHistory.table.date' | translate }}</th>
+            <th scope="col">{{ 'transactionHistory.table.transaction' | translate }}</th>
+            <th scope="col">{{ 'transactionHistory.table.category' | translate }}</th>
+            <th scope="col">{{ 'transactionHistory.table.status' | translate }}</th>
+            <th scope="col" class="text-right">{{ 'transactionHistory.table.amount' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -137,7 +138,14 @@
             <tr><td colspan="5" class="tx-table__status">{{ 'transactionHistory.noTransactionsFound' | translate }}</td></tr>
           } @else {
             @for (tx of paginatedTransactions(); track tx.id) {
-              <tr class="tx-table__row" (click)="goToDetail(tx.id)">
+              <tr
+                class="tx-table__row"
+                role="button"
+                tabindex="0"
+                [attr.aria-label]="tx.title + ' ' + tx.date"
+                (click)="goToDetail(tx.id)"
+                (keydown.enter)="goToDetail(tx.id)"
+                (keydown.space)="$event.preventDefault(); goToDetail(tx.id)">
                 <td>
                   <p class="tx-table__date">{{ dateLabel(tx.date) }}</p>
                   <p class="tx-table__subdate">{{ tx.date }}</p>
@@ -145,7 +153,7 @@
                 <td>
                   <div class="tx-table__merchant">
                     <div class="tx-row__icon" [ngClass]="iconBgClass(tx)">
-                      <span class="material-symbols-outlined">{{ tx.icon }}</span>
+                      <span class="material-symbols-outlined" aria-hidden="true">{{ tx.icon }}</span>
                     </div>
                     <div>
                       <p class="tx-table__title">{{ tx.title }}</p>
@@ -183,8 +191,8 @@
         </p>
 
         <div class="tx-table__pagination-controls">
-          <button type="button" class="pagination-nav" [disabled]="currentPage() === 1" (click)="prevPage()">
-            <span class="material-symbols-outlined">chevron_left</span>
+          <button type="button" class="pagination-nav" [attr.aria-label]="'transactionHistory.previousPage' | translate" [disabled]="currentPage() === 1" (click)="prevPage()">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
           </button>
 
           @for (p of pageNumbers(); track $index) {
@@ -195,14 +203,15 @@
                 type="button"
                 class="pagination-btn"
                 [class.pagination-btn--active]="p === currentPage()"
+                [attr.aria-current]="p === currentPage() ? 'page' : null"
                 (click)="goToPage(p)">
                 {{ p }}
               </button>
             }
           }
 
-          <button type="button" class="pagination-nav" [disabled]="currentPage() === totalPages()" (click)="nextPage()">
-            <span class="material-symbols-outlined">chevron_right</span>
+          <button type="button" class="pagination-nav" [attr.aria-label]="'transactionHistory.nextPage' | translate" [disabled]="currentPage() === totalPages()" (click)="nextPage()">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
           </button>
         </div>
       </div>
@@ -215,18 +224,18 @@
       <div class="promo-card__body">
         <h4 class="promo-card__title">{{ 'transactionHistory.promo.statementTitle' | translate }}</h4>
         <p class="promo-card__text">{{ 'transactionHistory.promo.statementText' | translate }}</p>
-        <span class="promo-card__cta">{{ 'transactionHistory.promo.goToReport' | translate }} <span class="material-symbols-outlined">arrow_forward</span></span>
+        <span class="promo-card__cta">{{ 'transactionHistory.promo.goToReport' | translate }} <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
       </div>
-      <span class="promo-card__icon material-symbols-outlined">description</span>
+      <span class="promo-card__icon material-symbols-outlined" aria-hidden="true">description</span>
     </a>
 
     <a class="promo-card promo-card--security" routerLink="/profile">
       <div class="promo-card__body">
         <h4 class="promo-card__title">{{ 'transactionHistory.promo.securityTitle' | translate }}</h4>
         <p class="promo-card__text">{{ 'transactionHistory.promo.securityText' | translate }}</p>
-        <span class="promo-card__cta">{{ 'transactionHistory.promo.verifyAccount' | translate }} <span class="material-symbols-outlined">arrow_forward</span></span>
+        <span class="promo-card__cta">{{ 'transactionHistory.promo.verifyAccount' | translate }} <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
       </div>
-      <span class="promo-card__icon material-symbols-outlined">shield</span>
+      <span class="promo-card__icon material-symbols-outlined" aria-hidden="true">shield</span>
     </a>
   </section>
 
