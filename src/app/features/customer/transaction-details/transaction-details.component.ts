@@ -20,7 +20,6 @@ export class TransactionDetailComponent implements OnInit {
   private transactionDetailsService = inject(TransactionService);
   private translate = inject(TranslateService);
 
-  // Signals per lo stato
   transaction = signal<TransactionDetail | null>(null);
   isLoading = signal<boolean>(true);
   errorMessage = signal<string | null>(null);

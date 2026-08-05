@@ -19,6 +19,9 @@ export function validateItalianIban(iban: string): boolean {
   const regex = /^IT\d{2}[A-Z]\d{10}[A-Z0-9]{12}$/;
   if (!regex.test(cleanIban)) return false;
 
+  // ISO 7064 MOD97-10 checksum: move the first 4 chars (country + check digits)
+  // to the end, then convert each letter to a number (A=10, B=11, ...) so the
+  // whole thing becomes one big numeric string.
   const rearranged = cleanIban.substring(4) + cleanIban.substring(0, 4);
   let numericString = '';
 
@@ -32,6 +35,8 @@ export function validateItalianIban(iban: string): boolean {
   }
 
   try {
+    // BigInt is required here: the numeric string can be 30+ digits, far past
+    // Number's safe integer range, and mod 97 must stay exact.
     const ibanNumber = BigInt(numericString);
     return ibanNumber % 97n === 1n;
   } catch {

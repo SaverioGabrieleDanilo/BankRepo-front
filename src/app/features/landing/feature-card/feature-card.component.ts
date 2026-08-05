@@ -7,21 +7,17 @@ import { Component, input } from '@angular/core';
   styleUrls: ['./feature-card.component.scss']
 })
 export class FeatureCardComponent {
-  // Definizione degli input tramite Signals (Obbligatori per il rendering della card)
   iconName = input.required<string>();
   title = input.required<string>();
   description = input.required<string>();
 
-  // Input opzionale con un valore di default
   iconContainerClass = input<string>('bg-primary');
 
-  // Elenco puntato opzionale sotto la descrizione
   bullets = input<string[]>([]);
 
-  // Link opzionale in calce alla card
   linkText = input<string>('');
   linkHref = input<string>('#');
 
-  // Variante scura, usata sulle card su sfondo primary (es. sezione Corporate)
+  // Dark variant, used for cards on a primary background (e.g. Corporate section)
   dark = input<boolean>(false);
 }

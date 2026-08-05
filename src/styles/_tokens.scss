@@ -59,8 +59,8 @@ $on-error-container: #93000a;
 $outline: #767683;
 $outline-variant: #c6c5d4;
 
-// --- STATI SEMANTICI (successo, avviso, info) ---
-// Valori consolidati dai duplicati identici ripetuti nei vari componenti
+// --- SEMANTIC STATES (success, warning, info) ---
+// Values consolidated from identical duplicates repeated across components
 $success: #10b981;
 $success-container: #d1fae5;
 $on-success-container: #065f46;
@@ -92,10 +92,10 @@ $font-label-lg: 14px;
 $font-label-md: 12px;
 $font-label-sm: 10px;
 
-// Tipografia Mobile Specifica
+// Mobile-specific typography
 $font-headline-lg-mobile: 28px;
 
-// Dimensioni e Aspect Ratio Strutturali (Usati nella Hero e nel Mockup)
+// Structural sizes and aspect ratio (used in Hero and Mockup)
 $hero-bg-height: 500px;
 $mockup-aspect: 9 / 18.5;
 $mockup-max-width: 280px;

@@ -15,10 +15,10 @@
   box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
   border-radius: 24px 24px 0 0;
   
-  // Supporto per i telefoni con barra di navigazione (notch)
+  // Support for phones with a navigation bar (notch)
   padding-bottom: calc(12px + env(safe-area-inset-bottom));
 
-  // Nasconde su desktop (dove userai la sidebar)
+  // Hidden on desktop (the sidebar is used there instead)
   @include bp.respond-to('md') {
     display: none;
   }
@@ -31,12 +31,11 @@
   justify-content: center;
   color: t.$on-surface-variant;
   text-decoration: none;
-  padding: 8px 12px; // Padding base per mantenere l'area di tocco ampia
+  padding: 8px 12px; // base padding to keep a large tap target
   transition: all 0.2s ease;
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
 
-  // Effetto clic
   &:active {
     transform: scale(0.9);
   }
@@ -50,19 +49,19 @@
   .material-symbols-outlined {
     font-size: 24px;
     transition: font-variation-settings 0.2s ease;
-    // Icona vuota di default
+    // Empty icon by default
     font-variation-settings: 'FILL' 0, 'wght' 400;
   }
 
-  // --- STATO ATTIVO (Gestito da routerLinkActive) ---
+  // --- ACTIVE STATE (driven by routerLinkActive) ---
   &.nav-item--active {
     background-color: t.$secondary-container;
     color: t.$on-secondary-container;
-    padding: 6px 16px; // Leggero allargamento orizzontale per il pill-shape
+    padding: 6px 16px; // slight horizontal widening for the pill shape
     border-radius: 999px;
 
     .material-symbols-outlined {
-      // Icona piena quando attiva
+      // Filled icon when active
       font-variation-settings: 'FILL' 1, 'wght' 400;
     }
   }

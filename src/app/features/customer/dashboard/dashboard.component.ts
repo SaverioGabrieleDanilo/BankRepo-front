@@ -97,6 +97,8 @@ export class DashboardComponent {
       iban: acc.iban,
       balanceContable: acc.ledgerBalance,
       balanceAvailable: acc.balance,
+      // The API doesn't expose a savings/checking distinction, so this is a
+      // presentation-only heuristic to vary the account card styling.
       type: acc.balance > 50000 ? 'savings' : 'checking',
     }));
   });

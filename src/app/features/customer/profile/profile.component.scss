@@ -1,7 +1,7 @@
 @use 'tokens' as t;
 @use 'breakpoints' as bp;
 
-// Reset bottoni e link globali per consistenza
+// Reset global buttons and links for consistency
 button {
   border: none;
   background: none;
@@ -269,7 +269,7 @@ button {
   }
 }
 
-// Pulsanti d'azione (Sotto l'identità)
+// Action buttons (below the identity)
 .actions-card {
   display: flex;
   flex-direction: column;

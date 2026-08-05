@@ -25,7 +25,7 @@ export interface Customer {
   email: string;
   dateOfBirth: string;
   registrationStatus: UserResponse['registrationStatus'];
-  // id del conto bancario PENDING del cliente, se presente (null altrimenti).
+  // id of the customer's PENDING bank account, if any (null otherwise).
   pendingAccountId: number | null;
 }
 
@@ -37,10 +37,10 @@ export const STATUS_FILTER_LABELS: Record<CustomerStatusFilter, string> = {
 };
 
 function toCustomerStatus(user: UserResponse, hasPendingAccount: boolean): CustomerStatus {
-  // PATCH /users/{id}/registration-status fallisce lato backend (502,
-  // dipendenza esterna non disponibile): "pending" riflette qui un conto
-  // bancario del cliente in attesa di approvazione, l'unica azione di
-  // approvazione realmente funzionante.
+  // PATCH /users/{id}/registration-status fails on the backend (502,
+  // an external dependency is unavailable): here "pending" reflects a
+  // customer's bank account awaiting approval, the only approval action
+  // that actually works.
   if (hasPendingAccount) return 'pending';
   if (user.status === 'SUSPENDED' || user.status === 'CLOSED') return 'blocked';
   return 'active';
@@ -217,10 +217,10 @@ export class EmployeeUsersPage implements OnInit {
     this.updateUserStatus(customer, 'ACTIVE');
   }
 
-  // PATCH /users/{id}/registration-status non e' utilizzabile (502,
-  // dipendenza esterna non disponibile lato backend): l'approvazione qui
-  // agisce sul conto bancario in attesa del cliente, tramite lo stesso
-  // endpoint gia' funzionante usato dall'Approval Queue.
+  // PATCH /users/{id}/registration-status isn't usable (502, an external
+  // dependency is unavailable on the backend): approval here acts on the
+  // customer's pending bank account, through the same already-working
+  // endpoint used by the Approval Queue.
   private reviewPendingAccount(customer: Customer, approved: boolean): void {
     if (customer.pendingAccountId === null) return;
     this.actionError.set(null);

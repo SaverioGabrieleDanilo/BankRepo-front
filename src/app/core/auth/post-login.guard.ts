@@ -3,9 +3,9 @@ import { CanActivateFn, Router } from '@angular/router';
 import { KeycloakService } from './keycloak.service';
 
 /**
- * Target del redirectUri di default dopo il login Keycloak (vedi KeycloakService.login()).
- * Non renderizza nulla: smista subito in base al ruolo nel JWT, prima che qualunque
- * pagina venga montata, così l'utente atterra direttamente sulla sua area.
+ * Default redirectUri target after Keycloak login (see KeycloakService.login()).
+ * Renders nothing: it routes immediately based on the role in the JWT, before any
+ * page is mounted, so the user lands directly on their own area.
  */
 export const postLoginGuard: CanActivateFn = () => {
   const keycloakService = inject(KeycloakService);

@@ -15,6 +15,10 @@ export class BottomSheet {
   private dialogRef = viewChild<ElementRef<HTMLElement>>('sheetDialog');
   private previouslyFocusedEl: HTMLElement | null = null;
 
+  // Shared focus-trap building block used by every modal wrapping this component
+  // (deposit, new-account, manage-account, account-selector): remembers what had
+  // focus before opening and restores it on close, since this isn't a native
+  // <dialog> element and won't do this automatically.
   constructor() {
     effect(() => {
       if (this.isOpen()) {

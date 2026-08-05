@@ -5,9 +5,9 @@ import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { LogoutButtonComponent } from '../../../shared/components/logout-button/logout-button.component';
 import { ADMIN_NAV_ITEMS, AdminSection } from '../admin-nav';
 
-// Esclude i ruoli tecnici che Keycloak aggiunge sempre al JWT (offline_access,
-// uma_authorization, default-roles-<realm>) — nella card profilo interessa solo
-// il ruolo di business (ADMIN/EMPLOYEE/CUSTOMER).
+// Excludes the technical roles Keycloak always adds to the JWT (offline_access,
+// uma_authorization, default-roles-<realm>) — the profile card only cares about
+// the business role (ADMIN/EMPLOYEE/CUSTOMER).
 const BUSINESS_ROLES = ['ADMIN', 'EMPLOYEE', 'CUSTOMER'];
 
 @Component({

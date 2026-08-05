@@ -11,7 +11,7 @@
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   }
 
-  // Variante "conto principale": evidenziata nell'affiancamento desktop
+  // "Primary account" variant: highlighted when accounts sit side by side on desktop
   &--highlighted {
     background-color: t.$primary-container;
     border-color: t.$primary-container;

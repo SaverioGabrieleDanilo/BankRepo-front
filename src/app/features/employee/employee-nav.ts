@@ -4,9 +4,9 @@ export interface EmployeeNavTab {
   path: string;
 }
 
-// Le 4 pagine dell'area employee sono route indipendenti (non annidate),
-// quindi ogni link usa routerLinkActiveOptions exact:true per evitare che
-// '/employee' risulti "attivo" anche su '/employee/dashboard' ecc.
+// The 4 employee-area pages are independent routes (not nested), so each
+// link uses routerLinkActiveOptions exact:true to avoid '/employee' showing
+// as "active" on '/employee/dashboard' too, etc.
 export const EMPLOYEE_NAV_TABS: readonly EmployeeNavTab[] = [
   { label: 'employee.nav.kpis', icon: 'dashboard', path: '/employee/dashboard' },
   { label: 'employee.nav.users', icon: 'group', path: '/employee/users' },

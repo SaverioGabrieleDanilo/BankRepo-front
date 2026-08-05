@@ -21,7 +21,9 @@ export class TransactionService {
   private baseUrl = `${environment.apiUrl}/transactions`;
 
   // --- Transfer wizard state ---
-
+  // Stored here (rather than passed via router state) so it survives navigation
+  // between the /transfer/data -> /transfer/summary -> /transfer/success steps,
+  // guarded by TransferDataGuard which redirects back to step 1 if this is null.
   readonly transferData = signal<TransferFormData | null>(null);
 
   setTransferData(data: TransferFormData): void {
@@ -45,6 +47,7 @@ export class TransactionService {
   executeTransfer(payload: TransferFormData): Observable<unknown> {
     const body = {
       sourceIban: payload.sourceIban,
+      // Normalize user-typed IBAN (spaces, lowercase) before it hits the backend validator.
       targetIban: payload.recipientIban.replace(/\s+/g, '').toUpperCase(),
       amount: payload.amount,
       description: payload.reason,
@@ -73,6 +76,8 @@ export class TransactionService {
         params: { page: 0, size: 50 },
       })
       .pipe(
+        // Response is actually Page<ApiAccountTransaction>, not a bare ApiAccountTransaction;
+        // typed `any` here rather than widening the method's declared Observable type above.
         map((pageResult: any) =>
           pageResult.content.map((item: ApiAccountTransaction) => {
             const incoming = item.payeeIban === ownIban;
@@ -127,6 +132,10 @@ export class TransactionService {
 
   // --- Private helpers ---
 
+  // Deposits/withdrawals have an obvious direction. For transfers the API doesn't
+  // say who paid whom, so we fall back on a quirk of the backend: a fee is only
+  // charged to the paying side, so a transfer row with no fee means it's
+  // the incoming (payee) side of the transaction.
   private isIncoming(item: ApiTransaction): boolean {
     switch (item.type) {
       case 'DEPOSIT':

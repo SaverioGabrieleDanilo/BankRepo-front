@@ -2,7 +2,7 @@
 @use 'buttons' as btn;
 // @use 'breakpoints' as bp;
 
-// --- INDICATORE DI AVANZAMENTO (STEP BAR) ---
+// --- PROGRESS INDICATOR (STEP BAR) ---
 .reg-progress {
     margin-bottom: 32px;
 
@@ -34,7 +34,7 @@
     }
 }
 
-// --- SCHEDE DEI PASSI (STEPS) ---
+// --- STEP CARDS (STEPS) ---
 .reg-form {
     flex-grow: 1;
 }
@@ -163,7 +163,7 @@
     margin: 0 0 12px 0;
 }
 
-// --- INDICATORI BARRA COMPLESSITÀ PASSWORD ---
+// --- PASSWORD STRENGTH BAR INDICATORS ---
 .reg-strength {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -185,7 +185,6 @@
             background-color: #f97316;
         }
 
-        // Arancione
         &--good {
             background-color: t.$secondary-container;
         }
@@ -215,12 +214,12 @@
         }
 
         &--valid {
-            color: #059669; // Verde successo per i requisiti soddisfatti
+            color: #059669; // green for satisfied requirements
         }
     }
 }
 
-// --- CHECKBOX STRUTTURATO PRIVACY ---
+// --- STRUCTURED PRIVACY CHECKBOX ---
 .reg-form__legal-divider {
     padding-top: 16px;
     border-top: 1px solid t.$outline-variant;
@@ -264,7 +263,7 @@
     transform: scale(0);
     transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
-    // Quando la checkbox nativa adiacente ha la pseudo-classe peer configurata
+    // When the adjacent native checkbox has the peer pseudo-class configured
     .peer:checked~& {
         transform: scale(1);
     }

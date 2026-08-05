@@ -33,6 +33,8 @@ export class AmountInputComponent {
     const inputElement = event.target as HTMLInputElement;
     let rawValue = inputElement.value;
 
+    // Italian locale uses ',' as the decimal separator, so a typed '.' is
+    // treated as the user meaning a comma rather than being stripped out.
     rawValue = rawValue.replace(/\./g, ',');
     rawValue = rawValue.replace(/[^0-9,]/g, '');
 

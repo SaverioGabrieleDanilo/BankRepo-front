@@ -28,7 +28,7 @@
   flex-direction: column;
   gap: 16px;
 
-  // Su desktop i conti si affiancano invece di impilarsi
+  // On desktop, accounts sit side by side instead of stacking
   @include bp.respond-to('lg') {
     flex-direction: row;
     align-items: stretch;

@@ -4,8 +4,8 @@ import { KeycloakService } from './keycloak.service';
 import { environment } from '../../../environments/environment';
 
 /**
- * Allega l'access token Keycloak come Bearer solo alle richieste verso il
- * nostro backend (environment.apiUrl) — non verso Keycloak stesso o altri host.
+ * Attaches the Keycloak access token as a Bearer header, but only to requests
+ * going to our backend (environment.apiUrl) — not to Keycloak itself or other hosts.
  */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const keycloakService = inject(KeycloakService);

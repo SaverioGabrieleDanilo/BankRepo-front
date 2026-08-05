@@ -9,9 +9,9 @@ export interface AdminNavItem {
   bottomNavLabel: string;
 }
 
-// La sidebar desktop e la bottom-nav mobile usano icone/etichette diverse per
-// lo stesso item (es. kpis: grid_view vs dashboard), quindi non e' un semplice
-// elenco {icon, label} come EMPLOYEE_NAV_TABS: ogni item porta entrambe le varianti.
+// The desktop sidebar and the mobile bottom-nav use different icons/labels for
+// the same item (e.g. kpis: grid_view vs dashboard), so this isn't a simple
+// {icon, label} list like EMPLOYEE_NAV_TABS: each item carries both variants.
 export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   {
     key: 'kpis',

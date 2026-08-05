@@ -24,7 +24,7 @@ body {
   overflow-x: hidden;
 }
 
-// Reset standard per i bottoni dell'applicazione
+// Standard reset for the app's buttons
 button {
   font-family: inherit;
   border: none;
@@ -37,7 +37,6 @@ button {
   }
 }
 
-// Reset per i link
 a {
   color: inherit;
   text-decoration: none;
@@ -47,7 +46,6 @@ a {
   }
 }
 
-// Classi di utilità globali ereditate dal tuo file originale
 .ios-shadow {
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
 }
@@ -59,13 +57,13 @@ a {
 }
 
 .glass-panel {
-  // Configurazione per Mobile (Risolve il problema del testo nero su blu)
-  background-color: t.$surface-container-lowest; // Bianco pieno (#ffffff) opaco
+  // Mobile setup (avoids black text on a blue background)
+  background-color: t.$surface-container-lowest; // opaque solid white (#ffffff)
   border: 1px solid t.$outline-variant;
 
-  // Configurazione per Tablet e Desktop (Attiva l'effetto vetro dove non si sovrappone al blu)
+  // Tablet/desktop setup (enables the glass effect where it doesn't overlap the blue background)
   @include bp.respond-to('md') {
-    background-color: rgba(t.$surface-container-lowest, 0.95); // Bianco semi-trasparente
-    backdrop-filter: blur(8px); // Effetto sfocatura dello sfondo
+    background-color: rgba(t.$surface-container-lowest, 0.95); // semi-transparent white
+    backdrop-filter: blur(8px);
   }
 }

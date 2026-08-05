@@ -1,14 +1,14 @@
-@use 'tokens' as t; // Assicurati che l'import sia configurato correttamente
+@use 'tokens' as t;
 
 .activity-item {
   padding: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px; // Evita che l'importo si schiacci contro il testo su schermi molto piccoli
+  gap: 16px; // Prevents the amount from crowding the text on very small screens
   border-bottom: 1px solid t.$outline-variant;
   transition: background-color 0.2s ease;
-  cursor: pointer; // Indica all'utente che l'elemento è cliccabile
+  cursor: pointer;
 
   &:last-child {
     border-bottom: none;
@@ -27,7 +27,7 @@
     flex: 1;
   }
 
-  // Contenitore per i testi (Titolo, Data, IBAN)
+  // Container for the text block (title, date, IBAN)
   &__texts {
     display: flex;
     flex-direction: column;
@@ -37,7 +37,7 @@
   }
 
   &__icon {
-    flex-shrink: 0; // Impedisce all'icona di deformarsi o rimpicciolirsi
+    flex-shrink: 0; // prevents the icon from shrinking or distorting
     width: 40px;
     height: 40px;
     border-radius: 8px;
@@ -46,7 +46,6 @@
     align-items: center;
     justify-content: center;
 
-    // Colore icona standard
     span {
       color: t.$primary;
     }
@@ -57,7 +56,7 @@
     margin: 0;
     color: t.$on-surface;
 
-    // Gestione testo lungo: tronca con "..." se supera lo spazio disponibile
+    // Long text handling: truncates with "..." when it exceeds the available space
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -72,17 +71,16 @@
   &__iban {
     font-size: t.$font-label-sm;
     color: t.$outline;
-    font-family: monospace; // Rende i caratteri dell'IBAN perfettamente allineati e leggibili
+    font-family: monospace; // keeps IBAN characters perfectly aligned and readable
     letter-spacing: 0.5px;
   }
 
   &__amount {
-    flex-shrink: 0; // Impedisce all'importo di andare a capo
+    flex-shrink: 0; // prevents the amount from wrapping to a new line
     font-size: t.$font-title-md;
     font-weight: 600;
     color: t.$on-surface;
 
-    // Modificatore per le entrate
     &--incoming {
       color: t.$success;
     }

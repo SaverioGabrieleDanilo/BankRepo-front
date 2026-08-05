@@ -1,4 +1,5 @@
 @use 'tokens' as t;
+@use 'buttons' as btn;
 @use 'breakpoints' as bp;
 
 .material-symbols-outlined {
@@ -31,7 +32,7 @@
   }
 }
 
-// Ricerca in header (solo desktop, proiettata dentro app-employee-topbar)
+// Header search (desktop only, projected into app-employee-topbar)
 .header-search {
   flex: 1;
   max-width: 360px;
@@ -64,7 +65,7 @@
   }
 }
 
-// Layout Principale Corpo Pagina
+// Main page body layout
 .main-container {
   max-width: t.$container-max-width;
   margin: 0 auto;
@@ -72,7 +73,7 @@
   box-sizing: border-box;
 }
 
-// Banner di errore su fallimento chiamata API
+// Error banner for failed API calls
 .error-banner {
   background-color: t.$error-container;
   border-radius: 12px;
@@ -229,7 +230,7 @@
   }
 }
 
-// Header Lista Utenti
+// User list header
 .list-header {
   display: flex;
   align-items: center;
@@ -335,7 +336,7 @@
   }
 }
 
-// Lista Utenti
+// User list
 .customer-list {
   display: flex;
   flex-direction: column;
@@ -541,32 +542,7 @@
 }
 
 .action-btn {
-  width: 100%;
-  height: 56px;
-  background-color: t.$surface-container-high;
-  border: none;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  gap: t.$gutter;
-  padding: 0 (t.$base-space * 3);
-  font-size: t.$font-title-md;
-  font-weight: 500;
-  color: t.$on-surface;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.15s ease;
-
-  .material-symbols-outlined {
-    color: t.$primary;
-  }
-
-  &:hover {
-    background-color: t.$surface-container-highest;
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
+  @include btn.btn-list-action;
 }
 
 .action-btn-danger {
@@ -593,7 +569,7 @@
   margin-top: t.$base-space;
 }
 
-// Tabella Utenti (solo desktop)
+// User table (desktop only)
 .customer-table {
   background-color: t.$surface-container-lowest;
   border: 1px solid rgba(t.$outline-variant, 0.5);

@@ -6,7 +6,6 @@ import { employeeGuard } from './core/auth/employee.guard';
 import { postLoginGuard } from './core/auth/post-login.guard';
 
 export const routes: Routes = [
-  // 1. Reindirizzamento automatico alla pagina di landing se il path è vuoto
   { path: '', redirectTo: 'landing', pathMatch: 'full' },
 
   {
@@ -36,7 +35,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/customer/dashboard/dashboard.component').then((m) => m.DashboardComponent),
-    title: 'Dashboard - Mia Applicazione', // Corretto
+    title: 'Dashboard - Mia Applicazione',
   },
   {
     path: 'accounts',
@@ -45,7 +44,7 @@ export const routes: Routes = [
       import('./features/customer/account-details/account-details.component').then(
         (m) => m.AccountDetailsPage,
       ),
-    title: 'Dettagli Conto - Mia Applicazione', // Corretto
+    title: 'Dettagli Conto - Mia Applicazione',
   },
   {
     path: 'transfer',
@@ -53,7 +52,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/customer/transfer/transfer-layout.component').then((m) => m.TransferPage),
     data: { showNav: false },
-    title: 'Trasferimenti - Mia Applicazione', // Corretto
+    title: 'Trasferimenti - Mia Applicazione',
     children: [
       {
         path: '',
@@ -61,7 +60,7 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
       {
-        path: 'data', // l'URL finale sarà /transfer/data
+        path: 'data',
         loadComponent: () =>
           import('./features/customer/transfer/transfer-data/transfer-data.component').then(
             (m) => m.TransferDataPage,
@@ -69,7 +68,7 @@ export const routes: Routes = [
         title: 'Inserimento Dati - Mia Applicazione',
       },
       {
-        path: 'summary', // l'URL finale sarà /transfer/summary
+        path: 'summary',
         loadComponent: () =>
           import('./features/customer/transfer/transfer-summary/transfer-summary.component').then(
             (m) => m.TransferSummaryPage,
@@ -77,7 +76,7 @@ export const routes: Routes = [
         title: 'Riepilogo - Mia Applicazione',
       },
       {
-        path: 'success', // l'URL finale sarà /transfer/succeeded
+        path: 'success',
         loadComponent: () =>
           import('./features/customer/transfer/transfer-success/transfer-success.component').then(
             (m) => m.TransferSuccessPage,
@@ -90,13 +89,13 @@ export const routes: Routes = [
     path: 'profile',
     canActivate: [authGuard],
     loadComponent: () => import('./features/customer/profile/profile.component').then((m) => m.ProfilePage),
-    title: 'Profilo - Mia Applicazione', // Corretto
+    title: 'Profilo - Mia Applicazione',
   },
   // {
   //   path: 'accounts',
   //   canActivate: [authGuard],
   //   loadComponent: () => import('./features/account/account.component').then((m) => m.AccountPage),
-  //   title: 'Conti - Mia Applicazione', // Corretto
+  //   title: 'Conti - Mia Applicazione',
   // },
   {
     path: 'transactions/:id/details',
@@ -105,7 +104,7 @@ export const routes: Routes = [
       import('./features/customer/transaction-details/transaction-details.component').then(
         (m) => m.TransactionDetailComponent,
       ),
-    title: 'Conti - Mia Applicazione', // Corretto
+    title: 'Conti - Mia Applicazione',
   },
   {
     path: 'accounts/history',

@@ -31,14 +31,13 @@
   }
   <div class="profile-grid">
     
-    <!-- Colonna Sinistra: Identità -->
+    <!-- Left column: identity -->
     <div class="profile-grid__col-left">
       <div class="glass-card identity-card">
         <div class="identity-card__avatar-wrapper">
           <div class="identity-card__avatar"></div>
           <div class="identity-card__status" role="img" [attr.aria-label]="'profile.online' | translate"></div>
         </div>
-        <!-- CORRETTO: Inserito surname al posto di username duplicato -->
         <h2 class="identity-card__name">{{ user().name }} {{ user().surname }}</h2>
         <p class="identity-card__handle">@{{ user().username }}</p>
         <span class="identity-card__badge">{{ user().status }}</span>
@@ -59,7 +58,7 @@
       </div>
     </div>
 
-    <!-- Colonna Destra: Dettagli -->
+    <!-- Right column: details -->
     <div class="profile-grid__col-right">
       <section class="glass-card info-section">
         <h3 class="section-title">

@@ -33,8 +33,8 @@
   z-index: 95;
 }
 
-// Tendina laterale da sinistra. Rimane sempre nel DOM (mai @if-ata) cosi' la
-// transizione di transform ha qualcosa da animare sia in apertura che in chiusura.
+// Side drawer sliding in from the left. Always stays in the DOM (never behind
+// an @if) so the transform transition has something to animate on both open and close.
 .menu-drawer {
   position: fixed;
   top: 0;

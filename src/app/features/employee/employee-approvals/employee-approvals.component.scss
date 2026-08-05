@@ -2,7 +2,7 @@
 @use 'breakpoints' as bp;
 @use 'buttons' as btn;
 
-// Colori badge di rischio: livello medio non presente nella palette M3 dei token
+// Risk badge colors: medium level isn't part of the M3 token palette
 $risk-low-bg: t.$success-container;
 $risk-low-text: t.$on-success-container;
 $risk-medium-bg: #fef9c3;
@@ -28,7 +28,7 @@ $risk-medium-text: #854d0e;
   }
 }
 
-// Layout Principale Corpo Pagina
+// Main page body layout
 .main-container {
   max-width: t.$container-max-width;
   margin: 0 auto;
@@ -36,7 +36,7 @@ $risk-medium-text: #854d0e;
   box-sizing: border-box;
 }
 
-// Banner di errore su fallimento chiamata API
+// Error banner for failed API calls
 .error-banner {
   background-color: t.$error-container;
   border-radius: 12px;
@@ -305,7 +305,7 @@ $risk-medium-text: #854d0e;
   }
 }
 
-// Tabella Approvazioni (solo desktop)
+// Approvals table (desktop only)
 .approval-table {
   background-color: t.$surface-container-lowest;
   border: 1px solid rgba(t.$outline-variant, 0.5);

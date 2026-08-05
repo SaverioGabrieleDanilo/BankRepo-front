@@ -2,7 +2,7 @@
 @use 'breakpoints' as bp;
 @use 'admin-layout' as admin;
 
-// Colori di stato utente (semantici, non fanno parte della palette M3 dei token)
+// User status colors (semantic, not part of the M3 token palette)
 $status-active-bg: #e8f5e9;
 $status-active-fg: #2e7d32;
 $status-suspended-bg: t.$warning-container;
@@ -117,7 +117,7 @@ $status-blocked-fg: #c62828;
   }
 }
 
-// --- Responsive visibility (stesso breakpoint della sidebar/bottom-nav admin) ---
+// --- Responsive visibility (same breakpoint as the admin sidebar/bottom-nav) ---
 .mobile-only {
   @include admin.mobile-only;
 }
@@ -605,7 +605,7 @@ $status-blocked-fg: #c62828;
     font-size: 28px;
   }
 
-  // Su desktop l'azione "Add New User" vive nel topbar (vedi .admin-topbar__add-btn)
+  // On desktop the "Add New User" action lives in the topbar (see .admin-topbar__add-btn)
   @include bp.respond-to('md') {
     display: none;
   }

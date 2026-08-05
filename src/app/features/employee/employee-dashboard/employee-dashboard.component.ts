@@ -53,11 +53,11 @@ export class EmployeeDashboardPage implements OnInit {
   loadError = signal<string | null>(null);
 
   ngOnInit(): void {
-    // Nessun endpoint di risk-scoring/system-health esiste sul backend:
-    // qui carichiamo solo i due dati reali disponibili (conti in attesa di
-    // approvazione, transazioni recenti). Le card "High Risk" e "System
-    // Status" del mockup originale non hanno alcun equivalente lato server
-    // e sono state rimosse invece di essere popolate con dati finti.
+    // No risk-scoring/system-health endpoint exists on the backend: here we
+    // only load the two real data points available (pending approvals,
+    // recent transactions). The "High Risk" and "System Status" cards from
+    // the original mockup have no server-side equivalent and were removed
+    // instead of being populated with fake data.
     this.refresh();
 
     // Refresh in background so a customer's deposit or new account request

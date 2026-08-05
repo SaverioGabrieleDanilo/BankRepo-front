@@ -46,6 +46,8 @@ export class Header {
     return (first + last).toUpperCase();
   });
 
+  // No notifications endpoint exists on the backend: this is static
+  // placeholder data rather than something fetched from the server.
   notifications = signal<Notification[]>([
     {
       id: 1,

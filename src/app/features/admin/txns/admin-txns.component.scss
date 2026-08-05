@@ -1,4 +1,5 @@
 @use 'tokens' as t;
+@use 'buttons' as btn;
 @use 'breakpoints' as bp;
 @use 'admin-layout' as admin;
 
@@ -27,7 +28,7 @@
   }
 }
 
-// --- Barra di ricerca e filtri ---
+// --- Search bar and filters ---
 
 .admin-search {
   background-color: t.$surface-container-lowest;
@@ -147,7 +148,7 @@
       border-color: t.$secondary;
     }
 
-    // Rimuove le frecce increment/decrement del browser
+    // Removes the browser's increment/decrement arrows
     &::-webkit-outer-spin-button,
     &::-webkit-inner-spin-button {
       -webkit-appearance: none;
@@ -158,22 +159,16 @@
 }
 
 .admin-export-btn {
+  @include btn.btn-outline($border-color: t.$outline-variant, $color: t.$primary, $hover-bg: t.$surface-container-low, $bg: t.$surface-container-lowest);
   display: flex;
   align-items: center;
   gap: t.$base-space;
   padding: 10px t.$margin-mobile;
   border-radius: t.$base-space * 1.5;
-  border: 1px solid t.$outline-variant;
-  background-color: t.$surface-container-lowest;
-  color: t.$primary;
   font-size: t.$font-label-lg;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-
-  &:hover:not(:disabled) {
-    background-color: t.$surface-container-low;
-  }
 
   &:disabled {
     opacity: 0.5;
@@ -525,7 +520,7 @@
   color: t.$on-surface-variant;
 }
 
-// --- Tabella desktop ---
+// --- Desktop table ---
 
 .admin-table {
   background-color: t.$surface-container-lowest;
@@ -705,7 +700,7 @@
   }
 }
 
-// --- Modale dettaglio transazione ---
+// --- Transaction detail modal ---
 
 .txn-modal-backdrop {
   position: fixed;

@@ -28,7 +28,7 @@
   }
 }
 
-// Layout Principale Corpo Pagina
+// Main page body layout
 .main-container {
   max-width: t.$container-max-width;
   margin: 0 auto;
@@ -36,7 +36,7 @@
   box-sizing: border-box;
 }
 
-// Banner di errore su fallimento chiamata API
+// Error banner for failed API calls
 .error-banner {
   background-color: t.$error-container;
   border-radius: 12px;
@@ -58,7 +58,7 @@
   }
 }
 
-// Sezione di Saluto
+// Greeting section
 .welcome-section {
   margin-bottom: (t.$base-space * 4);
 
@@ -85,7 +85,7 @@
   }
 }
 
-// Header di Sezione Riutilizzato (Tasks / Quick Links / Recent)
+// Reused section header (Tasks / Quick Links / Recent)
 .section-header {
   display: flex;
   align-items: center;
@@ -108,7 +108,7 @@
   border-radius: 9999px;
 }
 
-// Griglia Bento Attività del Giorno
+// Bento grid for today's activity
 .tasks-section {
   margin-bottom: (t.$base-space * 4);
 }
@@ -277,7 +277,7 @@
   color: t.$on-surface;
 }
 
-// Elaborati di Recente
+// Recently processed
 .recent-section {
   .btn-text {
     @include btn.btn-text($color: t.$primary);
@@ -360,7 +360,7 @@
 }
 
 
-// Bento a due colonne (solo desktop)
+// Two-column bento (desktop only)
 .dashboard-bento {
   display: grid;
   grid-template-columns: 2fr 1fr;

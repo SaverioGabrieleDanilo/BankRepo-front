@@ -2,7 +2,7 @@
 @use 'breakpoints' as bp;
 @use 'buttons' as btn;
 
-// Setup icone Material con variazione di riempimento come su account-details
+// Material icon setup with fill variation, matching account-details
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   display: inline-block;

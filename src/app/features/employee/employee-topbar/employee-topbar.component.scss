@@ -14,9 +14,9 @@
   height: 64px;
   background-color: t.$surface-container-lowest;
   border-bottom: 1px solid t.$outline-variant;
-  // Sopra la bottom-nav (z-index 50): un ancestor position:sticky+z-index crea un
-  // nuovo stacking context, quindi qualunque overlay fixed dentro l'header (es. il
-  // menu account) resterebbe intrappolato sotto la nav se l'header non vince qui.
+  // Above the bottom-nav (z-index 50): an ancestor with position:sticky+z-index
+  // creates a new stacking context, so any fixed overlay inside the header (e.g.
+  // the account menu) would stay trapped below the nav if the header didn't win here.
   z-index: 100;
   display: flex;
   justify-content: space-between;

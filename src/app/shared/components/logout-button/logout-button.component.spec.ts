@@ -26,8 +26,8 @@ describe('LogoutButtonComponent - accessibility', () => {
     const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
 
     expect(button.getAttribute('aria-label')).toBe('Logout');
-    // L'icona a ligatura (material-symbols) contiene testo reale ("logout") che
-    // andrebbe letto due volte da uno screen reader se non fosse nascosto.
+    // The ligature icon (material-symbols) contains real text ("logout") that
+    // would be read twice by a screen reader if it weren't hidden.
     expect(button.querySelector('.material-symbols-outlined')?.getAttribute('aria-hidden')).toBe('true');
   });
 });

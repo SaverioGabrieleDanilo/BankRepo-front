@@ -94,6 +94,9 @@ export class TransferDataPage implements OnInit {
   private sourceAccountDialogRef = viewChild<ElementRef<HTMLElement>>('sourceAccountDialog');
   private previouslyFocusedEl: HTMLElement | null = null;
 
+  // Basic focus management for the source-account dialog: remember what had
+  // focus before it opened and restore it on close, since the dialog isn't a
+  // native <dialog> element and won't do this automatically.
   constructor() {
     effect(() => {
       if (this.isSelectorOpen()) {

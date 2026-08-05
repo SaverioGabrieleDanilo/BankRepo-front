@@ -50,6 +50,9 @@ export class ContactsPage implements OnInit {
   private newContactDialogRef = viewChild<ElementRef<HTMLElement>>('newContactDialog');
   private previouslyFocusedEl: HTMLElement | null = null;
 
+  // Basic focus management for the contact-detail and new-contact dialogs:
+  // remember what had focus before opening and restore it on close, since
+  // these aren't native <dialog> elements and won't do this automatically.
   constructor() {
     effect(() => {
       const contact = this.selectedContact();

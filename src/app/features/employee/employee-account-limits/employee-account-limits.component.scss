@@ -1,4 +1,5 @@
 @use 'tokens' as t;
+@use 'buttons' as btn;
 @use 'breakpoints' as bp;
 
 .material-symbols-outlined {
@@ -21,7 +22,7 @@
   }
 }
 
-// Layout Principale Corpo Pagina
+// Main page body layout
 .main-container {
   max-width: t.$container-max-width;
   margin: 0 auto;
@@ -29,7 +30,7 @@
   box-sizing: border-box;
 }
 
-// Card Identità Conto
+// Account identity card
 .identity-card {
   background-color: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(10px);
@@ -68,7 +69,7 @@
   }
 }
 
-// Form Limiti Conto
+// Account limits form
 .limits-form {
   display: flex;
   flex-direction: column;
@@ -118,7 +119,7 @@
   }
 }
 
-// Avviso Protocollo di Sicurezza
+// Security protocol warning
 .warning-card {
   background-color: t.$error-container;
   border-radius: 12px;
@@ -147,7 +148,7 @@
   }
 }
 
-// Conferma autorizzazione supervisore (richiesta oltre i 10.000)
+// Supervisor authorization confirmation (required above 10,000)
 .supervisor-confirm-card {
   background-color: t.$secondary-container;
 
@@ -177,26 +178,15 @@
   }
 }
 
-// Pulsante Salva
+// Save button
 .btn-save {
-  width: 100%;
+  @include btn.btn-cta($height: auto, $active-scale: 0.98);
   background-color: t.$primary;
   color: t.$on-primary;
-  border: none;
-  border-radius: 9999px;
   padding: (t.$base-space * 2) 0;
   font-size: t.$font-title-md;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   gap: t.$base-space;
-  cursor: pointer;
   transition: transform 0.15s ease, opacity 0.15s ease;
-
-  &:active {
-    transform: scale(0.98);
-  }
 
   &:disabled {
     opacity: 0.8;
@@ -204,7 +194,7 @@
   }
 }
 
-// Card Cliente (solo desktop)
+// Customer card (desktop only)
 .customer-header-card {
   background-color: t.$surface-container-lowest;
   border: 1px solid t.$outline-variant;
@@ -270,7 +260,7 @@
   margin: 0;
 }
 
-// Riuso status-badge (stesso schema di employee-users)
+// Reuses status-badge (same scheme as employee-users)
 .status-badge {
   padding: 4px (t.$base-space * 1.5);
   border-radius: 9999px;
@@ -348,7 +338,7 @@
   }
 }
 
-// Griglia a due colonne (config + utilizzo)
+// Two-column grid (config + usage)
 .limits-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -438,18 +428,12 @@
 }
 
 .btn-reset {
-  background: transparent;
-  border: 1px solid t.$secondary;
-  color: t.$on-secondary-container;
+  @include btn.btn-outline($border-color: t.$secondary, $color: t.$on-secondary-container, $hover-bg: t.$secondary-fixed);
   font-size: t.$font-label-lg;
   padding: t.$base-space (t.$base-space * 3);
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.15s ease, opacity 0.15s ease;
-
-  &:hover:not(:disabled) {
-    background-color: t.$secondary-fixed;
-  }
 
   &:disabled {
     opacity: 0.4;
@@ -484,7 +468,7 @@
   }
 }
 
-// Colonna destra: utilizzo + policy
+// Right column: usage + policy
 .side-column {
   display: flex;
   flex-direction: column;

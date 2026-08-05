@@ -14,7 +14,7 @@
     }
 }
 
-// --- COLONNA VISUAL (SOLO DESKTOP) ---
+// --- VISUAL COLUMN (DESKTOP ONLY) ---
 .reg-visual {
     display: none;
     position: relative;
@@ -85,7 +85,7 @@
     }
 }
 
-// --- COLONNA FORM ---
+// --- FORM COLUMN ---
 .reg-panel {
     width: 100%;
     height: 100%;
@@ -209,7 +209,7 @@
     }
 }
 
-// --- PICCOLA ANIMAZIONE DI INGRESSO STEP ---
+// --- SMALL STEP ENTRY ANIMATION ---
 @keyframes fadeIn {
     from {
         opacity: 0;

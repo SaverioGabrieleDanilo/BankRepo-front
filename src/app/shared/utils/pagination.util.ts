@@ -26,6 +26,8 @@ export function createPaginationState<T>(
     return { start, end: start + shown - 1 };
   });
 
+  // Sliding window of up to 5 page numbers centered on the current page,
+  // clamped so it doesn't run past the start/end of the total page range.
   const visiblePages = computed(() => {
     const total = totalFilteredPages();
     const current = currentPage();

@@ -3,10 +3,10 @@ export const environment = {
   keycloak: {
     url: 'http://localhost:9090',
     realm: 'gestionale-banca',
-    // Client pubblico dedicato alla SPA (Authorization Code + PKCE, nessun secret
-    // nel browser). Il vecchio 'banca-client' confidential (grant password/ROPC,
-    // AuthController.login) e' stato rimosso lato backend: la migrazione a questo
-    // flusso e' completa, non e' piu' attivo in parallelo nulla.
+    // Public client dedicated to the SPA (Authorization Code + PKCE, no secret
+    // in the browser). The old confidential 'banca-client' (password/ROPC grant,
+    // AuthController.login) has been removed on the backend: the migration to this
+    // flow is complete, nothing else runs in parallel anymore.
     clientId: 'banca-spa',
   },
 };

@@ -28,7 +28,6 @@ const currentLang = getStoredLanguage();
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    // 🚀 Attiva il Change Detection senza Zone.js
     provideZonelessChangeDetection(),
     provideRouter(routes),
     provideHttpClient(withInterceptors([authInterceptor])),
@@ -36,7 +35,6 @@ export const appConfig: ApplicationConfig = {
     provideTranslateService({ fallbackLang: 'it', lang: currentLang }),
     provideTranslateHttpLoader({ prefix: '/assets/i18n/', suffix: '.json' }),
 
-    // Inizializza Keycloak
     provideAppInitializer(() => {
       const keycloakService = inject(KeycloakService);
       return keycloakService.init().catch((err) => {
@@ -45,13 +43,13 @@ export const appConfig: ApplicationConfig = {
       });
     }),
 
-    // Carica le traduzioni prima del primo render, cosi' instant() e' sempre affidabile
+    // Load translations before the first render, so instant() is always reliable
     provideAppInitializer(() => {
       const translateService = inject(TranslateService);
       return firstValueFrom(translateService.use(currentLang));
     }),
 
-    // Locale per DatePipe/CurrencyPipe/DecimalPipe, coerente con la lingua scelta
+    // Locale for DatePipe/CurrencyPipe/DecimalPipe, matching the selected language
     { provide: LOCALE_ID, useValue: LOCALE_MAP[currentLang] }
   ]
 };

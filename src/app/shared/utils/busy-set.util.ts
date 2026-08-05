@@ -1,5 +1,9 @@
 import { signal } from '@angular/core';
 
+/**
+ * Tracks which item ids currently have an in-flight action (e.g. a per-row
+ * "approve" button spinner in a table) without needing one signal per row.
+ */
 export function createBusySet<T>() {
   const ids = signal<Set<T>>(new Set());
 

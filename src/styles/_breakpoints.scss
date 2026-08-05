@@ -1,13 +1,12 @@
-// Griglia dei Breakpoint standard di Tailwind
+// Standard Tailwind breakpoint grid
 $breakpoints: (
-  'sm': 640px,   // Smartphone orizzontali
-  'md': 768px,   // Tablet verticali
-  'lg': 1024px,  // Tablet orizzontali / Laptop
-  'xl': 1200px,  // Desktop (Tua dimensione massima)
-  '2xl': 1536px  // Monitor grandi
+  'sm': 640px,   // Landscape phones
+  'md': 768px,   // Portrait tablets
+  'lg': 1024px,  // Landscape tablets / laptops
+  'xl': 1200px,  // Desktop (max size)
+  '2xl': 1536px  // Large monitors
 );
 
-// Mixin per applicare i Media Query
 @mixin respond-to($breakpoint) {
   @if map-has-key($breakpoints, $breakpoint) {
     @media (min-width: map-get($breakpoints, $breakpoint)) {

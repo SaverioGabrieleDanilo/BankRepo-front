@@ -79,6 +79,9 @@ export class AdminKpisPage implements OnInit {
       .reduce((sum, tx) => sum + tx.amount, 0);
   });
 
+  // Builds a 6-bar sparkline of transaction volume over the last 24h, oldest
+  // bucket first: bucket index counts down from the newest (index BUCKET_COUNT-1)
+  // as transaction age in 4h-wide slices grows.
   volumeBuckets = computed(() => {
     const now = Date.now();
     const buckets = Array.from({ length: BUCKET_COUNT }, () => 0);

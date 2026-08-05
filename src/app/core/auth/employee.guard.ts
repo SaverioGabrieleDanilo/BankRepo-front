@@ -3,10 +3,10 @@ import { CanActivateFn, Router } from '@angular/router';
 import { KeycloakService } from './keycloak.service';
 
 /**
- * Rotte /employee/*: oltre a essere autenticato (authGuard), l'utente deve avere
- * il ruolo realm EMPLOYEE o ADMIN — stesso criterio usato lato backend sugli
- * endpoint che alimentano queste pagine (@PreAuthorize hasAnyRole('EMPLOYEE','ADMIN')).
- * Un CUSTOMER autenticato che digita l'URL a mano viene rimandato alla sua dashboard.
+ * /employee/* routes: besides being authenticated (authGuard), the user must have
+ * the EMPLOYEE or ADMIN realm role — the same criterion used on the backend for the
+ * endpoints powering these pages (@PreAuthorize hasAnyRole('EMPLOYEE','ADMIN')).
+ * An authenticated CUSTOMER who types the URL by hand is sent back to their dashboard.
  */
 export const employeeGuard: CanActivateFn = () => {
   const keycloakService = inject(KeycloakService);

@@ -1,9 +1,9 @@
-// Mixin condivisi per i pattern di bottone ripetuti nell'app.
-// Ogni mixin isola la parte comune; dimensioni/colori specifici restano
-// negli argomenti cosi' da preservare l'aspetto attuale dei singoli componenti.
+// Shared mixins for repeated button patterns across the app.
+// Each mixin isolates the common part; component-specific sizes/colors stay
+// as arguments so each component's current look is preserved.
 @use 'tokens' as t;
 
-// Bottone di azione principale a piena larghezza (CTA), tipicamente in fondo a form/flussi
+// Full-width primary action button (CTA), typically at the bottom of forms/flows
 @mixin btn-cta($radius: 9999px, $height: 3.5rem, $active-scale: 0.95) {
   width: 100%;
   height: $height;
@@ -22,7 +22,7 @@
   }
 }
 
-// Variante piena (background colorato), con stato disabled coerente
+// Filled variant (colored background), with a consistent disabled state
 @mixin btn-fill($bg: t.$primary, $color: t.$on-primary, $shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), $hover-bg: t.$primary-container) {
   background-color: $bg;
   color: $color;
@@ -44,9 +44,9 @@
   }
 }
 
-// Variante outline (bordo, sfondo trasparente)
-@mixin btn-outline($border-color: t.$outline, $color: t.$on-surface-variant, $hover-bg: t.$surface-container) {
-  background-color: transparent;
+// Outline variant (border, transparent background by default)
+@mixin btn-outline($border-color: t.$outline, $color: t.$on-surface-variant, $hover-bg: t.$surface-container, $bg: transparent) {
+  background-color: $bg;
   border: 1px solid $border-color;
   color: $color;
 
@@ -55,7 +55,42 @@
   }
 }
 
-// Bottone compatto (dentro card/modali, non a piena larghezza)
+// Full-width list-row action button (confirm sheets, bottom action lists)
+@mixin btn-list-action($icon-color: t.$primary) {
+  width: 100%;
+  height: 56px;
+  background-color: t.$surface-container-high;
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: t.$gutter;
+  padding: 0 (t.$base-space * 3);
+  font-size: t.$font-title-md;
+  font-weight: 500;
+  color: t.$on-surface;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  .material-symbols-outlined {
+    color: $icon-color;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: t.$surface-container-highest;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Compact button (inside cards/modals, not full-width)
 @mixin btn-compact($radius: 8px) {
   padding: 12px (t.$base-space * 3);
   border-radius: $radius;
@@ -71,7 +106,7 @@
   }
 }
 
-// Bottone testuale/link (senza sfondo/bordo)
+// Text/link button (no background/border)
 @mixin btn-text($color: t.$secondary) {
   background: transparent;
   border: none;
