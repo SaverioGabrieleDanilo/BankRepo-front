@@ -514,6 +514,10 @@
       "approvals": "Aprobaciones",
       "limits": "Limites"
     },
+    "shared": {
+      "sidebarNavLabel": "Navegacion de empleado",
+      "bottomNavLabel": "Navegacion inferior de empleado"
+    },
     "topbar": {
       "title": "Nexus Employee",
       "searchPlaceholder": "Buscar ID de cliente o nombre...",
@@ -521,6 +525,7 @@
     },
     "accountMenu": {
       "openMenuAria": "Abrir menu",
+      "menuAria": "Menu de cuenta",
       "role": "Operador",
       "changePassword": "Cambiar Contrasena",
       "logout": "Cerrar sesion"
@@ -582,6 +587,7 @@
       "noUsersMatchFilters": "Ningun usuario coincide con los filtros.",
       "noUsersFound": "No se encontraron usuarios.",
       "viewProfile": "Ver Perfil",
+      "viewDetailsAria": "Ver detalles de {{name}}",
       "profile": {
         "username": "Usuario",
         "email": "Correo",
@@ -681,6 +687,8 @@
   "admin": {
     "shared": {
       "brand": "Nexus Admin",
+      "sidebarNavLabel": "Navegacion de administrador",
+      "bottomNavLabel": "Navegacion inferior de administrador",
       "sidebar": {
         "dashboard": "Panel",
         "userManagement": "Gestion de Usuarios",
@@ -711,6 +719,7 @@
       "pageTitle": "Gestion de Cuentas",
       "subtitle": "Cierra o reactiva las cuentas de los clientes",
       "searchPlaceholder": "Buscar por nombre, usuario o IBAN...",
+      "searchAriaLabel": "Buscar cuentas",
       "loadingAccounts": "Cargando cuentas...",
       "kpi": {
         "activeAccounts": "Cuentas Activas",
@@ -733,7 +742,10 @@
       },
       "pagination": {
         "page": "Pagina {{current}} de {{total}}",
-        "results": "Resultados {{start}}–{{end}} de {{total}}"
+        "results": "Resultados {{start}}–{{end}} de {{total}}",
+        "previousPage": "Pagina anterior",
+        "nextPage": "Pagina siguiente",
+        "goToPage": "Ir a la pagina {{page}}"
       },
       "modal": {
         "depositFunds": "Depositar fondos",
@@ -820,8 +832,14 @@
       "protected": "Protegido",
       "protectedTitle": "Los usuarios ADMIN no pueden suspenderse ni bloquearse desde aqui",
       "changeStatusAria": "Cambiar estado de {{name}}",
+      "searchAriaLabel": "Buscar usuarios",
       "page": "Pagina {{current}} de {{total}}",
       "showing": "Mostrando {{start}}-{{end}} de {{total}} usuarios",
+      "pagination": {
+        "previousPage": "Pagina anterior",
+        "nextPage": "Pagina siguiente",
+        "goToPage": "Ir a la pagina {{page}}"
+      },
       "table": {
         "userName": "Nombre de Usuario",
         "userId": "ID de Usuario",
@@ -885,6 +903,10 @@
     "approvals": {
       "pageTitle": "Aprobaciones de Cuentas",
       "searchPlaceholder": "Buscar por nombre, usuario o IBAN...",
+      "searchAriaLabel": "Buscar cuentas",
+      "batchActionAriaLabel": "Accion masiva",
+      "selectAllAria": "Seleccionar todas las solicitudes de esta pagina",
+      "selectRowAria": "Seleccionar la solicitud de {{name}}",
       "batchActions": "Acciones en Lote ({{count}})",
       "approveSelected": "Aprobar Seleccionados",
       "rejectSelected": "Rechazar Seleccionados",
@@ -925,9 +947,12 @@
     "txns": {
       "pageTitle": "Monitoreo",
       "searchPlaceholder": "Buscar por nombre, IBAN o ID de transaccion...",
+      "searchAriaLabel": "Buscar transacciones",
       "amount": "Importe",
       "min": "Min",
+      "minAriaLabel": "Importe minimo",
       "max": "Max",
+      "maxAriaLabel": "Importe maximo",
       "exportCsv": "Exportar CSV",
       "loadingTransactions": "Cargando transacciones...",
       "volume1h": "Volumen (1h)",

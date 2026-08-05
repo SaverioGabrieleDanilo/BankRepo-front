@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ADMIN_NAV_ITEMS, AdminSection } from '../admin-nav';
 
 @Component({
   selector: 'app-admin-bottom-nav',
@@ -10,5 +11,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrls: ['./admin-bottom-nav.component.scss'],
 })
 export class AdminBottomNavComponent {
-  active = input<'kpis' | 'users' | 'approvals' | 'accounts' | 'txns'>('kpis');
+  active = input<AdminSection>('kpis');
+  navItems = ADMIN_NAV_ITEMS;
 }

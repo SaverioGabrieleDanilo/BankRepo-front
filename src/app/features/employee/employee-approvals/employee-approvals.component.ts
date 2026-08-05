@@ -6,6 +6,7 @@ import { BankAccountAdmin } from '../../../core/bank-account/models/bank-account
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
 import { AdminTransaction } from '../../../core/transaction/models/transaction.model';
 import { initialsOf } from '../employee.utils';
+import { maskIban, createBusySet } from '../../../shared/utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
 import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bottom-nav.component';
@@ -39,18 +40,22 @@ export class EmployeeApprovalsPage implements OnInit {
   private transactionService = inject(TransactionService);
   private translate = inject(TranslateService);
 
+  maskIban = maskIban;
+
   totalPending = signal(0);
   pendingToday = signal(0);
 
   approvals = signal<AccountApproval[]>([]);
   isLoading = signal<boolean>(true);
-  removingIds = signal<Set<number>>(new Set());
+  private busy = createBusySet<number>();
+  isRemoving = this.busy.isBusy;
   loadError = signal<string | null>(null);
   actionError = signal<string | null>(null);
 
   pendingDeposits = signal<AdminTransaction[]>([]);
   isLoadingDeposits = signal<boolean>(true);
-  depositRemovingIds = signal<Set<number>>(new Set());
+  private depositBusy = createBusySet<number>();
+  isRemovingDeposit = this.depositBusy.isBusy;
   depositLoadError = signal<string | null>(null);
   depositActionError = signal<string | null>(null);
 
@@ -85,10 +90,6 @@ export class EmployeeApprovalsPage implements OnInit {
     });
   }
 
-  isRemovingDeposit(id: number): boolean {
-    return this.depositRemovingIds().has(id);
-  }
-
   approveDeposit(id: number): void {
     this.resolveDeposit(id, true);
   }
@@ -98,15 +99,15 @@ export class EmployeeApprovalsPage implements OnInit {
   }
 
   private resolveDeposit(id: number, approved: boolean): void {
-    this.depositRemovingIds.update((ids) => new Set(ids).add(id));
+    this.depositBusy.start(id);
     this.depositActionError.set(null);
     this.transactionService.approveTransaction(id, approved).subscribe({
       next: () => {
-        this.stopRemovingDeposit(id);
+        this.depositBusy.stop(id);
         this.loadPendingDeposits();
       },
       error: () => {
-        this.stopRemovingDeposit(id);
+        this.depositBusy.stop(id);
         this.depositActionError.set(
           this.translate.instant(
             approved
@@ -116,18 +117,6 @@ export class EmployeeApprovalsPage implements OnInit {
         );
       },
     });
-  }
-
-  private stopRemovingDeposit(id: number): void {
-    this.depositRemovingIds.update((ids) => {
-      const next = new Set(ids);
-      next.delete(id);
-      return next;
-    });
-  }
-
-  maskIban(iban: string): string {
-    return iban.length <= 4 ? iban : `••••${iban.slice(-4)}`;
   }
 
   private loadPendingApprovals(): void {
@@ -159,10 +148,6 @@ export class EmployeeApprovalsPage implements OnInit {
     });
   }
 
-  isRemoving(id: number): boolean {
-    return this.removingIds().has(id);
-  }
-
   approve(id: number): void {
     this.resolveApproval(id, true);
   }
@@ -172,29 +157,21 @@ export class EmployeeApprovalsPage implements OnInit {
   }
 
   private resolveApproval(id: number, approved: boolean): void {
-    this.removingIds.update((ids) => new Set(ids).add(id));
+    this.busy.start(id);
     this.actionError.set(null);
     this.accountAdminService.approve(id, approved).subscribe({
       next: () => {
-        this.stopRemoving(id);
+        this.busy.stop(id);
         this.loadPendingApprovals();
       },
       error: () => {
-        this.stopRemoving(id);
+        this.busy.stop(id);
         this.actionError.set(
           this.translate.instant(
             approved ? 'employee.approvals.errors.approveFailed' : 'employee.approvals.errors.rejectFailed'
           )
         );
       },
-    });
-  }
-
-  private stopRemoving(id: number): void {
-    this.removingIds.update((ids) => {
-      const next = new Set(ids);
-      next.delete(id);
-      return next;
     });
   }
 }

@@ -346,6 +346,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   padding: t.$gutter;
   background-color: t.$surface-container-lowest;
   border: 1px solid t.$outline-variant;

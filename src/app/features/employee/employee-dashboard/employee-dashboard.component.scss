@@ -377,6 +377,9 @@
 }
 
 .task-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   background-color: t.$surface-container-lowest;
   border: 1px solid t.$outline-variant;
   border-radius: 12px;

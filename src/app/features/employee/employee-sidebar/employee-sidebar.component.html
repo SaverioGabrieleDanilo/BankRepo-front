@@ -1,11 +1,13 @@
 <aside class="desktop-sidebar desktop-only">
-  <nav class="sidebar-nav" aria-label="Employee navigation">
+  <nav class="sidebar-nav" [attr.aria-label]="'employee.shared.sidebarNavLabel' | translate">
     @for (tab of navTabs; track tab.path) {
       <a
         class="sidebar-item"
         [routerLink]="tab.path"
         routerLinkActive="sidebar-item--active"
-        [routerLinkActiveOptions]="{ exact: true }">
+        #rla="routerLinkActive"
+        [routerLinkActiveOptions]="{ exact: true }"
+        [attr.aria-current]="rla.isActive ? 'page' : null">
         <span class="material-symbols-outlined" aria-hidden="true">{{ tab.icon }}</span>
         <span>{{ tab.label | translate }}</span>
       </a>

@@ -5,10 +5,11 @@
   <main class="admin-content">
     <div class="admin-search">
       <div class="admin-search__field">
-        <span class="material-symbols-outlined">search</span>
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
         <input
           type="text"
           [placeholder]="'admin.txns.searchPlaceholder' | translate"
+          [attr.aria-label]="'admin.txns.searchAriaLabel' | translate"
           [value]="searchTerm()"
           (input)="onSearchInput($event)"
         />
@@ -32,9 +33,9 @@
           <div class="amount-range">
             <span class="amount-range__label">{{ 'admin.txns.amount' | translate }}</span>
             <div class="amount-range__fields">
-              <input type="number" [placeholder]="'admin.txns.min' | translate" min="0" (input)="onAmountMinInput($event)" />
+              <input type="number" [placeholder]="'admin.txns.min' | translate" [attr.aria-label]="'admin.txns.minAriaLabel' | translate" min="0" (input)="onAmountMinInput($event)" />
               <span class="amount-range__separator">–</span>
-              <input type="number" [placeholder]="'admin.txns.max' | translate" min="0" (input)="onAmountMaxInput($event)" />
+              <input type="number" [placeholder]="'admin.txns.max' | translate" [attr.aria-label]="'admin.txns.maxAriaLabel' | translate" min="0" (input)="onAmountMaxInput($event)" />
             </div>
           </div>
         </div>
@@ -45,7 +46,7 @@
           [disabled]="filteredTransactions().length === 0"
           (click)="exportCsv()"
         >
-          <span class="material-symbols-outlined">download</span>
+          <span class="material-symbols-outlined" aria-hidden="true">download</span>
           {{ 'admin.txns.exportCsv' | translate }}
         </button>
       </div>
@@ -58,14 +59,14 @@
     } @else {
       <section class="kpi-grid">
         <div class="kpi-card kpi-card--primary">
-          <span class="material-symbols-outlined kpi-card__icon">bolt</span>
+          <span class="material-symbols-outlined kpi-card__icon" aria-hidden="true">bolt</span>
           <div>
             <p class="kpi-card__label">{{ 'admin.txns.volume1h' | translate }}</p>
             <p class="kpi-card__value">{{ volumeLast1h() | currency: 'EUR' }}</p>
           </div>
         </div>
         <div class="kpi-card kpi-card--secondary">
-          <span class="material-symbols-outlined kpi-card__icon">paid</span>
+          <span class="material-symbols-outlined kpi-card__icon" aria-hidden="true">paid</span>
           <div>
             <p class="kpi-card__label">{{ 'admin.txns.volume24h' | translate }}</p>
             <p class="kpi-card__value">{{ volumeLast24h() | currency: 'EUR' }}</p>
@@ -75,7 +76,7 @@
           </div>
         </div>
         <div class="kpi-card kpi-card--tertiary">
-          <span class="material-symbols-outlined kpi-card__icon">receipt_long</span>
+          <span class="material-symbols-outlined kpi-card__icon" aria-hidden="true">receipt_long</span>
           <div>
             <p class="kpi-card__label">{{ 'admin.txns.totalTransactions' | translate }}</p>
             <p class="kpi-card__value">{{ totalElements() | number }}</p>
@@ -87,7 +88,7 @@
         <section class="deposit-approvals">
           <div class="deposit-approvals__header">
             <h2 class="deposit-approvals__title">
-              <span class="material-symbols-outlined">hourglass_top</span>
+              <span class="material-symbols-outlined" aria-hidden="true">hourglass_top</span>
               {{ 'admin.txns.pendingDeposits' | translate }}
               <span class="deposit-approvals__count">{{ pendingDeposits().length }}</span>
             </h2>
@@ -99,7 +100,7 @@
             @for (tx of pendingDeposits(); track tx.id) {
               <div class="deposit-card">
                 <div class="deposit-card__info">
-                  <span class="material-symbols-outlined deposit-card__icon">savings</span>
+                  <span class="material-symbols-outlined deposit-card__icon" aria-hidden="true">savings</span>
                   <div>
                     <p class="deposit-card__name">{{ tx.payeeFullName }}</p>
                     <p class="deposit-card__meta">{{ maskIban(tx.payeeIban) }} • {{ tx.transactionDate | date: 'dd/MM/yyyy HH:mm' }}</p>
@@ -121,11 +122,11 @@
       } @else {
         <section class="txn-list mobile-only">
           @for (tx of pagedTransactions(); track tx.id) {
-            <div class="txn-card" (click)="openDetail(tx)">
+            <button type="button" class="txn-card" [attr.aria-label]="'admin.txns.viewDetailsAria' | translate" (click)="openDetail(tx)">
               <div class="txn-card__row">
                 <div class="txn-card__title">
                   <span class="txn-card__icon">
-                    <span class="material-symbols-outlined">{{ typeIcon(tx.type) }}</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">{{ typeIcon(tx.type) }}</span>
                   </span>
                   <div>
                     <p class="txn-card__type">{{ typeLabel(tx.type) | translate }}</p>
@@ -135,7 +136,7 @@
                 <div class="txn-card__amount-col">
                   <span class="txn-card__amount">{{ tx.amount | currency: 'EUR' }}</span>
                   <span [class]="statusPillClass(tx.status)">
-                    <span class="material-symbols-outlined">{{ statusIcon(tx.status) }}</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">{{ statusIcon(tx.status) }}</span>
                     {{ statusLabel(tx.status) | translate }}
                   </span>
                 </div>
@@ -143,10 +144,10 @@
 
               <div class="txn-card__detail">
                 @if (isSameAccount(tx)) {
-                  <span class="material-symbols-outlined">account_balance_wallet</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
                   <span>{{ tx.payerFullName }} · {{ maskIban(tx.payerIban) }}</span>
                 } @else {
-                  <span class="material-symbols-outlined">arrow_forward</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                   <span>{{ tx.payerFullName }} ({{ maskIban(tx.payerIban) }}) → {{ tx.payeeFullName }} ({{ maskIban(tx.payeeIban) }})</span>
                 }
               </div>
@@ -154,16 +155,16 @@
               @if (tx.description) {
                 <p class="txn-card__description">{{ tx.description }}</p>
               }
-            </div>
+            </button>
           }
 
           <div class="pagination pagination--mobile">
-            <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
-              <span class="material-symbols-outlined">chevron_left</span>
+            <button type="button" [attr.aria-label]="'admin.accounts.pagination.previousPage' | translate" (click)="prevPage()" [disabled]="currentPage() === 0">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
             </button>
             <span class="pagination__label">{{ 'admin.accounts.pagination.page' | translate: { current: currentPage() + 1, total: totalFilteredPages() } }}</span>
-            <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
-              <span class="material-symbols-outlined">chevron_right</span>
+            <button type="button" [attr.aria-label]="'admin.accounts.pagination.nextPage' | translate" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
           </div>
         </section>
@@ -190,7 +191,7 @@
                   <td>
                     <div class="admin-table__user">
                       <span class="admin-table__type-icon">
-                        <span class="material-symbols-outlined">{{ typeIcon(tx.type) }}</span>
+                        <span class="material-symbols-outlined" aria-hidden="true">{{ typeIcon(tx.type) }}</span>
                       </span>
                       <div>
                         <p class="admin-table__name">{{ tx.payerFullName }}</p>
@@ -212,7 +213,7 @@
                   <td><span class="type-pill">{{ typeLabel(tx.type) | translate }}</span></td>
                   <td>
                     <span [class]="statusPillClass(tx.status)">
-                      <span class="material-symbols-outlined">{{ statusIcon(tx.status) }}</span>
+                      <span class="material-symbols-outlined" aria-hidden="true">{{ statusIcon(tx.status) }}</span>
                       {{ statusLabel(tx.status) | translate }}
                     </span>
                   </td>
@@ -223,7 +224,7 @@
                       [attr.aria-label]="'admin.txns.viewDetailsAria' | translate"
                       (click)="openDetail(tx); $event.stopPropagation()"
                     >
-                      <span class="material-symbols-outlined">chevron_right</span>
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                     </button>
                   </td>
                 </tr>
@@ -236,21 +237,23 @@
               {{ 'admin.accounts.pagination.results' | translate: { start: showingRange().start, end: showingRange().end, total: (filteredTransactions().length | number) } }}
             </p>
             <div class="pagination__controls">
-              <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
-                <span class="material-symbols-outlined">chevron_left</span>
+              <button type="button" [attr.aria-label]="'admin.accounts.pagination.previousPage' | translate" (click)="prevPage()" [disabled]="currentPage() === 0">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
               </button>
               @for (page of visiblePages(); track page) {
                 <button
                   type="button"
                   class="pagination__page"
+                  [attr.aria-label]="'admin.accounts.pagination.goToPage' | translate: { page: page + 1 }"
+                  [attr.aria-current]="page === currentPage() ? 'page' : null"
                   [class.pagination__page--active]="page === currentPage()"
                   (click)="goToPage(page)"
                 >
                   {{ page + 1 }}
                 </button>
               }
-              <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
-                <span class="material-symbols-outlined">chevron_right</span>
+              <button type="button" [attr.aria-label]="'admin.accounts.pagination.nextPage' | translate" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
               </button>
             </div>
           </div>
@@ -263,12 +266,20 @@
 </app-admin-shell>
 
 @if (selectedTransaction(); as tx) {
-  <div class="txn-modal-backdrop" role="dialog" aria-modal="true" [attr.aria-label]="'admin.txns.modal.title' | translate" (click)="closeDetail()">
-    <div class="txn-modal" (click)="$event.stopPropagation()">
+  <div class="txn-modal-backdrop" (click)="closeDetail()">
+    <div
+      #modalDialog
+      class="txn-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="txn-detail-modal-title"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+    >
       <header class="txn-modal__header">
-        <h3>{{ 'admin.txns.modal.title' | translate }} <span class="admin-table__mono">#TXN-{{ tx.id }}</span></h3>
+        <h3 id="txn-detail-modal-title">{{ 'admin.txns.modal.title' | translate }} <span class="admin-table__mono">#TXN-{{ tx.id }}</span></h3>
         <button type="button" (click)="closeDetail()" [attr.aria-label]="'admin.txns.modal.close' | translate">
-          <span class="material-symbols-outlined">close</span>
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </header>
 
@@ -276,7 +287,7 @@
         <div class="txn-modal__amount-row">
           <h4>{{ tx.amount | currency: 'EUR' }}</h4>
           <span [class]="statusPillClass(tx.status)">
-            <span class="material-symbols-outlined">{{ statusIcon(tx.status) }}</span>
+            <span class="material-symbols-outlined" aria-hidden="true">{{ statusIcon(tx.status) }}</span>
             {{ statusLabel(tx.status) | translate }}
           </span>
         </div>

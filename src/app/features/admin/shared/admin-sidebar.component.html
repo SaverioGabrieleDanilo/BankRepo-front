@@ -3,7 +3,7 @@
     <h1>{{ 'admin.shared.brand' | translate }}</h1>
   </div>
 
-  <nav class="admin-sidebar__nav">
+  <nav class="admin-sidebar__nav" [attr.aria-label]="'admin.shared.sidebarNavLabel' | translate">
     @for (item of navItems; track item.key) {
       <a
         class="admin-sidebar__item"
@@ -11,8 +11,8 @@
         [attr.aria-current]="active() === item.key ? 'page' : null"
         [routerLink]="item.route"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
-        <span>{{ item.label }}</span>
+        <span class="material-symbols-outlined" aria-hidden="true">{{ item.sidebarIcon }}</span>
+        <span>{{ item.sidebarLabel | translate }}</span>
       </a>
     }
   </nav>

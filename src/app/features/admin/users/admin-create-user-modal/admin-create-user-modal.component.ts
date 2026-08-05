@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, HostListener, Input, OnChanges, Output, SimpleChanges, ViewChild, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AdminCreateUserRequest, Role } from '../../../../core/user/models/user.model';
 
 const EMPTY_NEW_USER: AdminCreateUserRequest = {
@@ -16,7 +17,7 @@ const EMPTY_NEW_USER: AdminCreateUserRequest = {
   selector: 'app-admin-create-user-modal',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './admin-create-user-modal.component.html',
   styleUrls: ['./admin-create-user-modal.component.scss'],
 })
@@ -29,14 +30,28 @@ export class AdminCreateUserModalComponent implements OnChanges {
   @Output() closed = new EventEmitter<void>();
   @Output() submitted = new EventEmitter<AdminCreateUserRequest>();
 
+  @ViewChild('modalDialog') private dialogRef?: ElementRef<HTMLElement>;
+  private previouslyFocusedEl: HTMLElement | null = null;
+
   newUserForm = signal<AdminCreateUserRequest>({ ...EMPTY_NEW_USER });
   isNewPasswordVisible = signal(false);
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['isOpen']?.currentValue) {
+    if (!changes['isOpen']) return;
+    if (this.isOpen) {
       this.newUserForm.set({ ...EMPTY_NEW_USER });
       this.isNewPasswordVisible.set(false);
+      this.previouslyFocusedEl = document.activeElement as HTMLElement;
+      queueMicrotask(() => this.dialogRef?.nativeElement.focus());
+    } else if (this.previouslyFocusedEl) {
+      this.previouslyFocusedEl.focus();
+      this.previouslyFocusedEl = null;
     }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isOpen) this.onClose();
   }
 
   onFieldInput(field: keyof AdminCreateUserRequest, event: Event): void {

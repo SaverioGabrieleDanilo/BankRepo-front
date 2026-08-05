@@ -514,6 +514,10 @@
       "approvals": "Approvals",
       "limits": "Limits"
     },
+    "shared": {
+      "sidebarNavLabel": "Employee navigation",
+      "bottomNavLabel": "Employee bottom navigation"
+    },
     "topbar": {
       "title": "Nexus Employee",
       "searchPlaceholder": "Search customer ID or name...",
@@ -521,6 +525,7 @@
     },
     "accountMenu": {
       "openMenuAria": "Open menu",
+      "menuAria": "Account menu",
       "role": "Operator",
       "changePassword": "Change Password",
       "logout": "Logout"
@@ -582,6 +587,7 @@
       "noUsersMatchFilters": "No users match the filters.",
       "noUsersFound": "No users found.",
       "viewProfile": "View Profile",
+      "viewDetailsAria": "View details for {{name}}",
       "profile": {
         "username": "Username",
         "email": "Email",
@@ -681,6 +687,8 @@
   "admin": {
     "shared": {
       "brand": "Nexus Admin",
+      "sidebarNavLabel": "Admin navigation",
+      "bottomNavLabel": "Admin bottom navigation",
       "sidebar": {
         "dashboard": "Dashboard",
         "userManagement": "User Management",
@@ -711,6 +719,7 @@
       "pageTitle": "Account Management",
       "subtitle": "Close or reactivate customer accounts",
       "searchPlaceholder": "Search by name, username or IBAN...",
+      "searchAriaLabel": "Search accounts",
       "loadingAccounts": "Loading accounts...",
       "kpi": {
         "activeAccounts": "Active Accounts",
@@ -733,7 +742,10 @@
       },
       "pagination": {
         "page": "Page {{current}} of {{total}}",
-        "results": "Results {{start}}–{{end}} of {{total}}"
+        "results": "Results {{start}}–{{end}} of {{total}}",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "goToPage": "Go to page {{page}}"
       },
       "modal": {
         "depositFunds": "Deposit funds",
@@ -820,8 +832,14 @@
       "protected": "Protected",
       "protectedTitle": "ADMIN users cannot be suspended or blocked from here",
       "changeStatusAria": "Change status of {{name}}",
+      "searchAriaLabel": "Search users",
       "page": "Page {{current}} of {{total}}",
       "showing": "Showing {{start}}-{{end}} of {{total}} users",
+      "pagination": {
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "goToPage": "Go to page {{page}}"
+      },
       "table": {
         "userName": "User Name",
         "userId": "User ID",
@@ -885,6 +903,10 @@
     "approvals": {
       "pageTitle": "Account Approvals",
       "searchPlaceholder": "Search by name, username or IBAN...",
+      "searchAriaLabel": "Search accounts",
+      "batchActionAriaLabel": "Bulk action",
+      "selectAllAria": "Select all requests on this page",
+      "selectRowAria": "Select request from {{name}}",
       "batchActions": "Batch Actions ({{count}})",
       "approveSelected": "Approve Selected",
       "rejectSelected": "Reject Selected",
@@ -925,9 +947,12 @@
     "txns": {
       "pageTitle": "Monitoring",
       "searchPlaceholder": "Search by name, IBAN or transaction ID...",
+      "searchAriaLabel": "Search transactions",
       "amount": "Amount",
       "min": "Min",
+      "minAriaLabel": "Minimum amount",
       "max": "Max",
+      "maxAriaLabel": "Maximum amount",
       "exportCsv": "Export CSV",
       "loadingTransactions": "Loading transactions...",
       "volume1h": "Volume (1h)",

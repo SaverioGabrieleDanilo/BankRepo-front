@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { LogoutButtonComponent } from '../../../shared/components/logout-button/logout-button.component';
-
-type AdminSection = 'kpis' | 'users' | 'approvals' | 'accounts' | 'txns';
+import { ADMIN_NAV_ITEMS, AdminSection } from '../admin-nav';
 
 // Esclude i ruoli tecnici che Keycloak aggiunge sempre al JWT (offline_access,
 // uma_authorization, default-roles-<realm>) — nella card profilo interessa solo
@@ -20,7 +19,6 @@ const BUSINESS_ROLES = ['ADMIN', 'EMPLOYEE', 'CUSTOMER'];
 })
 export class AdminSidebarComponent {
   private readonly keycloakService = inject(KeycloakService);
-  private readonly translate = inject(TranslateService);
 
   active = input<AdminSection>('kpis');
 
@@ -35,11 +33,5 @@ export class AdminSidebarComponent {
     return this.username.slice(0, 2).toUpperCase();
   });
 
-  readonly navItems: { key: AdminSection; route: string; icon: string; label: string }[] = [
-    { key: 'kpis', route: '/admin/kpis', icon: 'grid_view', label: this.translate.instant('admin.shared.sidebar.dashboard') },
-    { key: 'users', route: '/admin/users', icon: 'group', label: this.translate.instant('admin.shared.sidebar.userManagement') },
-    { key: 'approvals', route: '/admin/approvals', icon: 'verified_user', label: this.translate.instant('admin.shared.sidebar.accountApprovals') },
-    { key: 'accounts', route: '/admin/accounts', icon: 'account_balance', label: this.translate.instant('admin.shared.sidebar.accountManagement') },
-    { key: 'txns', route: '/admin/txns', icon: 'analytics', label: this.translate.instant('admin.shared.sidebar.monitoring') },
-  ];
+  navItems = ADMIN_NAV_ITEMS;
 }

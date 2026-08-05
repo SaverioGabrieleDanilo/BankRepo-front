@@ -11,10 +11,11 @@
     <!-- Search & filters -->
     <div class="admin-search">
       <div class="admin-search__field">
-        <span class="material-symbols-outlined">person_search</span>
+        <span class="material-symbols-outlined" aria-hidden="true">person_search</span>
         <input
           type="text"
           [placeholder]="'admin.users.searchPlaceholder' | translate"
+          [attr.aria-label]="'admin.users.searchAriaLabel' | translate"
           [value]="searchTerm()"
           (input)="onSearchInput($event)"
         />
@@ -71,7 +72,7 @@
           @for (user of pagedUsers(); track user.id) {
             <div class="user-card">
               <div class="user-card__icon" [class]="'user-card__icon--' + statusPillClass(user.status)">
-                <span class="material-symbols-outlined">account_circle</span>
+                <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
               </div>
               <div class="user-card__body">
                 <div class="user-card__row">
@@ -83,7 +84,7 @@
                 </div>
                 <p class="user-card__email">{{ user.email }}</p>
                 <div class="user-card__meta">
-                  <span class="material-symbols-outlined">badge</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">badge</span>
                   <span>{{ user.role }} · {{ registrationLabel(user.registrationStatus) | translate }}</span>
                 </div>
               </div>
@@ -123,11 +124,11 @@
         }
 
         <div class="pagination pagination--mobile">
-          <button type="button" aria-label="Previous page" [disabled]="currentPage() === 0" (click)="prevPage()">
+          <button type="button" [attr.aria-label]="'admin.users.pagination.previousPage' | translate" [disabled]="currentPage() === 0" (click)="prevPage()">
             <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
           </button>
           <span class="pagination__label">{{ 'admin.users.page' | translate: { current: currentPage() + 1, total: totalFilteredPages() } }}</span>
-          <button type="button" aria-label="Next page" [disabled]="currentPage() >= totalFilteredPages() - 1" (click)="nextPage()">
+          <button type="button" [attr.aria-label]="'admin.users.pagination.nextPage' | translate" [disabled]="currentPage() >= totalFilteredPages() - 1" (click)="nextPage()">
             <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
           </button>
         </div>
@@ -212,14 +213,14 @@
         <div class="pagination pagination--desktop">
           <p class="pagination__label">{{ 'admin.users.showing' | translate: { start: showingRange().start, end: showingRange().end, total: (filteredUsers().length | number) } }}</p>
           <div class="pagination__controls">
-            <button type="button" aria-label="Previous page" [disabled]="currentPage() === 0" (click)="prevPage()">
+            <button type="button" [attr.aria-label]="'admin.users.pagination.previousPage' | translate" [disabled]="currentPage() === 0" (click)="prevPage()">
               <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
             </button>
             @for (page of visiblePages(); track page) {
               <button
                 type="button"
                 class="pagination__page"
-                [attr.aria-label]="'Go to page ' + (page + 1)"
+                [attr.aria-label]="'admin.users.pagination.goToPage' | translate: { page: page + 1 }"
                 [attr.aria-current]="page === currentPage() ? 'page' : null"
                 [class.pagination__page--active]="page === currentPage()"
                 (click)="goToPage(page)"
@@ -227,7 +228,7 @@
                 {{ page + 1 }}
               </button>
             }
-            <button type="button" aria-label="Next page" [disabled]="currentPage() >= totalFilteredPages() - 1" (click)="nextPage()">
+            <button type="button" [attr.aria-label]="'admin.users.pagination.nextPage' | translate" [disabled]="currentPage() >= totalFilteredPages() - 1" (click)="nextPage()">
               <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
           </div>

@@ -514,6 +514,10 @@
       "approvals": "Approvazioni",
       "limits": "Limiti"
     },
+    "shared": {
+      "sidebarNavLabel": "Navigazione impiegato",
+      "bottomNavLabel": "Navigazione inferiore impiegato"
+    },
     "topbar": {
       "title": "Nexus Employee",
       "searchPlaceholder": "Cerca ID cliente o nome...",
@@ -521,6 +525,7 @@
     },
     "accountMenu": {
       "openMenuAria": "Apri menu",
+      "menuAria": "Menu account",
       "role": "Operatore",
       "changePassword": "Cambia Password",
       "logout": "Logout"
@@ -582,6 +587,7 @@
       "noUsersMatchFilters": "Nessun utente corrisponde ai filtri.",
       "noUsersFound": "Nessun utente trovato.",
       "viewProfile": "Vedi Profilo",
+      "viewDetailsAria": "Visualizza dettagli di {{name}}",
       "profile": {
         "username": "Username",
         "email": "Email",
@@ -681,6 +687,8 @@
   "admin": {
     "shared": {
       "brand": "Nexus Admin",
+      "sidebarNavLabel": "Navigazione amministratore",
+      "bottomNavLabel": "Navigazione inferiore amministratore",
       "sidebar": {
         "dashboard": "Dashboard",
         "userManagement": "Gestione Utenti",
@@ -711,6 +719,7 @@
       "pageTitle": "Gestione Conti",
       "subtitle": "Chiudi o riattiva i conti dei clienti",
       "searchPlaceholder": "Cerca per nome, username o IBAN...",
+      "searchAriaLabel": "Cerca conti",
       "loadingAccounts": "Caricamento conti...",
       "kpi": {
         "activeAccounts": "Conti Attivi",
@@ -733,7 +742,10 @@
       },
       "pagination": {
         "page": "Pagina {{current}} di {{total}}",
-        "results": "Risultati {{start}}–{{end}} di {{total}}"
+        "results": "Risultati {{start}}–{{end}} di {{total}}",
+        "previousPage": "Pagina precedente",
+        "nextPage": "Pagina successiva",
+        "goToPage": "Vai a pagina {{page}}"
       },
       "modal": {
         "depositFunds": "Deposita fondi",
@@ -820,8 +832,14 @@
       "protected": "Protetto",
       "protectedTitle": "Gli utenti ADMIN non possono essere sospesi o bloccati da qui",
       "changeStatusAria": "Cambia stato di {{name}}",
+      "searchAriaLabel": "Cerca utenti",
       "page": "Pagina {{current}} di {{total}}",
       "showing": "Visualizzati {{start}}-{{end}} di {{total}} utenti",
+      "pagination": {
+        "previousPage": "Pagina precedente",
+        "nextPage": "Pagina successiva",
+        "goToPage": "Vai a pagina {{page}}"
+      },
       "table": {
         "userName": "Nome Utente",
         "userId": "ID Utente",
@@ -885,6 +903,10 @@
     "approvals": {
       "pageTitle": "Approvazioni Conti",
       "searchPlaceholder": "Cerca per nome, username o IBAN...",
+      "searchAriaLabel": "Cerca conti",
+      "batchActionAriaLabel": "Azione collettiva",
+      "selectAllAria": "Seleziona tutte le richieste in questa pagina",
+      "selectRowAria": "Seleziona la richiesta di {{name}}",
       "batchActions": "Azioni Batch ({{count}})",
       "approveSelected": "Approva Selezionati",
       "rejectSelected": "Rifiuta Selezionati",
@@ -925,9 +947,12 @@
     "txns": {
       "pageTitle": "Monitoraggio",
       "searchPlaceholder": "Cerca per nome, IBAN o ID transazione...",
+      "searchAriaLabel": "Cerca transazioni",
       "amount": "Importo",
       "min": "Min",
+      "minAriaLabel": "Importo minimo",
       "max": "Max",
+      "maxAriaLabel": "Importo massimo",
       "exportCsv": "Esporta CSV",
       "loadingTransactions": "Caricamento transazioni...",
       "volume1h": "Volume (1h)",

@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, OnInit, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
 import { AdminTransaction, TransactionType } from '../../../core/transaction/models/transaction.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
-import { maskIban, downloadCsv, createPaginationState } from '../../../shared/utils';
+import { maskIban, downloadCsv, createPaginationState, createBusySet, transactionTypeIcon, transactionTypeLabel } from '../../../shared/utils';
 
 type TypeFilter = 'ALL' | TransactionType;
 
@@ -26,6 +26,8 @@ export class AdminTxnsPage implements OnInit {
   private readonly translate = inject(TranslateService);
 
   maskIban = maskIban;
+  typeIcon = transactionTypeIcon;
+  typeLabel = transactionTypeLabel;
 
   transactions = signal<AdminTransaction[]>([]);
   totalElements = signal(0);
@@ -39,8 +41,24 @@ export class AdminTxnsPage implements OnInit {
 
   selectedTransaction = signal<AdminTransaction | null>(null);
 
-  approvingIds = signal<Set<number>>(new Set());
+  private dialogRef = viewChild<ElementRef<HTMLElement>>('modalDialog');
+  private previouslyFocusedEl: HTMLElement | null = null;
+
+  private busy = createBusySet<number>();
+  isApproving = this.busy.isBusy;
   approveError = signal<string | null>(null);
+
+  constructor() {
+    effect(() => {
+      if (this.selectedTransaction()) {
+        this.previouslyFocusedEl = document.activeElement as HTMLElement;
+        queueMicrotask(() => this.dialogRef()?.nativeElement.focus());
+      } else if (this.previouslyFocusedEl) {
+        this.previouslyFocusedEl.focus();
+        this.previouslyFocusedEl = null;
+      }
+    });
+  }
 
   pendingDeposits = computed(() =>
     this.transactions().filter((tx) => tx.status === 'PENDING' && tx.type === 'DEPOSIT')
@@ -158,56 +176,26 @@ export class AdminTxnsPage implements OnInit {
     this.selectedTransaction.set(null);
   }
 
-  typeLabel(type: TransactionType): string {
-    return {
-      DEPOSIT: 'admin.shared.txnType.deposit',
-      WITHDRAWAL: 'admin.shared.txnType.withdrawal',
-      BANK_TRANSFER: 'admin.shared.txnType.transfer',
-      INTERNAL_TRANSFER: 'admin.shared.txnType.internalTransfer',
-    }[type];
-  }
-
-  typeIcon(type: TransactionType): string {
-    return {
-      DEPOSIT: 'add_circle',
-      WITHDRAWAL: 'remove_circle',
-      BANK_TRANSFER: 'send',
-      INTERNAL_TRANSFER: 'swap_horiz',
-    }[type];
-  }
-
   isSameAccount(tx: AdminTransaction): boolean {
     return tx.payerIban === tx.payeeIban;
   }
 
-  isApproving(id: number): boolean {
-    return this.approvingIds().has(id);
-  }
-
   approveDeposit(id: number, approved: boolean): void {
-    this.approvingIds.update((ids) => new Set(ids).add(id));
+    this.busy.start(id);
     this.approveError.set(null);
     this.transactionService.approveTransaction(id, approved).subscribe({
       next: () => {
-        this.stopApproving(id);
+        this.busy.stop(id);
         this.load();
       },
       error: () => {
-        this.stopApproving(id);
+        this.busy.stop(id);
         this.approveError.set(
           this.translate.instant(
             approved ? 'admin.txns.errors.approveDepositFailed' : 'admin.txns.errors.rejectDepositFailed'
           )
         );
       },
-    });
-  }
-
-  private stopApproving(id: number): void {
-    this.approvingIds.update((ids) => {
-      const next = new Set(ids);
-      next.delete(id);
-      return next;
     });
   }
 

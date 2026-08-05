@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { initialsOf } from '../employee.utils';
@@ -21,6 +21,28 @@ export class EmployeeAccountMenu {
   private keycloakService = inject(KeycloakService);
 
   isOpen = signal(false);
+
+  private dialogRef = viewChild<ElementRef<HTMLElement>>('menuDialog');
+  private previouslyFocusedEl: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => {
+      if (this.isOpen()) {
+        this.previouslyFocusedEl = document.activeElement as HTMLElement;
+        queueMicrotask(() => this.dialogRef()?.nativeElement.focus());
+      } else if (this.previouslyFocusedEl) {
+        this.previouslyFocusedEl.focus();
+        this.previouslyFocusedEl = null;
+      }
+    });
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isOpen()) {
+      this.close();
+    }
+  }
 
   operatorName = computed(() => {
     const profile = this.keycloakService.userProfile();

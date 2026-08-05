@@ -18,10 +18,10 @@
         <div class="bento-card">
           <div class="bento-card__row">
             <div class="bento-card__icon bento-card__icon--primary">
-              <span class="material-symbols-outlined">person</span>
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
             </div>
             <span class="bento-card__trend bento-card__trend--positive">
-              <span class="material-symbols-outlined">trending_up</span>
+              <span class="material-symbols-outlined" aria-hidden="true">trending_up</span>
               +12%
             </span>
           </div>
@@ -32,10 +32,10 @@
         <div class="bento-card">
           <div class="bento-card__row">
             <div class="bento-card__icon bento-card__icon--secondary">
-              <span class="material-symbols-outlined">assignment_late</span>
+              <span class="material-symbols-outlined" aria-hidden="true">assignment_late</span>
             </div>
             <span class="bento-card__trend bento-card__trend--negative">
-              <span class="material-symbols-outlined">priority_high</span>
+              <span class="material-symbols-outlined" aria-hidden="true">priority_high</span>
               {{ 'admin.kpis.high' | translate }}
             </span>
           </div>
@@ -52,10 +52,10 @@
         <div class="bento-card">
           <div class="bento-card__row">
             <div class="bento-card__icon bento-card__icon--tertiary">
-              <span class="material-symbols-outlined">payments</span>
+              <span class="material-symbols-outlined" aria-hidden="true">payments</span>
             </div>
             <span class="bento-card__trend bento-card__trend--neutral">
-              <span class="material-symbols-outlined">update</span>
+              <span class="material-symbols-outlined" aria-hidden="true">update</span>
               {{ 'admin.kpis.realTime' | translate }}
             </span>
           </div>
@@ -84,7 +84,7 @@
               @for (tx of recentTransactions(); track tx.id) {
                 <div class="activity-item">
                   <div class="activity-item__icon">
-                    <span class="material-symbols-outlined">{{ typeIcon(tx.type) }}</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">{{ typeIcon(tx.type) }}</span>
                   </div>
                   <div class="activity-item__body">
                     <div class="activity-item__row">
@@ -112,7 +112,7 @@
             <h4 class="network-health__title">{{ 'admin.kpis.networkHealth' | translate }}</h4>
             <div class="network-health__item">
               <div class="network-health__service">
-                <span class="material-symbols-outlined">cloud_queue</span>
+                <span class="material-symbols-outlined" aria-hidden="true">cloud_queue</span>
                 <span>{{ 'admin.kpis.mainApiGateway' | translate }}</span>
               </div>
               <div class="network-health__status">
@@ -122,7 +122,7 @@
             </div>
             <div class="network-health__item">
               <div class="network-health__service">
-                <span class="material-symbols-outlined">database</span>
+                <span class="material-symbols-outlined" aria-hidden="true">database</span>
                 <span>{{ 'admin.kpis.primaryDatabase' | translate }}</span>
               </div>
               <div class="network-health__status">
@@ -132,7 +132,7 @@
             </div>
             <div class="network-health__item">
               <div class="network-health__service">
-                <span class="material-symbols-outlined">lock_open</span>
+                <span class="material-symbols-outlined" aria-hidden="true">lock_open</span>
                 <span>{{ 'admin.kpis.authService' | translate }}</span>
               </div>
               <div class="network-health__status">
@@ -142,7 +142,7 @@
             </div>
             <div class="network-health__item" style="opacity: 0.6;">
               <div class="network-health__service">
-                <span class="material-symbols-outlined">hub</span>
+                <span class="material-symbols-outlined" aria-hidden="true">hub</span>
                 <span>{{ 'admin.kpis.backupNodeB' | translate }}</span>
               </div>
               <div class="network-health__status">
@@ -192,7 +192,7 @@
           <!-- Queue -->
           <div class="side-card">
             <h4 class="side-card__title">
-              <span class="material-symbols-outlined">hourglass_top</span>
+              <span class="material-symbols-outlined" aria-hidden="true">hourglass_top</span>
               {{ 'admin.kpis.queuedRequests' | translate }}
             </h4>
 
@@ -219,7 +219,7 @@
       <div class="footer-summary">
         <div class="summary-card">
           <div class="summary-card__icon summary-card__icon--secondary">
-            <span class="material-symbols-outlined">account_balance</span>
+            <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
           </div>
           <div>
             <p class="summary-card__label">{{ 'admin.kpis.totalManagedAssets' | translate }}</p>
@@ -228,7 +228,7 @@
         </div>
         <div class="summary-card">
           <div class="summary-card__icon summary-card__icon--primary">
-            <span class="material-symbols-outlined">public</span>
+            <span class="material-symbols-outlined" aria-hidden="true">public</span>
           </div>
           <div>
             <p class="summary-card__label">{{ 'admin.kpis.activeAccounts' | translate }}</p>

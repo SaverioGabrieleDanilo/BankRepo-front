@@ -262,6 +262,11 @@
 }
 
 .txn-card {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   background-color: t.$surface-container-low;
   border: 1px solid t.$outline-variant;
   border-radius: t.$base-space * 2;

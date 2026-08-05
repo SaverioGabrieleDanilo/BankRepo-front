@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, HostListener, inject, Input, OnChanges, Output, SimpleChanges, ViewChild, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BankAccountAdmin, DepositType } from '../../../../core/bank-account/models/bank-account-admin.model';
 import { maskIban } from '../../../../shared/utils';
 
@@ -7,11 +8,13 @@ import { maskIban } from '../../../../shared/utils';
   selector: 'app-admin-txn-modal',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './admin-txn-modal.component.html',
   styleUrls: ['./admin-txn-modal.component.scss'],
 })
-export class AdminTxnModalComponent {
+export class AdminTxnModalComponent implements OnChanges {
+  private translate = inject(TranslateService);
+
   maskIban = maskIban;
 
   @Input() mode: 'deposit' | 'withdraw' | null = null;
@@ -31,10 +34,29 @@ export class AdminTxnModalComponent {
     description?: string;
   }>();
 
+  @ViewChild('modalDialog') private dialogRef?: ElementRef<HTMLElement>;
+  private previouslyFocusedEl: HTMLElement | null = null;
+
   localError = signal<string | null>(null);
 
   get displayError(): string | null {
     return this.localError() ?? this.error;
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['mode']) return;
+    if (this.mode !== null) {
+      this.previouslyFocusedEl = document.activeElement as HTMLElement;
+      queueMicrotask(() => this.dialogRef?.nativeElement.focus());
+    } else if (this.previouslyFocusedEl) {
+      this.previouslyFocusedEl.focus();
+      this.previouslyFocusedEl = null;
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.mode !== null) this.onClose();
   }
 
   onDepositSubmit(
@@ -49,13 +71,13 @@ export class AdminTxnModalComponent {
 
     const amount = parseFloat(amountInput?.replace(',', '.'));
     if (isNaN(amount) || amount < 0.01) {
-      this.localError.set('Enter a valid amount.');
+      this.localError.set(this.translate.instant('admin.accounts.errors.invalidAmount'));
       return;
     }
 
     const itemsCount = parseInt(itemsCountInput, 10);
     if (isNaN(itemsCount) || itemsCount < 1) {
-      this.localError.set('Enter a valid number of banknotes/checks.');
+      this.localError.set(this.translate.instant('admin.accounts.errors.invalidItemsCount'));
       return;
     }
 
@@ -73,7 +95,7 @@ export class AdminTxnModalComponent {
 
     const amount = parseFloat(amountInput?.replace(',', '.'));
     if (isNaN(amount) || amount < 0.01) {
-      this.localError.set('Enter a valid amount.');
+      this.localError.set(this.translate.instant('admin.accounts.errors.invalidAmount'));
       return;
     }
 

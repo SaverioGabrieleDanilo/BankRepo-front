@@ -6,13 +6,13 @@
 <main class="main-container">
   @if (loadError(); as error) {
     <div class="error-banner">
-      <span class="material-symbols-outlined error-icon">error</span>
+      <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
       <p class="error-text">{{ error }}</p>
     </div>
   }
   @if (actionError(); as error) {
     <div class="error-banner">
-      <span class="material-symbols-outlined error-icon">error</span>
+      <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
       <p class="error-text">{{ error }}</p>
     </div>
   }
@@ -38,7 +38,7 @@
   <div class="queue-header">
     <h2 class="queue-title">{{ 'employee.approvals.queue' | translate }}</h2>
     <button class="btn-text" [class.btn-text-active]="showTodayOnly()" (click)="toggleTodayFilter()">
-      <span class="material-symbols-outlined">filter_list</span>
+      <span class="material-symbols-outlined" aria-hidden="true">filter_list</span>
       {{ (showTodayOnly() ? 'employee.approvals.openedToday' : 'employee.approvals.filter') | translate }}
     </button>
   </div>
@@ -68,7 +68,7 @@
       </div>
     } @empty {
       <div class="empty-state">
-        <span class="material-symbols-outlined empty-icon">task_alt</span>
+        <span class="material-symbols-outlined empty-icon" aria-hidden="true">task_alt</span>
         <p class="empty-text">
           @if (isLoading()) {
             {{ 'employee.approvals.loading' | translate }}
@@ -116,7 +116,7 @@
         } @empty {
           <tr>
             <td colspan="5" class="empty-state">
-              <span class="material-symbols-outlined empty-icon">task_alt</span>
+              <span class="material-symbols-outlined empty-icon" aria-hidden="true">task_alt</span>
               <p class="empty-text">
                 @if (isLoading()) {
                   {{ 'employee.approvals.loading' | translate }}
@@ -140,13 +140,13 @@
 
   @if (depositLoadError(); as error) {
     <div class="error-banner">
-      <span class="material-symbols-outlined error-icon">error</span>
+      <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
       <p class="error-text">{{ error }}</p>
     </div>
   }
   @if (depositActionError(); as error) {
     <div class="error-banner">
-      <span class="material-symbols-outlined error-icon">error</span>
+      <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
       <p class="error-text">{{ error }}</p>
     </div>
   }
@@ -160,7 +160,7 @@
         [style.animation-delay.ms]="i * 100">
         <div class="approval-main">
           <div class="approval-avatar approval-avatar--initials">
-            <span class="material-symbols-outlined">savings</span>
+            <span class="material-symbols-outlined" aria-hidden="true">savings</span>
           </div>
           <div class="approval-info">
             <div class="approval-header-row">
@@ -178,7 +178,7 @@
       </div>
     } @empty {
       <div class="empty-state">
-        <span class="material-symbols-outlined empty-icon">task_alt</span>
+        <span class="material-symbols-outlined empty-icon" aria-hidden="true">task_alt</span>
         <p class="empty-text">
           @if (isLoadingDeposits()) {
             {{ 'employee.approvals.loading' | translate }}
@@ -208,7 +208,7 @@
             <td>
               <div class="table-applicant">
                 <div class="approval-avatar approval-avatar--initials table-avatar">
-                  <span class="material-symbols-outlined">savings</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">savings</span>
                 </div>
                 <span class="approval-name">{{ tx.payeeFullName }}</span>
               </div>
@@ -226,7 +226,7 @@
         } @empty {
           <tr>
             <td colspan="5" class="empty-state">
-              <span class="material-symbols-outlined empty-icon">task_alt</span>
+              <span class="material-symbols-outlined empty-icon" aria-hidden="true">task_alt</span>
               <p class="empty-text">
                 @if (isLoadingDeposits()) {
                   {{ 'employee.approvals.loading' | translate }}

@@ -7,6 +7,7 @@ import { AccountAdminService } from '../../../core/bank-account/services/bank-ac
 import { TransactionService } from '../../../core/transaction/services/transaction.service';
 import { KeycloakService } from '../../../core/auth/keycloak.service';
 import { initialsOf } from '../employee.utils';
+import { transactionTypeIcon } from '../../../shared/utils';
 import { EmployeeSidebarComponent } from '../employee-sidebar/employee-sidebar.component';
 import { EmployeeTopbarComponent } from '../employee-topbar/employee-topbar.component';
 import { EmployeeBottomNavComponent } from '../employee-bottom-nav/employee-bottom-nav.component';
@@ -19,13 +20,6 @@ export interface RecentActivity {
   timeAgo: string;
   type: string;
 }
-
-const TYPE_ICONS: Record<string, string> = {
-  DEPOSIT: 'add_circle',
-  WITHDRAWAL: 'remove_circle',
-  BANK_TRANSFER: 'send',
-  INTERNAL_TRANSFER: 'swap_horiz',
-};
 
 const REFRESH_INTERVAL_MS = 15000; // keep recent activity current without a manual reload
 
@@ -48,6 +42,8 @@ export class EmployeeDashboardPage implements OnInit {
   private keycloakService = inject(KeycloakService);
   private destroyRef = inject(DestroyRef);
   private translate = inject(TranslateService);
+
+  typeIcon = transactionTypeIcon;
 
   operatorFirstName = computed(() => this.keycloakService.userProfile()?.firstName ?? 'Admin');
 
@@ -114,9 +110,5 @@ export class EmployeeDashboardPage implements OnInit {
     if (hours < 24) return this.translate.instant('employee.dashboard.relativeTime.hoursAgo', { count: hours });
     const days = Math.floor(hours / 24);
     return this.translate.instant('employee.dashboard.relativeTime.daysAgo', { count: days });
-  }
-
-  typeIcon(type: string): string {
-    return TYPE_ICONS[type] ?? 'sync_alt';
   }
 }

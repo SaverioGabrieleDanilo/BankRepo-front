@@ -1,6 +1,6 @@
 <app-employee-topbar>
   <div class="header-search desktop-only">
-    <span class="material-symbols-outlined search-icon">search</span>
+    <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
     <input
       class="search-input"
       type="text"
@@ -24,7 +24,7 @@
 
   <!-- Search (mobile only: on desktop it's in the header) -->
   <section class="search-section mobile-only">
-    <span class="material-symbols-outlined search-icon">search</span>
+    <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
     <input
       class="search-input"
       type="text"
@@ -76,8 +76,13 @@
         {{ 'employee.users.showing' | translate: { count: filteredCustomers().length, total: totalUsers() } }}
       </span>
       <div class="filter-wrapper">
-        <button class="btn-filter" [class.btn-filter-active]="statusFilter() !== 'all'" (click)="toggleFilterMenu()">
-          <span class="material-symbols-outlined">filter_list</span>
+        <button
+          class="btn-filter"
+          [class.btn-filter-active]="statusFilter() !== 'all'"
+          [attr.aria-expanded]="isFilterMenuOpen()"
+          aria-haspopup="true"
+          (click)="toggleFilterMenu()">
+          <span class="material-symbols-outlined" aria-hidden="true">filter_list</span>
           {{ statusFilterLabels[statusFilter()] | translate }}
         </button>
         @if (isFilterMenuOpen()) {
@@ -100,7 +105,11 @@
   <!-- Mobile: User List -->
   <div class="customer-list mobile-only">
     @for (customer of filteredCustomers(); track customer.id) {
-      <div class="customer-row" (click)="openActions(customer)">
+      <button
+        type="button"
+        class="customer-row"
+        [attr.aria-label]="'employee.users.viewDetailsAria' | translate: { name: customer.name }"
+        (click)="openActions(customer)">
         <div class="customer-main">
           <div class="customer-avatar customer-avatar--initials">{{ customer.initials }}</div>
           <div>
@@ -116,9 +125,9 @@
             [class.status-pending]="customer.status === 'pending'">
             {{ statusFilterLabels[customer.status] | translate }}
           </span>
-          <span class="material-symbols-outlined chevron">chevron_right</span>
+          <span class="material-symbols-outlined chevron" aria-hidden="true">chevron_right</span>
         </div>
-      </div>
+      </button>
     } @empty {
       <p class="empty-text">
         @if (isLoading()) {
@@ -166,8 +175,12 @@
             </td>
             <td class="actions-col">
               <div class="table-actions">
-                <button class="icon-btn" [attr.title]="'employee.users.viewProfile' | translate" (click)="openActions(customer); showProfile()">
-                  <span class="material-symbols-outlined">visibility</span>
+                <button
+                  class="icon-btn"
+                  [attr.title]="'employee.users.viewProfile' | translate"
+                  [attr.aria-label]="'employee.users.viewDetailsAria' | translate: { name: customer.name }"
+                  (click)="openActions(customer); showProfile()">
+                  <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
                 </button>
               </div>
             </td>
@@ -195,20 +208,26 @@
 <!-- Quick Action Sheet (shared mobile/desktop) -->
 @if (selectedCustomer(); as customer) {
   <div class="scrim" (click)="closeActions()"></div>
-  <div class="action-sheet">
+  <div
+    class="action-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="action-sheet-title"
+    tabindex="-1"
+    #actionSheetDialog>
     <div class="action-sheet-handle"></div>
     <div class="action-sheet-header">
       <div class="action-sheet-avatar">
-        <span class="material-symbols-outlined">person</span>
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
       </div>
       <div>
-        <h3 class="action-sheet-name">{{ customer.name }}</h3>
+        <h3 class="action-sheet-name" id="action-sheet-title">{{ customer.name }}</h3>
         <p class="action-sheet-code">{{ customer.customerCode }}</p>
       </div>
     </div>
     @if (actionError(); as error) {
-      <div class="error-banner">
-        <span class="material-symbols-outlined error-icon">error</span>
+      <div class="error-banner" role="alert">
+        <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
         <p class="error-text">{{ error }}</p>
       </div>
     }
@@ -237,7 +256,7 @@
     } @else {
       <div class="action-sheet-actions">
         <button class="action-btn" (click)="showProfile()">
-          <span class="material-symbols-outlined">visibility</span>
+          <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
           {{ 'employee.users.viewProfile' | translate }}
         </button>
         @if (customer.pendingAccountId !== null) {
@@ -245,14 +264,14 @@
             class="action-btn action-btn-success"
             [disabled]="isActionLoading()"
             (click)="approveAccount(customer)">
-            <span class="material-symbols-outlined">check_circle</span>
+            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
             {{ 'employee.users.approveBankAccount' | translate }}
           </button>
           <button
             class="action-btn action-btn-danger"
             [disabled]="isActionLoading()"
             (click)="rejectAccount(customer)">
-            <span class="material-symbols-outlined">cancel</span>
+            <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
             {{ 'employee.users.rejectBankAccount' | translate }}
           </button>
         } @else if (customer.status === 'blocked') {
@@ -260,7 +279,7 @@
             class="action-btn action-btn-success"
             [disabled]="isActionLoading()"
             (click)="unblockUser(customer)">
-            <span class="material-symbols-outlined">lock_open</span>
+            <span class="material-symbols-outlined" aria-hidden="true">lock_open</span>
             {{ 'employee.users.unblockUser' | translate }}
           </button>
         } @else {
@@ -268,7 +287,7 @@
             class="action-btn action-btn-danger"
             [disabled]="isActionLoading()"
             (click)="blockUser(customer)">
-            <span class="material-symbols-outlined">lock</span>
+            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
             {{ 'employee.users.blockUser' | translate }}
           </button>
         }

@@ -10,7 +10,14 @@
 @if (isOpen()) {
   <div class="menu-scrim" (click)="close()"></div>
 }
-<aside class="menu-drawer" [class.menu-drawer-open]="isOpen()">
+<aside
+  class="menu-drawer"
+  [class.menu-drawer-open]="isOpen()"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="'employee.accountMenu.menuAria' | translate"
+  tabindex="-1"
+  #menuDialog>
   <div class="menu-drawer-header">
     <div class="menu-drawer-avatar">{{ operatorInitials() }}</div>
     <div>
@@ -19,11 +26,11 @@
     </div>
   </div>
   <button class="menu-drawer-change-password" type="button" (click)="changePassword()">
-    <span class="material-symbols-outlined">lock_reset</span>
+    <span class="material-symbols-outlined" aria-hidden="true">lock_reset</span>
     {{ 'employee.accountMenu.changePassword' | translate }}
   </button>
   <button class="menu-drawer-logout" type="button" (click)="logout()">
-    <span class="material-symbols-outlined">logout</span>
+    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
     {{ 'employee.accountMenu.logout' | translate }}
   </button>
 </aside>

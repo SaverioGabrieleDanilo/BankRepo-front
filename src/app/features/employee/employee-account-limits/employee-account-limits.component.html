@@ -24,7 +24,7 @@
     @if (selectedAccount(); as acc) {
       <h2 class="identity-name">{{ acc.ownerFullName }}</h2>
       <div class="identity-iban">
-        <span class="material-symbols-outlined">account_balance_wallet</span>
+        <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
         <span>{{ acc.iban }}</span>
       </div>
       <div class="account-status-actions">
@@ -43,7 +43,7 @@
 
   @if (errorMessage(); as error) {
     <div class="warning-card">
-      <span class="material-symbols-outlined warning-icon">error</span>
+      <span class="material-symbols-outlined warning-icon" aria-hidden="true">error</span>
       <p class="warning-text">{{ error }}</p>
     </div>
   }
@@ -94,7 +94,7 @@
 
     <!-- Avviso Protocollo di Sicurezza -->
     <div class="warning-card">
-      <span class="material-symbols-outlined warning-icon">warning</span>
+      <span class="material-symbols-outlined warning-icon" aria-hidden="true">warning</span>
       <div>
         <p class="warning-title">{{ 'employee.accountLimits.securityProtocolRequired' | translate }}</p>
         <p class="warning-text">{{ 'employee.accountLimits.securityProtocolText' | translate }}</p>
@@ -103,7 +103,7 @@
 
     @if (requiresSupervisorAuthorization()) {
       <div class="warning-card supervisor-confirm-card">
-        <span class="material-symbols-outlined warning-icon">verified_user</span>
+        <span class="material-symbols-outlined warning-icon" aria-hidden="true">verified_user</span>
         <div>
           <p class="warning-title">{{ 'employee.accountLimits.supervisorAuthorizationConfirmation' | translate }}</p>
           <label class="supervisor-confirm-label">
@@ -118,7 +118,7 @@
     }
 
     <button class="btn-save" [disabled]="!canSave()" (click)="saveChanges()">
-      <span class="material-symbols-outlined">{{ isSaved() ? 'check_circle' : 'save' }}</span>
+      <span class="material-symbols-outlined" aria-hidden="true">{{ isSaved() ? 'check_circle' : 'save' }}</span>
       {{
         (isSaving()
           ? 'employee.accountLimits.updating'
@@ -140,7 +140,7 @@
           <div>
             <h1 class="customer-header-name">{{ acc.ownerFullName }}</h1>
             <p class="customer-header-iban">
-              <span class="material-symbols-outlined">account_balance_wallet</span>
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
               {{ acc.iban }}
             </p>
           </div>
@@ -189,7 +189,7 @@
       <!-- Colonna sinistra: configurazione -->
       <section class="config-card">
         <div class="config-card-header">
-          <span class="material-symbols-outlined">tune</span>
+          <span class="material-symbols-outlined" aria-hidden="true">tune</span>
           <h2>{{ 'employee.accountLimits.exposureConfiguration' | translate }}</h2>
         </div>
 
@@ -243,7 +243,7 @@
             {{ 'employee.accountLimits.resetChanges' | translate }}
           </button>
           <button class="btn-save-desktop" [disabled]="isSaving() || !hasUnsavedChanges() || !isAccountEditable()" (click)="saveChanges()">
-            <span class="material-symbols-outlined">{{ isSaved() ? 'check_circle' : 'verified_user' }}</span>
+            <span class="material-symbols-outlined" aria-hidden="true">{{ isSaved() ? 'check_circle' : 'verified_user' }}</span>
             {{
               (isSaving()
                 ? 'employee.accountLimits.updating'
@@ -260,7 +260,7 @@
       <aside class="side-column">
         <div class="usage-card">
           <h3>
-            <span class="material-symbols-outlined">analytics</span>
+            <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
             {{ 'employee.accountLimits.limitUtilization' | translate }}
           </h3>
 
@@ -298,7 +298,7 @@
         </div>
 
         <div class="warning-card">
-          <span class="material-symbols-outlined warning-icon">warning</span>
+          <span class="material-symbols-outlined warning-icon" aria-hidden="true">warning</span>
           <div>
             <p class="warning-title">{{ 'employee.accountLimits.securityProtocolRequired' | translate }}</p>
             <p class="warning-text">

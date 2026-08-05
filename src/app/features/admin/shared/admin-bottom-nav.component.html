@@ -1,22 +1,13 @@
-<nav class="admin-bottom-nav">
-  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'kpis'" routerLink="/admin/kpis">
-    <span class="material-symbols-outlined">dashboard</span>
-    <span>{{ 'admin.shared.bottomNav.kpis' | translate }}</span>
-  </a>
-  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'users'" routerLink="/admin/users">
-    <span class="material-symbols-outlined">group</span>
-    <span>{{ 'admin.shared.bottomNav.users' | translate }}</span>
-  </a>
-  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'approvals'" routerLink="/admin/approvals">
-    <span class="material-symbols-outlined">pending_actions</span>
-    <span>{{ 'admin.shared.bottomNav.approvals' | translate }}</span>
-  </a>
-  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'accounts'" routerLink="/admin/accounts">
-    <span class="material-symbols-outlined">account_balance</span>
-    <span>{{ 'admin.shared.bottomNav.accounts' | translate }}</span>
-  </a>
-  <a class="admin-bottom-nav__item" [class.admin-bottom-nav__item--active]="active() === 'txns'" routerLink="/admin/txns">
-    <span class="material-symbols-outlined">monitoring</span>
-    <span>{{ 'admin.shared.bottomNav.txns' | translate }}</span>
-  </a>
+<nav class="admin-bottom-nav" [attr.aria-label]="'admin.shared.bottomNavLabel' | translate">
+  @for (item of navItems; track item.key) {
+    <a
+      class="admin-bottom-nav__item"
+      [class.admin-bottom-nav__item--active]="active() === item.key"
+      [attr.aria-current]="active() === item.key ? 'page' : null"
+      [routerLink]="item.route"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">{{ item.bottomNavIcon }}</span>
+      <span>{{ item.bottomNavLabel | translate }}</span>
+    </a>
+  }
 </nav>

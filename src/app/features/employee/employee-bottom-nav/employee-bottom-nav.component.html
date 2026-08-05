@@ -1,11 +1,13 @@
-<nav class="bottom-nav mobile-only">
+<nav class="bottom-nav mobile-only" [attr.aria-label]="'employee.shared.bottomNavLabel' | translate">
   @for (tab of navTabs; track tab.path) {
     <a
       class="nav-item"
       [routerLink]="tab.path"
       routerLinkActive="active-nav-box"
-      [routerLinkActiveOptions]="{ exact: true }">
-      <span class="material-symbols-outlined">{{ tab.icon }}</span>
+      #rla="routerLinkActive"
+      [routerLinkActiveOptions]="{ exact: true }"
+      [attr.aria-current]="rla.isActive ? 'page' : null">
+      <span class="material-symbols-outlined" aria-hidden="true">{{ tab.icon }}</span>
       <span class="nav-label">{{ tab.label | translate }}</span>
     </a>
   }

@@ -5,10 +5,11 @@
   <main class="admin-content">
     <div class="admin-search">
       <div class="admin-search__field">
-        <span class="material-symbols-outlined">search</span>
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
         <input
           type="text"
           [placeholder]="'admin.approvals.searchPlaceholder' | translate"
+          [attr.aria-label]="'admin.approvals.searchAriaLabel' | translate"
           [value]="searchTerm()"
           (input)="onSearchInput($event)"
         />
@@ -18,6 +19,7 @@
         <select
           class="admin-batch-select"
           [value]="batchAction()"
+          [attr.aria-label]="'admin.approvals.batchActionAriaLabel' | translate"
           (change)="onBatchActionChange($event)"
           [disabled]="selectedIds().size === 0"
         >
@@ -29,11 +31,11 @@
           {{ 'admin.approvals.apply' | translate }}
         </button>
         <button type="button" class="admin-export-btn" [disabled]="filteredAccounts().length === 0" (click)="exportCsv()">
-          <span class="material-symbols-outlined">download</span>
+          <span class="material-symbols-outlined" aria-hidden="true">download</span>
           {{ 'admin.approvals.exportCsv' | translate }}
         </button>
         <button type="button" class="admin-refresh-btn" (click)="load()">
-          <span class="material-symbols-outlined">refresh</span>
+          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
           {{ 'admin.approvals.refresh' | translate }}
         </button>
       </div>
@@ -50,7 +52,7 @@
     } @else {
       <section class="kpi-grid">
         <div class="kpi-card kpi-card--primary">
-          <span class="material-symbols-outlined kpi-card__icon">pending_actions</span>
+          <span class="material-symbols-outlined kpi-card__icon" aria-hidden="true">pending_actions</span>
           <div>
             <p class="kpi-card__label">{{ 'admin.approvals.pending' | translate }}</p>
             <p class="kpi-card__value">{{ pendingAccounts().length }}</p>
@@ -60,7 +62,7 @@
           </div>
         </div>
         <div class="kpi-card kpi-card--secondary">
-          <span class="material-symbols-outlined kpi-card__icon">paid</span>
+          <span class="material-symbols-outlined kpi-card__icon" aria-hidden="true">paid</span>
           <div>
             <p class="kpi-card__label">{{ 'admin.approvals.totalDeposits' | translate }}</p>
             <p class="kpi-card__value">{{ totalDeposits() | currency: 'EUR' }}</p>
@@ -70,7 +72,7 @@
           </div>
         </div>
         <div class="kpi-card kpi-card--tertiary">
-          <span class="material-symbols-outlined kpi-card__icon">account_balance</span>
+          <span class="material-symbols-outlined kpi-card__icon" aria-hidden="true">account_balance</span>
           <div>
             <p class="kpi-card__label">{{ 'admin.approvals.totalAccounts' | translate }}</p>
             <p class="kpi-card__value">{{ totalElements() | number }}</p>
@@ -129,12 +131,12 @@
           }
 
           <div class="pagination pagination--mobile">
-            <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
-              <span class="material-symbols-outlined">chevron_left</span>
+            <button type="button" [attr.aria-label]="'admin.accounts.pagination.previousPage' | translate" (click)="prevPage()" [disabled]="currentPage() === 0">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
             </button>
             <span class="pagination__label">{{ 'admin.accounts.pagination.page' | translate: { current: currentPage() + 1, total: totalFilteredPages() } }}</span>
-            <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
-              <span class="material-symbols-outlined">chevron_right</span>
+            <button type="button" [attr.aria-label]="'admin.accounts.pagination.nextPage' | translate" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
           </div>
         </section>
@@ -145,7 +147,7 @@
             <thead>
               <tr>
                 <th class="admin-table__checkbox-col">
-                  <input type="checkbox" [checked]="allOnPageSelected()" (change)="toggleSelectAllOnPage()" />
+                  <input type="checkbox" [checked]="allOnPageSelected()" [attr.aria-label]="'admin.approvals.selectAllAria' | translate" (change)="toggleSelectAllOnPage()" />
                 </th>
                 <th>{{ 'admin.approvals.table.requester' | translate }}</th>
                 <th>{{ 'admin.approvals.table.iban' | translate }}</th>
@@ -158,7 +160,7 @@
               @for (account of pagedAccounts(); track account.id) {
                 <tr>
                   <td class="admin-table__checkbox-col">
-                    <input type="checkbox" [checked]="isSelected(account.id)" (change)="toggleSelect(account.id)" />
+                    <input type="checkbox" [checked]="isSelected(account.id)" [attr.aria-label]="'admin.approvals.selectRowAria' | translate: { name: account.ownerFullName }" (change)="toggleSelect(account.id)" />
                   </td>
                   <td>
                     <div class="admin-table__user">
@@ -202,21 +204,23 @@
               {{ 'admin.accounts.pagination.results' | translate: { start: showingRange().start, end: showingRange().end, total: (filteredAccounts().length | number) } }}
             </p>
             <div class="pagination__controls">
-              <button type="button" (click)="prevPage()" [disabled]="currentPage() === 0">
-                <span class="material-symbols-outlined">chevron_left</span>
+              <button type="button" [attr.aria-label]="'admin.accounts.pagination.previousPage' | translate" (click)="prevPage()" [disabled]="currentPage() === 0">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
               </button>
               @for (page of visiblePages(); track page) {
                 <button
                   type="button"
                   class="pagination__page"
+                  [attr.aria-label]="'admin.accounts.pagination.goToPage' | translate: { page: page + 1 }"
+                  [attr.aria-current]="page === currentPage() ? 'page' : null"
                   [class.pagination__page--active]="page === currentPage()"
                   (click)="goToPage(page)"
                 >
                   {{ page + 1 }}
                 </button>
               }
-              <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
-                <span class="material-symbols-outlined">chevron_right</span>
+              <button type="button" [attr.aria-label]="'admin.accounts.pagination.nextPage' | translate" (click)="nextPage()" [disabled]="currentPage() >= totalFilteredPages() - 1">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
               </button>
             </div>
           </div>

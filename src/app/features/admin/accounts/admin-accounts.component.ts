@@ -5,7 +5,7 @@ import { BankAccountAdmin, DepositType } from '../../../core/bank-account/models
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { maskIban, createPaginationState } from '../../../shared/utils';
+import { maskIban, createPaginationState, createBusySet } from '../../../shared/utils';
 import { AdminTxnModalComponent } from './admin-txn-modal/admin-txn-modal.component';
 
 const SAMPLE_SIZE = 200;
@@ -28,7 +28,8 @@ export class AdminAccountsPage implements OnInit {
   loadError = signal<string | null>(null);
   actionError = signal<string | null>(null);
   toastMessage = signal<string | null>(null);
-  pendingIds = signal<Set<number>>(new Set());
+  private busy = createBusySet<number>();
+  isBusy = this.busy.isBusy;
   private toastTimeout?: ReturnType<typeof setTimeout>;
 
   searchTerm = signal('');
@@ -98,15 +99,11 @@ export class AdminAccountsPage implements OnInit {
 
   changeStatus(account: BankAccountAdmin, status: 'ACTIVE' | 'CLOSED'): void {
     this.actionError.set(null);
-    this.pendingIds.update((ids) => new Set(ids).add(account.id));
+    this.busy.start(account.id);
 
     this.accountService.changeStatus(account.id, status).subscribe({
       next: () => {
-        this.pendingIds.update((ids) => {
-          const next = new Set(ids);
-          next.delete(account.id);
-          return next;
-        });
+        this.busy.stop(account.id);
         this.showToast(
           this.translate.instant(
             status === 'ACTIVE' ? 'admin.accounts.toast.reactivated' : 'admin.accounts.toast.closed',
@@ -117,17 +114,9 @@ export class AdminAccountsPage implements OnInit {
       },
       error: () => {
         this.actionError.set(this.translate.instant('admin.accounts.errors.updateStatusFailed', { name: account.ownerFullName }));
-        this.pendingIds.update((ids) => {
-          const next = new Set(ids);
-          next.delete(account.id);
-          return next;
-        });
+        this.busy.stop(account.id);
       },
     });
-  }
-
-  isBusy(id: number): boolean {
-    return this.pendingIds().has(id);
   }
 
   openDeposit(account: BankAccountAdmin): void {

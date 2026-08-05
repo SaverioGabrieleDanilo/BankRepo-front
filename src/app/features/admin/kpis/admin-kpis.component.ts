@@ -10,6 +10,7 @@ import { TransactionService } from '../../../core/transaction/services/transacti
 import { AdminTransaction } from '../../../core/transaction/models/transaction.model';
 import { AdminShellComponent } from '../shared/admin-shell.component';
 import { AdminTopbarComponent } from '../shared/admin-topbar.component';
+import { maskIban, transactionTypeIcon, transactionTypeLabel } from '../../../shared/utils';
 
 const ACCOUNT_SAMPLE_SIZE = 100;
 const TXN_SAMPLE_SIZE = 100;
@@ -30,6 +31,10 @@ export class AdminKpisPage implements OnInit {
   private readonly transactionService = inject(TransactionService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly translate = inject(TranslateService);
+
+  maskIban = maskIban;
+  typeIcon = transactionTypeIcon;
+  typeLabel = transactionTypeLabel;
 
   loading = signal(true);
   loadError = signal<string | null>(null);
@@ -131,10 +136,6 @@ export class AdminKpisPage implements OnInit {
     });
   }
 
-  maskIban(iban: string): string {
-    return iban.length <= 4 ? iban : `••••${iban.slice(-4)}`;
-  }
-
   relativeTime(iso: string): string {
     const diffMs = Date.now() - new Date(iso).getTime();
     const minutes = Math.floor(diffMs / 60000);
@@ -152,23 +153,5 @@ export class AdminKpisPage implements OnInit {
       days === 1 ? 'admin.kpis.relativeTime.dayAgo' : 'admin.kpis.relativeTime.daysAgo',
       { count: days }
     );
-  }
-
-  typeLabel(type: AdminTransaction['type']): string {
-    return {
-      DEPOSIT: 'admin.shared.txnType.deposit',
-      WITHDRAWAL: 'admin.shared.txnType.withdrawal',
-      BANK_TRANSFER: 'admin.shared.txnType.transfer',
-      INTERNAL_TRANSFER: 'admin.shared.txnType.internalTransfer',
-    }[type];
-  }
-
-  typeIcon(type: AdminTransaction['type']): string {
-    return {
-      DEPOSIT: 'add_circle',
-      WITHDRAWAL: 'remove_circle',
-      BANK_TRANSFER: 'send',
-      INTERNAL_TRANSFER: 'swap_horiz',
-    }[type];
   }
 }

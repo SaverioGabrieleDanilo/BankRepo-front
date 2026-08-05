@@ -1,4 +1,4 @@
-import { Component, signal, inject, OnInit, computed } from '@angular/core';
+import { Component, ElementRef, HostListener, signal, inject, OnInit, computed, effect, viewChild } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UserService } from '../../../core/user/services/user.service';
@@ -89,6 +89,30 @@ export class EmployeeUsersPage implements OnInit {
   selectedCustomer = signal<Customer | null>(null);
   viewingProfile = signal(false);
   isActionLoading = signal(false);
+
+  private dialogRef = viewChild<ElementRef<HTMLElement>>('actionSheetDialog');
+  private previouslyFocusedEl: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => {
+      if (this.selectedCustomer()) {
+        this.previouslyFocusedEl = document.activeElement as HTMLElement;
+        queueMicrotask(() => this.dialogRef()?.nativeElement.focus());
+      } else if (this.previouslyFocusedEl) {
+        this.previouslyFocusedEl.focus();
+        this.previouslyFocusedEl = null;
+      }
+    });
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isFilterMenuOpen()) {
+      this.closeFilterMenu();
+    } else if (this.selectedCustomer()) {
+      this.closeActions();
+    }
+  }
 
   ngOnInit(): void {
     this.loadUsers();

@@ -1,10 +1,18 @@
 @if (isOpen) {
-<div class="add-user-modal-backdrop" role="dialog" aria-modal="true" aria-label="Add new user" (click)="onClose()">
-  <div class="add-user-modal" (click)="$event.stopPropagation()">
+<div class="add-user-modal-backdrop" (click)="onClose()">
+  <div
+    #modalDialog
+    class="add-user-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-user-modal-title"
+    tabindex="-1"
+    (click)="$event.stopPropagation()"
+  >
     <header class="add-user-modal__header">
-      <h3>Add New User</h3>
-      <button type="button" (click)="onClose()" aria-label="Close">
-        <span class="material-symbols-outlined">close</span>
+      <h3 id="add-user-modal-title">{{ 'admin.users.modal.title' | translate }}</h3>
+      <button type="button" (click)="onClose()" [attr.aria-label]="'admin.users.modal.close' | translate">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
       </button>
     </header>
 
@@ -12,7 +20,7 @@
       <div class="add-user-modal__body">
         <div class="add-user-modal__row">
           <div class="add-user-modal__field">
-            <label for="newUserFirstName">First Name</label>
+            <label for="newUserFirstName">{{ 'admin.users.modal.firstName' | translate }}</label>
             <input
               id="newUserFirstName"
               type="text"
@@ -22,7 +30,7 @@
             />
           </div>
           <div class="add-user-modal__field">
-            <label for="newUserLastName">Last Name</label>
+            <label for="newUserLastName">{{ 'admin.users.modal.lastName' | translate }}</label>
             <input
               id="newUserLastName"
               type="text"
@@ -34,7 +42,7 @@
         </div>
 
         <div class="add-user-modal__field">
-          <label for="newUserUsername">Username</label>
+          <label for="newUserUsername">{{ 'admin.users.modal.username' | translate }}</label>
           <input
             id="newUserUsername"
             type="text"
@@ -47,7 +55,7 @@
         </div>
 
         <div class="add-user-modal__field">
-          <label for="newUserEmail">Email</label>
+          <label for="newUserEmail">{{ 'admin.users.modal.email' | translate }}</label>
           <input
             id="newUserEmail"
             type="email"
@@ -59,7 +67,7 @@
 
         <div class="add-user-modal__row">
           <div class="add-user-modal__field">
-            <label for="newUserDob">Date of Birth</label>
+            <label for="newUserDob">{{ 'admin.users.modal.dateOfBirth' | translate }}</label>
             <input
               id="newUserDob"
               type="date"
@@ -69,10 +77,10 @@
             />
           </div>
           <div class="add-user-modal__field">
-            <label for="newUserRole">Role</label>
+            <label for="newUserRole">{{ 'admin.users.modal.role' | translate }}</label>
             <select id="newUserRole" required [value]="newUserForm().role" (change)="onFieldInput('role', $event)">
               @for (option of roleOptions; track option.value) {
-                <option [value]="option.value">{{ option.label }}</option>
+                <option [value]="option.value">{{ option.label | translate }}</option>
               }
             </select>
           </div>
@@ -87,13 +95,13 @@
                 [checked]="newUserForm().openAccount"
                 (change)="toggleOpenAccount($event)"
               />
-              Open a checking account for this customer
+              {{ 'admin.users.modal.openAccountCheckbox' | translate }}
             </label>
           </div>
 
           @if (newUserForm().openAccount) {
             <div class="add-user-modal__field">
-              <label for="newUserInitialBalance">Initial balance (optional)</label>
+              <label for="newUserInitialBalance">{{ 'admin.users.modal.initialBalance' | translate }}</label>
               <input
                 id="newUserInitialBalance"
                 type="number"
@@ -104,14 +112,14 @@
                 (input)="onInitialBalanceInput($event)"
               />
               <span class="add-user-modal__helper">
-                The account will be created with PENDING status and will need approval.
+                {{ 'admin.users.modal.pendingApprovalHelper' | translate }}
               </span>
             </div>
           }
         }
 
         <div class="add-user-modal__field">
-          <label for="newUserPassword">Password</label>
+          <label for="newUserPassword">{{ 'admin.users.modal.password' | translate }}</label>
           <div class="add-user-modal__password-wrap">
             <input
               id="newUserPassword"
@@ -124,7 +132,7 @@
             <button
               type="button"
               class="add-user-modal__password-toggle"
-              [attr.aria-label]="isNewPasswordVisible() ? 'Hide password' : 'Show password'"
+              [attr.aria-label]="(isNewPasswordVisible() ? 'admin.users.modal.hidePassword' : 'admin.users.modal.showPassword') | translate"
               (click)="togglePasswordVisibility()"
             >
               <span class="material-symbols-outlined" aria-hidden="true">
@@ -133,19 +141,19 @@
             </button>
           </div>
           <span class="add-user-modal__helper">
-            Min. 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.
+            {{ 'admin.users.modal.passwordHelper' | translate }}
           </span>
         </div>
 
         @if (error) {
-          <p class="add-user-modal__error">{{ error }}</p>
+          <p class="add-user-modal__error" role="alert">{{ error }}</p>
         }
       </div>
 
       <footer class="add-user-modal__footer">
-        <button type="button" class="add-user-modal__cancel-btn" (click)="onClose()">Cancel</button>
+        <button type="button" class="add-user-modal__cancel-btn" (click)="onClose()">{{ 'admin.users.modal.cancel' | translate }}</button>
         <button type="submit" class="add-user-modal__submit-btn" [disabled]="isSubmitting">
-            {{ isSubmitting ? 'Creating...' : 'Create User' }}
+            {{ (isSubmitting ? 'admin.users.modal.creating' : 'admin.users.modal.createUser') | translate }}
         </button>
       </footer>
     </form>

@@ -6,7 +6,7 @@
 <main class="main-container">
   @if (loadError(); as error) {
     <div class="error-banner">
-      <span class="material-symbols-outlined error-icon">error</span>
+      <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
       <p class="error-text">{{ error }}</p>
     </div>
   }
@@ -29,7 +29,7 @@
         <div class="bento-card bento-card-wide">
           <div class="bento-card-top">
             <div>
-              <span class="material-symbols-outlined bento-icon">pending_actions</span>
+              <span class="material-symbols-outlined bento-icon" aria-hidden="true">pending_actions</span>
               <p class="bento-label">{{ 'employee.dashboard.pendingApprovals' | translate }}</p>
               <h4 class="bento-value">{{ pendingApprovalsCount() }}</h4>
             </div>
@@ -45,13 +45,13 @@
       <div class="quick-links-grid">
         <button class="quick-link" routerLink="/employee/users">
           <div class="quick-link-icon quick-link-icon-users">
-            <span class="material-symbols-outlined">group</span>
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
           </div>
           <span class="quick-link-label">{{ 'employee.dashboard.userDirectory' | translate }}</span>
         </button>
         <button class="quick-link" routerLink="/employee/account-limits">
           <div class="quick-link-icon quick-link-icon-controls">
-            <span class="material-symbols-outlined">manage_accounts</span>
+            <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
           </div>
           <span class="quick-link-label">{{ 'employee.dashboard.controls' | translate }}</span>
         </button>
@@ -88,19 +88,19 @@
     <section class="daily-tasks">
       <div class="section-header">
         <h3 class="section-title section-title--lg">
-          <span class="material-symbols-outlined">assignment_turned_in</span>
+          <span class="material-symbols-outlined" aria-hidden="true">assignment_turned_in</span>
           {{ 'employee.dashboard.dailyTasks' | translate }}
         </h3>
       </div>
 
-      <div class="task-card" routerLink="/employee/approvals">
-        <span class="material-symbols-outlined task-card-icon">pending_actions</span>
+      <a class="task-card" routerLink="/employee/approvals">
+        <span class="material-symbols-outlined task-card-icon" aria-hidden="true">pending_actions</span>
         <p class="bento-label">{{ 'employee.dashboard.pendingApprovals' | translate }}</p>
         <div class="task-card-value">{{ pendingApprovalsCount() }}</div>
         <div class="task-card-cta">
-          {{ 'employee.dashboard.viewQueue' | translate }} <span class="material-symbols-outlined">arrow_forward</span>
+          {{ 'employee.dashboard.viewQueue' | translate }} <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
         </div>
-      </div>
+      </a>
 
       <div class="logs-card">
         <div class="logs-card-header">
@@ -125,12 +125,12 @@
                   </div>
                 </td>
                 <td>
-                  <span class="material-symbols-outlined logs-type-icon">{{ typeIcon(activity.type) }}</span>
+                  <span class="material-symbols-outlined logs-type-icon" aria-hidden="true">{{ typeIcon(activity.type) }}</span>
                   {{ activity.description }}
                 </td>
                 <td>
                   <span class="status-pill">
-                    <span class="material-symbols-outlined">check_circle</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                     {{ 'employee.dashboard.completed' | translate }}
                   </span>
                 </td>
@@ -151,13 +151,13 @@
       <div class="quick-links-grid quick-links-grid--desktop">
         <button class="quick-link" routerLink="/employee/users">
           <div class="quick-link-icon quick-link-icon-users">
-            <span class="material-symbols-outlined">group</span>
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
           </div>
           <span class="quick-link-label">{{ 'employee.dashboard.userDirectory' | translate }}</span>
         </button>
         <button class="quick-link" routerLink="/employee/account-limits">
           <div class="quick-link-icon quick-link-icon-controls">
-            <span class="material-symbols-outlined">manage_accounts</span>
+            <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
           </div>
           <span class="quick-link-label">{{ 'employee.dashboard.controls' | translate }}</span>
         </button>
